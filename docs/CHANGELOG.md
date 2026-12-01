@@ -1,5 +1,14 @@
 # 更新记录 / Changelog
 
+## 172 — Locally verified, not deployed / 六任务只读解释波本地准确收口
+
+- Complete six tasks/six shared projections and consumers/fixtures/tools; retain initial/repair1/mapping-amendment seals, final2961sources. Fresh results: Web701, mobile554+new-six-module92+home53+initialization14, types and Web/WeChat/Douyin builds; manifest tools9/state20/wave6 pass.
+- Exact backend/runtime/Skills/release954 package inputs plus35 non-package full-freeze inputs support reuse of171native164/runtime77, not fresh172 execution. Retain initial TS6307/transitive-include and Office form failures,16 corrected GAP mappings from original170, pre-seal collector failure and interrupted repair1 build with unknown completion/partial output; amendment changes no application inputs.
+- Package r-d941ed5727b0809c57dffe50/schema137/887files builds and independently inspects. Vault read locked before SSH: **no172upload or activation; target stays r-c1d3e58479d3c1880690524a/configlocal-server-171**. Existing fresh readonly baseline records75 running services and no target write; no new deployment is claimed.
+- Documented managed-browser foreground recovery follows the initial JobObject failure. Four screenshots show actual171 anonymous login plus isolated synthetic source components, not production journeys. One synthetic click reported temporary input-state restore failure; later sync observed its effect, no replay; owned sessions/loopback server/daemon closed.
+- Source ledger172 verified_partial is25partial/9pending, not all34complete;23formalopen/eightSkillsdraft remain. Android JS/newAPK, broker249/cloud/TG/model/complexOffice/companypolicy stay open.173owned-operations is design only; noTLS/HTTPS/CA or existing permission changes.
+- [开发／Implementation](<development/172-batch-functional-closure.md>) · [使用／Usage](<operations/10-read-capability-evidence172.md>) · [验证与媒体](<quality/172-batch-functional-verification.md>) · [最终本地回执](<quality/evidence/batch-round-172/172-local-final-verification.json>) · [独立验包](<quality/evidence/batch-round-172/172-independent-inspection.json>)。
+
 ## 171 — Source-bound optimization wave / 整批优化实现、构建与HTTP部署（partial）
 
 - Implement the declared10-task source/consumer/fixture/tool wave, inventory all34OPT/23activeGAP, seal2924sources and preserve initial/repair1–3 failures and exact affected rechecks. Keep schema137, historical169 receipts and170 proposal untouched.

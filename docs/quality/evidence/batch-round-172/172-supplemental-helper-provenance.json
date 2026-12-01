@@ -1,0 +1,34 @@
+{
+  "increment": 172,
+  "kind": "postseal-observer-and-target-candidate-source-provenance",
+  "files": [
+    {
+      "file": "synthetic-build-helper.mjs",
+      "bytes": 959,
+      "sha256": "faa394165bacb1aff121ea97f24c70e7501e1afdabca95a926b8649ae647e0de",
+      "targetExecuted": false
+    },
+    {
+      "file": "synthetic-server-helper.py",
+      "bytes": 778,
+      "sha256": "3d8e47e79098b20ddbf9323d0a649918bda35fb59224fb26c0112cb05d71f109",
+      "targetExecuted": false
+    },
+    {
+      "file": "target-deploy172-candidate-not-executed.py",
+      "bytes": 3541,
+      "sha256": "104039d15d438f4d464efb3ee7be0e707d29dbbbc028419409763b77e3221e94",
+      "targetExecuted": false
+    },
+    {
+      "file": "target-verify172-candidate-not-executed.py",
+      "bytes": 6810,
+      "sha256": "3c954e8840eaa13601fe8d01566600af84bd3a0a2c732f5cf3fc993ee3ee4e3b",
+      "targetExecuted": false
+    }
+  ],
+  "application_inputs_changed": false,
+  "target_helpers_not_executed": true,
+  "credentials_included": false,
+  "target_unchanged_after_vault_locked": true
+}

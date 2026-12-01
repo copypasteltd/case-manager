@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "../.local/mobile-optimization172-tests"
+  },
+  "include": [
+    "src/platform/runtime-capabilities.test.ts",
+    "src/platform/run-evidence.test.ts",
+    "src/platform/file-draft-stage.test.ts",
+    "src/platform/file-lifecycle-evidence.test.ts",
+    "src/platform/office-capabilities.test.ts",
+    "src/platform/project-template-coverage.test.ts",
+    "../packages/contracts/src/runtime-capabilities.ts",
+    "../packages/contracts/src/run-evidence.ts",
+    "../packages/contracts/src/file-draft-stage.ts",
+    "../packages/contracts/src/file-lifecycle-evidence.ts",
+    "../packages/contracts/src/office-capabilities.ts",
+    "../packages/contracts/src/project-template-coverage.ts",
+    "../packages/contracts/test/runtime-capabilities-cases.ts",
+    "../packages/contracts/test/run-evidence-cases.ts",
+    "../packages/contracts/test/file-draft-stage-cases.ts",
+    "../packages/contracts/test/file-lifecycle-evidence-cases.ts",
+    "../packages/contracts/test/office-capabilities-cases.ts",
+    "../packages/contracts/test/project-template-coverage-cases.ts"
+  ],
+  "exclude": []
+}

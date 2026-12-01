@@ -145,8 +145,9 @@ def validate_state(state: dict, root: Path = ROOT) -> dict:
     pending. A mutable plan snapshot may drift and produces a warning; facts
     may not cite it. Only an explicit state edit refreshes that as-of snapshot.
     """
-    _require(isinstance(state, dict) and state.get("format") == 1 and state.get("increment") == 171,
+    _require(isinstance(state, dict) and state.get("format") == 1 and type(state.get("increment")) is int and state["increment"] in {171, 172},
              "Unsupported current-state format/increment")
+    increment = state["increment"]
     scope_state = state.get("scope", {})
     for key, expected in (("registered_ids", REGISTERED_IDS), ("active_ids", ACTIVE_IDS), ("excluded_ids", EXCLUDED_IDS)):
         _require(scope_state.get(key) == list(expected), "Preserve 23 active/5 excluded scope IDs: " + key)
@@ -242,9 +243,9 @@ def validate_state(state: dict, root: Path = ROOT) -> dict:
         _require(digest.hexdigest() == expected, "Source inventory digest mismatch")
 
     plan_id = state.get("plan_source")
-    _require(plan_id in definitions and definitions[plan_id]["role"] == "plan", "Declare the as-of 171 plan source")
+    _require(plan_id in definitions and definitions[plan_id]["role"] == "plan", "Declare the current as-of plan source")
     if plan_id in documents:
-        _require(documents[plan_id].get("increment") == 171, "Plan increment differs")
+        _require(documents[plan_id].get("increment") == increment, "Plan increment differs")
         _ids(documents[plan_id].get("packages", []), ACTIVE_IDS, "Plan formal packages")
         _ids(documents[plan_id].get("optimization_dispositions", []), OPT_IDS, "Plan optimization dispositions")
 
@@ -291,7 +292,7 @@ def validate_state(state: dict, root: Path = ROOT) -> dict:
             _require(any(definitions[ref["source"]]["role"] in EVIDENCE_ROLES for ref in refs),
                      "A title, plan or source scope is not implementation evidence")
         if evidence == "fresh":
-            _require(all(definitions[ref["source"]].get("increment") == 171 for ref in refs),
+            _require(all(definitions[ref["source"]].get("increment") == increment for ref in refs),
                      "Historical evidence cannot be relabelled fresh")
         if name == "accepted":
             _require(value["state"] in {"open", "pending", "awaiting_input", "deferred"},
@@ -366,7 +367,7 @@ def _link(path: str) -> str:
 def render_markdown(state: dict, report: dict) -> str:
     """Render only validated stored facts; mutable plans never supply results."""
     definitions = {source["id"]: source for source in state["sources"]}
-    lines = [MARKER, "# 171优化进度与当前状态 / Optimization progress and current state", "",
+    lines = [MARKER, "# " + str(state["increment"]) + "优化进度与当前状态 / Optimization progress and current state", "",
              "> **状态：" + state["delivery_phase"] + "。计划不是实现，本机通过不是目标启用，目标启用不是正式验收。**",
              "> Source-only/current projection: no automatic promotion from declared plans or a passing aggregate receipt.", "",
              "单一结构化来源：" + _link(STATE_PATH) + "。23个正式包保持open；5项excluded原样保留，34项171初始status均为pending。", "",
@@ -388,7 +389,7 @@ def render_markdown(state: dict, report: dict) -> str:
     for row in state["optimizations"]:
         work = row["this_round"]
         planned = ", ".join(work["planned_task_ids"]) or row["plan_disposition"]
-        actual = "; ".join(work["implemented_scope"]) or "无171实际完成回执"
+        actual = "; ".join(work["implemented_scope"]) or "无本项实际完成回执"
         measurement = row["measurement"]["status"] + ": " + row["measurement"]["required_check"]
         values = (row["id"] + " / " + row["status"], row["title"], "计划: " + planned + "；实证: " + actual,
                   row["next_work"], "; ".join(row["company_inputs"]) or "无新增公司输入；仍需独立正式验收", measurement)
@@ -410,7 +411,7 @@ def render_markdown(state: dict, report: dict) -> str:
         obs = report["sources"][source["id"]]
         lines.append("| " + _link(source["path"]) + " | " + _cell(source["retention"]) + " | "
                      + _cell(source["sha256"] or "pending / 未pin") + " | " + _cell(obs["state"]) + " |")
-    lines += ["", "可变171计划只保留as-of hash；漂移显示warning并要求显式刷新，不阻断独立结果引用。future文件不存在或未pin时保持pending，不猜测未来receipt schema。", "",
+    lines += ["", "可变当前计划只保留as-of hash；漂移显示warning并要求显式刷新，不阻断独立结果引用。future文件不存在或未pin时保持pending，不猜测未来receipt schema。", "",
               "169历史文档中的ACL暂停、未部署、旧HTTPS设计是各自as-of记录；当前部署/配置层只采用真实HTTP回执，不更改任何旧receipt。", ""]
     if report["warnings"]:
         lines += ["### 读取提示 / Warnings", ""] + ["- " + _cell(value) for value in report["warnings"]] + [""]

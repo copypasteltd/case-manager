@@ -1,6 +1,6 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
-## 171首批优化已构建验证并部署／First optimization wave deployed (partial)
+## 当前线上171：首批优化已部署／Current target171: first optimization wave deployed (partial)
 
 [内网入口](<http://192.168.196.204:18480>)：当前r-c1d3e58479d3c1880690524a，schema137／887文件，配置local-server-171。首批10任务在完整盘点34OPT／23有效GAP后整批封存2924source，统一检查、集中修复并仅复测受影响输入；全部原失败保留。六项确定性修复、Web20s／refresh10s功能deadline、默认关闭DB观察、默认不变的连接池、只读consumer lag、六原生发布工具、确定性gzip、实际依赖绑定组件组装与证据台账已按限定范围交付。**不是34项全完成或23项正式验收关闭。**
 
@@ -12,7 +12,17 @@ PG18.6仍loopback18432／SSL-off／SCRAM，runtime／migrator无高权，137迁�
 
 [当前分层台账](<docs/delivery/06-optimization-progress-171.md>) · [源码与使用](<docs/development/171-batch-functional-closure.md>) · [运行指南](<docs/operations/09-optimization-runtime171.md>) · [完整验证与失败](<docs/quality/171-batch-functional-verification.md>) · [最终准确回执](<docs/quality/evidence/batch-round-171/171-final-verification.json>)。
 
-### 以下169及更早记录是保留历史，当前身份以上述171回执为准／Retained history below
+## 172本地交付已验证，未部署／172 locally verified delivery, not deployed
+
+六任务／六共享模块完整源码按initial、repair1、mapping-amendment封存，最终2961source。实际Web701、移动原有554＋新六模块92＋home53＋initialization14，类型及Web／微信／抖音构建通过；manifest工具9／state20／wave6通过。后台、runtime、Skills及release输入954＋非包35按full-freeze准确核对，复用171native164／runtime77，**未重跑，不并入172新鲜通过数**。
+
+新包r-d941ed5727b0809c57dffe50（887文件／schema137）已构建并独立验包。[172本地最终回执](<docs/quality/evidence/batch-round-172/172-local-final-verification.json>) · [部署前交付核对](<docs/quality/evidence/batch-round-172/172-predeployment-verification.json>) · [独立验包](<docs/quality/evidence/batch-round-172/172-independent-inspection.json>)。vault读取在SSH前锁定，**无172上传／activation，线上仍r-c1d3e58479d3c1880690524a／local-server-171**；既有fresh只读baseline记录75运行服务、无target write。此前JobObject失败后按文档恢复受管foreground浏览器，仅保留171匿名登录和隔离合成组件四截图，**不是生产业务旅程**；一次click报临时input-state恢复失败，后sync确认已隐藏旧profile，未重放，owned会话／loopback／daemon均已关闭。
+
+The complete six-task wave is sealed at2961 sources; actual local checks are Web701, mobile554+new-six-module92+home53+initialization14, types and Web/WeChat/Douyin builds, plus tool9/state20/wave6. Exact954 package inputs and35 non-package full-freeze inputs support reuse of171 native164/runtime77, not fresh172 execution. Package r-d941ed5727b0809c57dffe50 passes build and independent inspection. **172 is not deployed: vault access locked before SSH; no upload or activation was attempted. The target stays171/local-server-171.** Four screenshots cover its anonymous login and isolated synthetic source components, not a production business journey.
+
+[开发收口](<docs/development/172-batch-functional-closure.md>) · [使用边界](<docs/operations/10-read-capability-evidence172.md>) · [准确结果／失败／媒体](<docs/quality/172-batch-functional-verification.md>)。当前[source台账](<docs/delivery/current-state.json>)为172 verified_partial／25partial＋9pending，deployed层不提升；全部23formal open、8Skills draft，Android新JS／APK、broker249启用、cloud／TG／model、复杂Office与company policy仍开放。[173 owned operations](<docs/development/173-owned-operations-wave-design.md>)仅设计，未implemented；零TLS／HTTPS／CA及既有权限变更。
+
+### 以下169及更早记录是保留历史，当前线上身份以上述171回执为准／Retained history below
 
 ## 当前交付：Local-server内网HTTP已部署，正式验收仍partial
 

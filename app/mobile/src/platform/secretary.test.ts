@@ -22,7 +22,7 @@ test('a successful secretary turn distinguishes a response from completion of it
   const value={...run,state:'succeeded',can_cancel:false} as Schemas['Run'];
   assert.equal(runName({...value,outcome:'awaiting_input'}),'已回复，等待补充资料');
   assert.equal(runName({...value,outcome:'failed'}),'已回复，事项未完成');
-  assert.equal(runName({...value,outcome:'completed'}),'已回复，本次事项已完成');
+  assert.equal(runName({...value,outcome:'completed'}),'已回复，完成声明仍需核对业务证据');
   assert.equal(runName(value),'已回复，请核对事项结果');
 });
 

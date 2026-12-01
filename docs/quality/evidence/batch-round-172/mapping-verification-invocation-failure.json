@@ -1,0 +1,11 @@
+{
+  "increment": 172,
+  "attempt": "mapping-amendment",
+  "passed": false,
+  "tests_executed": false,
+  "phase": "collector-before-freeze-available",
+  "job_id": "bash-a77f5ede87b94401",
+  "error": "FileNotFoundError: freeze-code-mapping-amendment.json not available while asynchronous seal was still running",
+  "source_changes_caused": false,
+  "followup": "Collect exact seal completion before correct invocation; preserve this pretest failure, do not count tests as executed"
+}

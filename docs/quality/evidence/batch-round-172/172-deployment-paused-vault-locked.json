@@ -1,0 +1,18 @@
+{
+  "increment": 172,
+  "artifact_release_id": "r-d941ed5727b0809c57dffe50",
+  "manifest_sha256": "d941ed5727b0809c57dffe500f1d670efaec13338ce8fa513a13cddf9ed5aa00",
+  "upload_attempted": false,
+  "activation_attempted": false,
+  "deployed": false,
+  "observed_prior_release": "r-c1d3e58479d3c1880690524a",
+  "observed_prior_configuration": "local-server-171",
+  "stage": "vault-read-before-SSH",
+  "condition": "Password manager vault locked; tool requires opening Settings password manager to unlock",
+  "secrets_read_or_printed": false,
+  "credential_workaround_used": false,
+  "existing_target_configuration_changed": false,
+  "next_action": "User unlocks the existing vault in Settings; then re-read exact current target and verify exact artifact before controlled activation. Do not ask for master password.",
+  "local_implementation_and_verification_continue": true,
+  "whole_goal_marked_blocked": false
+}

@@ -7,6 +7,7 @@ import { MFAConfirmation } from './MFAConfirmation';
 import './project-templates.css';
 import { templateFileIssues, templateSchemaWithFiles, type ProjectTemplateFile, type ProjectTemplateWithFiles, type TemplateFileIssue } from '@copypaste/contracts/project-initialization';
 import { ProjectTemplateFiles, ProjectTemplateFileEditor } from './ProjectTemplatesFiles';
+import { ProjectTemplateCoverage } from './ProjectTemplateCoverage';
 
 export type ProjectTemplate = ProjectTemplateWithFiles;
 type TemplateSchema = Schemas['ProjectTemplateSchema'];
@@ -26,7 +27,7 @@ export function ProjectTemplateFacts({ value }: { value: ProjectTemplate }) {
   return <section className="template-facts" aria-label="模板固定内容">
     <div className="section-heading compact"><div><h3>{value.name}</h3><p className="muted">{value.key} · 修订 {value.revision} · 记录版本 {value.version}</p></div><TemplateState value={value.state} /></div>
     <p className="prose-text">{value.description || '尚无模板说明。'}</p>
-    <p className="form-note">{value.schema.folders.length} 个模板目录 · {value.schema.tasks.length} 项待开始任务 · {value.schema.milestones.length} 个开放里程碑 · {value.schema.files?.length ?? 0} 个固定文本文件</p>
+    <ProjectTemplateCoverage template={value} />
     <details><summary>核对完整初始化内容</summary><h4>目录</h4><p>标准目录始终包含：合同、交付、工作资料。同名标准目录会复用。</p><ul>{value.schema.folders.map((name, index) => <li key={index}>{name}</li>)}</ul>
       <h4>任务</h4>{value.schema.tasks.length ? <ol>{value.schema.tasks.map((task, index) => <li key={index}><strong>{task.title}</strong> · {priorities[task.priority]} · {task.review_required ? '需要验收' : '直接完成'}<p className="prose-text">{task.body}</p></li>)}</ol> : <p>不生成模板任务。</p>}
       <h4>里程碑</h4><ul>{value.schema.milestones.map((item, index) => <li key={index}>{item.title}</li>)}</ul><ProjectTemplateFiles files={value.schema.files ?? []} />
@@ -111,7 +112,7 @@ function TemplateAction({ value, action, onClose }: { value: ProjectTemplate; ac
 
 export function ProjectTemplateSelection({ value, onChange }: { value: ProjectTemplate | null; onChange: (value: ProjectTemplate | null) => void }) {
   const [open, setOpen] = useState(false), [search, setSearch] = useState(''), [q, setQ] = useState('');
-  return <section className="template-selection" aria-label="项目初始化模板"><h3>初始化模板</h3>{value ? <><ProjectTemplateFacts value={value} /><button type="button" className="button secondary" onClick={() => onChange(null)}>改用标准目录</button></> : <p className="muted">使用标准目录，不生成模板任务、里程碑或固定文件。</p>}<button type="button" className="button secondary" onClick={() => setOpen(!open)}>{open ? '收起模板列表' : '选择项目模板'}</button>{open && <><Field label="查找已发布模板"><input value={search} maxLength={200} onChange={event => setSearch(event.target.value)} /></Field><button className="button secondary" type="button" onClick={() => setQ(search.trim())}>查找模板</button><PublishedTemplateOptions q={q} onSelect={selected => { onChange(selected); setOpen(false); }} /></>}</section>;
+  return <section className="template-selection" aria-label="项目初始化模板"><h3>初始化模板</h3>{value ? <><ProjectTemplateFacts value={value} /><button type="button" className="button secondary" onClick={() => onChange(null)}>改用标准目录</button></> : <ProjectTemplateCoverage />}<button type="button" className="button secondary" onClick={() => setOpen(!open)}>{open ? '收起模板列表' : '选择项目模板'}</button>{open && <><Field label="查找已发布模板"><input value={search} maxLength={200} onChange={event => setSearch(event.target.value)} /></Field><button className="button secondary" type="button" onClick={() => setQ(search.trim())}>查找模板</button><PublishedTemplateOptions q={q} onSelect={selected => { onChange(selected); setOpen(false); }} /></>}</section>;
 }
 function PublishedTemplateOptions({ q, onSelect }: { q: string; onSelect: (value: ProjectTemplate) => void }) {
   const query = useTemplates('published', q); const values = query.error ? [] : query.data?.pages.flatMap(page => page.items) ?? [];

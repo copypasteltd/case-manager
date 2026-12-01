@@ -1,0 +1,5592 @@
+{
+  "as_of": {
+    "baseline_increment": 169,
+    "basis": "Exact171 final receipt adopted after tests/builds/deployment; full34 and formal23 acceptance remain open",
+    "current_increment": 171,
+    "plan_snapshot": "Explicit as-of hash; mutable declarations must not become execution evidence"
+  },
+  "backlog_source": "backlog-170",
+  "baseline_facts": [
+    {
+      "evidence": "reused",
+      "key": "release_id",
+      "layer": "deployed",
+      "ref": {
+        "equals": "r-f1bca0c9715d9930cd4953d6",
+        "pointer": "/target/release_id",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "schema",
+      "layer": "deployed",
+      "ref": {
+        "equals": 137,
+        "pointer": "/target/migrations",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "artifact_files",
+      "layer": "code",
+      "ref": {
+        "equals": 806,
+        "pointer": "/artifact/files",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "origin",
+      "layer": "config",
+      "ref": {
+        "equals": "http://192.168.196.204:18480",
+        "pointer": "/target/origin",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "configuration_id",
+      "layer": "config",
+      "ref": {
+        "equals": "local-server-169",
+        "pointer": "/target/status/configuration_id",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "configuration_sha256",
+      "layer": "config",
+      "ref": {
+        "equals": "c41883ba8c8133709be3ce75092dfd932f193d0b90a0deb6ac436b624d5f33b3",
+        "pointer": "/target/configuration_sha256",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "active_enabled_units",
+      "layer": "deployed",
+      "ref": {
+        "equals": [
+          "copypaste-db.service",
+          "copypaste-release-api.service",
+          "copypaste-release-notification.service",
+          "copypaste-release-subscription.service",
+          "copypaste-release-report-export.service"
+        ],
+        "pointer": "/target/units_active_enabled",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "database_identity_checks",
+      "layer": "deployed",
+      "ref": {
+        "equals": [
+          {
+            "elevated": false,
+            "exact_schema_entries": 137,
+            "loopback": true,
+            "postgres_major": 18,
+            "role": "copypaste_app",
+            "ssl": false
+          },
+          {
+            "elevated": false,
+            "exact_schema_entries": 137,
+            "loopback": true,
+            "postgres_major": 18,
+            "role": "copypaste_migrator",
+            "ssl": false
+          }
+        ],
+        "pointer": "/target/database_checks",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "source_sha256",
+      "layer": "code",
+      "ref": {
+        "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+        "pointer": "/source_sha256",
+        "source": "freeze-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "admin_mfa_enrollment_pending",
+      "layer": "config",
+      "ref": {
+        "equals": true,
+        "pointer": "/admin_mfa_enrollment_pending",
+        "source": "verification-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "broker249_not_started",
+      "layer": "config",
+      "ref": {
+        "equals": true,
+        "pointer": "/limits/no_codex_broker_started_on_systemd249",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "unconfigured_external_disabled",
+      "layer": "config",
+      "ref": {
+        "equals": true,
+        "pointer": "/limits/unconfigured_cloud_model_telegram_storage_disabled",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "source8_skills_remain_draft",
+      "layer": "accepted",
+      "ref": {
+        "equals": true,
+        "pointer": "/limits/source8_skills_remain_draft",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "tls_configured",
+      "layer": "config",
+      "ref": {
+        "equals": false,
+        "pointer": "/target/tls_configured",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "production_ready",
+      "layer": "accepted",
+      "ref": {
+        "equals": false,
+        "pointer": "/production_ready",
+        "source": "verification-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "initial_apply_failed",
+      "layer": "deployed",
+      "ref": {
+        "equals": true,
+        "pointer": "/first_install_continuation/initial_apply_failed",
+        "source": "deployment-169"
+      }
+    },
+    {
+      "evidence": "reused",
+      "key": "manual_owned_continuation",
+      "layer": "deployed",
+      "ref": {
+        "equals": true,
+        "pointer": "/first_install_continuation/manual_owned_continuation",
+        "source": "deployment-169"
+      }
+    }
+  ],
+  "baseline_layers": {
+    "accepted": {
+      "evidence": "reused",
+      "note": "23正式工作包保持open；已有源码、本机结果与目标服务状态均不代替真实业务签署。",
+      "refs": [
+        {
+          "equals": true,
+          "pointer": "/limits/formal23_work_packages_remain_open",
+          "source": "deployment-169"
+        },
+        {
+          "equals": true,
+          "pointer": "/limits/no_full_business_formal_acceptance",
+          "source": "deployment-169"
+        }
+      ],
+      "state": "open"
+    },
+    "code": {
+      "evidence": "reused",
+      "note": "169已封存源码2878项；只说明该精确source inventory，不据此认定171优化已实现或23包全部闭合。",
+      "refs": [
+        {
+          "equals": true,
+          "pointer": "/code_wave_complete",
+          "source": "freeze-169"
+        },
+        {
+          "equals": false,
+          "pointer": "/formal_acceptance",
+          "source": "freeze-169"
+        }
+      ],
+      "source_hash_ref": {
+        "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+        "pointer": "/source_sha256",
+        "source": "freeze-169"
+      },
+      "state": "partial"
+    },
+    "config": {
+      "evidence": "reused",
+      "note": "local-server-169已采用；MFA enrollment未完，cloud/model/TG未配置停用、249不启broker；不配置TLS/HTTPS/CA。",
+      "refs": [
+        {
+          "equals": "local-server-169",
+          "pointer": "/target/status/configuration_id",
+          "source": "deployment-169"
+        },
+        {
+          "equals": "c41883ba8c8133709be3ce75092dfd932f193d0b90a0deb6ac436b624d5f33b3",
+          "pointer": "/target/configuration_sha256",
+          "source": "deployment-169"
+        },
+        {
+          "equals": true,
+          "pointer": "/limits/unconfigured_cloud_model_telegram_storage_disabled",
+          "source": "deployment-169"
+        }
+      ],
+      "state": "partial"
+    },
+    "deployed": {
+      "evidence": "reused",
+      "note": "169真实内网HTTP部署已committed；普通DB/API/notification/subscription/report-export active-enabled，不表示持续消费或整包验收。",
+      "refs": [
+        {
+          "equals": true,
+          "pointer": "/target/deployed",
+          "source": "deployment-169"
+        },
+        {
+          "equals": null,
+          "pointer": "/target/status/pending_operation",
+          "source": "deployment-169"
+        }
+      ],
+      "state": "recorded"
+    },
+    "local-test": {
+      "evidence": "reused",
+      "note": "169 repair9 release/bootstrap/platform选定检查已有回执；包含明确非native-target边界，不重标为171新测。",
+      "refs": [
+        {
+          "equals": true,
+          "pointer": "/passed",
+          "source": "checks-169"
+        },
+        {
+          "equals": false,
+          "pointer": "/native_target_integration",
+          "source": "checks-169"
+        }
+      ],
+      "source_hash_ref": {
+        "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+        "pointer": "/source_sha256",
+        "source": "freeze-169"
+      },
+      "state": "partial"
+    }
+  },
+  "delivery_phase": "verified_partial",
+  "format": 1,
+  "history_policy": {
+    "as_of_and_superseded": "169 earlier predeployment ACL/HTTPS paragraphs are as-of historical records. Exact169 HTTP receipts supersede those deployment/configuration conclusions only, never erase failures.",
+    "immutable": true,
+    "never_write": [
+      "README.md",
+      "docs/CHANGELOG.md",
+      "AGENTS.md",
+      "docs/delivery/05-functional-closure-169.md",
+      "docs/quality/evidence/batch-round-169/"
+    ]
+  },
+  "increment": 171,
+  "optimizations": [
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人",
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [],
+      "gaps": [
+        "GAP-01",
+        "GAP-08",
+        "GAP-18"
+      ],
+      "id": "OPT-01",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Canonical work task deep links, shared Web/mobile contract fixtures; No browser business journey is implied",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-01/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Canonical work task deep links, shared Web/mobile contract fixtures; No browser business journey is implied",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-01/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Canonical work task deep links, shared Web/mobile contract fixtures; No browser business journey is implied",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-01/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "遍历任务四分组：链接打开准确project/task，不落404；移动详情与撤权拒绝保持。",
+        "status": "not_measured"
+      },
+      "next_work": "统一canonical任务URL，复用现有项目task入口或明确新增解析路由；共享URL与客户端路由契约同批更新。",
+      "owner": "前端＋共享契约",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-01/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Canonical work task deep links, shared Web/mobile contract fixtures"
+        ],
+        "planned_scope": [
+          "Canonical work task targets and session-only finance intent lifecycle, pending/unknown result protection"
+        ],
+        "planned_task_ids": [
+          "C171-01"
+        ],
+        "scope_limit": "No browser business journey is implied"
+      },
+      "title": "统一任务清单深链接与Web路由"
+    },
+    {
+      "company_inputs": [
+        "审批人、金额阈值、本人审批/撤回例外与真实样本",
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [],
+      "gaps": [
+        "GAP-02",
+        "GAP-03",
+        "GAP-18"
+      ],
+      "id": "OPT-02",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Session-only finance intent controller, exact confirmed next revision, captured attempt callbacks and pagehide unknown marker; No automatic write replay, no full financial business acceptance",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-02/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Session-only finance intent controller, exact confirmed next revision, captured attempt callbacks and pagehide unknown marker; No automatic write replay, no full financial business acceptance",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-02/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Session-only finance intent controller, exact confirmed next revision, captured attempt callbacks and pagehide unknown marker; No automatic write replay, no full financial business acceptance",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-02/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "延迟/丢响应/X/Esc/返回重开不生成新经济意图；原来源和operation可对账；不能声称当前后端已经重复入账。",
+        "status": "not_measured"
+      },
+      "next_work": "将pending传入Dialog.busy；统一提交中/结果未知/已确认状态及会话内来源标识与幂等键，不自动重放写入。",
+      "owner": "前端＋财务",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-02/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Session-only finance intent controller, exact confirmed next revision, captured attempt callbacks and pagehide unknown marker"
+        ],
+        "planned_scope": [
+          "Canonical work task targets and session-only finance intent lifecycle, pending/unknown result protection"
+        ],
+        "planned_task_ids": [
+          "C171-01"
+        ],
+        "scope_limit": "No automatic write replay, no full financial business acceptance"
+      },
+      "title": "财务提交中的关闭保护与未知结果续接"
+    },
+    {
+      "company_inputs": [
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [],
+      "gaps": [
+        "GAP-08",
+        "GAP-18"
+      ],
+      "id": "OPT-03",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Explicit inventory initial/paging/expired/error/cancelled state and actual-deadline ownership; Not a real-device or live miniapp acceptance",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-03/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Explicit inventory initial/paging/expired/error/cancelled state and actual-deadline ownership; Not a real-device or live miniapp acceptance",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-03/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "fake clock覆盖29–31秒初载/分页交错；到期重试可用、晚到响应不回填、Scope关闭不留永久Busy。",
+        "status": "not_measured"
+      },
+      "next_work": "区分initial_loading/paging/expired/error；30秒到期结束busy并允许重核对，旧权限数据继续隐藏。",
+      "owner": "移动共享端",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-03/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Explicit inventory initial/paging/expired/error/cancelled state and actual-deadline ownership"
+        ],
+        "planned_scope": [
+          "Mobile inventory expiry state and independent read-only home partitions behind current identity"
+        ],
+        "planned_task_ids": [
+          "C171-02"
+        ],
+        "scope_limit": "Not a real-device or live miniapp acceptance"
+      },
+      "title": "移动完整待办到期状态机"
+    },
+    {
+      "company_inputs": [
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [],
+      "gaps": [
+        "GAP-08",
+        "GAP-18"
+      ],
+      "id": "OPT-04",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Common identity gate plus four independent home read partitions and permission invalidation; No weakening of /me, epoch or late-response checks",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-04/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Common identity gate plus four independent home read partitions and permission invalidation; No weakening of /me, epoch or late-response checks",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-04/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "通知摘要单独失败时其他授权区域及导航可用；/me失效或授权epoch变化时整体清空。",
+        "status": "not_measured"
+      },
+      "next_work": "保留/me共同权限门；将dashboard/notification/business/followup区独立成功、失败、取消和重试。",
+      "owner": "移动共享端",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-04/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Common identity gate plus four independent home read partitions and permission invalidation"
+        ],
+        "planned_scope": [
+          "Mobile inventory expiry state and independent read-only home partitions behind current identity"
+        ],
+        "planned_task_ids": [
+          "C171-02"
+        ],
+        "scope_limit": "No weakening of /me, epoch or late-response checks"
+      },
+      "title": "移动首页只读分区故障隔离"
+    },
+    {
+      "company_inputs": [
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [],
+      "gaps": [
+        "GAP-03",
+        "GAP-18"
+      ],
+      "id": "OPT-05",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "One closed four-kind report/export filter source and exact OpenAPI query consumer; No change to money accounting, immutable snapshots or CSV authority",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-05/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "One closed four-kind report/export filter source and exact OpenAPI query consumer; No change to money accounting, immutable snapshots or CSV authority",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-05/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "One closed four-kind report/export filter source and exact OpenAPI query consumer; No change to money accounting, immutable snapshots or CSV authority",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-05/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "每种合法kind创建→列表→状态→下载可达，非法kind仍拒绝；本次未调用真实账户接口验证422。",
+        "status": "not_measured"
+      },
+      "next_work": "将amortization导出创建/筛选/列表/下载类型集中定义，并同步OpenAPI与四端消费者。",
+      "owner": "后端＋契约",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-05/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "One closed four-kind report/export filter source and exact OpenAPI query consumer"
+        ],
+        "planned_scope": [
+          "Single finance report kind contract through export filtering and four-kind regression fixtures"
+        ],
+        "planned_task_ids": [
+          "C171-03"
+        ],
+        "scope_limit": "No change to money accounting, immutable snapshots or CSV authority"
+      },
+      "title": "财务导出类型创建与列表一致"
+    },
+    {
+      "company_inputs": [
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20",
+        "正式发布依赖/签名/产物安全签核与Android正式产物",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [],
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "id": "OPT-06",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Shared explicit libpq coordinates, random nondefault CI destination and nonsecret cleanup failure handling; Full native CI workflow has not been run",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-06/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Shared explicit libpq coordinates, random nondefault CI destination and nonsecret cleanup failure handling; Full native CI workflow has not been run",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-06/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "纯契约验证argv无密码/URI、host/port/user/db准确；授权隔离原生Linux中实际随机端口和错误默认5432不误连，失败也清理。",
+        "status": "not_measured"
+      },
+      "next_work": "nativeCI不再把完整URI只放PGDATABASE，复用经过验证的显式libpq目标参数适配；合并重复解析实现的发布依赖闭包。",
+      "owner": "发布工程＋后端",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P0",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-06/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Shared explicit libpq coordinates, random nondefault CI destination and nonsecret cleanup failure handling"
+        ],
+        "planned_scope": [
+          "Shared strict native PG environment adapter, toolchain diagnostic contract and full native CI discovery/result layers"
+        ],
+        "planned_task_ids": [
+          "C171-04"
+        ],
+        "scope_limit": "Full native CI workflow has not been run"
+      },
+      "title": "修复原生CI数据库连接参数遗留"
+    },
+    {
+      "company_inputs": [
+        "实际管理员与审计/运行/TG/存储治理配置",
+        "独立监控目标、外部接收通道及主机故障仍送达的验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-06"
+      ],
+      "gaps": [
+        "GAP-07",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "id": "OPT-07",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Route-template/status/error/time request logs and opt-in fixed-cardinality PG client duration histograms; No worker metric output, heartbeat, public metrics server or real lock-time attribution",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-07/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Route-template/status/error/time request logs and opt-in fixed-cardinality PG client duration histograms; No worker metric output, heartbeat, public metrics server or real lock-time attribution",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-07/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Route-template/status/error/time request logs and opt-in fixed-cardinality PG client duration histograms; No worker metric output, heartbeat, public metrics server or real lock-time attribution",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-07/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "同一请求可定位HTTP/池/SQL/锁瓶颈；错误率分母与统计窗口清楚；无秘密、无权限泄漏。",
+        "status": "not_measured"
+      },
+      "next_work": "添加route模板/status/error_code/request_id/release/config维度，采集pool acquire/SQL/事务时间和等待分布，标签禁userID/原SQL/凭据高基数。",
+      "owner": "后端＋运维",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-07/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Route-template/status/error/time request logs and opt-in fixed-cardinality PG client duration histograms"
+        ],
+        "planned_scope": [
+          "Bounded redacted HTTP/pool/SQL/transaction observations, default-preserving connection budget configuration and per-consumer lag projection"
+        ],
+        "planned_task_ids": [
+          "C171-05"
+        ],
+        "scope_limit": "No worker metric output, heartbeat, public metrics server or real lock-time attribution"
+      },
+      "title": "请求、池等待、事务和业务结果分层观测"
+    },
+    {
+      "company_inputs": [
+        "独立监控目标、外部接收通道及主机故障仍送达的验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-07",
+        "OPT-12"
+      ],
+      "gaps": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "id": "OPT-08",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Bounded explicit pool/deadline settings and pure cross-process budget report; defaults retained; No pool/PG limit increase or capacity gain claimed",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-08/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Bounded explicit pool/deadline settings and pure cross-process budget report; defaults retained; No pool/PG limit increase or capacity gain claimed",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-08/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Bounded explicit pool/deadline settings and pure cross-process budget report; defaults retained; No pool/PG limit increase or capacity gain claimed",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-08/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "在合成受控业务负载记录吞吐/p95/池等待/PGwait；总池上限加预留不超DB可用连接；没有证据不抬80上限。",
+        "status": "not_measured"
+      },
+      "next_work": "API/通知/订阅/报表分别配置有上下界的pool和deadline，先保持10/1基线再按等待曲线选择；预算含迁移、管理及未来Worker。",
+      "owner": "后端＋运维",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-08/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Bounded explicit pool/deadline settings and pure cross-process budget report; defaults retained"
+        ],
+        "planned_scope": [
+          "Bounded redacted HTTP/pool/SQL/transaction observations, default-preserving connection budget configuration and per-consumer lag projection"
+        ],
+        "planned_task_ids": [
+          "C171-05"
+        ],
+        "scope_limit": "No pool/PG limit increase or capacity gain claimed"
+      },
+      "title": "按服务的数据库连接预算及有界参数化"
+    },
+    {
+      "company_inputs": [
+        "Q-14逐格式真实业务样本、OCR准确性判定",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-07"
+      ],
+      "gaps": [
+        "GAP-04",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "id": "OPT-09",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "减少随页长线性增长的往返；公司/项目/trashed/hold/撤权矩阵结果等价；索引只经EXPLAIN确认后追加。",
+        "status": "not_measured"
+      },
+      "next_work": "测20/100条页的DB往返后，将当前页能力/项目可写/hold状态集合计算；不跨请求缓存授权真值。",
+      "owner": "后端＋文件",
+      "plan_disposition": "measurement_gate",
+      "plan_reason": "Retain baseline pool/PG/workers; require fixed synthetic benchmark and current facts before query/lease/PG tuning. Not silently deferred as acceptance.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "文件页内能力和保留信息集合投影"
+    },
+    {
+      "company_inputs": [
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-05",
+        "OPT-07"
+      ],
+      "gaps": [
+        "GAP-03",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "id": "OPT-10",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "1/8/16MiB合成快照不同chunk数CPU/alloc/SQL曲线改善；相同CSVhash、过期/撤权/来源失效中途仍中断。",
+        "status": "not_measured"
+      },
+      "next_work": "分离导出不可变字节与每段当前权限校验；评估导出列表一次projection、避免每段重render/hash完整CSV。",
+      "owner": "后端＋财务",
+      "plan_disposition": "measurement_gate",
+      "plan_reason": "Retain baseline pool/PG/workers; require fixed synthetic benchmark and current facts before query/lease/PG tuning. Not silently deferred as acceptance.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "财务导出与分页的重复重建优化"
+    },
+    {
+      "company_inputs": [
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-07",
+        "OPT-12"
+      ],
+      "gaps": [
+        "GAP-03",
+        "GAP-08",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "id": "OPT-11",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "多组织/时区/1000上下规模不饥饿；重启/锁等待/lease到期旧fence不能提交，不重复账期或副作用。",
+        "status": "not_measured"
+      },
+      "next_work": "先观测scheduler/claim/执行分段时间，必要时一次projection+有界小批；定义deadline/lease/renew/退出与错误分类，保持fence及去重。",
+      "owner": "后端＋作业",
+      "plan_disposition": "measurement_gate",
+      "plan_reason": "Retain baseline pool/PG/workers; require fixed synthetic benchmark and current facts before query/lease/PG tuning. Not silently deferred as acceptance.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "订阅调度公平性与Worker租约契约"
+    },
+    {
+      "company_inputs": [
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "独立监控目标、外部接收通道及主机故障仍送达的验收",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-07"
+      ],
+      "gaps": [
+        "GAP-08",
+        "GAP-23",
+        "GAP-25"
+      ],
+      "id": "OPT-12",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Read-only per-enabled-consumer/EventTypes/processed lag projection; Not connected to worker heartbeat, UI or independent alerts",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-12/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Read-only per-enabled-consumer/EventTypes/processed lag projection; Not connected to worker heartbeat, UI or independent alerts",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-12/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "active但不消费显示degraded；未启用consumer不假告警；每consumer去重及事务语义不变；独立告警通道仍待真实配置。",
+        "status": "not_measured"
+      },
+      "next_work": "监测consumer+EventTypes的未processed数/最老年龄、claim延迟、最后成功、dead/retry；区分未启用/degraded/unknown，不能拿published_at为空当积压。",
+      "owner": "后端＋运维",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-12/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Read-only per-enabled-consumer/EventTypes/processed lag projection"
+        ],
+        "planned_scope": [
+          "Bounded redacted HTTP/pool/SQL/transaction observations, default-preserving connection budget configuration and per-consumer lag projection"
+        ],
+        "planned_task_ids": [
+          "C171-05"
+        ],
+        "scope_limit": "Not connected to worker heartbeat, UI or independent alerts"
+      },
+      "title": "按启用consumer监测outbox与作业进展"
+    },
+    {
+      "company_inputs": [
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-07",
+        "OPT-08"
+      ],
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-28"
+      ],
+      "id": "OPT-13",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "无业务统计时不改128MB/80基线；有收益且资源预算明确才生成配置新版本；正常提交/重启验证不扩成灾备或历史迁移。",
+        "status": "not_measured"
+      },
+      "next_work": "只读确认有效设置、shared cache/I/O/temp/locks；在独立原生PG评估buffer/work_mem/checkpoint等单因子曲线，保留fsync/full_page_writes/synchronous_commit。",
+      "owner": "数据库＋运维",
+      "plan_disposition": "measurement_gate",
+      "plan_reason": "Retain baseline pool/PG/workers; require fixed synthetic benchmark and current facts before query/lease/PG tuning. Not silently deferred as acceptance.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "PG参数与正常持久性的证据化调优"
+    },
+    {
+      "company_inputs": [
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [
+        "OPT-02",
+        "OPT-03"
+      ],
+      "gaps": [
+        "GAP-18"
+      ],
+      "id": "OPT-14",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification; Large binary transfer lifetime stays separate",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-14/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification; Large binary transfer lifetime stays separate",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-14/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification; Large binary transfer lifetime stays separate",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-14/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "永不settle传输替身在讨论时限内结束Busy；写请求原键保留，下载/上传使用独立契约。",
+        "status": "not_measured"
+      },
+      "next_work": "合并调用方取消与有界deadline；区分取消/读取超时/写结果未知；refresh singleflight超时释放，不对POST自动重试。",
+      "owner": "Web＋共享契约",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-14/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification"
+        ],
+        "planned_scope": [
+          "Bounded JSON/refresh deadlines, cancellation distinction and unknown-write no-replay tests"
+        ],
+        "planned_task_ids": [
+          "C171-07"
+        ],
+        "scope_limit": "Large binary transfer lifetime stays separate"
+      },
+      "title": "普通JSON/refresh功能超时与取消"
+    },
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人",
+        "审批人、金额阈值、本人审批/撤回例外与真实样本",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [
+        "OPT-01",
+        "OPT-14"
+      ],
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-18"
+      ],
+      "id": "OPT-15",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "拒绝跳转/重复点击/详情返回/前进后退保持输入和上下文，四端canonical目标一致。",
+        "status": "not_measured"
+      },
+      "next_work": "统一Promise-aware导航及失败反馈；非敏感筛选同步URL，返回恢复分页/滚动，不保存失权资料。",
+      "owner": "四端前端",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P2",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "统一导航错误、筛选和返回位置"
+    },
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人",
+        "审批人、金额阈值、本人审批/撤回例外与真实样本",
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "dependencies": [
+        "OPT-03",
+        "OPT-04",
+        "OPT-14"
+      ],
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-08",
+        "GAP-18"
+      ],
+      "id": "OPT-16",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "读屏status/alert可识别；字段错误/到期/无权/未知结果不同；state枚举四端无裸英文，焦点和撤权测试通过。",
+        "status": "not_measured"
+      },
+      "next_work": "区分初载/后台核对/下一页并保留稳定布局焦点；按领域共享label/tone/description及安全错误details，不继续展示未重核对的敏感旧内容。",
+      "owner": "前端＋设计",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P2",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "读状态与领域词汇一致性"
+    },
+    {
+      "company_inputs": [
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正式发布依赖/签名/产物安全签核与Android正式产物"
+      ],
+      "dependencies": [
+        "OPT-07",
+        "OPT-27"
+      ],
+      "gaps": [
+        "GAP-18",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "id": "OPT-17",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Deterministic precompressed hash-named assets with exact bytes/digest budget receipt and app-only Nginx static gzip; Live response encoding and network/user timing not yet validated",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-17/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Deterministic precompressed hash-named assets with exact bytes/digest budget receipt and app-only Nginx static gzip; Live response encoding and network/user timing not yet validated",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-17/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Deterministic precompressed hash-named assets with exact bytes/digest budget receipt and app-only Nginx static gzip; Live response encoding and network/user timing not yet validated",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-17/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "当前主包291916B，构建估算gzip93.70kB，不混同wire/首屏；静态压缩hash/Content-Encoding/Vary正确、HTML/API no-store不变，真实UI指标后测。",
+        "status": "not_measured"
+      },
+      "next_work": "保留已有lazy拆包；先对hash静态JS/CSS生成并核验压缩副本，改本应用renderer而非全局Nginx；按profile设置体积预算。",
+      "owner": "Web＋发布",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P2",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-17/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Deterministic precompressed hash-named assets with exact bytes/digest budget receipt and app-only Nginx static gzip"
+        ],
+        "planned_scope": [
+          "Deterministic precompressed immutable assets, size/provenance receipts and source-bound assembly/reuse boundaries"
+        ],
+        "planned_task_ids": [
+          "C171-08"
+        ],
+        "scope_limit": "Live response encoding and network/user timing not yet validated"
+      },
+      "title": "静态资源压缩与构建体积预算"
+    },
+    {
+      "company_inputs": [
+        "开户核验、可信交付、角色授予、MFA恢复/离职制度",
+        "实际管理员与审计/运行/TG/存储治理配置",
+        "真实Codex供应商/模型、专用私有凭据与可用目标",
+        "systemd>=255/cgroup-v2等合格目标及隔离验收",
+        "公司L1/L2预授权范围与真实模型计划/审批/撤权样本",
+        "真实Codex与公司样本、八项Skill逐项签署",
+        "真实样本评测、签名/信任策略、公司发布批准和精确安装",
+        "真实Bot/群/话题/人员绑定及送达验收",
+        "实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置"
+      ],
+      "dependencies": [
+        "OPT-31"
+      ],
+      "gaps": [
+        "GAP-06",
+        "GAP-07",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-13",
+        "GAP-15",
+        "GAP-20"
+      ],
+      "id": "OPT-18",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "draft/249/缺provider/无权/未绑定MFA分别准确解释；不显示秘密，不绕过门禁或自动启用。",
+        "status": "not_measured"
+      },
+      "next_work": "从现有描述器/配置/receipt投影源码支持、发布候选、安装启用、当前会话可用；MFA/角色/禁用原因给下一步，不让用户把配置缺失当代码未实现。",
+      "owner": "后端＋四端",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "面向管理员的人用能力与启用向导"
+    },
+    {
+      "company_inputs": [
+        "Q-14逐格式真实业务样本、OCR准确性判定",
+        "真实Codex供应商/模型、专用私有凭据与可用目标",
+        "公司L1/L2预授权范围与真实模型计划/审批/撤权样本",
+        "真实Codex与公司样本、八项Skill逐项签署",
+        "真实Bot/群/话题/人员绑定及送达验收"
+      ],
+      "dependencies": [
+        "OPT-18",
+        "OPT-21"
+      ],
+      "gaps": [
+        "GAP-04",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-15"
+      ],
+      "id": "OPT-19",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "succeeded+pending不能显示业务已完成；队列接受不等于送达；失权来源隐藏；不展示CoT/凭据。",
+        "status": "not_measured"
+      },
+      "next_work": "统一意图→准确来源→工具回执→operation/正式版本→尚需人动作的只读摘要，复用当前强校验，不重造执行器。",
+      "owner": "AI后端＋四端",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "AI可信结果与未完成动作证据链"
+    },
+    {
+      "company_inputs": [
+        "Q-14逐格式真实业务样本、OCR准确性判定",
+        "公司保留制度、未知外部对象的可信生成者/准确原生身份/完整清单",
+        "真实Codex供应商/模型、专用私有凭据与可用目标",
+        "公司L1/L2预授权范围与真实模型计划/审批/撤权样本",
+        "真实Codex与公司样本、八项Skill逐项签署",
+        "实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置"
+      ],
+      "dependencies": [
+        "OPT-18",
+        "OPT-19"
+      ],
+      "gaps": [
+        "GAP-04",
+        "GAP-05",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-20"
+      ],
+      "id": "OPT-20",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "已提交/blocked/放弃不可恢复；原session失效新登录不能接管；无云配置不能伪报clean/已生成，读取不触发重试。",
+        "status": "not_measured"
+      },
+      "next_work": "投影每草稿可恢复/不可恢复依据及scan/verify/promotion/commit阶段；interrupted先准确对账，恢复仍新run、新会话授权、新scan。",
+      "owner": "AI＋文件＋四端",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "草稿恢复资格与文件流水线阶段解释"
+    },
+    {
+      "company_inputs": [
+        "真实Codex供应商/模型、专用私有凭据与可用目标",
+        "systemd>=255/cgroup-v2等合格目标及隔离验收",
+        "真实样本评测、签名/信任策略、公司发布批准和精确安装",
+        "真实Bot/群/话题/人员绑定及送达验收",
+        "AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）",
+        "实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置",
+        "正式发布依赖/签名/产物安全签核与Android正式产物"
+      ],
+      "dependencies": [
+        "OPT-18",
+        "OPT-25",
+        "OPT-30"
+      ],
+      "gaps": [
+        "GAP-09",
+        "GAP-10",
+        "GAP-13",
+        "GAP-15",
+        "GAP-19",
+        "GAP-20",
+        "GAP-26"
+      ],
+      "id": "OPT-21",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "漂移定位责任层；249仍拒broker；实际成功必须有真实配置和受控调用回执；文档不带secret。",
+        "status": "not_measured"
+      },
+      "next_work": "汇总已有签名/候选/SDK/配置摘要/broker pins/安装回执；公司批准、真实模型/存储/Bot/平台资料分项登记，不自动发布draft。",
+      "owner": "集成＋运维",
+      "plan_disposition": "external_decision_or_later_complete_wave",
+      "plan_reason": "Complete software/projection work may be added in a later declared wave; real business policy/samples/providers/CF origin/signatures cannot be invented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "脱密外部接入与Skill安装一致性清单"
+    },
+    {
+      "company_inputs": [
+        "Q-14逐格式真实业务样本、OCR准确性判定",
+        "真实Codex与公司样本、八项Skill逐项签署"
+      ],
+      "dependencies": [
+        "OPT-20",
+        "OPT-21"
+      ],
+      "gaps": [
+        "GAP-04",
+        "GAP-12"
+      ],
+      "id": "OPT-22",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "不支持特征明确只读/拒绝，摘录不冒充完整diff/版式；公司样本未提供保持待验收。",
+        "status": "not_measured"
+      },
+      "next_work": "分别记录读取/提取/创建/精确unit编辑/恢复的支持和限制，关联Q-14样本、OCR误差与引擎版本，不扩成任意Office无损编辑。",
+      "owner": "文件＋业务代表",
+      "plan_disposition": "external_decision_or_later_complete_wave",
+      "plan_reason": "Complete software/projection work may be added in a later declared wave; real business policy/samples/providers/CF origin/signatures cannot be invented.",
+      "priority": "P2",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "Office按操作能力与真实样本矩阵"
+    },
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人",
+        "审批人、金额阈值、本人审批/撤回例外与真实样本",
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "公司L1/L2预授权范围与真实模型计划/审批/撤权样本",
+        "真实Codex与公司样本、八项Skill逐项签署"
+      ],
+      "dependencies": [
+        "OPT-18",
+        "OPT-31"
+      ],
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-11",
+        "GAP-12"
+      ],
+      "id": "OPT-23",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "旧无files兼容、旧项目不换新模板，不加URL/插值/Office执行；决策人和采纳记录明确。",
+        "status": "not_measured"
+      },
+      "next_work": "意图→目录/任务/里程碑/字面文件覆盖表及公司审批/财务口径决定；每样本固定revision/hash，缺制度不代码猜填。",
+      "owner": "业务负责人＋产品",
+      "plan_disposition": "external_decision_or_later_complete_wave",
+      "plan_reason": "Complete software/projection work may be added in a later declared wave; real business policy/samples/providers/CF origin/signatures cannot be invented.",
+      "priority": "P2",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "公司字面模板与业务政策采纳"
+    },
+    {
+      "company_inputs": [
+        "公司保留制度、未知外部对象的可信生成者/准确原生身份/完整清单",
+        "实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置"
+      ],
+      "dependencies": [
+        "OPT-20",
+        "OPT-21",
+        "OPT-23"
+      ],
+      "gaps": [
+        "GAP-05",
+        "GAP-20"
+      ],
+      "id": "OPT-24",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "放弃不显示空间已释放；unknown不能删除，真实absence必须精确证明，hold/引用/恢复屏障保持。",
+        "status": "not_measured"
+      },
+      "next_work": "串联准确draft/version/plan的恢复→放弃→观察批准→实际清理证明；unknown只说明缺身份/生成者/制度，不给猜删入口。",
+      "owner": "文件＋运维",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P2",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "已知生命周期屏障与释放证据导航"
+    },
+    {
+      "company_inputs": [
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20",
+        "正式发布依赖/签名/产物安全签核与Android正式产物"
+      ],
+      "dependencies": [
+        "OPT-06"
+      ],
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26"
+      ],
+      "id": "OPT-25",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Shared strict PG adapter and opt-in read-only binary/libpq/extension digest/reachability manifest; Metadata does not prove dynamic linkage or service execution; existing tools are not replaced",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-25/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "fresh",
+          "note": "Shared strict PG adapter and opt-in read-only binary/libpq/extension digest/reachability manifest; Metadata does not prove dynamic linkage or service execution; existing tools are not replaced",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-25/deployed",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Shared strict PG adapter and opt-in read-only binary/libpq/extension digest/reachability manifest; Metadata does not prove dynamic linkage or service execution; existing tools are not replaced",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-25/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "系统PG14＋旧0700安装＋独立PG18复制情景不误载；不改已有权限/系统库，不继承任意LD变量，所有失败不留模糊身份。",
+        "status": "not_measured"
+      },
+      "next_work": "toolchain manifest绑定工具路径/binary/libpq/扩展/loader环境和身份；root可达及service-user可执行分阶段验证，CI/bootstrap/controller使用同契约。",
+      "owner": "原生发布工程",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-25/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Shared strict PG adapter and opt-in read-only binary/libpq/extension digest/reachability manifest"
+        ],
+        "planned_scope": [
+          "Shared strict native PG environment adapter, toolchain diagnostic contract and full native CI discovery/result layers"
+        ],
+        "planned_task_ids": [
+          "C171-04"
+        ],
+        "scope_limit": "Metadata does not prove dynamic linkage or service execution; existing tools are not replaced"
+      },
+      "title": "统一原生PG工具与动态库闭包"
+    },
+    {
+      "company_inputs": [
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-25"
+      ],
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-28"
+      ],
+      "id": "OPT-26",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "每阶段中断重入无重复initDB/secret/role，未知状态继续拒绝，旧失败保留；已部署目标不重新bootstrap。",
+        "status": "not_measured"
+      },
+      "next_work": "增加inspect-failure→resume-plan→exact-phase resume，不放宽fresh apply；事件绑定源/工具/UID/路径/摘要，只接管可证明本次归属。",
+      "owner": "发布工程",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "可审阅的owned阶段续接代替一次性脚本"
+    },
+    {
+      "company_inputs": [
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正式发布依赖/签名/产物安全签核与Android正式产物",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-25",
+        "OPT-30"
+      ],
+      "gaps": [
+        "GAP-24",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "id": "OPT-27",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Five-component exact prior sealed output assembly with source/tool/flags/profile/runtime-installed-dependency binding; Not a generic cache or complete dependency-DAG scheduler; real fresh/reuse build pending",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-27/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Five-component exact prior sealed output assembly with source/tool/flags/profile/runtime-installed-dependency binding; Not a generic cache or complete dependency-DAG scheduler; real fresh/reuse build pending",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-27/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "同键二次组装零编译且digest一致；源码/工具/profile任一变化必须失效；不重标cached为fresh。",
+        "status": "not_measured"
+      },
+      "next_work": "源码＋lockfile＋工具版本＋flags/profile形成内容键，验证产物后只组装；分清测试输入和运行包输入闭包。",
+      "owner": "构建工程",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-27/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Five-component exact prior sealed output assembly with source/tool/flags/profile/runtime-installed-dependency binding"
+        ],
+        "planned_scope": [
+          "Deterministic precompressed immutable assets, size/provenance receipts and source-bound assembly/reuse boundaries"
+        ],
+        "planned_task_ids": [
+          "C171-08"
+        ],
+        "scope_limit": "Not a generic cache or complete dependency-DAG scheduler; real fresh/reuse build pending"
+      },
+      "title": "组件DAG、build once与可解释复用"
+    },
+    {
+      "company_inputs": [
+        "实际管理员与审计/运行/TG/存储治理配置",
+        "AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正式发布依赖/签名/产物安全签核与Android正式产物"
+      ],
+      "dependencies": [
+        "OPT-18",
+        "OPT-31"
+      ],
+      "gaps": [
+        "GAP-07",
+        "GAP-19",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "id": "OPT-28",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "未知域名不猜填；旧/新origin、CSRF、刷新/退出契约完整；本轮不配置CF、TLS、HTTPS或改既有权限。",
+        "status": "not_measured"
+      },
+      "next_work": "分清监听IP/loopback API/外部origin/allowed origins/cookie；用户确定CF域名后生成新不可变configuration版本与脱密diff，原profile保持。",
+      "owner": "发布＋Web＋用户配置",
+      "plan_disposition": "external_decision_or_later_complete_wave",
+      "plan_reason": "Complete software/projection work may be added in a later declared wave; real business policy/samples/providers/CF origin/signatures cannot be invented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "版本化配置与用户未来CF origin迁移"
+    },
+    {
+      "company_inputs": [
+        "独立监控目标、外部接收通道及主机故障仍送达的验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "dependencies": [
+        "OPT-12",
+        "OPT-25",
+        "OPT-26"
+      ],
+      "gaps": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "id": "OPT-29",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "隔离native情景DB晚启动/短断/worker重启可恢复，无重复事实；目标不擅自reboot或重启无关服务。",
+        "status": "not_measured"
+      },
+      "next_work": "profile级owned DB依赖和就绪策略，结构化诊断unit/restarts/heartbeat/release/config，优雅退出与租约可解释。",
+      "owner": "后端＋运维",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P1",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "普通服务依赖、停止和诊断闭环"
+    },
+    {
+      "company_inputs": [
+        "正式签名/版本发布资料；Android JS/新APK按授权延期",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正式发布依赖/签名/产物安全签核与Android正式产物",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-06"
+      ],
+      "gaps": [
+        "GAP-16",
+        "GAP-18",
+        "GAP-24",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "id": "OPT-30",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Complete native Python test inventory/outcome layers and source-sealed affected batch collector; No actual full CI/systemd broker proof or general affected-graph calibration",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-30/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Complete native Python test inventory/outcome layers and source-sealed affected batch collector; No actual full CI/systemd broker proof or general affected-graph calibration",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-30/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "已知四Linux-only用例真实被发现和执行才给native proof；shared contract变化覆盖四端；每日影响集与周期全量区分。",
+        "status": "not_measured"
+      },
+      "next_work": "统一portable/LinuxFS/systemd/业务/客户端套件清单，changed paths→consumer→testIDs→fresh/reused/deferred解释，Linux必测不能隐式skip。",
+      "owner": "QA＋发布工程",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-30/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Complete native Python test inventory/outcome layers and source-sealed affected batch collector"
+        ],
+        "planned_scope": [
+          "Shared strict native PG environment adapter, toolchain diagnostic contract and full native CI discovery/result layers",
+          "Complete consumer check manifests, native collectors and compatibility/impact records for this wave"
+        ],
+        "planned_task_ids": [
+          "C171-04",
+          "C171-09"
+        ],
+        "scope_limit": "No actual full CI/systemd broker proof or general affected-graph calibration"
+      },
+      "title": "原生CI完整发现、影响集和证据分层"
+    },
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人",
+        "审批人、金额阈值、本人审批/撤回例外与真实样本",
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "开户核验、可信交付、角色授予、MFA恢复/离职制度",
+        "实际管理员与审计/运行/TG/存储治理配置",
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "独立监控目标、外部接收通道及主机故障仍送达的验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20",
+        "正式发布依赖/签名/产物安全签核与Android正式产物",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-30"
+      ],
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-18",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "id": "OPT-31",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Evidence-bound current-state source/ref validation and controlled generated progress projection; Default future outcomes remain pending until explicitly adopted; historical documents are not deleted",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-31/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Evidence-bound current-state source/ref validation and controlled generated progress projection; Default future outcomes remain pending until explicitly adopted; historical documents are not deleted",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-31/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "当前投影不同时声称已部署与ACL暂停；普通Worker/PG已启子项准确，23ID/5exclude保持，旧receipt不改。",
+        "status": "not_measured"
+      },
+      "next_work": "结构化current-state生成双语入口/启用矩阵/余项投影；每GAP拆源码、本机验证、目标启用、公司决策、真实验收；历史明确as-of/superseded。",
+      "owner": "产品＋QA＋文档",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-31/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Evidence-bound current-state source/ref validation and controlled generated progress projection"
+        ],
+        "planned_scope": [
+          "Verified current state and optimization/formal-acceptance layered ledger with immutable evidence references"
+        ],
+        "planned_task_ids": [
+          "C171-06"
+        ],
+        "scope_limit": "Default future outcomes remain pending until explicitly adopted; historical documents are not deleted"
+      },
+      "title": "单一当前状态与23GAP分层台账"
+    },
+    {
+      "company_inputs": [
+        "正式发布依赖/签名/产物安全签核与Android正式产物",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-27",
+        "OPT-30",
+        "OPT-31"
+      ],
+      "gaps": [
+        "GAP-26",
+        "GAP-28"
+      ],
+      "id": "OPT-32",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "未来任意attempt离线可还原并同full digest；first fail/fresh/reused语义保留；本地缺远端tag对象不推断远端不存在。",
+        "status": "not_measured"
+      },
+      "next_work": "只对未来波次采用不可变attempt manifest＋内容对象/增量引用，生成已有freeze/APK/business/schema索引，不重写已存ZIP/失败/九freeze。",
+      "owner": "QA＋构建工程",
+      "plan_disposition": "queued_next_complete_wave",
+      "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
+      "priority": "P2",
+      "status": "pending",
+      "this_round": {
+        "evidence_refs": [],
+        "implemented_scope": [],
+        "planned_scope": [],
+        "planned_task_ids": []
+      },
+      "title": "未来证据内容寻址与历史可发现性"
+    },
+    {
+      "company_inputs": [
+        "正式签名/版本发布资料；Android JS/新APK按授权延期",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）",
+        "正式发布依赖/签名/产物安全签核与Android正式产物"
+      ],
+      "dependencies": [
+        "OPT-27",
+        "OPT-30",
+        "OPT-34"
+      ],
+      "gaps": [
+        "GAP-16",
+        "GAP-18",
+        "GAP-19",
+        "GAP-26"
+      ],
+      "id": "OPT-33",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "Compatibility/verification source scopes and fresh/reused evidence separation for this wave; No dependency upgrade or Android JS/APK rebuild",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-33/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "fresh",
+          "note": "Compatibility/verification source scopes and fresh/reused evidence separation for this wave; No dependency upgrade or Android JS/APK rebuild",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-33/tested",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "依赖升级实际consumer编译/业务契约无漂移，正式签名与平台配置单独验收；不强迫本轮重建延期Android或做真机专项。",
+        "status": "not_measured"
+      },
+      "next_work": "锁定Node22/Taro/RN/Codex及本地compat包的owner/测试/维护路径；分小批评估升级，不仅看npm audit=0，Android源码/JS/APK对应关系明确。",
+      "owner": "四端构建负责人",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P2",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-33/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "Compatibility/verification source scopes and fresh/reused evidence separation for this wave"
+        ],
+        "planned_scope": [
+          "Complete consumer check manifests, native collectors and compatibility/impact records for this wave"
+        ],
+        "planned_task_ids": [
+          "C171-09"
+        ],
+        "scope_limit": "No dependency upgrade or Android JS/APK rebuild"
+      },
+      "title": "四端依赖、SDK与产物兼容矩阵"
+    },
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人",
+        "审批人、金额阈值、本人审批/撤回例外与真实样本",
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例",
+        "开户核验、可信交付、角色授予、MFA恢复/离职制度",
+        "实际管理员与审计/运行/TG/存储治理配置",
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账",
+        "真实Codex供应商/模型、专用私有凭据与可用目标",
+        "systemd>=255/cgroup-v2等合格目标及隔离验收",
+        "公司L1/L2预授权范围与真实模型计划/审批/撤权样本",
+        "真实Codex与公司样本、八项Skill逐项签署",
+        "真实样本评测、签名/信任策略、公司发布批准和精确安装",
+        "真实Bot/群/话题/人员绑定及送达验收",
+        "正式签名/版本发布资料；Android JS/新APK按授权延期",
+        "完整四端业务旅程样本/签字人；平台准入另行验收",
+        "AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）",
+        "实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置",
+        "独立监控目标、外部接收通道及主机故障仍送达的验收",
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供",
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20",
+        "正式发布依赖/签名/产物安全签核与Android正式产物",
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "dependencies": [
+        "OPT-01",
+        "OPT-02",
+        "OPT-03",
+        "OPT-04",
+        "OPT-05",
+        "OPT-18",
+        "OPT-21",
+        "OPT-23",
+        "OPT-30",
+        "OPT-31"
+      ],
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-13",
+        "GAP-15",
+        "GAP-16",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "id": "OPT-34",
+      "initial_status": "pending",
+      "layers": {
+        "accepted": {
+          "evidence": "deferred",
+          "note": "优化本身及映射正式GAP均不由计划或总通过关闭。",
+          "refs": [],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "fresh",
+          "note": "All34 per-item and all23 formal-gap dispositions with explicit missing inputs/measurement/follow-up; No business signer, company policy or external acceptance invented",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-34/implemented",
+              "source": "final-171"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "pointer": "/source_sha256",
+            "source": "freeze-171"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
+          "refs": [],
+          "state": "pending"
+        }
+      },
+      "measurement": {
+        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
+        "observations": [],
+        "required_check": "本机通过/target启用/真实业务签署分层；缺公司阈值、Bot、Bucket、平台主体保待决定，不能用继续写代码代替批准。",
+        "status": "not_measured"
+      },
+      "next_work": "按项目→申请审批→费用→付款→结项和文件/AI/TG独立旅程选小范围试点；指定业务签字人、样本、准确版本、负向场景、外部输入owner。",
+      "owner": "产品＋业务负责人＋QA",
+      "plan_disposition": "declared_current_wave",
+      "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
+      "priority": "P1",
+      "status": "partial",
+      "this_round": {
+        "evidence_refs": [
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-34/implemented",
+            "source": "final-171"
+          }
+        ],
+        "implemented_scope": [
+          "All34 per-item and all23 formal-gap dispositions with explicit missing inputs/measurement/follow-up"
+        ],
+        "planned_scope": [
+          "Truthful per-item status and externally blocked business decisions, docs and exact artifact/deployment delivery"
+        ],
+        "planned_task_ids": [
+          "C171-10"
+        ],
+        "scope_limit": "No business signer, company policy or external acceptance invented"
+      },
+      "title": "公司决策、真实旅程及正式验收计划"
+    }
+  ],
+  "packages": [
+    {
+      "company_inputs": [
+        "公司项目模板/角色/目录/结项制度及业务签字人"
+      ],
+      "formal_state": "open",
+      "id": "GAP-01",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "PROJECT-BUSINESS-124"
+              ],
+              "pointer": "/items/0/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "项目完整管理",
+      "optimization_ids": [
+        "OPT-01",
+        "OPT-15",
+        "OPT-16",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/0",
+      "priority": "P1",
+      "remaining": "有界初始化/任务链已有实现不等于完整项目验收；公司真实模板、角色、结项制度和任务→交付→OA→归档完整旅程仍开放。"
+    },
+    {
+      "company_inputs": [
+        "审批人、金额阈值、本人审批/撤回例外与真实样本"
+      ],
+      "formal_state": "open",
+      "id": "GAP-02",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "PROJECT-BUSINESS-124",
+                "BUSINESS-COST-125",
+                "COST-PAYMENT-126",
+                "BATCH-159"
+              ],
+              "pointer": "/items/1/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "合同、采购、报销",
+      "optimization_ids": [
+        "OPT-02",
+        "OPT-15",
+        "OPT-16",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/1",
+      "priority": "P1",
+      "remaining": "公司审批制度/金额权限和真实采购、合同、报销的正常/退回/冲突/部分履行旅程仍开放。"
+    },
+    {
+      "company_inputs": [
+        "公司币种/汇率日期/舍入/税费/摊销政策与实际算例"
+      ],
+      "formal_state": "open",
+      "id": "GAP-03",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "FX-VALUATION-102",
+                "COST-AMORTIZATION-106",
+                "CROSS-CURRENCY-SETTLEMENT-116",
+                "ACTUAL-PAYMENT-FEE-EVIDENCE-118",
+                "ACTUAL-FOREIGN-REFUNDS-121",
+                "PROJECT-BUSINESS-124",
+                "BUSINESS-COST-125",
+                "COST-PAYMENT-126",
+                "CONTRACT-FINANCE-133",
+                "FOREIGN-EXPENSE-REFUNDS-134",
+                "RECEIVABLE-FOREIGN-RETURNS-135",
+                "BATCH-158"
+              ],
+              "pointer": "/items/2/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "已采用local-server-169内网HTTP配置；公司政策/真实外部/正式签署仍独立开放。",
+          "refs": [
+            {
+              "equals": "local-server-169",
+              "pointer": "/target/status/configuration_id",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "169普通HTTP/DB/通知/订阅/报表服务子集已active-enabled；不代表此正式GAP全部完成。",
+          "refs": [
+            {
+              "equals": [
+                "copypaste-db.service",
+                "copypaste-release-api.service",
+                "copypaste-release-notification.service",
+                "copypaste-release-subscription.service",
+                "copypaste-release-report-export.service"
+              ],
+              "pointer": "/target/units_active_enabled",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "费用、订阅与报表",
+      "optimization_ids": [
+        "OPT-02",
+        "OPT-05",
+        "OPT-10",
+        "OPT-11",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/2",
+      "priority": "P1",
+      "remaining": "普通subscription/report-export已在169部署回执active-enabled；持续消费、公司会计政策采纳和完整财务旅程仍待独立验收。"
+    },
+    {
+      "company_inputs": [
+        "Q-14逐格式真实业务样本、OCR准确性判定"
+      ],
+      "formal_state": "open",
+      "id": "GAP-04",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "FILE-RECOVERY-112",
+                "FILE-COMPARISON-113",
+                "CONTRACT-BODY-DRAFTING-117",
+                "OFFICE-TEXT-120",
+                "DOCX-TEXT-123",
+                "DOCUMENT-TEXT-OCR-128",
+                "OFFICE-AUTHORING-129",
+                "AGENT-OFFICE-CREATE-156",
+                "BATCH-CODE-157",
+                "BATCH-158"
+              ],
+              "pointer": "/items/3/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "文件正文、预览与检索",
+      "optimization_ids": [
+        "OPT-09",
+        "OPT-19",
+        "OPT-20",
+        "OPT-22"
+      ],
+      "original_scope_pointer": "/items/3",
+      "priority": "P1",
+      "remaining": "有界读取/提取/创建/精确编辑与真实样本准确性分开；Q-14、PDF/OCR与目标原生引擎逐项验收仍开放，不承诺任意Office无损版式。"
+    },
+    {
+      "company_inputs": [
+        "公司保留制度、未知外部对象的可信生成者/准确原生身份/完整清单"
+      ],
+      "formal_state": "open",
+      "id": "GAP-05",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "KNOWN-ORIGINAL-RETIREMENT-132",
+                "RETIREMENT-REAUTHORIZATION-136",
+                "COMPLETED-UPLOAD-RETIREMENT-138",
+                "AGENT-OFFICE-CREATE-156",
+                "BATCH-CODE-157",
+                "BATCH-158"
+              ],
+              "pointer": "/items/4/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "文件生命周期",
+      "optimization_ids": [
+        "OPT-20",
+        "OPT-24"
+      ],
+      "original_scope_pointer": "/items/4",
+      "priority": "P1",
+      "remaining": "保留既有已知对象/派生文字屏障；未知对象缺可信身份仍拒绝猜删，保留制度和真实云受控删除仍开放。"
+    },
+    {
+      "company_inputs": [
+        "开户核验、可信交付、角色授予、MFA恢复/离职制度"
+      ],
+      "formal_state": "open",
+      "id": "GAP-06",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "已有源码不在此处逐包推断覆盖；需未来明确source-bound子项，不能把未聚合误为未开发。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "账号生命周期",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/5",
+      "priority": "P1",
+      "remaining": "169管理员已创建但MFA仍待enroll；公司身份核验/可信凭据交付/角色/MFA恢复/离职制度及实际管理员验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "实际管理员与审计/运行/TG/存储治理配置"
+      ],
+      "formal_state": "open",
+      "id": "GAP-07",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "AUDIT-CONSOLE-109",
+                "TELEGRAM-OPERATIONS-139",
+                "TG-INBOX-140",
+                "RUNTIME-OPS-141",
+                "STORAGE-OPERATIONS-147",
+                "BATCH-CODE-157",
+                "BATCH-159"
+              ],
+              "pointer": "/items/6/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "统一后台管理",
+      "optimization_ids": [
+        "OPT-07",
+        "OPT-18",
+        "OPT-28",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/6",
+      "priority": "P1",
+      "remaining": "既有后台源码和独立候选不是实际模型/Skill安装；真实组织治理、TG/存储/运行配置与完整验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "跨渠道收件人/投递规则、真实群/个人接收与未知状态对账"
+      ],
+      "formal_state": "open",
+      "id": "GAP-08",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "NOTIFICATION-RETRY-110",
+                "CONTRACT-REMINDER-POLICIES-111",
+                "BUSINESS-WORKBENCH-114",
+                "OPERATIONS-WORKBENCH-122",
+                "RESOURCE-NOTIFICATIONS-131",
+                "STORAGE-OPERATIONS-147",
+                "REPLICA-RECOVERY-NOTIFICATIONS-149",
+                "BUSINESS-FOLLOWUPS-155"
+              ],
+              "pointer": "/items/7/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "已采用local-server-169内网HTTP配置；公司政策/真实外部/正式签署仍独立开放。",
+          "refs": [
+            {
+              "equals": "local-server-169",
+              "pointer": "/target/status/configuration_id",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "169普通HTTP/DB/通知/订阅/报表服务子集已active-enabled；不代表此正式GAP全部完成。",
+          "refs": [
+            {
+              "equals": [
+                "copypaste-db.service",
+                "copypaste-release-api.service",
+                "copypaste-release-notification.service",
+                "copypaste-release-subscription.service",
+                "copypaste-release-report-export.service"
+              ],
+              "pointer": "/target/units_active_enabled",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "工作台与通知",
+      "optimization_ids": [
+        "OPT-01",
+        "OPT-03",
+        "OPT-04",
+        "OPT-11",
+        "OPT-12",
+        "OPT-16",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/7",
+      "priority": "P1",
+      "remaining": "169普通notification服务已active-enabled；不由active推断持续消费或跨渠道送达，真实收件人/未知状态对账与完整工作台验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "真实Codex供应商/模型、专用私有凭据与可用目标"
+      ],
+      "formal_state": "open",
+      "id": "GAP-09",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "COST-FREE-ADMISSION-100",
+                "NATIVE-MODEL-RELAY-105"
+              ],
+              "pointer": "/items/8/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "当前systemd249目标保持broker停用；合格原生目标验收尚未取得。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/no_codex_broker_started_on_systemd249",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "blocked"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "真实Codex秘书接入",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/8",
+      "priority": "P0",
+      "remaining": "systemd249目标不启broker；真实模型/精确候选安装/合格原生运行和完整会话工具执行仍开放。"
+    },
+    {
+      "company_inputs": [
+        "systemd>=255/cgroup-v2等合格目标及隔离验收"
+      ],
+      "formal_state": "open",
+      "id": "GAP-10",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "已有源码不在此处逐包推断覆盖；需未来明确source-bound子项，不能把未聚合误为未开发。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "当前systemd249目标保持broker停用；合格原生目标验收尚未取得。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/no_codex_broker_started_on_systemd249",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "blocked"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "AI原生执行隔离",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/9",
+      "priority": "P0",
+      "remaining": "隔离源码/本地证据不等于目标运行；必须合格systemd>=255目标、cgroup-v2/可信路径/pins与真实限制验收。"
+    },
+    {
+      "company_inputs": [
+        "公司L1/L2预授权范围与真实模型计划/审批/撤权样本"
+      ],
+      "formal_state": "open",
+      "id": "GAP-11",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "BATCH-CODE-157",
+                "BATCH-159"
+              ],
+              "pointer": "/items/10/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "AI计划与授权",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-23",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/10",
+      "priority": "P0",
+      "remaining": "已有准确授权/原会话/MFA边界保留；公司预授权采纳和真实模型计划→审批→取消/撤权旅程仍开放。"
+    },
+    {
+      "company_inputs": [
+        "真实Codex与公司样本、八项Skill逐项签署"
+      ],
+      "formal_state": "open",
+      "id": "GAP-12",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "OA-PROSE-101",
+                "FILE-RECOVERY-112",
+                "CONTRACT-BODY-DRAFTING-117",
+                "DOCX-TEXT-123",
+                "PROJECT-CATALOG-142",
+                "SUBSCRIPTION-PORTFOLIO-143",
+                "OA-LINE-PROSE-145",
+                "AGENT-OFFICE-CREATE-156",
+                "BATCH-CODE-157",
+                "BATCH-158",
+                "BATCH-159"
+              ],
+              "pointer": "/items/11/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "秘书业务工具",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-22",
+        "OPT-23",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/11",
+      "priority": "P0",
+      "remaining": "有界普通业务工具已存在，不把所有open重报为待开发；更广工具须明确需求，真实Codex/业务样本/Skill验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "真实样本评测、签名/信任策略、公司发布批准和精确安装"
+      ],
+      "formal_state": "open",
+      "id": "GAP-13",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "AGENT-OFFICE-CREATE-156",
+                "BATCH-CODE-157",
+                "BATCH-159"
+              ],
+              "pointer": "/items/12/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "未配置外部执行/模型/TG/存储保持停用；八Skill仍draft。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/unconfigured_cloud_model_telegram_storage_disabled",
+              "source": "deployment-169"
+            },
+            {
+              "equals": true,
+              "pointer": "/limits/source8_skills_remain_draft",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "八项Skill正式发布",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/12",
+      "priority": "P0",
+      "remaining": "八源码包仍draft；真实评测、信任/签名/公司批准、合格目标精确安装与正式发布/回退验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "真实Bot/群/话题/人员绑定及送达验收"
+      ],
+      "formal_state": "open",
+      "id": "GAP-15",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "BATCH-CODE-157"
+              ],
+              "pointer": "/items/14/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "未配置外部执行/模型/TG/存储保持停用；八Skill仍draft。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/unconfigured_cloud_model_telegram_storage_disabled",
+              "source": "deployment-169"
+            },
+            {
+              "equals": true,
+              "pointer": "/limits/source8_skills_remain_draft",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "股东TG入口",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/14",
+      "priority": "P0",
+      "remaining": "真实Bot/群/人员绑定/入站/执行/独立披露及送达/人工对账验收仍开放，未知结果不自动重发。"
+    },
+    {
+      "company_inputs": [
+        "正式签名/版本发布资料；Android JS/新APK按授权延期"
+      ],
+      "formal_state": "open",
+      "id": "GAP-16",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "FROZEN-CANDIDATE-144",
+                "FROZEN-CANDIDATE-146",
+                "FROZEN-CANDIDATE-148"
+              ],
+              "pointer": "/items/15/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "不宣称新Android产物；旧freeze及APK固定，后续JS/APK按授权延期。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/no_android_new_apk",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "deferred"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "Android构建与发布",
+      "optimization_ids": [
+        "OPT-30",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/15",
+      "priority": "P0",
+      "remaining": "Android JS/新APK按用户授权延期；九freeze/APK164保持业务163/schema129，正式签名/发布资料和准确产物验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "完整四端业务旅程样本/签字人；平台准入另行验收"
+      ],
+      "formal_state": "open",
+      "id": "GAP-18",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "FILE-COMPARISON-113",
+                "BUSINESS-WORKBENCH-114",
+                "HUMAN-FILE-SCOPE-TRANSFER-115",
+                "CONTRACT-BODY-DRAFTING-117",
+                "ACTUAL-PAYMENT-FEE-EVIDENCE-118",
+                "OFFICE-TEXT-120",
+                "ACTUAL-FOREIGN-REFUNDS-121",
+                "DOCX-TEXT-123",
+                "PROJECT-BUSINESS-124",
+                "BUSINESS-COST-125",
+                "COST-PAYMENT-126",
+                "FILE-BATCH-127",
+                "OFFICE-AUTHORING-129",
+                "RESOURCE-NOTIFICATIONS-131",
+                "CONTRACT-FINANCE-133",
+                "FOREIGN-EXPENSE-REFUNDS-134",
+                "RECEIVABLE-FOREIGN-RETURNS-135",
+                "RETIREMENT-REAUTHORIZATION-136",
+                "TELEGRAM-OPERATIONS-139",
+                "TG-INBOX-140",
+                "RUNTIME-OPS-141",
+                "PROJECT-CATALOG-142",
+                "SUBSCRIPTION-PORTFOLIO-143",
+                "FROZEN-CANDIDATE-144",
+                "OA-LINE-PROSE-145",
+                "FROZEN-CANDIDATE-146",
+                "STORAGE-OPERATIONS-147",
+                "FROZEN-CANDIDATE-148",
+                "REPLICA-RECOVERY-NOTIFICATIONS-149",
+                "FROZEN-CANDIDATE-150",
+                "BUSINESS-FOLLOWUPS-155",
+                "AGENT-OFFICE-CREATE-156",
+                "BATCH-CODE-157",
+                "BATCH-159"
+              ],
+              "pointer": "/items/17/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "四端业务覆盖",
+      "optimization_ids": [
+        "OPT-01",
+        "OPT-02",
+        "OPT-03",
+        "OPT-04",
+        "OPT-05",
+        "OPT-09",
+        "OPT-10",
+        "OPT-11",
+        "OPT-14",
+        "OPT-15",
+        "OPT-16",
+        "OPT-17",
+        "OPT-30",
+        "OPT-31",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/17",
+      "priority": "P1",
+      "remaining": "四端目标和共享源码保留；完整真实正常/失败/冲突跨模块旅程、平台准入和正式Android产物仍开放，旧APK不冒充171。"
+    },
+    {
+      "company_inputs": [
+        "AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）"
+      ],
+      "formal_state": "open",
+      "id": "GAP-19",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "已有源码不在此处逐包推断覆盖；需未来明确source-bound子项，不能把未聚合误为未开发。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "未配置外部执行/模型/TG/存储保持停用；八Skill仍draft。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/unconfigured_cloud_model_telegram_storage_disabled",
+              "source": "deployment-169"
+            },
+            {
+              "equals": true,
+              "pointer": "/limits/source8_skills_remain_draft",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "微信／抖音平台接入与发布准备",
+      "optimization_ids": [
+        "OPT-21",
+        "OPT-28",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/18",
+      "priority": "P0",
+      "remaining": "微信/抖音真实平台主体、AppID、密钥/域名、审核资料及真实配置/发布仍开放，构建不代替准入。"
+    },
+    {
+      "company_inputs": [
+        "实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置"
+      ],
+      "formal_state": "open",
+      "id": "GAP-20",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "已有源码不在此处逐包推断覆盖；需未来明确source-bound子项，不能把未聚合误为未开发。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "未配置外部执行/模型/TG/存储保持停用；八Skill仍draft。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/unconfigured_cloud_model_telegram_storage_disabled",
+              "source": "deployment-169"
+            },
+            {
+              "equals": true,
+              "pointer": "/limits/source8_skills_remain_draft",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "实际OSS＋R2",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-20",
+        "OPT-21",
+        "OPT-24",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/19",
+      "priority": "P0",
+      "remaining": "未配置cloud workers保持停用；真实OSS/R2身份/版本/CORS、扫描/复制/恢复/准确清理验收仍开放。"
+    },
+    {
+      "company_inputs": [
+        "独立监控目标、外部接收通道及主机故障仍送达的验收"
+      ],
+      "formal_state": "open",
+      "id": "GAP-23",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "HOST-RESOURCES-130",
+                "RESOURCE-NOTIFICATIONS-131"
+              ],
+              "pointer": "/items/22/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "deferred",
+          "note": "公司制度/目标外部配置仍待提供或确认；不把技术配置当公司批准。",
+          "refs": [],
+          "state": "awaiting_input"
+        },
+        "deployed": {
+          "evidence": "deferred",
+          "note": "169普通服务仅覆盖已明示子项；其余真实集成/目标能力未取得逐项启用回执。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "服务监控与告警",
+      "optimization_ids": [
+        "OPT-07",
+        "OPT-08",
+        "OPT-12",
+        "OPT-29",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/22",
+      "priority": "P0",
+      "remaining": "已有资源/站内提醒源码不能替代独立目标安装；真实故障/恢复/采集断流unknown与独立外部告警仍开放。"
+    },
+    {
+      "company_inputs": [
+        "真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供"
+      ],
+      "formal_state": "open",
+      "id": "GAP-24",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "NATIVE-PRODUCTION-RELEASE-119",
+                "FROZEN-CANDIDATE-144",
+                "FROZEN-CANDIDATE-146",
+                "FROZEN-CANDIDATE-148"
+              ],
+              "pointer": "/items/23/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "已采用local-server-169内网HTTP配置；公司政策/真实外部/正式签署仍独立开放。",
+          "refs": [
+            {
+              "equals": "local-server-169",
+              "pointer": "/target/status/configuration_id",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "169普通HTTP/DB/通知/订阅/报表服务子集已active-enabled；不代表此正式GAP全部完成。",
+          "refs": [
+            {
+              "equals": [
+                "copypaste-db.service",
+                "copypaste-release-api.service",
+                "copypaste-release-notification.service",
+                "copypaste-release-subscription.service",
+                "copypaste-release-report-export.service"
+              ],
+              "pointer": "/target/units_active_enabled",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "reused",
+          "note": "169 repair9发布/首装/platform选定检查已有准确回执；原生目标测试另记false。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/passed",
+              "source": "checks-169"
+            },
+            {
+              "equals": false,
+              "pointer": "/native_target_integration",
+              "source": "checks-169"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        }
+      },
+      "name": "生产部署与发布工程",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-07",
+        "OPT-08",
+        "OPT-13",
+        "OPT-17",
+        "OPT-25",
+        "OPT-26",
+        "OPT-27",
+        "OPT-28",
+        "OPT-29",
+        "OPT-30",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/23",
+      "priority": "P0",
+      "remaining": "169内网HTTP/普通服务已部署，不再当前宣称ACL暂停/HTTPS必需；171优化实际部署、原生CI/故障处置/回退仍待受控证据。"
+    },
+    {
+      "company_inputs": [
+        "正常事务/重启持久性业务样本；正式对象存储按GAP-20"
+      ],
+      "formal_state": "open",
+      "id": "GAP-25",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "deferred",
+          "note": "已有源码不在此处逐包推断覆盖；需未来明确source-bound子项，不能把未聚合误为未开发。",
+          "refs": [],
+          "state": "not_assessed"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "已采用local-server-169内网HTTP配置；公司政策/真实外部/正式签署仍独立开放。",
+          "refs": [
+            {
+              "equals": "local-server-169",
+              "pointer": "/target/status/configuration_id",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "169普通HTTP/DB/通知/订阅/报表服务子集已active-enabled；不代表此正式GAP全部完成。",
+          "refs": [
+            {
+              "equals": [
+                "copypaste-db.service",
+                "copypaste-release-api.service",
+                "copypaste-release-notification.service",
+                "copypaste-release-subscription.service",
+                "copypaste-release-report-export.service"
+              ],
+              "pointer": "/target/units_active_enabled",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "生产数据持久化",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-07",
+        "OPT-08",
+        "OPT-09",
+        "OPT-10",
+        "OPT-11",
+        "OPT-12",
+        "OPT-13",
+        "OPT-25",
+        "OPT-26",
+        "OPT-29",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/24",
+      "priority": "P0",
+      "remaining": "169独立PG18已运行、137迁移/角色核对已有真实回执；普通持久性/实际事务与后续升级验收仍开放，不引入历史迁移或灾备门槛。"
+    },
+    {
+      "company_inputs": [
+        "正式发布依赖/签名/产物安全签核与Android正式产物"
+      ],
+      "formal_state": "open",
+      "id": "GAP-26",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "BUILD-CONSUMERS-103",
+                "DEVELOPMENT-TOOLCHAIN-107",
+                "DEPENDENCY-INTEGRITY-108",
+                "FROZEN-CANDIDATE-148"
+              ],
+              "pointer": "/items/25/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "已采用local-server-169内网HTTP配置；公司政策/真实外部/正式签署仍独立开放。",
+          "refs": [
+            {
+              "equals": "local-server-169",
+              "pointer": "/target/status/configuration_id",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "169普通HTTP/DB/通知/订阅/报表服务子集已active-enabled；不代表此正式GAP全部完成。",
+          "refs": [
+            {
+              "equals": [
+                "copypaste-db.service",
+                "copypaste-release-api.service",
+                "copypaste-release-notification.service",
+                "copypaste-release-subscription.service",
+                "copypaste-release-report-export.service"
+              ],
+              "pointer": "/target/units_active_enabled",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "reused",
+          "note": "169 repair9发布/首装/platform选定检查已有准确回执；原生目标测试另记false。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/passed",
+              "source": "checks-169"
+            },
+            {
+              "equals": false,
+              "pointer": "/native_target_integration",
+              "source": "checks-169"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        }
+      },
+      "name": "依赖安全与产物",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-17",
+        "OPT-21",
+        "OPT-25",
+        "OPT-27",
+        "OPT-28",
+        "OPT-30",
+        "OPT-31",
+        "OPT-32",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/25",
+      "priority": "P0",
+      "remaining": "169精确包已构建并部署；当前正式依赖风险签核/签名/正式Android等产物仍开放，历史audit不冒充171新跑。"
+    },
+    {
+      "company_inputs": [
+        "适用30AC/72TC、公司制度/真实配置/正式交付签字"
+      ],
+      "formal_state": "open",
+      "id": "GAP-28",
+      "layers": {
+        "accepted": {
+          "evidence": "reused",
+          "note": "真实完整业务/正式签署仍开放。",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/limits/formal23_work_packages_remain_open",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "open"
+        },
+        "code": {
+          "evidence": "reused",
+          "note": "原范围清单记录已有有界实现；不是171完成，也不等于整个GAP源码覆盖。",
+          "refs": [
+            {
+              "equals": [
+                "ACCEPTANCE-APPLICABILITY-107"
+              ],
+              "pointer": "/items/27/completed_adaptations",
+              "source": "scope-99"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+            "pointer": "/source_sha256",
+            "source": "freeze-169"
+          },
+          "state": "partial"
+        },
+        "config": {
+          "evidence": "reused",
+          "note": "已采用local-server-169内网HTTP配置；公司政策/真实外部/正式签署仍独立开放。",
+          "refs": [
+            {
+              "equals": "local-server-169",
+              "pointer": "/target/status/configuration_id",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "deployed": {
+          "evidence": "reused",
+          "note": "169普通HTTP/DB/通知/订阅/报表服务子集已active-enabled；不代表此正式GAP全部完成。",
+          "refs": [
+            {
+              "equals": [
+                "copypaste-db.service",
+                "copypaste-release-api.service",
+                "copypaste-release-notification.service",
+                "copypaste-release-subscription.service",
+                "copypaste-release-report-export.service"
+              ],
+              "pointer": "/target/units_active_enabled",
+              "source": "deployment-169"
+            }
+          ],
+          "state": "partial"
+        },
+        "local-test": {
+          "evidence": "deferred",
+          "note": "169有源绑定总检查但本表未按此GAP重聚合；不从总通过数推断全包通过。",
+          "refs": [],
+          "state": "not_assessed"
+        }
+      },
+      "name": "当前范围完整验收",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-13",
+        "OPT-26",
+        "OPT-27",
+        "OPT-30",
+        "OPT-31",
+        "OPT-32",
+        "OPT-34"
+      ],
+      "original_scope_pointer": "/items/27",
+      "priority": "P0",
+      "remaining": "23正式包及适用30AC/72TC继续开放；本机源码/选定通过/HTTP部署均不替代完整真实制度、配置与业务签署。"
+    }
+  ],
+  "plan_source": "plan-171",
+  "projection": {
+    "cli": "validate / plan / render; render default is dry plan; explicit apply needs the exact plan SHA-256",
+    "future_adoption": "Review actual result schema, pin sha256, configure expected_projections source/pointer/equals, bind source hash to an independently pinned source inventory; edit only affected layer/subscope. Never infer all34 complete from code_wave_complete or a passing aggregate.",
+    "initial_state": "draft/in_progress",
+    "target": "docs/delivery/06-optimization-progress-171.md"
+  },
+  "scope": {
+    "active_ids": [
+      "GAP-01",
+      "GAP-02",
+      "GAP-03",
+      "GAP-04",
+      "GAP-05",
+      "GAP-06",
+      "GAP-07",
+      "GAP-08",
+      "GAP-09",
+      "GAP-10",
+      "GAP-11",
+      "GAP-12",
+      "GAP-13",
+      "GAP-15",
+      "GAP-16",
+      "GAP-18",
+      "GAP-19",
+      "GAP-20",
+      "GAP-23",
+      "GAP-24",
+      "GAP-25",
+      "GAP-26",
+      "GAP-28"
+    ],
+    "excluded_ids": [
+      "GAP-14",
+      "GAP-17",
+      "GAP-21",
+      "GAP-22",
+      "GAP-27"
+    ],
+    "formal_acceptance_state": "open",
+    "registered_ids": [
+      "GAP-01",
+      "GAP-02",
+      "GAP-03",
+      "GAP-04",
+      "GAP-05",
+      "GAP-06",
+      "GAP-07",
+      "GAP-08",
+      "GAP-09",
+      "GAP-10",
+      "GAP-11",
+      "GAP-12",
+      "GAP-13",
+      "GAP-14",
+      "GAP-15",
+      "GAP-16",
+      "GAP-17",
+      "GAP-18",
+      "GAP-19",
+      "GAP-20",
+      "GAP-21",
+      "GAP-22",
+      "GAP-23",
+      "GAP-24",
+      "GAP-25",
+      "GAP-26",
+      "GAP-27",
+      "GAP-28"
+    ],
+    "required_clients": [
+      "Web",
+      "WeChat",
+      "Douyin",
+      "Android"
+    ],
+    "source": "scope-99"
+  },
+  "sources": [
+    {
+      "expected_projections": [
+        {
+          "equals": 23,
+          "pointer": "/counts/active"
+        },
+        {
+          "equals": 5,
+          "pointer": "/counts/excluded"
+        }
+      ],
+      "id": "scope-99",
+      "increment": 99,
+      "path": "docs/delivery/04-current-scope.json",
+      "retention": "immutable",
+      "role": "scope",
+      "sha256": "df319d5248a3370e9c5a42699c7f17ab08791d6f3ab6f52756255082b132e7ac"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": "comprehensive-optimization-proposal-not-implementation",
+          "pointer": "/kind"
+        },
+        {
+          "equals": 170,
+          "pointer": "/review"
+        }
+      ],
+      "id": "backlog-170",
+      "increment": 170,
+      "path": "docs/development/170-optimization-backlog.json",
+      "retention": "immutable",
+      "role": "backlog",
+      "sha256": "af09608d81281a7f51aa3106de1acd060e6ab4c149e4e2c6435920a162ee2609"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": 171,
+          "pointer": "/increment"
+        }
+      ],
+      "id": "plan-171",
+      "increment": 171,
+      "note": "Snapshot only: source implementation claims and test results must cite separate pinned evidence. Plan drift warns, never blocks independent future result validation.",
+      "path": "docs/development/171-batch-code-plan.json",
+      "retention": "snapshot",
+      "role": "plan",
+      "sha256": "f24f47b222e69036f0ceb99f26a53584f85f0980946630b5244f8c9a7a7e9609"
+    },
+    {
+      "digest_binding": {
+        "algorithm": "path-nul-sha256-nul",
+        "digest_pointer": "/source_sha256",
+        "files_pointer": "/source_file_sha256"
+      },
+      "expected_projections": [
+        {
+          "equals": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+          "pointer": "/source_sha256"
+        },
+        {
+          "equals": false,
+          "pointer": "/tests_executed"
+        }
+      ],
+      "id": "freeze-169",
+      "increment": 169,
+      "path": "docs/quality/evidence/batch-round-169/freeze-code-repair9.json",
+      "retention": "immutable",
+      "role": "source-freeze",
+      "sha256": "636fc168582d18fca16f95f50a1c58aa3e42633ced4f7d713f87b49304d10c5f"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/target/deployed"
+        },
+        {
+          "equals": true,
+          "pointer": "/limits/formal23_work_packages_remain_open"
+        }
+      ],
+      "id": "deployment-169",
+      "increment": 169,
+      "path": "docs/quality/evidence/batch-round-169/169-http-deployment.json",
+      "retention": "immutable",
+      "role": "deployment",
+      "sha256": "191cb63a94cc6a0a806a8757d4b3e078cfd52b4de6cfe56af39c00994ace455a",
+      "source_links": [
+        {
+          "pointer": "/source/source_sha256",
+          "source": "freeze-169",
+          "source_pointer": "/source_sha256"
+        },
+        {
+          "pointer": "/source/freeze_sha256",
+          "source": "freeze-169",
+          "source_file_sha256": true
+        },
+        {
+          "pointer": "/source/checks_sha256",
+          "source": "checks-169",
+          "source_file_sha256": true
+        }
+      ]
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/verified"
+        },
+        {
+          "equals": false,
+          "pointer": "/production_ready"
+        }
+      ],
+      "id": "verification-169",
+      "increment": 169,
+      "path": "docs/quality/evidence/batch-round-169/169-http-verification.json",
+      "retention": "immutable",
+      "role": "verification",
+      "sha256": "d4322f549cfe0dd578fcb0e1c6b1e6152aa81c166184aa354c2bbc00d0cf2a31"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/source_unchanged"
+        },
+        {
+          "equals": true,
+          "pointer": "/passed"
+        },
+        {
+          "equals": false,
+          "pointer": "/native_target_integration"
+        }
+      ],
+      "id": "checks-169",
+      "increment": 169,
+      "path": "docs/quality/evidence/batch-round-169/http-deployment-checks-repair9.json",
+      "retention": "immutable",
+      "role": "checks",
+      "sha256": "6ea979273b376cc3037e8af77b12c01decb076ff78d30b516010f47936876ed8",
+      "source_links": [
+        {
+          "pointer": "/source_sha256",
+          "source": "freeze-169",
+          "source_pointer": "/source_sha256"
+        },
+        {
+          "pointer": "/source_freeze_sha256",
+          "source": "freeze-169",
+          "source_file_sha256": true
+        }
+      ]
+    },
+    {
+      "expected_projections": [],
+      "id": "clients-171",
+      "increment": 171,
+      "note": "No future schema invented. Missing or available-unpinned remains pending. Explicitly pin exact bytes and actual pointer/equals plus source_links before citing any result.",
+      "path": "docs/quality/evidence/batch-round-171/clients-initial.json",
+      "retention": "future",
+      "role": "future-result",
+      "sha256": null
+    },
+    {
+      "expected_projections": [],
+      "id": "native-windows-171",
+      "increment": 171,
+      "note": "No future schema invented. Missing or available-unpinned remains pending. Explicitly pin exact bytes and actual pointer/equals plus source_links before citing any result.",
+      "path": "docs/quality/evidence/batch-round-171/native-windows-initial.json",
+      "retention": "future",
+      "role": "future-result",
+      "sha256": null
+    },
+    {
+      "expected_projections": [],
+      "id": "release-171",
+      "increment": 171,
+      "note": "No future schema invented. Missing or available-unpinned remains pending. Explicitly pin exact bytes and actual pointer/equals plus source_links before citing any result.",
+      "path": "docs/quality/evidence/batch-round-171/release-initial.json",
+      "retention": "future",
+      "role": "future-result",
+      "sha256": null
+    },
+    {
+      "digest_binding": {
+        "algorithm": "path-nul-sha256-nul",
+        "digest_pointer": "/source_sha256",
+        "files_pointer": "/source_file_sha256"
+      },
+      "expected_projections": [
+        {
+          "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+          "pointer": "/source_sha256"
+        },
+        {
+          "equals": false,
+          "pointer": "/tests_executed"
+        }
+      ],
+      "id": "freeze-171",
+      "increment": 171,
+      "path": "docs/quality/evidence/batch-round-171/freeze-code-repair3.json",
+      "retention": "immutable",
+      "role": "source-freeze",
+      "sha256": "ec5ee4c7ab2e26f5e9771dbf13a52d09b7b005e36d45bd7a3c96f06ad4b35193"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/passed"
+        },
+        {
+          "equals": true,
+          "pointer": "/deployed"
+        }
+      ],
+      "id": "final-171",
+      "increment": 171,
+      "path": "docs/quality/evidence/batch-round-171/171-final-verification.json",
+      "retention": "immutable",
+      "role": "future-result",
+      "sha256": "990c20228858c0725a68e7b11052a3d0a024041c17791b18734eed51ca6f32a9",
+      "source_links": [
+        {
+          "pointer": "/source_sha256",
+          "source": "freeze-171",
+          "source_pointer": "/source_sha256"
+        }
+      ]
+    }
+  ]
+}

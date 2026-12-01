@@ -115,6 +115,23 @@ class CurrentStateBoundary(unittest.TestCase):
         row["this_round"]["implemented_scope"] = ["Only the exact synthetic subtask"]
         row["this_round"]["evidence_refs"] = [self.ref("future", "/specific/implemented", True)]
 
+    def test_new_increment_requires_exact_plan_and_does_not_relabel_prior_facts(self):
+        self.adopt_result()
+        self.state["increment"] = 172
+        with self.assertRaisesRegex(current.StateError, "Plan increment differs"):
+            self.validate()
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":172,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        with self.assertRaisesRegex(current.StateError, "Historical evidence"):
+            self.validate()
+        self.state["optimizations"][0]["layers"]["code"]["evidence"] = "reused"
+        report = self.validate()
+        self.assertTrue(report["valid"])
+        self.assertIn("# 172", current.render_markdown(self.state, report))
+        for bad in (True, 172.0, "172", 173):
+            self.state["increment"] = bad
+            with self.assertRaisesRegex(current.StateError, "Unsupported"):
+                self.validate()
+
     def test_complete_original_register_and_missing_future_stay_pending(self):
         report = self.validate()
         self.assertEqual(report["counts"], {"registered": 28, "active": 23, "excluded": 5, "optimizations": 34, "formal_open": 23})
