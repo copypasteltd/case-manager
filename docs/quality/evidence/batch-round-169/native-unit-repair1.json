@@ -1,0 +1,129 @@
+{
+  "increment": 169,
+  "phase": "native-unit",
+  "attempt": "repair1",
+  "started_at": "2026-12-01T07:44:06.262780+00:00",
+  "steps": [
+    {
+      "step": "native-unit-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 914.063,
+      "log_sha256": "09a131abf9da99ca5578054d7df996a7b83910dab141de83663a097494df2b04",
+      "private_log": "app\\.local\\batch-round-169\\native-unit-repair1\\native-unit-tests.log",
+      "test_results": [
+        {
+          "Time": "2026-12-01T15:58:34.6819218+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/path_name",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6819218+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/key",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6819218+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/nul",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6819218+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/invalid_utf8",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/bare_cr",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/mixed",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/wrong_format",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/wrong_extension",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/empty",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/oversize",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds/unknown_folder",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFilesLegacyDigestAndBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:34.6825349+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/project",
+          "Test": "TestTemplateFileJobFixedInput",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T15:58:43.2339004+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/storageconfig",
+          "Test": "TestProjectTemplateWriterSeparateCredentials",
+          "Elapsed": 0
+        }
+      ]
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "572b5f1b7c402778d765c5415e182e1b901b4a374f546c528ed0fe7160fc81eb",
+  "freeze_record_sha256": "3ab7e94c6b3d50ad5a3c72399982debecbbd0d2b5701a1ad77fa043822e88bd7",
+  "passed": true,
+  "tests_executed": true,
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false
+}

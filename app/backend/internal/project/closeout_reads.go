@@ -108,6 +108,7 @@ func (s *Service) Closeout(ctx context.Context, a core.Actor, id string) (Closeo
 		return out, e
 	}
 	out.Project = p
+	initializationComplete := requireInitializationComplete(ctx, tx, a.OrgID, id) == nil
 	v, all, e := closeoutVisibility(ctx, tx, a, id)
 	if e != nil {
 		return out, e
@@ -120,8 +121,8 @@ func (s *Service) Closeout(ctx context.Context, a core.Actor, id string) (Closeo
 	if all {
 		out.Visibility = "complete"
 		out.Fingerprint = &fp
-		out.CanClose = !closeoutBlocked(b.Items) && (p.State == "active" || p.State == "on_hold") && authz.Require(ctx, tx, a, "project.update", resource(p)) == nil
-		out.CanArchive = !closeoutBlocked(b.Items) && p.State == "closing" && a.RunID == "" && authz.Require(ctx, tx, a, "project.archive", resource(p)) == nil
+		out.CanClose = initializationComplete && !closeoutBlocked(b.Items) && (p.State == "active" || p.State == "on_hold") && authz.Require(ctx, tx, a, "project.update", resource(p)) == nil
+		out.CanArchive = initializationComplete && !closeoutBlocked(b.Items) && p.State == "closing" && a.RunID == "" && authz.Require(ctx, tx, a, "project.archive", resource(p)) == nil
 	}
 	return out, tx.Commit(ctx)
 }

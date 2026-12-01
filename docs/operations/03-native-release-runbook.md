@@ -1,6 +1,11 @@
 # 原生发布操作手册 / Native release runbook
 
-适用于增量119提供的Linux服务器发布工具。当前环境只完成本地检查和构建，目标服务器尚未执行本文。遵循[当前范围](../delivery/04-current-scope-and-acceptance.md)，以及[实现与约束](../development/119-native-production-release.md)。
+> **最新目标已部署（正式验收仍partial）：** Local-server内网HTTP为http://192.168.196.204:18480，r-f1bca0c9715d9930cd4953d6／137迁移／806文件；DB＋四Go服务active-enabled，Web／API／内部ready200，public health404，无pending／gate。零TLS／CA／HTTPS、无既有权限改动；用户后配CF时须调整public／allowed origins而非盲信头。管理员密码验证通过但MFA待enroll。首次PGlib14误载失败后以新lib18副本／owned launcher准确人工续接，不冒称首次apply成功；旧服务／原权限保留。当前操作以[HTTP手册08](<08-http-local-server.md>)及HTTP回执为准，本文以下HTTPS与早期暂停只保留历史，不是当前目标指令。
+
+适用于增量119建立并由169继续维护的Linux原生发布工具。169当前处于整批代码／统一检查与目标部署准备阶段；不能从本手册推断测试或部署成功。当前Local-server工具链已由主线报告完成原生准备，数据库／应用尚未启动；准确状态见[169待验证登记](<../quality/169-batch-functional-verification.md>)。遵循[当前范围](<../delivery/04-current-scope-and-acceptance.md>)、[原发布设计](<../development/119-native-production-release.md>)及[169内网HTTPS操作边界](<06-private-https-local-server.md>)。
+
+> **169实际状态（partial）：** 所列便携发布／bootstrap夹具与最终服务器包本机检查已通过，4项Linux symlink明确skip；目标仅工具安装，未初始化DB／CA或启动应用，受本机凭据ACL阻断。
+> **fresh首装顺序：先root bootstrap成功取得prepared回执，再创建任何/var/lib/copypaste-release目录（包括空目录）。不要提前mkdir所有release目录。**
 
 ## 1. 角色与准备
 
@@ -18,9 +23,9 @@
 | `/etc/copypaste/active` | 协调器维护的配置链接；普通应用账号不能遍历配置目录 |
 | `/etc/copypaste/private` | root秘密引用；与包和普通服务账号隔离 |
 | `/var/lib/copypaste-release` | root所有、0755，供HTTPS入口确认维护标记；事件子目录0700、操作记录0600 |
-| `/usr/local/lib/copypaste-release` | 经管理员核对的四份发布工具，root所有，目录0755、源码0644 |
+| `/usr/local/lib/copypaste-release` | 经管理员核对的五份发布工具，root所有，目录0755、源码0644；精确清单以[发布目录](<../../app/deploy/release/catalog.py#L5>)为准 |
 
-准备原生systemd、Nginx、Python3、psql以及持久PG18；生产连接使用可信证书和验证主机名。为固定服务目录里的非root用户创建独立系统账号，核对其UID、组与目录权限，不能仅凭账号名称推断隔离已经生效。执行器另外完成[原生隔离安装与验收](../development/105-native-agent-runtime.md)。
+准备原生systemd、Nginx、Python3、psql以及独立持久PG18或更新版本；发布控制器会显式拒绝PG18以下目标。历史0035语法不兼容PG14，不能改历史迁移来掩盖。生产连接使用可信证书和验证主机名；broker另需systemd>=255，较旧主机只运行明确支持且已配置的普通服务子集。为固定服务目录里的非root用户创建独立系统账号，核对其UID、组与目录权限，不能仅凭账号名称推断隔离已经生效。执行器另外完成[原生隔离安装与验收](../development/105-native-agent-runtime.md)。
 
 首次采用新单元前盘点并停用旧模板／手工启动的同类进程。协调器管理固定 `copypaste-release-*.service`；不能假设它能够识别其他名称或其他管理员启动的进程。禁止把存在未受管旧Worker的环境直接升级数据库。
 
@@ -42,21 +47,21 @@ Windows或Linux均可离线检查，不需要root或虚拟化；检查目录必�
 python -B app/deploy/release/bundle.py inspect --archive PACKAGE.tar.gz --manifest-sha256 FULL_SHA256 --output app/.local/inspection-UNIQUE
 ```
 
-检查清单、Web、运行器、原生程序、清单声明的完整结构摘要（168正常升级至136）、固定服务模板及工具源码。将核对过的 `bundle.py`、`catalog.py`、`controller.py`、`telegram_config.py` 安装到上述root工具目录；后续通过该目录运行。不要以root执行来源未核对、普通账号可更改的发布工具。
+检查清单、Web、运行器、原生程序、清单声明的完整结构摘要（169正常追加137，旧1–136不变）、固定服务模板及工具源码。完整安装包内的五份[固定发布工具](<../../app/deploy/release/catalog.py#L5>)：[bundle.py](<../../app/deploy/release/bundle.py>)、[catalog.py](<../../app/deploy/release/catalog.py>)、[controller.py](<../../app/deploy/release/controller.py>)、[telegram_config.py](<../../app/deploy/release/telegram_config.py>)、[broker_service.py](<../../app/deploy/release/broker_service.py>)。后续从root工具目录运行；第五工具将协调器受管指针转换为经核对的准确真实broker路径，Go的禁任意symlink规则保持。不要以root执行来源未核对、普通账号可更改的工具。
 
 ## 3. HTTPS和服务单元
 
 包内 `systemd/` 是完整固定单元目录。管理员按已启用功能安装对应单元到 `/etc/systemd/system/`，检查实际系统账号、文件权限、工作与状态目录后执行原生 `systemctl daemon-reload`。未配置的云／TG／模型／清理Worker保持停用。
 
-HTTPS内容由 `catalog.nginx_site(实际域名)` 生成，对应示例在包的 `metadata/nginx.conf.template`。将实际内容放到 `/etc/nginx/conf.d/copypaste-release.conf`，证书位置固定为 `/etc/ssl/copypaste/fullchain.pem` 与 `privkey.pem`。确认全局Nginx包含此文件、没有冲突站点，并由管理员检查／加载。协调器会核对准确内容并执行 `nginx -t`，不会自动改写站点或签发证书。
+169支持DNS或规范IPv4（IPv6字面当前拒绝），可显式设置listen_address、https_port、api_port及http_port:null；旧DNS／443／8080／80默认兼容。通过安装版控制器的`site --configuration <准确配置编号>`打印准确Nginx内容（只打印，不安装、不reload），由root审阅放入专属站点；详见[内网HTTPS手册](<06-private-https-local-server.md>)。证书与私钥使用固定root私有位置，必须无symlink祖先、当前有效，SAN匹配准确DNS／IP，私钥不向group／other开放。协调器核对精确站点、证书日期／SAN和`nginx -t`；不自动签证书，也不证明客户端已信任CA。
 
-公网入口为HTTPS；API绑定 `127.0.0.1:8080`。`/health/` 不对公网显示；直传大文件走获准对象存储地址，不经过16MiB的JSON／应用入口。静态资源路径保留旧版本内容，HTML不缓存。维护标记路径及其可遍历权限必须实际验证。
+对外入口保持HTTPS，API只绑定配置的loopback端口（旧默认127.0.0.1:8080，Local-server拟127.0.0.1:18440）；public origin必须与准确HTTPS地址及端口一致。`/health/`不对外显示；直传大文件走获准对象存储，不经过16MiB JSON入口。静态资源保留旧版本内容，HTML不缓存。维护标记与可遍历权限必须实际验证，不以HTTP或TLS跳验绕过。
 
 本轮未执行目标Nginx语法、证书、外网HTTPS或就绪联调；这些仍是服务器发布验收项。
 
 ## 4. 准备版本化配置
 
-创建一个新配置编号，例如 `company-20261030-a`。目录中至少有以下三份文件；启用通知等其他服务时再增加其固定环境文件，禁止夹带其他文件。
+创建新配置编号，例如`company-20261030-a`。仅API的完整配置集合也需要四份：deployment.json、api.env、migration.env和telegram-ingress.json（无TG时内容为`[]`）；不能省略API固定的空入站凭据文件。启用通知等服务再增加各自固定环境文件，不夹带额外文件。文件名及权限见[内网部署配置集合](<06-private-https-local-server.md#最小配置与停用服务>)。
 
 `deployment.json`：
 
@@ -108,6 +113,8 @@ sudo python3 -B /usr/local/lib/copypaste-release/controller.py recover --operati
 ```
 
 若实际结构还需要继续已批准的正常升级，明确增加 `--migrate`。若要恢复上一版，使用 `--mode previous`；它要求旧包、旧配置和当前数据库结构完全匹配。数据库已变化时，修复候选并采取明确前向处置，不能启动清单不匹配的旧程序。
+
+169新增首次失败无旧版时的受控前向修复：保持原pending和关闭维护门，以`stage --operation-id <准确操作>`只暂存新包，再用`repair-forward`显式绑定status返回的失败release／manifest／configuration ID和SHA以及新候选／新配置。保留原old与最多16个被替代target的不可变事件，相同DB、准确当前schema或明确追加升级；完整参数见[受控更换失败候选](<06-private-https-local-server.md#受控更换失败候选源码已写执行pending>)。不改旧失败包／配置、历史迁移、pending或维护标记；相关夹具目前pending。
 
 已成功切换后，普通应用版本回退使用旧版本的准确包摘要与配置，再执行 `activate`，`--expected-current` 填当前版本；不传 `--migrate`。结构不一致会拒绝，且不恢复历史数据。需要更改程序或配置时使用新版本／新配置编号，不编辑冻结目录。
 

@@ -93,6 +93,7 @@ func (s *UploadService) List(ctx context.Context, a core.Actor, scope, cursor st
 		LEFT JOIN folders cd ON cd.org_id=cf.org_id AND cd.id=cf.folder_id
 		WHERE u.org_id=$1 AND u.owner_id=$2
 		AND u.source_channel IS DISTINCT FROM 'agent'
+		AND NOT EXISTS(SELECT 1 FROM project_template_file_attempts t WHERE t.org_id=u.org_id AND t.upload_id=u.id)
 		AND u.classification=f.classification
 		AND ($3='all' OR (u.state IN ('created','uploading','finalizing','verifying','blocked','ready','failed') AND u.expires_at>now()))
 		AND can_access($1,$2,'folder.read','folder',f.id,f.project_id,f.creator_id,f.classification,$6,false)

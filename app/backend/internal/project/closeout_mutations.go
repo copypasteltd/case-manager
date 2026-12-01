@@ -86,6 +86,9 @@ func (s *Service) ArchiveProject(ctx context.Context, c core.Command, id string,
 		if p.State != "closing" {
 			return core.Result{}, core.UnexpectedState(p.State, "archive")
 		}
+		if e = requireInitializationComplete(ctx, tx, c.Actor.OrgID, id); e != nil {
+			return core.Result{}, e
+		}
 		if e = check(tx); e != nil {
 			return core.Result{}, e
 		}

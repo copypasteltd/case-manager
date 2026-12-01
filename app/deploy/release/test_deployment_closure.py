@@ -34,6 +34,12 @@ class InstalledToolTests(unittest.TestCase):
             self.assertEqual(child.returncode, 0, child.stderr)
             self.assertIn('activate', child.stdout)
             self.assertIn('recover', child.stdout)
+            self.assertIn('repair-forward', child.stdout)
+            self.assertTrue((tools / 'broker_service.py').is_file())
+            broker = subprocess.run([sys.executable, '-I', '-B', str(tools / 'broker_service.py'), '--help'],
+                                    cwd=temporary, capture_output=True, text=True, timeout=30)
+            self.assertEqual(broker.returncode, 0, broker.stderr)
+            self.assertIn('serve', broker.stdout)
             # Reproduce the omitted-module boundary: it must really be needed.
             (tools / 'telegram_config.py').unlink()
             missing = subprocess.run([sys.executable, '-I', '-B', '-c', program, str(tools)],

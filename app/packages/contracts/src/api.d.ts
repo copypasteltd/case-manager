@@ -108,6 +108,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/projects/{id}/initialization": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** getProjectInitialization */
+        get: operations["getProjectInitialization"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{id}/initialization/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** listProjectInitializationHistory */
+        get: operations["listProjectInitializationHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/projects/{id}/initialization/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** retryProjectInitialization */
+        post: operations["retryProjectInitialization"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/me": {
         parameters: {
             query?: never;
@@ -8036,6 +8087,14 @@ export interface components {
             milestones: {
                 title: string;
             }[];
+            files?: {
+                key: string;
+                folder: string;
+                name: string;
+                /** @enum {string} */
+                media_type: "text/plain" | "text/markdown";
+                content: string;
+            }[];
         };
         ProjectTemplateCreate: {
             name: string;
@@ -8092,6 +8151,54 @@ export interface components {
             reason: string;
             content_hash: string;
             snapshot: components["schemas"]["ProjectTemplate"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        ProjectInitializationItem: {
+            /** Format: uuid */
+            id: string;
+            key: string;
+            /** Format: uuid */
+            folder_id: string;
+            name: string;
+            /** @enum {string} */
+            media_type: "text/plain" | "text/markdown";
+            size_bytes: string;
+            sha256: string;
+            /** @enum {string} */
+            state: "pending" | "processing" | "complete" | "failed" | "needs_reauthorization";
+            error_code: string | null;
+            upload_id: string | null;
+            file_id: string | null;
+            file_version_id: string | null;
+        };
+        ProjectInitialization: {
+            /** Format: uuid */
+            project_id: string;
+            version: number;
+            basis_hash: string;
+            /** @enum {string} */
+            state: "pending" | "complete" | "partial_failed";
+            items: components["schemas"]["ProjectInitializationItem"][];
+            can_retry: boolean;
+        };
+        ProjectInitializationRetry: {
+            expected_version: number;
+            basis_hash: string;
+            reason: string;
+        };
+        ProjectInitializationEvent: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            project_id: string;
+            version: number;
+            /** @enum {string} */
+            kind: "created" | "retried" | "progress" | "failed" | "completed";
+            actor_id: string | null;
+            reason: string;
+            error_code: string | null;
+            snapshot: components["schemas"]["ProjectInitialization"];
             /** Format: date-time */
             created_at: string;
         };
@@ -14334,6 +14441,17 @@ export interface components {
             };
             meta: components["schemas"]["Meta"];
         };
+        ProjectInitializationResponse: {
+            data: components["schemas"]["ProjectInitialization"];
+            meta: components["schemas"]["Meta"];
+        };
+        ProjectInitializationEventListResponse: {
+            data: {
+                items: components["schemas"]["ProjectInitializationEvent"][];
+                next_cursor: string | null;
+            };
+            meta: components["schemas"]["Meta"];
+        };
         MeResponse: {
             data: components["schemas"]["Me"];
             meta: components["schemas"]["Meta"];
@@ -17678,6 +17796,120 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProjectTemplateResponse"];
+                };
+            };
+            400: components["responses"]["Failure"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            409: components["responses"]["Failure"];
+            410: components["responses"]["Failure"];
+            412: components["responses"]["Failure"];
+            413: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+            429: components["responses"]["Failure"];
+            500: components["responses"]["Failure"];
+            503: components["responses"]["Failure"];
+        };
+    };
+    getProjectInitialization: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectInitializationResponse"];
+                };
+            };
+            400: components["responses"]["Failure"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            409: components["responses"]["Failure"];
+            410: components["responses"]["Failure"];
+            412: components["responses"]["Failure"];
+            413: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+            429: components["responses"]["Failure"];
+            500: components["responses"]["Failure"];
+            503: components["responses"]["Failure"];
+        };
+    };
+    listProjectInitializationHistory: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectInitializationEventListResponse"];
+                };
+            };
+            400: components["responses"]["Failure"];
+            401: components["responses"]["Failure"];
+            403: components["responses"]["Failure"];
+            404: components["responses"]["Failure"];
+            409: components["responses"]["Failure"];
+            410: components["responses"]["Failure"];
+            412: components["responses"]["Failure"];
+            413: components["responses"]["Failure"];
+            422: components["responses"]["Failure"];
+            429: components["responses"]["Failure"];
+            500: components["responses"]["Failure"];
+            503: components["responses"]["Failure"];
+        };
+    };
+    retryProjectInitialization: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Stable across retries, scoped to actor and route. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+                /** @description Server requires for every cookie-authenticated write; Bearer-only excluded. */
+                "X-CSRF-Token"?: components["parameters"]["CsrfToken"];
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProjectInitializationRetry"];
+            };
+        };
+        responses: {
+            /** @description Accepted */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProjectInitializationResponse"];
                 };
             };
             400: components["responses"]["Failure"];

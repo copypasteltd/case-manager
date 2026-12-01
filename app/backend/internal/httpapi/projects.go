@@ -9,6 +9,7 @@ import (
 
 func (s *Server) projectRoutes(mux *http.ServeMux) {
 	s.projectTemplateRoutes(mux)
+	s.projectInitializationRoutes(mux)
 	s.deliverableRoutes(mux)
 	s.projectChangeRoutes(mux)
 	s.projectCloseoutRoutes(mux)

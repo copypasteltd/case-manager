@@ -1,0 +1,78 @@
+{
+  "increment": 169,
+  "base_commit": "bf8a47a4de8f278d649d8297f90d32a5c2a1d46f",
+  "source_freeze_attempt": "repair5",
+  "source_freeze_sha256": "386b3e8c65115a946875ab489d7907d1ed5479823e9de39f6c2fd026d9034a8d",
+  "preserved_stage_summary": {
+    "path": "docs/quality/evidence/batch-round-169/verification-summary.json",
+    "sha256": "5d530a4c8ece03eb42fd374c592737c3c221bfe034f62f552738ca8c84251414"
+  },
+  "additional_receipts": [
+    {
+      "path": "docs/quality/evidence/batch-round-169/runtime-repair5.json",
+      "sha256": "fd1c45e129f4d775f14315f3cea485c1cca933d4141198b952c1cf70a1f669b2",
+      "passed": true
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/release-repair4.json",
+      "sha256": "65ee03b30745cab6ba73674e28ac561442a66cd80ca3717510d43c577761e012",
+      "passed": true
+    }
+  ],
+  "checks": {
+    "web_passed": 552,
+    "shared_mobile_default_passed": 554,
+    "shared_mobile_new_initialization_passed": 14,
+    "runtime_passed": 77,
+    "skill_packaging_python_passed": 8,
+    "all_workspace_typecheck": true,
+    "builds_passed": [
+      "Web",
+      "WeChat",
+      "Douyin"
+    ],
+    "release": {
+      "executed": 73,
+      "passed": 69,
+      "skipped_linux_symlink": 4
+    },
+    "bootstrap_portable_passed": 24,
+    "wave_guard_passed": 6,
+    "batch_runner_passed": 8,
+    "native_combined_latest_outcome_records": 99,
+    "native_combined_latest_all_pass": true,
+    "native_fresh_aggregate_all_rerun": false
+  },
+  "artifact": {
+    "release_id": "r-c2f2fccde9c6468ba419fe26",
+    "manifest_sha256": "c2f2fccde9c6468ba419fe260dba26bbc608fa76377fc65b0f4acc79c16caeb5",
+    "archive_sha256": "49ca3ab62aa9fce72255026dbccd9ec214e840c7142868c8d084c35d69a9c7c1",
+    "bytes": 70899573,
+    "files": 806,
+    "migrations": 137,
+    "deployed": false,
+    "linux_executed": false,
+    "production_ready": false,
+    "all_skills_remain_draft": true,
+    "build_receipt_sha256": "ce6bbf95224890e38d98a937ce8a8338678fb867b290158777bae4079b827851",
+    "archive": "app/.local/batch-round-169/server-package-repair5/copypaste-linux-amd64.tar.gz",
+    "independent_archive_inspection_passed": true,
+    "packaged_inputs_unchanged": true
+  },
+  "limitations": {
+    "formal_acceptance": "All23 packages remain open; five exclusions unchanged",
+    "skill_release": "8 repository packages remain draft; synthetic signatures are not real company approvals",
+    "native_evidence": "Windows PostgreSQL18.6 real isolated fixtures. Cloud interfaces are bounded substitutes; no real OSS/R2/model/TG integration executed.",
+    "supplementary_wrapper": {
+      "path": "../.ops/windows_native_integration.py",
+      "sha256": "ed3248f4b03198e289038bc317cf38aa16fa4d14221ff2e79bbc06bc09be0df1",
+      "initially_in_code_wave": false,
+      "description": "Added explicit Windows wrapper after sealed runner native-setup failure; each business execution checked exact sealed sources. Its first setup failed before tests; cluster stopped. Later fixture-only repairs bound new source waves; failures preserved."
+    },
+    "native_unit_initial": "initial record marked tests_executed too early before Popen; empty steps plus FileNotFoundError establish no Go unit execution. Flag repaired later, original record preserved.",
+    "browser_media": "Agent Window startup failed because Windows daemon remained in host Job Object; no task tab/session ID was created. Synthetic SSR component HTML generated only; no screenshot/recording/GIF or real page check claimed. Temporary HTTP server stopped.",
+    "deployment": "Not executed; private SSH staging path denied to command child. Diagnostic selected wrong encoded path and stopped; user restoration/confirmed repair remains required. No credential copy/path/shell bypass used.",
+    "target": "Ubuntu22.04/systemd249; independent Node22.23.4/Go1.27.3/PG18.6 tools prepared only. PostgreSQL cluster/application services not deployed, pg_trgm unconfirmed. Existing unrelated services and PG14 preserved. Broker minimum255 unchanged."
+  },
+  "production_ready": false
+}

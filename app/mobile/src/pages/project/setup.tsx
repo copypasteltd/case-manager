@@ -9,9 +9,11 @@ import { MobileError, type Schemas } from '../../platform/session';
 import { currentProjectInput, projectControlled, projectReadOnly, projectPayload, projectReceipt, type ProjectInput } from '../../platform/project-input';
 import { ChoiceList, SelectField, TextField } from '../business/controls';
 import { Action, Busy, Empty, Fact, Notice, Page, Section, State } from '../../ui';
+import ProjectInitialization from './initialization';
+import { templateUTF8Bytes, type ProjectTemplateWithFiles } from '@copypaste/contracts/project-initialization';
 
 type Project = Schemas['Project'];
-type Template = Schemas['ProjectTemplate'];
+type Template = ProjectTemplateWithFiles;
 
 export function ProjectSetupEntry({ project, me }: { project: Project; me: Schemas['Me'] }) {
   const members = useRecord<Schemas['ProjectMembers']>(!projectReadOnly(project) && me.actions.includes('project.update') ? '/projects/' + project.id + '/members' : null);
@@ -31,7 +33,7 @@ export default function ProjectSetupPage({ projectID }: { projectID?: string }) 
   const result = page.result, value = result?.value;
   const allowed = result && (value ? !projectReadOnly(value.project) && value.members.memberships?.find(m => m.user_id === result.me.user.id)?.project_role !== 'viewer' && result.me.actions.includes('project.update') : result.me.actions.includes('project.create'));
   return <Page title={projectID ? '编辑项目资料' : '新建项目'} home><Notice error={page.error} />{page.loading ? <Busy /> : result && <>
-    {saved ? <Section title={projectID ? '项目资料已保存' : '项目已创建'}><Fact label='项目名称'><Text>{saved.name}</Text></Fact><Fact label='项目编号'><Text>{saved.project_no}</Text></Fact><Fact label='当前阶段'><State value={saved.state} /></Fact><Fact label='当前版本'><Text>{saved.version}</Text></Fact><Fact label='初始化情况'><Text>{({ pending: '初始化待处理', complete: '目录及模板结构已初始化', partial_failed: '部分初始化未完成，请核对结果' })[saved.initialization_state ?? 'pending']}</Text></Fact><View className='cp-pad'><Action onClick={() => go('project', saved.id)}>查看已保存项目</Action><Action secondary onClick={() => projectSection(saved.id, 'members')}>安排项目成员</Action></View></Section>
+    {saved ? <><Section title={projectID ? '项目资料已保存' : '项目已创建'}><Fact label='项目名称'><Text>{saved.name}</Text></Fact><Fact label='项目编号'><Text>{saved.project_no}</Text></Fact><Fact label='当前阶段'><State value={saved.state} /></Fact><Fact label='当前版本'><Text>{saved.version}</Text></Fact><Fact label='初始化情况'><Text>{({ pending: '初始化待处理', complete: '保存时初始化已完成；以当前清单为准', partial_failed: '部分初始化未完成，请核对结果' })[saved.initialization_state ?? 'pending']}</Text></Fact><View className='cp-pad'><Action onClick={() => go('project', saved.id)}>查看已保存项目</Action><Action secondary onClick={() => projectSection(saved.id, 'members')}>安排项目成员</Action></View></Section><ProjectInitialization project={saved} me={result.me} /></>
       : allowed ? <ProjectEditor key={(value?.project.id ?? 'new') + ':' + (value?.project.version ?? 0) + ':' + result.me.authorization_version} project={value?.project} me={result.me} onCommitted={setSaved} /> : <Empty>当前权限、项目角色或阶段不允许立项或编辑。</Empty>}
     <Action secondary loading={page.loading} onClick={() => void page.reload()}>重新读取当前权限与项目</Action>
   </>}<Action secondary onClick={() => go('projects')}>查看项目列表核对结果</Action></Page>;
@@ -61,5 +63,5 @@ function ProjectEditor({ project, me, onCommitted }: { project?: Project; me: Sc
 }
 
 function TemplateFacts({ template }: { template: Template }) {
-  return <Section title='本次固定模板内容'><Fact label='模板'><Text>{template.name} · {template.key} · 修订 {template.revision}</Text></Fact><Fact label='说明'><Text>{template.description || '未填写说明'}</Text></Fact><Fact label='目录'><Text>标准目录：合同、交付、工作资料；{template.schema.folders.join('、') || '无额外目录'}</Text></Fact>{template.schema.tasks.map((task, i) => <Fact key={i} label={'模板任务 ' + (i + 1)}><Text>{task.title} · {task.priority} · {task.review_required ? '需要验收' : '直接完成'}</Text><Text className='cp-paragraph'>{task.body}</Text></Fact>)}{template.schema.milestones.map((item, i) => <Fact key={i} label={'模板里程碑 ' + (i + 1)}><Text>{item.title}</Text></Fact>)}<Fact label='固定内容摘要'><Text className='cp-code'>{template.content_hash}</Text></Fact><Text className='cp-small cp-paragraph'>仅使用这份已发布修订。停用或冲突后须重新核对，不自动替换模板。</Text></Section>;
+  return <Section title='本次固定模板内容'><Fact label='模板'><Text>{template.name} · {template.key} · 修订 {template.revision}</Text></Fact><Fact label='说明'><Text>{template.description || '未填写说明'}</Text></Fact><Fact label='目录'><Text>标准目录：合同、交付、工作资料；{template.schema.folders.join('、') || '无额外目录'}</Text></Fact>{template.schema.tasks.map((task, i) => <Fact key={i} label={'模板任务 ' + (i + 1)}><Text>{task.title} · {task.priority} · {task.review_required ? '需要验收' : '直接完成'}</Text><Text className='cp-paragraph'>{task.body}</Text></Fact>)}{template.schema.milestones.map((item, i) => <Fact key={i} label={'模板里程碑 ' + (i + 1)}><Text>{item.title}</Text></Fact>)}<Fact label='固定文本文件'><Text>{template.schema.files?.length ?? 0} 项 · TXT／Markdown逐字生成，不替换变量</Text></Fact>{template.schema.files?.map(file => <Fact key={file.key} label={(file.folder || '项目资料根目录') + ' / ' + file.name}><Text>{file.key} · {file.media_type} · {templateUTF8Bytes(file.content)} 字节</Text><Text className='cp-paragraph'>{file.content}</Text></Fact>)}<Text className='cp-small cp-paragraph'>文件另经受控上传、扫描与正式提交；创建后从项目概览核对初始化清单、失败及准确版本。</Text><Fact label='固定内容摘要'><Text className='cp-code'>{template.content_hash}</Text></Fact><Text className='cp-small cp-paragraph'>仅使用这份已发布修订。停用或冲突后须重新核对，不自动替换模板。</Text></Section>;
 }

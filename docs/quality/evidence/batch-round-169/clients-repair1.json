@@ -1,0 +1,45 @@
+{
+  "increment": 169,
+  "phase": "clients",
+  "attempt": "repair1",
+  "started_at": "2026-12-01T07:44:06.255774+00:00",
+  "steps": [
+    {
+      "step": "typecheck",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 271.453,
+      "log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a",
+      "private_log": "app\\.local\\batch-round-169\\clients-repair1\\typecheck.log"
+    },
+    {
+      "step": "web-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 46.594,
+      "log_sha256": "2d8844858da385a0e25fbfe5ffb6bd1a28fdddb11e2b1d7b15a54ca0bdeba134",
+      "private_log": "app\\.local\\batch-round-169\\clients-repair1\\web-tests.log"
+    },
+    {
+      "step": "web-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 90.407,
+      "log_sha256": "926febb677bbd6abfe04841d1f2a02bd788b1df3755a81f34ec9641fb270ffad",
+      "private_log": "app\\.local\\batch-round-169\\clients-repair1\\web-build.log"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "572b5f1b7c402778d765c5415e182e1b901b4a374f546c528ed0fe7160fc81eb",
+  "freeze_record_sha256": "3ab7e94c6b3d50ad5a3c72399982debecbbd0d2b5701a1ad77fa043822e88bd7",
+  "passed": true,
+  "tests_executed": true,
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false
+}

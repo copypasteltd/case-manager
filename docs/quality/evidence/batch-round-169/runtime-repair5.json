@@ -1,0 +1,37 @@
+{
+  "increment": 169,
+  "phase": "runtime",
+  "attempt": "repair5",
+  "started_at": "2026-12-01T09:03:03.776044+00:00",
+  "steps": [
+    {
+      "step": "runtime-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 39.672,
+      "log_sha256": "a6d219a7ada58b4a45f879ad86551fc2d9d3bf04d6342e22ed5fb56f7cb10691",
+      "private_log": "app\\.local\\batch-round-169\\runtime-repair5\\runtime-tests.log"
+    },
+    {
+      "step": "skill-packaging-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.344,
+      "log_sha256": "d9e13a9c9b328124839d285d9a69027aff866da6138609f8194b7f1813e5d41e",
+      "private_log": "app\\.local\\batch-round-169\\runtime-repair5\\skill-packaging-tests.log"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "a80e956f75984183387c9882c5532b4ba30d4406eb9aff85144146b4539976e4",
+  "freeze_record_sha256": "386b3e8c65115a946875ab489d7907d1ed5479823e9de39f6c2fd026d9034a8d",
+  "passed": true,
+  "tests_executed": true,
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false
+}

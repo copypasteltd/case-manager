@@ -1,0 +1,22 @@
+{
+  "increment": 169,
+  "kind": "supplemental-exact-target-procedures",
+  "initial_code_wave_member": false,
+  "recorded_after_actual_execution": true,
+  "procedures": [
+    "target-owned-bootstrap-continuation.py",
+    "target-http-verification.sh",
+    "target-owned-psql-launcher.sh"
+  ],
+  "limits": {
+    "not_a_fresh_install_default": true,
+    "no_automatic_reexecution_intended": true,
+    "specific_target_owned_failed_state_required": true,
+    "credentials_included": false,
+    "private_data_included": false,
+    "initial_failure_not_erased": true,
+    "public_verification_script_contains_actual_bootstrap_command_but_no_password": true,
+    "browser_agent_window_failed_before_creation": true,
+    "interactive_media_captured": false
+  }
+}

@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import re
 
 APP = Path(__file__).resolve().parents[1]
 OMIT = {'node_modules', 'test', 'tests', '__tests__', 'fixtures', 'coverage', '.github', '.git', 'vendor', '.cache'}
@@ -85,8 +86,93 @@ def release_digest(root):
     return value.hexdigest()
 
 
-def create_release(output, app=APP):
+def inspect_skill_release(app, candidate, expected_sha256, trust_policy, trust_sha256):
+    """Verify data with this release's own compiled, trusted verifier, not candidate code."""
+    node = shutil.which('node')
+    verifier = app / 'agent-runtime/dist/skill-release.js'
+    if not node or not verifier.is_file() or not re.fullmatch('[0-9a-f]{64}', expected_sha256):
+        raise ValueError('A compiled trusted Skill verifier and pinned candidate digest are required.')
+    command = [node, str(verifier), 'inspect', '--repository', str(app.parent),
+               '--candidate', str(candidate), '--candidate-sha256', expected_sha256,
+               '--trust-policy', str(trust_policy), '--trust-sha256', trust_sha256]
+    allowed = {'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP'}
+    environment = {key: value for key, value in os.environ.items() if key.upper() in allowed}
+    result = subprocess.run(command, cwd=app, env=environment, capture_output=True, timeout=60,
+                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    if result.returncode or len(result.stdout) > 65536:
+        raise ValueError('Controlled published Skill candidate verification failed.')
+    summary = json.loads(result.stdout)
+    if (summary.get('stage') != 'published' or summary.get('receipt_sha256') != expected_sha256
+            or summary.get('trust_policy_sha256') != trust_sha256 or summary.get('actual_model_invoked_by_producer') is not False
+            or not re.fullmatch('[a-z][a-z0-9-]{1,63}', summary.get('skill_id', ''))
+            or not re.fullmatch('[0-9a-f]{64}', summary.get('skill_sha256', ''))):
+        raise ValueError('Only exact, externally approved published Skill artifacts may be packaged.')
+    return summary
+
+
+def skill_release_inputs(app, candidates, trust_policy, trust_sha256):
+    if not candidates:
+        if trust_policy is not None or trust_sha256 is not None:
+            raise ValueError('A trust override requires an explicit approved Skill candidate.')
+        return []
+    if len(candidates) > 8 or trust_policy is None or not trust_sha256 or not re.fullmatch('[0-9a-f]{64}', trust_sha256):
+        raise ValueError('Every Skill overlay requires a separately pinned company trust policy.')
+    if not trust_policy.is_absolute() or inside(app.parent, trust_policy.resolve(strict=True)):
+        raise ValueError('The company trust policy must be outside the repository.')
+    selected, seen = [], set()
+    for candidate, digest in candidates:
+        if not candidate.is_absolute() or candidate.is_symlink():
+            raise ValueError('Select an absolute, non-linked approved candidate directory.')
+        summary = inspect_skill_release(app, candidate, digest, trust_policy, trust_sha256)
+        if summary['skill_id'] in seen:
+            raise ValueError('A Skill may be overlaid only once in one runtime release.')
+        seen.add(summary['skill_id'])
+        selected.append((candidate, digest, summary))
+    return selected
+
+
+def copy_skill_release(app, output, candidate, digest, summary, trust_policy, trust_sha256):
+    current = inspect_skill_release(app, candidate, digest, trust_policy, trust_sha256)
+    if current != summary:
+        raise ValueError('Approved candidate changed while packaging the runtime.')
+    skill = summary['skill_id']
+    manifest = 'app/skills/' + skill + '/manifest.json'
+    rows = summary.get('files', [])
+    if not rows or len(rows) > 20:
+        raise ValueError('Approved candidate file inventory is invalid.')
+    for row in rows:
+        name = row['path']
+        if not isinstance(name, str) or Path(name).is_absolute() or '\\' in name or '..' in name.split('/') or not inside(output, (output / name).resolve()):
+            raise ValueError('Approved candidate paths must stay inside the new runtime release.')
+        if name == 'source-manifest.json':
+            continue
+        source = candidate / name
+        target = output / name
+        if not inside(candidate, source.resolve(strict=True)) or source.is_symlink() or not source.is_file() or source.stat().st_size > 65536:
+            raise ValueError('Approved candidate contains an unsafe package input.')
+        data = source.read_bytes()
+        if hashlib.sha256(data).hexdigest() != row['sha256'] or len(data) != row['bytes']:
+            raise ValueError('Approved candidate bytes changed while packaging.')
+        if name == manifest:
+            original = json.loads((app.parent / name).read_text(encoding='utf-8'))
+            promoted = json.loads(data)
+            if original.get('state') != 'draft' or promoted != {**original, 'state': 'published'}:
+                raise ValueError('Only the reviewed manifest state may differ from draft source.')
+            target.write_bytes(data)
+        elif not target.is_file() or target.read_bytes() != data:
+            raise ValueError('Approved Skill shared schemas or reference sources do not match this runtime.')
+    # Retain complete public signatures, source identity and approval chain, but
+    # never copy private evaluation data, credentials, approval keys or raw paths.
+    audit = output / 'skill-releases' / skill
+    for name in [row['path'] for row in rows] + ['release.json']:
+        copy_file(candidate / name, audit / name, candidate)
+    if inspect_skill_release(app, candidate, digest, trust_policy, trust_sha256) != summary:
+        raise ValueError('Approved candidate changed before runtime manifest sealing.')
+
+
+def create_release(output, app=APP, skill_releases=(), trust_policy=None, trust_sha256=None):
     app = app.resolve()
+    approved_skills = skill_release_inputs(app, skill_releases, trust_policy, trust_sha256)
     modules = (app / 'node_modules').resolve(strict=True)
     output = output.resolve()
     if output.exists() or output.with_name(output.name + '.manifest.json').exists() or inside(app.parent, output) and not inside(app / '.local', output):
@@ -103,6 +189,8 @@ def create_release(output, app=APP):
             copy_file(path, output / 'app/agent-runtime/dist' / path.name, compiled)
     copy_tree(app / 'skills', output / 'app/skills', app / 'skills')
     copy_tree(app.parent / 'docs/skills', output / 'docs/skills', app.parent / 'docs/skills')
+    for candidate, digest, summary in approved_skills:
+        copy_skill_release(app, output, candidate, digest, summary, trust_policy, trust_sha256)
     pending = [(name, app / 'agent-runtime') for name in json.loads((app / 'agent-runtime/package.json').read_text(encoding='utf-8'))['dependencies']]
     seen, packages = set(), []
     while pending:
@@ -130,6 +218,7 @@ def create_release(output, app=APP):
               'package_lock_sha256': sha(app / 'package-lock.json'), 'packages': sorted(packages, key=lambda p: p['path']),
               'files': files, 'file_count': len(files), 'bytes': sum(p['bytes'] for p in files),
               'native_executables_included': False, 'secrets_included': False,
+              'approved_skill_releases': [summary for _, _, summary in approved_skills],
               'all_skills_remain_draft': all(json.loads(p.read_text(encoding='utf-8'))['state'] == 'draft' for p in (output / 'app/skills').glob('*/manifest.json')),
               'linux_ownership_validated': False, 'kernel_boundary_executed': False, 'real_model_invoked': False}
     manifest = output.with_name(output.name + '.manifest.json')
@@ -142,7 +231,13 @@ def create_release(output, app=APP):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=APP / '.local/native-agent/runtime-release')
+    parser.add_argument('--skill-release', type=Path, action='append', default=[], help='Absolute signed published candidate; repeat for separate Skills.')
+    parser.add_argument('--skill-release-sha256', action='append', default=[], help='External pinned release.json SHA-256 in the same order.')
+    parser.add_argument('--skill-trust-policy', type=Path, help='External company Ed25519 approver policy; never inferred from a candidate.')
+    parser.add_argument('--skill-trust-sha256', help='External pinned policy SHA-256.')
     args = parser.parse_args()
+    if len(args.skill_release) != len(args.skill_release_sha256):
+        parser.error('Each Skill candidate requires its own external receipt digest.')
     npm = shutil.which('npm.cmd' if os.name == 'nt' else 'npm')
     if not npm:
         raise SystemExit('Native npm is required.')
@@ -150,7 +245,8 @@ def main():
                             creationflags=subprocess.CREATE_NO_WINDOW if os.name == 'nt' else 0)
     if result.returncode:
         raise SystemExit('Runtime compilation failed; no release created.')
-    report = create_release(args.output)
+    report = create_release(args.output, skill_releases=list(zip(args.skill_release, args.skill_release_sha256)),
+                            trust_policy=args.skill_trust_policy, trust_sha256=args.skill_trust_sha256)
     print(json.dumps({k: report[k] for k in ('release_sha256', 'file_count', 'bytes', 'native_executables_included', 'all_skills_remain_draft')}))
 
 

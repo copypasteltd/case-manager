@@ -49,7 +49,13 @@ func (s *Service) commitProjectPlan(ctx context.Context, tx pgx.Tx, a core.Actor
 	}
 	command := core.Command{Actor: a, RequestID: requestID, Route: "/internal/agent-plans/project.create", Key: "agent-plan:" + p.ID, Body: payload}
 	business := project.Service{DB: s.DB, Commands: platform.Commands{DB: s.DB, Tx: tx}}
-	result, err := business.Create(ctx, command, p.Project)
+	var result core.Result
+	if a.RunID != "" {
+		result, err = business.CreateFromApprovedPlan(ctx, command, p.Project, p.ID, p.PlanHash)
+	} else {
+		// A manual commit uses its own current interactive session, not an old approval.
+		result, err = business.Create(ctx, command, p.Project)
+	}
 	if err != nil {
 		return p, err
 	}

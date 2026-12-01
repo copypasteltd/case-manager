@@ -21,6 +21,6 @@ description: 汇总授权来源生成简报，并按本次明确目标保存知�
 
 6. 写入任务只有本运行实际成功业务操作才能报告完成。保存草稿不表示已发布；引用、检查操作或自然语言回复不能代替保存凭证。工具回执只给准确对象、修订、摘要、状态与操作号，完整授权、原文和结果通过本运行 `read_resource(type=agent_post_write)` 分段读取。重试沿用原参数；本运行提交成功后改变正文会被拒绝，需员工另发修订任务。
 
-当前源码包1.1.0仍为draft。原生PostgreSQL与受控MCP验证不代表真实模型、生产隔离、技能发布或站外通知验收。目标与证据按 [实现记录](../../development/58-secretary-knowledge-writes.md)跟进。
+当前源码包1.2.0仍为draft。原生PostgreSQL与受控MCP验证不代表真实模型、生产隔离、技能发布或站外通知验收。目标与证据按 [实现记录](../../development/58-secretary-knowledge-writes.md)跟进。
 
 输出符合随包 result Schema，附准确来源、业务对象和操作引用，明确待补信息与下一动作。

@@ -1,0 +1,29 @@
+{
+  "increment": 169,
+  "phase": "release",
+  "attempt": "repair4",
+  "started_at": "2026-12-01T08:51:58.868464+00:00",
+  "steps": [
+    {
+      "step": "batch-runner-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.312,
+      "log_sha256": "48460a82603559a216b8a6c32aab2018d342f5695468e50679d99033a3272c44",
+      "private_log": "app\\.local\\batch-round-169\\release-repair4\\batch-runner-tests.log"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "d381ea5b9812573f151d6e46500a923c4050c5382f658651dc71a2545932149b",
+  "freeze_record_sha256": "0c3f8045a64591fa2490965809a5f109c8cec7bb12621294c5aead1d0813abb6",
+  "passed": true,
+  "tests_executed": true,
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false
+}

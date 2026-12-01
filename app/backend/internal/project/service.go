@@ -147,6 +147,10 @@ func PrepareCreate(input Create) (Create, error) {
 	return input, nil
 }
 func (s *Service) Create(ctx context.Context, c core.Command, input Create) (core.Result, error) {
+	return s.create(ctx, c, input, nil)
+}
+
+func (s *Service) create(ctx context.Context, c core.Command, input Create, approved *approvedPlanInitialization) (core.Result, error) {
 	var err error
 	if input, err = PrepareCreate(input); err != nil {
 		return core.Result{}, err
@@ -242,6 +246,11 @@ func (s *Service) Create(ctx context.Context, c core.Command, input Create) (cor
 				if err != nil {
 					return core.Result{}, err
 				}
+			}
+		}
+		if input.TemplateID != nil {
+			if err = s.initializeTemplateFiles(ctx, tx, c.Actor, id, rootID, input.Classification, selectedTemplate, approved); err != nil {
+				return core.Result{}, err
 			}
 		}
 		p, err := getProject(ctx, tx, c.Actor.OrgID, id, false)
@@ -395,6 +404,9 @@ func (s *Service) Transition(ctx context.Context, c core.Command, id string, inp
 			}
 		}
 		if target == "closing" || target == "archived" {
+			if err = requireInitializationComplete(ctx, tx, c.Actor.OrgID, id); err != nil {
+				return core.Result{}, err
+			}
 			basis, _, _, err := closeoutSnapshot(ctx, tx, c.Actor.OrgID, id)
 			if err != nil {
 				return core.Result{}, err

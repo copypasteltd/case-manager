@@ -1,0 +1,80 @@
+{
+  "increment": 169,
+  "supplementary_task": "C169-07",
+  "attempt": "repair6",
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-169/freeze-code-repair6.json",
+    "sha256": "64f07efc51182bbb2f90d6318a5ac53244538eb743fce8d818a5d6b86460c628",
+    "source_sha256": "c83dd355e5ddd1541ce7fc9f6bcd5f2b57dd4853025418baa759638c818911e1",
+    "files": 2876
+  },
+  "prior_verified_receipt": {
+    "path": "docs/quality/evidence/batch-round-169/169-final-verification.json",
+    "sha256": "3eaddcf0739cecc4a2330f3140391a230edc3a68dc8829ee3a83438d020d7410",
+    "scope": "Earlier source/consumer results retained; prior artifact excludes this follow-up. No all-suite rerun implied."
+  },
+  "checks": {
+    "native_receipt": "docs/quality/evidence/batch-round-169/native-windows-repair6.json",
+    "native_receipt_sha256": "e019e4ddd2f2607bd1974c9f30282ba8e3d707ac5d03895d5c560e13aabb78b2",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "top_level": [
+      "TestAgentPlans",
+      "TestAgentProjectTemplateInitialization",
+      "TestAgentProjectTools",
+      "TestProjectTemplateInitialization",
+      "TestApprovedPlanInitializationCommandBoundary",
+      "TestOrdinaryTemplateInitializationCannotBorrowExecutionSession"
+    ],
+    "real_isolated_windows_pg18": true,
+    "cloud_model_telegram_executed": false,
+    "native_cleanup": {
+      "started": true,
+      "stopped": true,
+      "production_database_used": false
+    }
+  },
+  "artifact": {
+    "release_id": "r-e83b85516908089bd0c654a9",
+    "manifest_sha256": "e83b85516908089bd0c654a9ef647d71fc8027612d32026228fd82ccba32f402",
+    "archive_sha256": "5c7f2ce24a6b9a7357d8470b5bd89d1ea4cc0a16ed76b6992ad731d8eca852b1",
+    "bytes": 70914866,
+    "files": 806,
+    "migrations": 137,
+    "deployed": false,
+    "linux_executed": false,
+    "production_ready": false,
+    "all_skills_remain_draft": true,
+    "archive": "app/.local/batch-round-169/server-package-repair6/copypaste-linux-amd64.tar.gz",
+    "archive_bytes": 32175553,
+    "file_payload_bytes": 70914866,
+    "build_receipt_sha256": "0ec24881d35d27202951d18db3f29b968497db13846f38acc8129b90f5555c2d",
+    "independent_archive_inspection_passed": true,
+    "packaged_inputs_unchanged": true
+  },
+  "inspection": {
+    "passed": true,
+    "release_id": "r-e83b85516908089bd0c654a9",
+    "files": 806,
+    "schema_versions": 137,
+    "deployment_executed": false
+  },
+  "collector": {
+    "public_source": "docs/quality/evidence/batch-round-169/windows-followup-collector.py",
+    "sha256": "3e52c374208e3b761ac8846beba10e15cd6a5417320c28f9930b14459d796156",
+    "initial_sealed_source": false
+  },
+  "limits": {
+    "production_ready": false,
+    "deployment_executed": false,
+    "git_commit_created": false,
+    "all23_formal_acceptance_open": true,
+    "all8_repository_skills_draft": true,
+    "credential_directory_restoration_pending": true,
+    "git_author_identity_pending": true,
+    "broker_minimum_systemd_255_unchanged": true,
+    "browser_media_not_captured": true,
+    "no_prior_record_rewritten": true
+  }
+}

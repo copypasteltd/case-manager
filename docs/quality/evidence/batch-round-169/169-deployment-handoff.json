@@ -1,0 +1,42 @@
+{
+  "increment": 169,
+  "kind": "supplementary-offline-deployment-handoff",
+  "server_release_id": "r-c2f2fccde9c6468ba419fe26",
+  "handoff": {
+    "path": "app/.local/batch-round-169/deployment-handoff-v2/case-manager-169-deployment-handoff.zip",
+    "archive_sha256": "612ddfe8b53c8d3fd39808fa84a75707d6d082385243642741ddec6235c4ca4c",
+    "manifest_sha256": "e6e199817b985558fe97b5c528e36bf57f9a01d49e3482c69213f83ede18fc95",
+    "archive_bytes": 32353165,
+    "files": 14
+  },
+  "server_artifact": {
+    "manifest_sha256": "c2f2fccde9c6468ba419fe260dba26bbc608fa76377fc65b0f4acc79c16caeb5",
+    "archive_sha256": "49ca3ab62aa9fce72255026dbccd9ec214e840c7142868c8d084c35d69a9c7c1",
+    "archive_bytes": 32174372,
+    "file_payload_bytes": 70899573,
+    "files": 806,
+    "migrations": 137,
+    "bytes_field_semantics": "Original build.json and final verification artifact.bytes are the sum of all manifest file payload bytes, not compressed archive length."
+  },
+  "checks": {
+    "passed": 5,
+    "cases": [
+      "exact handoff plus inner file hashes",
+      "wrong independent digest refused",
+      "modified public README refused",
+      "outer directory traversal refused without extraction",
+      "duplicate entry refused"
+    ],
+    "server_connections_executed": false,
+    "filesystem_extraction_executed": false,
+    "application_or_database_executed": false
+  },
+  "limits": {
+    "credentials_included": false,
+    "deployment_executed": false,
+    "git_commit_created": false,
+    "formal_acceptance": false,
+    "initial_sealed_wave_member": false,
+    "purpose": "Additive public handoff packaging while authorized credential-directory restoration and Git author identity remain pending; original records unchanged."
+  }
+}

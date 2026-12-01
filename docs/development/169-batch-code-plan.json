@@ -1,0 +1,947 @@
+{
+  "increment": 169,
+  "base_commit": "bf8a47a4de8f278d649d8297f90d32a5c2a1d46f",
+  "protocol": "Review all23, finish the entire confirmed code/consumer/fixture/tool wave, preserve exact raw sources, then unified tests, collect all failures, batch repair and affected rechecks. No invented external facts or acceptance.",
+  "schema_before": 136,
+  "schema_target": 137,
+  "code_wave_complete": true,
+  "tests_started": true,
+  "packages": [
+    {
+      "id": "GAP-01",
+      "name": "项目完整管理",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-01.md",
+      "implementation_locations": [
+        "app/backend/internal/project",
+        "app/backend/internal/project/task_participants.go",
+        "app/backend/internal/workbench/task_inventory.go",
+        "app/backend/migrations/0124_task_collaboration.sql",
+        "app/mobile/src/pages/home/task-inventory.tsx",
+        "app/mobile/src/pages/project",
+        "app/web/src/ProjectReferenceSelect.tsx",
+        "app/web/src/Projects.tsx",
+        "app/web/src/TaskWorkbench.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/backend/migrations/0131_closeout_subscription_calendar.sql",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "公司项目模板、目录、角色与结项制度配置；真实完整项目旅程验收。166当地日期核查保持。",
+      "confirmed_code_tasks": [
+        "C169-01",
+        "C169-02",
+        "C169-07"
+      ],
+      "current_remaining": "公司项目模板、目录、角色与结项制度配置；真实完整项目旅程验收。166当地日期核查保持。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Follow-up C169-07: exact approved human-session binding for model-created projects with literal files is being implemented; previous results do not establish this path."
+    },
+    {
+      "id": "GAP-02",
+      "name": "合同、采购、报销",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-02.md",
+      "implementation_locations": [
+        "app/backend/internal/contracts",
+        "app/backend/internal/spend",
+        "app/backend/internal/workflow",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx"
+      ],
+      "prior_remaining": "合同、采购、报销审批制度、金额权限及实际样本验收；邀请与上传补齐不等于OA制度已采纳。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "合同、采购、报销审批制度、金额权限及实际样本验收；邀请与上传补齐不等于OA制度已采纳。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-03",
+      "name": "费用、订阅与报表",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-03.md",
+      "implementation_locations": [
+        "app/backend/internal/finance",
+        "app/mobile/src/pages/finance"
+      ],
+      "prior_remaining": "公司币种、汇率、舍入、费用及摊销制度采纳与实际财务旅程验收；保留独立本金/现金单位和期次证据。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "公司币种、汇率、舍入、费用及摊销制度采纳与实际财务旅程验收；保留独立本金/现金单位和期次证据。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-04",
+      "name": "文件正文、预览与检索",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-04.md",
+      "implementation_locations": [
+        "app/backend/internal/files",
+        "app/backend/internal/documenttext",
+        "app/backend/internal/agent/file_session.go"
+      ],
+      "prior_remaining": "本轮补全新上传的全文来源身份；复杂Office版式/高级编辑仍未支持，PDF/OCR及Office真实样本效果待验收。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "本轮补全新上传的全文来源身份；复杂Office版式/高级编辑仍未支持，PDF/OCR及Office真实样本效果待验收。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-05",
+      "name": "文件生命周期",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-05.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/file_abandonment.go",
+        "app/backend/internal/files",
+        "app/mobile/src/pages/files/history-restores.tsx",
+        "app/mobile/src/pages/scan/index.tsx",
+        "app/mobile/src/pages/uploads/scan-controls.tsx",
+        "app/backend/internal/files/agent_drafts.go",
+        "app/backend/migrations/0129_agent_file_sessions.sql"
+      ],
+      "prior_remaining": "本轮接通已有原件及已完成未提交上传清理服务；未知对象身份、未知孤儿及云上实际清理验收仍开放。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "本轮接通已有原件及已完成未提交上传清理服务；未知对象身份、未知孤儿及云上实际清理验收仍开放。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-06",
+      "name": "账号生命周期",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-06.md",
+      "implementation_locations": [
+        "app/backend/internal/identity",
+        "app/backend/internal/authz",
+        "app/backend/internal/identity/invitation_reissues.go",
+        "app/mobile/src/pages/settings/members.tsx"
+      ],
+      "prior_remaining": "本轮补齐过期邀请重发、原会话复核与四端成员入口；公司开户/可信交付/MFA恢复制度及正式验收待定。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "本轮补齐过期邀请重发、原会话复核与四端成员入口；公司开户/可信交付/MFA恢复制度及正式验收待定。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-07",
+      "name": "统一后台管理",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-07.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/skill_releases.go",
+        "app/backend/internal/telegram",
+        "app/backend/internal/storageconfig",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/web/src/StorageOperations.tsx",
+        "app/packages/contracts/src/fixed-delivery-navigation.ts",
+        "app/backend/migrations/0132_telegram_grant_delivery.sql",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py"
+      ],
+      "prior_remaining": "保留已有组织审计、运行时、TG、存储运维与精确回执；实际服务配置及组织管理员验收仍开放。",
+      "confirmed_code_tasks": [
+        "C169-03"
+      ],
+      "current_remaining": "保留已有组织审计、运行时、TG、存储运维与精确回执；实际服务配置及组织管理员验收仍开放。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-08",
+      "name": "工作台与通知",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-08.md",
+      "implementation_locations": [
+        "app/backend/internal/notification",
+        "app/backend/internal/project/task_participants.go",
+        "app/backend/internal/workbench",
+        "app/backend/internal/workbench/task_inventory.go",
+        "app/backend/migrations/0124_task_collaboration.sql",
+        "app/backend/migrations/0127_agent_fixed_notifications.sql",
+        "app/mobile/src/pages/secretary/fixed-delivery.tsx",
+        "app/packages/contracts/src/fixed-deliveries.ts",
+        "app/web/src/ConversationFixedDelivery.tsx",
+        "app/packages/contracts/src/fixed-delivery-navigation.ts",
+        "app/backend/migrations/0132_telegram_grant_delivery.sql",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "保留工作台、普通站内通知及个人TG同意/未知状态对账；真实群组/接收人和跨渠道收件验收待提供配置。",
+      "confirmed_code_tasks": [
+        "C169-06"
+      ],
+      "current_remaining": "保留工作台、普通站内通知及个人TG同意/未知状态对账；真实群组/接收人和跨渠道收件验收待提供配置。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-09",
+      "name": "真实Codex秘书接入",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-09.md",
+      "implementation_locations": [
+        "app/agent-runtime/src",
+        "app/backend/internal/agentworker",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "真实Codex供应商/模型/服务配置后验证完整会话及工具执行；已有固定SDK/原生broker代码不冒充真实模型通过。",
+      "confirmed_code_tasks": [
+        "C169-03",
+        "C169-04",
+        "C169-07"
+      ],
+      "current_remaining": "真实Codex供应商/模型/服务配置后验证完整会话及工具执行；已有固定SDK/原生broker代码不冒充真实模型通过。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Follow-up C169-07: exact approved human-session binding for model-created projects with literal files is being implemented; previous results do not establish this path."
+    },
+    {
+      "id": "GAP-10",
+      "name": "AI原生执行隔离",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-10.md",
+      "implementation_locations": [
+        "app/backend/internal/nativeruntime",
+        "app/deploy/native",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py"
+      ],
+      "prior_remaining": "目标Linux的systemd/cgroup/身份/网络隔离与资源限制安装验收；Windows检查不证明目标隔离已部署。",
+      "confirmed_code_tasks": [
+        "C169-04"
+      ],
+      "current_remaining": "目标Linux的systemd/cgroup/身份/网络隔离与资源限制安装验收；Windows检查不证明目标隔离已部署。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-11",
+      "name": "AI计划与授权",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-11.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/business_revisions.go",
+        "app/backend/internal/agent/fixed_deliveries.go",
+        "app/backend/internal/agent/mutations.go",
+        "app/backend/internal/agent/telegram_disclosure.go",
+        "app/backend/internal/agent/telegram_handoff.go",
+        "app/backend/internal/agent/telegram_write_grants.go",
+        "app/backend/internal/files/agent_scope_transfer.go",
+        "app/backend/migrations/0125_telegram_write_grants.sql",
+        "app/backend/migrations/0126_agent_fixed_scope_transfers.sql",
+        "app/backend/migrations/0127_agent_fixed_notifications.sql",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/mobile/src/pages/secretary/fixed-delivery.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx",
+        "app/packages/contracts/src/fixed-deliveries.ts",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/web/src/ConversationFixedDelivery.tsx",
+        "app/web/src/TelegramWriteGrant.tsx",
+        "app/backend/internal/agent/file_session.go",
+        "app/packages/contracts/src/fixed-delivery-navigation.ts",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "保留固定人工授权、现有文件范围迁移和原任务回执；真实模型计划/授权/失效旅程待验收。",
+      "confirmed_code_tasks": [
+        "C169-01",
+        "C169-07"
+      ],
+      "current_remaining": "保留固定人工授权、现有文件范围迁移和原任务回执；真实模型计划/授权/失效旅程待验收。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Follow-up C169-07: exact approved human-session binding for model-created projects with literal files is being implemented; previous results do not establish this path."
+    },
+    {
+      "id": "GAP-12",
+      "name": "秘书业务工具",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-12.md",
+      "implementation_locations": [
+        "app/backend/internal/agent",
+        "app/backend/internal/agentworker",
+        "app/skills",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "保留当前各固定业务工具及受控参数边界；超出现有工具协议的自由业务处理未开放，真实Codex执行待验收。",
+      "confirmed_code_tasks": [
+        "C169-01",
+        "C169-03",
+        "C169-07"
+      ],
+      "current_remaining": "保留当前各固定业务工具及受控参数边界；超出现有工具协议的自由业务处理未开放，真实Codex执行待验收。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Follow-up C169-07: exact approved human-session binding for model-created projects with literal files is being implemented; previous results do not establish this path."
+    },
+    {
+      "id": "GAP-13",
+      "name": "八项Skill正式发布",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-13.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/skill_releases.go",
+        "app/agent-runtime/src/skills.ts",
+        "app/skills",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py"
+      ],
+      "prior_remaining": "全部八项Skill仍draft；目标原生环境的精确包安装、真实模型调用及业务验收未完成。",
+      "confirmed_code_tasks": [
+        "C169-03"
+      ],
+      "current_remaining": "全部八项Skill仍draft；目标原生环境的精确包安装、真实模型调用及业务验收未完成。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-15",
+      "name": "股东TG入口",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-15.md",
+      "implementation_locations": [
+        "app/backend/internal/telegram",
+        "app/backend/internal/agent/telegram_handoff.go",
+        "app/deploy/release/telegram_config.py",
+        "app/backend/internal/telegram/config_file.go"
+      ],
+      "prior_remaining": "股东群、Bot及绑定配置后验证真实入站/投递/披露和人工对账；本轮修复独立工具包依赖。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "股东群、Bot及绑定配置后验证真实入站/投递/披露和人工对账；本轮修复独立工具包依赖。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-16",
+      "name": "Android构建与发布",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-16.md",
+      "implementation_locations": [
+        "app/mobile/android",
+        "app/mobile/android/app/build.gradle",
+        "app/mobile/src/platform",
+        "app/scripts/android_release.py",
+        "app/scripts/build_android.py",
+        "app/scripts/test_android_release161.py",
+        "app/scripts/build_candidate_164.py",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts"
+      ],
+      "prior_remaining": "Android Java摘要代码与纯JVM用例本轮更新；Android JS/新APK继续按加速指令延期，APK164固定163/129，正式签名资料待提供。",
+      "confirmed_code_tasks": [
+        "C169-02"
+      ],
+      "current_remaining": "Android Java摘要代码与纯JVM用例本轮更新；Android JS/新APK继续按加速指令延期，APK164固定163/129，正式签名资料待提供。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-18",
+      "name": "四端业务覆盖",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-18.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/business_revisions.go",
+        "app/backend/internal/httpapi/round161_notification_integration_test.go",
+        "app/backend/internal/httpapi/round161_scope_integration_test.go",
+        "app/backend/internal/httpapi/round161_tasks_integration_test.go",
+        "app/backend/internal/httpapi/round161_telegram_integration_test.go",
+        "app/backend/internal/project/task_participants.go",
+        "app/backend/internal/workbench/task_inventory.go",
+        "app/backend/migrations/0124_task_collaboration.sql",
+        "app/mobile/src",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/mobile/src/platform/batch161.test.ts",
+        "app/packages/contracts/src",
+        "app/scripts/check_batch_round161.mjs",
+        "app/scripts/run_batch_round161.py",
+        "app/scripts/verify_batch_round161.py",
+        "app/web/src",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/file-updates.tsx",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "四端当前源码入口和本轮统一本地验证单列；121完整回归与APK164明确复用，当前业务正式验收仍开放。",
+      "confirmed_code_tasks": [
+        "C169-01",
+        "C169-02",
+        "C169-06",
+        "C169-07"
+      ],
+      "current_remaining": "四端当前源码入口和本轮统一本地验证单列；121完整回归与APK164明确复用，当前业务正式验收仍开放。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Follow-up C169-07: exact approved human-session binding for model-created projects with literal files is being implemented; previous results do not establish this path."
+    },
+    {
+      "id": "GAP-19",
+      "name": "微信／抖音平台接入与发布准备",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-19.md",
+      "implementation_locations": [
+        "app/backend/internal/miniapp",
+        "app/mobile/config",
+        "app/mobile/src/platform",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts"
+      ],
+      "prior_remaining": "微信/抖音的AppID、服务域名、主体资质及平台审核资料待提供；本轮构建结果不替代平台准入。",
+      "confirmed_code_tasks": [
+        "C169-02"
+      ],
+      "current_remaining": "微信/抖音的AppID、服务域名、主体资质及平台审核资料待提供；本轮构建结果不替代平台准入。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-20",
+      "name": "实际OSS＋R2",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-20.md",
+      "implementation_locations": [
+        "app/backend/internal/objectstore",
+        "app/backend/internal/files",
+        "app/backend/internal/uploadworker",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql"
+      ],
+      "prior_remaining": "真实OSS/R2账号、Bucket/CORS/版本及独立身份配置待提供；大文件吞吐/实网120GB专项仍在移出范围。",
+      "confirmed_code_tasks": [
+        "C169-01"
+      ],
+      "current_remaining": "真实OSS/R2账号、Bucket/CORS/版本及独立身份配置待提供；大文件吞吐/实网120GB专项仍在移出范围。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-23",
+      "name": "服务监控与告警",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-23.md",
+      "implementation_locations": [
+        "app/backend/internal/servicestatus",
+        "app/backend/internal/statusbridge",
+        "app/backend/internal/notification",
+        "app/deploy/monitoring"
+      ],
+      "prior_remaining": "独立监控目标机、应用机及真实外部收件地址/通道配置与验收；166原生方案和上游锁定保持。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "独立监控目标机、应用机及真实外部收件地址/通道配置与验收；166原生方案和上游锁定保持。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open."
+    },
+    {
+      "id": "GAP-24",
+      "name": "生产部署与发布工程",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-24.md",
+      "implementation_locations": [
+        "app/deploy/release",
+        "app/deploy/native",
+        ".github/workflows",
+        "app/scripts/build_candidate_164_server.py",
+        "app/deploy/release/telegram_config.py",
+        "app/backend/internal/telegram/config_file.go",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/deploy/release/test_native_release.py",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "本轮修复受控清理服务和全部四个Python工具依赖；真实Linux/HTTPS/systemd/受控切换验收待服务器资料。",
+      "confirmed_code_tasks": [
+        "C169-04",
+        "C169-05",
+        "C169-06",
+        "C169-08",
+        "C169-09"
+      ],
+      "current_remaining": "本轮修复受控清理服务和全部四个Python工具依赖；真实Linux/HTTPS/systemd/受控切换验收待服务器资料。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Target-only native preflight found complete PGDATABASE URI not expanded and shared /run/lock rejected; C169-08 fixes invocation coordinates and private lock without weakening path/TLS gates."
+    },
+    {
+      "id": "GAP-25",
+      "name": "生产数据持久化",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-25.md",
+      "implementation_locations": [
+        "app/backend/migrations",
+        "app/backend/internal/platform",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "生产PostgreSQL普通升级、独立应用/迁移身份与TLS的目标安装验收；开发PG100/API保持原样，历史迁移/容灾不重列门槛。",
+      "confirmed_code_tasks": [
+        "C169-06",
+        "C169-08",
+        "C169-09"
+      ],
+      "current_remaining": "生产PostgreSQL普通升级、独立应用/迁移身份与TLS的目标安装验收；开发PG100/API保持原样，历史迁移/容灾不重列门槛。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Target-only native preflight found complete PGDATABASE URI not expanded and shared /run/lock rejected; C169-08 fixes invocation coordinates and private lock without weakening path/TLS gates."
+    },
+    {
+      "id": "GAP-26",
+      "name": "依赖安全与产物",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-26.md",
+      "implementation_locations": [
+        "app/package-lock.json",
+        "app/deploy/release",
+        "app/scripts/verify_candidate_164.py",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/deploy/release/test_native_release.py",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "本轮打包后隔离运行安装版控制器并校验全部服务；真实目标产物/正式签名验收仍开放，旧依赖审查不冒充本轮重跑。",
+      "confirmed_code_tasks": [
+        "C169-03",
+        "C169-04",
+        "C169-05",
+        "C169-06",
+        "C169-08",
+        "C169-09"
+      ],
+      "current_remaining": "本轮打包后隔离运行安装版控制器并校验全部服务；真实目标产物/正式签名验收仍开放，旧依赖审查不冒充本轮重跑。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Target-only native preflight found complete PGDATABASE URI not expanded and shared /run/lock rejected; C169-08 fixes invocation coordinates and private lock without weakening path/TLS gates."
+    },
+    {
+      "id": "GAP-28",
+      "name": "当前范围完整验收",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/169-audit/GAP-28.md",
+      "implementation_locations": [
+        "app/scripts/verify_current_scope.py",
+        "app/scripts/verify_acceptance_applicability.py",
+        "app/scripts/run_batch_round.py",
+        "app/scripts/run_batch_round163.py",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "23项正式验收仍开放；本轮完成明确的代码/用例/工具后统一验证，未提供制度/配置及延期项逐项保留。",
+      "confirmed_code_tasks": [
+        "C169-06",
+        "C169-08",
+        "C169-09"
+      ],
+      "current_remaining": "23项正式验收仍开放；本轮完成明确的代码/用例/工具后统一验证，未提供制度/配置及延期项逐项保留。 Full formal acceptance remains open; source-only audit is not execution or external acceptance. Increment169 adds confirmed bounded code only; real company policy, provider/platform and formal acceptance stay explicitly open. Target-only native preflight found complete PGDATABASE URI not expanded and shared /run/lock rejected; C169-08 fixes invocation coordinates and private lock without weakening path/TLS gates."
+    }
+  ],
+  "code_tasks": [
+    {
+      "id": "C169-01",
+      "packages": [
+        "GAP-01",
+        "GAP-11",
+        "GAP-12",
+        "GAP-18",
+        "GAP-20"
+      ],
+      "description": "Bounded literal template file schema137, original-session attempts, normal upload/scan/promotion/first-version commit and worker purposes",
+      "state": "implemented",
+      "files": [
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql"
+      ]
+    },
+    {
+      "id": "C169-02",
+      "packages": [
+        "GAP-01",
+        "GAP-16",
+        "GAP-18",
+        "GAP-19"
+      ],
+      "description": "All client template file authoring/initialization status/retry/history and current closeout visibility, generated contracts and fixtures",
+      "state": "implemented",
+      "files": [
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts"
+      ]
+    },
+    {
+      "id": "C169-03",
+      "packages": [
+        "GAP-07",
+        "GAP-09",
+        "GAP-12",
+        "GAP-13",
+        "GAP-26"
+      ],
+      "description": "Externally signed independent Skill artifact promotion and exact published overlay packaging without editing source draft",
+      "state": "implemented",
+      "files": [
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py"
+      ]
+    },
+    {
+      "id": "C169-04",
+      "packages": [
+        "GAP-09",
+        "GAP-10",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "description": "Managed broker pointer resolution with strict concrete trust and complete installed tool wiring",
+      "state": "implemented",
+      "files": [
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py"
+      ]
+    },
+    {
+      "id": "C169-05",
+      "packages": [
+        "GAP-24",
+        "GAP-26"
+      ],
+      "description": "Explicit IP-SAN high-port HTTPS, strict PG18/TLS preflight and pinned pending forward repair",
+      "state": "implemented",
+      "files": [
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/deploy/release/test_native_release.py"
+      ]
+    },
+    {
+      "id": "C169-06",
+      "packages": [
+        "GAP-08",
+        "GAP-18",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "description": "All23 review/disposition, additive native first-install infrastructure and complete prewritten verification/consumer tools; executions and external acceptance remain separate",
+      "state": "implemented",
+      "files": [
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ]
+    },
+    {
+      "id": "C169-07",
+      "packages": [
+        "GAP-01",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-18"
+      ],
+      "description": "Preserve outer agent command audit/AI authority while binding optional template-file initialization to the exact approved plan human session, with original-session revocation and old no-files compatibility fixtures",
+      "state": "implemented",
+      "files": [
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go",
+        "app/backend/internal/project/approved_plan_initialization_test.go"
+      ]
+    },
+    {
+      "id": "C169-08",
+      "packages": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "description": "Use strict structured libpq environment coordinates rather than a URI in PGDATABASE in bootstrap and release preflight; place the fresh bootstrap lock under trusted /run rather than shared /run/lock; preserve trusted-path and verified-TLS gates and non-secret process arguments.",
+      "state": "implemented",
+      "files": [
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py"
+      ]
+    },
+    {
+      "id": "C169-09",
+      "packages": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "description": "Explicit user-selected private intranet HTTP deployment with no TLS/HTTPS/CA setup, no existing path permission changes, explicit root-anchor risk acknowledgement, ordinary API/Web/notification/subscription/report-export and loopback plain PostgreSQL with separate runtime/migration identities.",
+      "state": "implemented",
+      "files": [
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/test_http_catalog.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/deploy/release/test_native_release.py",
+        "app/backend/internal/platform/intranet_config_test.go"
+      ]
+    }
+  ],
+  "independent_refutations": [
+    "docs/development/169-audit/README.md"
+  ],
+  "excluded_ids": [
+    "GAP-14",
+    "GAP-17",
+    "GAP-21",
+    "GAP-22",
+    "GAP-27"
+  ],
+  "validation": {
+    "native_selector": "TestTemplateFilesLegacyDigestAndBounds|TestTemplateFileJobFixedInput|TestProjectTemplateWriterSeparateCredentials|TestProjectTemplateInitialization|TestProjectTemplateManagement|TestProjectCloseoutAndArchive|TestUploadQueue|TestUploadControl|TestUploadPromotionAndCommit|TestUploadIntegrity|TestUploadFullSourceExpectation|TestRound168MiniOrdinaryUploads|TestRound163FileOriginalSessions",
+    "steps": {
+      "clients": [
+        "typecheck",
+        "web-tests",
+        "mobile-tests",
+        "initialization-client-tests",
+        "web-build",
+        "weapp-build",
+        "douyin-build"
+      ],
+      "runtime": [
+        "runtime-tests",
+        "skill-packaging-tests"
+      ],
+      "release": [
+        "wave-tests",
+        "batch-runner-tests",
+        "release-tests",
+        "bootstrap-tests"
+      ],
+      "native-unit": [
+        "native-unit-tests"
+      ],
+      "native": [
+        "native-tests"
+      ]
+    },
+    "supplementary_native_selector": "TestAgentProjectTemplateInitialization|TestAgentProjectTools|TestAgentPlans|TestProjectTemplateInitialization"
+  },
+  "external_facts": {
+    "target": "user-confirmed Local-server SSH key; Ubuntu22.04/systemd249, preserve all unrelated services",
+    "prepared_native_tools": "PG18.6-http2 independent service toolchain and pg_trgm installed; independent database and HTTP ordinary services deployed and verified",
+    "server_services_planned": [
+      "api",
+      "notification",
+      "subscription",
+      "report-export",
+      "nginx-static-web"
+    ],
+    "disabled_without_real_inputs": [
+      "agent-native on systemd249",
+      "Codex/agent",
+      "TG",
+      "OSS/R2 and dependent file workers"
+    ],
+    "deployment_precondition": "Resolved: SSH uses fresh Vault values via child stdin; explicit user HTTP and no-existing-permission-change target scope applied",
+    "server_services_deployed": [
+      "api",
+      "notification",
+      "subscription",
+      "report-export",
+      "nginx-static-web",
+      "independent-pg18"
+    ]
+  },
+  "formal_acceptance": "23 open; eight source Skills draft; no platform/cloud/model/signing success implied",
+  "supplementary_followup": {
+    "task": "C169-07",
+    "introduced_after": "repair5",
+    "previous_artifacts_exclude_repair": true,
+    "tests_executed": true,
+    "scope": "Only original approved session for optional template file initialization; no model/provider/SSH or company rules invented.",
+    "verification": "docs/quality/evidence/batch-round-169/native-windows-repair6.json"
+  },
+  "target_followup": {
+    "task": "C169-08",
+    "state": "implemented-tested-deployed",
+    "ssh_authentication": "working via fresh Vault value on child stdin; no credential file read",
+    "native_psql_probe": "Synthetic 127.0.0.1:1 requested but default5432 attempted; actual DB not used",
+    "root_directory_mode": "0777 retained exactly per direct user prohibition on permission changes",
+    "run_lock_directory_mode": "1777; use private /run lock instead of changing shared directory",
+    "user_transport": "intranet-http",
+    "user_prohibitions": [
+      "no TLS or HTTPS configuration",
+      "no existing path permission modifications"
+    ],
+    "root_directory_policy": "explicit flag acknowledges root0777 without chmod; default remains strict",
+    "cf": "user configures Cloudflare later",
+    "planned_endpoints": {
+      "web": "http://192.168.196.204:18480",
+      "api": "http://127.0.0.1:18440",
+      "database": "127.0.0.1:18432"
+    },
+    "actual_release_id": "r-f1bca0c9715d9930cd4953d6",
+    "manifest_sha256": "f1bca0c9715d9930cd4953d6035c0a99839b155865fec18539d87ea0305bb390",
+    "configuration_sha256": "c41883ba8c8133709be3ce75092dfd932f193d0b90a0deb6ac436b624d5f33b3",
+    "target_receipt": "docs/quality/evidence/batch-round-169/169-http-deployment.json",
+    "verification_receipt": "docs/quality/evidence/batch-round-169/169-http-verification.json",
+    "final_checks": "repair9 release88pass/4Linux-only skips, bootstrap38pass, platformpass; all2878sealed unchanged",
+    "git_commit_push": "pending root final integration",
+    "manual_bootstrap_continuation": "Exact owned pre-database libpq failure retained, matching lib18 launcher and verified new toolchain copy; no reset or existing mode changes"
+  }
+}

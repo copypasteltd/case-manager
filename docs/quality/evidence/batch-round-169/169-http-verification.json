@@ -1,0 +1,54 @@
+{
+  "increment": 169,
+  "verified": true,
+  "transport": "intranet-http",
+  "release_id": "r-f1bca0c9715d9930cd4953d6",
+  "checks_receipt": "docs/quality/evidence/batch-round-169/http-deployment-checks-repair9.json",
+  "target_checks": {
+    "units_active_enabled": [
+      "copypaste-db.service",
+      "copypaste-release-api.service",
+      "copypaste-release-notification.service",
+      "copypaste-release-subscription.service",
+      "copypaste-release-report-export.service"
+    ],
+    "database_checks": [
+      {
+        "role": "copypaste_app",
+        "postgres_major": 18,
+        "loopback": true,
+        "ssl": false,
+        "elevated": false,
+        "exact_schema_entries": 137
+      },
+      {
+        "role": "copypaste_migrator",
+        "postgres_major": 18,
+        "loopback": true,
+        "ssl": false,
+        "elevated": false,
+        "exact_schema_entries": 137
+      }
+    ],
+    "http_web": true,
+    "http_api": true,
+    "loopback_ready": true,
+    "external_health_hidden": true,
+    "administrator": {
+      "login": "admin",
+      "password_verified": true,
+      "next_step": "mfa_enroll",
+      "mfa_enrolled": false,
+      "password_printed": false,
+      "password_path": "/var/lib/copypaste-bootstrap-local169/bootstrap-password"
+    },
+    "tls_configured": false,
+    "new_ca_path_exists": false,
+    "filesystem_root_mode": "0o777"
+  },
+  "preexisting_services_missing": [],
+  "client_side_http_status": 200,
+  "client_side_html_observed": true,
+  "admin_mfa_enrollment_pending": true,
+  "production_ready": false
+}

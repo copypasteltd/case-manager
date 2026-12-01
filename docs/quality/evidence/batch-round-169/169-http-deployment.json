@@ -1,0 +1,160 @@
+{
+  "increment": 169,
+  "tasks": [
+    "C169-08",
+    "C169-09"
+  ],
+  "latest_direct_user_scope": {
+    "transport": "intranet-http",
+    "no_tls_https_ca_configuration": true,
+    "no_existing_path_permissions_changed": true,
+    "cloudflare": "User configures later; no CF protection claimed",
+    "git_author": {
+      "name": "carzygod",
+      "email": "carzyg@outlook.com"
+    }
+  },
+  "artifact": {
+    "release_id": "r-f1bca0c9715d9930cd4953d6",
+    "manifest_sha256": "f1bca0c9715d9930cd4953d6035c0a99839b155865fec18539d87ea0305bb390",
+    "archive": "app/.local/batch-round-169/server-package-repair8/copypaste-linux-amd64.tar.gz",
+    "archive_sha256": "7fabd6e094b03b4672ff7c99a3966f96c4081443503b63298ac4c1635b1a7882",
+    "archive_bytes": 32178696,
+    "file_payload_bytes": 70926479,
+    "files": 806,
+    "migrations": 137,
+    "build_receipt_sha256": "ebfaff4d267cc120cbaf6d5fcd6fa737c0abcea0e895cb6f1b3f5ef34e00f7b8",
+    "packaged_inputs_unchanged": true,
+    "build_attempt": "repair8",
+    "verification_freeze_attempt": "repair9",
+    "difference": "Only bootstrap test Windows-versus-POSIX path assertion changed after repair8; bootstrap tests are outside server packaging inputs. No deployed code drift."
+  },
+  "source": {
+    "freeze": "docs/quality/evidence/batch-round-169/freeze-code-repair9.json",
+    "freeze_sha256": "636fc168582d18fca16f95f50a1c58aa3e42633ced4f7d713f87b49304d10c5f",
+    "source_files": 2878,
+    "source_sha256": "0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826",
+    "checks": "docs/quality/evidence/batch-round-169/http-deployment-checks-repair9.json",
+    "checks_sha256": "6ea979273b376cc3037e8af77b12c01decb076ff78d30b516010f47936876ed8"
+  },
+  "target": {
+    "deployed": true,
+    "transport": "intranet-http",
+    "origin": "http://192.168.196.204:18480",
+    "release_id": "r-f1bca0c9715d9930cd4953d6",
+    "manifest_sha256": "f1bca0c9715d9930cd4953d6035c0a99839b155865fec18539d87ea0305bb390",
+    "configuration_sha256": "c41883ba8c8133709be3ce75092dfd932f193d0b90a0deb6ac436b624d5f33b3",
+    "status": {
+      "committed_release_id": "r-f1bca0c9715d9930cd4953d6",
+      "configuration_id": "local-server-169",
+      "maintenance_closed": false,
+      "pointers_match_committed": true,
+      "pending_operation": null,
+      "pending_target_release_id": null,
+      "pending_target_manifest_sha256": null,
+      "pending_target_configuration_id": null,
+      "pending_target_configuration_sha256": null,
+      "forward_repair_count": 0
+    },
+    "units_active_enabled": [
+      "copypaste-db.service",
+      "copypaste-release-api.service",
+      "copypaste-release-notification.service",
+      "copypaste-release-subscription.service",
+      "copypaste-release-report-export.service"
+    ],
+    "migrations": 137,
+    "database_checks": [
+      {
+        "role": "copypaste_app",
+        "postgres_major": 18,
+        "loopback": true,
+        "ssl": false,
+        "elevated": false,
+        "exact_schema_entries": 137
+      },
+      {
+        "role": "copypaste_migrator",
+        "postgres_major": 18,
+        "loopback": true,
+        "ssl": false,
+        "elevated": false,
+        "exact_schema_entries": 137
+      }
+    ],
+    "http_web": true,
+    "http_api": true,
+    "loopback_ready": true,
+    "external_health_hidden": true,
+    "administrator": {
+      "login": "admin",
+      "password_verified": true,
+      "next_step": "mfa_enroll",
+      "mfa_enrolled": false,
+      "password_printed": false,
+      "password_path": "/var/lib/copypaste-bootstrap-local169/bootstrap-password"
+    },
+    "tls_configured": false,
+    "new_ca_path_exists": false,
+    "filesystem_root_mode": "0o777",
+    "old_pg_toolchain_modes": [
+      "0o700",
+      "0o700"
+    ],
+    "production_ready": false
+  },
+  "existing_services": {
+    "baseline_running_count": 68,
+    "after_running_count": 73,
+    "missing_preexisting_services": [],
+    "preexisting_pg14_untouched": true,
+    "old80_443_site_configuration_not_edited": true,
+    "nginx_reload_for_new_http_site": true,
+    "restart_of_unrelated_services_executed": false
+  },
+  "first_install_continuation": {
+    "initial_apply_failed": true,
+    "stage": "after five owned accounts; before DB directory/initdb/secrets/configs/unit",
+    "cause": "Service user selected old system libpq14 because original PostgreSQL RUNPATH directory was0700; no database had been created",
+    "original_toolchain_retained": true,
+    "new_verified_toolchain": "/opt/copypaste/tools/pgsql18.6-http2",
+    "source_file_count_copied": 1672,
+    "existing_modes_changed": false,
+    "matching_libpq_launcher": true,
+    "original_psql_binary_retained": true,
+    "incomplete_owner_receipt_preserved_and_extended": true,
+    "manual_owned_continuation": true,
+    "tls_created": false
+  },
+  "retained_failures": [
+    {
+      "attempt": "repair7",
+      "kind": "release fixture",
+      "detail": "HTTP fixture described api-only but created notification.env; exact approved-file inventory correctly rejected",
+      "repair": "fixture creates only declared api unit"
+    },
+    {
+      "attempt": "repair8",
+      "kind": "Windows fixture path",
+      "detail": "Synthetic path compared backslash str(Path) with intended Linux POSIX service unit",
+      "repair": "fixture compares Path.as_posix; production source unchanged"
+    },
+    {
+      "kind": "first verification probe",
+      "detail": "inet_server_addr()::text yields127.0.0.1/32, not127.0.0.1; all actual schema/identity facts correct",
+      "repair": "observer accepts exact loopback address representation; no application/schema change"
+    }
+  ],
+  "limits": {
+    "formal23_work_packages_remain_open": true,
+    "source8_skills_remain_draft": true,
+    "no_codex_broker_started_on_systemd249": true,
+    "unconfigured_cloud_model_telegram_storage_disabled": true,
+    "no_android_new_apk": true,
+    "no_full_business_formal_acceptance": true,
+    "no_browser_recording": true,
+    "no_server_reboot_test": true,
+    "production_ready": false,
+    "commit_push_recorded_separately": true
+  }
+}

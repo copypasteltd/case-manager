@@ -1,5 +1,33 @@
 # CopyPaste Case Manager · 中文方案与使用指南
 
+## 当前交付：Local-server内网HTTP已部署，正式验收仍partial
+
+入口：[http://192.168.196.204:18480](<http://192.168.196.204:18480>)。当前release为r-f1bca0c9715d9930cd4953d6（schema137／806文件），配置local-server-169；操作817256b1e3844fc89e5d229e63d3201a已committed，无pending／维护gate。独立DB和api／notification／subscription／report-export共五个服务active且enabled；Web／API／内部ready为200，公网health为404。部署前68个运行服务全部保留，之后为73个；服务器外客户端Node读取HTTP200并确认实际HTML。实际来源见[HTTP部署回执](<quality/evidence/batch-round-169/169-http-deployment.json>)及[HTTP验证回执](<quality/evidence/batch-round-169/169-http-verification.json>)。
+
+PG18.6位于loopback18432，ssl-off／SCRAM，普通runtime与migrator独立且无高权；137项迁移name／hash全部吻合，pg_trgm可用。管理员已创建并验证密码，下一步为**mfa_enroll，尚未完成MFA绑定**；密码未打印、不使用dev-seed，仅保留root私有密码文件供批准渠道读取。
+
+repair9先封存2878源码，发布88通过／4原生Linux跳过、bootstrap38通过及platform检查通过；repair8包的三个Go程序／Web／runtime构建通过，包输入未漂移。首次bootstrap在只创建五个OS用户、尚未建DB时因误载PG lib14失败；之后新增独立lib18工具副本与owned psql launcher，保留原二进制／权限并按准确阶段人工续接，不冒称首次apply一遍成功。
+
+遵照用户要求，**零TLS／CA／HTTPS，未修改任何既有路径权限**；根0777与旧PG工具0700保持，旧PG14、80／443和无关服务保留。HTTP仅限批准内网、没有传输加密；CF由用户后配，须明确调整public origin和allowed origins，不能盲信代理头。23正式包仍open、八源码Skill仍draft、broker249不启用、cloud／TG／model未配置仍停用、Android延期；不声称Git commit／push或完整业务验收已完成。见[使用及续接边界](<operations/08-http-local-server.md>)。
+
+### 以下为部署前各批次／旧HTTPS设计的历史记录（当前状态以上述回执为准）
+
+
+> **补充C169-07已完成本机验证：** repair6封存2876份源码，六个受影响原生PG18.6顶层组／30条结果通过，隔离集群已关闭。准确批准session只用于模板初始化，保留AI审计、后续run和旧无files／人工行为。当前包`r-e83b85516908089bd0c654a9`（137迁移／806文件）已构建验包；下文repair5统计与包保留历史口径，见[补充记录](<development/169-project-plan-followup.md>)。部署、提交和推送仍未完成。
+
+## 增量169：确认源码本机验证，部署暂停（partial）
+
+六类确认代码／消费者／夹具／工具已补齐：项目模板有界TXT／Markdown与四端初始化、受签批独立Skill候选、可信broker受管路径／五工具闭包、IP-SAN HTTPS高端口／前向修复、root首装及文档漂移。2873份源码按initial／repair1–5封存后统一检查、集中修复，仅复测受影响输入。
+
+实际本机：Web **552**、移动 **554＋新增14**、运行器 **77**／Skill packing **8**；类型及Web／微信／抖音构建通过。Windows真实隔离PG18.6的HTTP85＋unit14合并latest **99**全通过（非全部重跑）；发布 **69pass／4原生Linux跳过**、bootstrap24、wave6、runner8。最终服务器包构建及独立验包通过：schema137／806文件、r-c2f2fccde9c6468ba419fe26；[最终回执](<quality/evidence/batch-round-169/169-final-verification.json>)给出准确来源／摘要及限制。
+
+**Local-server未启应用、未初始化数据库或CA。** 仅安装Node22.23.4／Go1.27.3／PG18.6，pg_trgm未确认；本机.ops/private的OS ACL拒绝导致部署暂停，须用户恢复权限，不绕过。旧PG14／80／443不动；broker最低255不放宽，systemd249及无配置cloud／TG／model不启用。浏览器daemon受JobObject限制未启动，**无截图／录屏／GIF**；合成组件SSR不是交互业务证据。
+
+[设计与使用](<development/169-batch-functional-closure.md>) · [23项审查](<development/169-audit/README.md>) · [正式余项](<delivery/05-functional-closure-169.md>) · [本机结果／失败／阻断](<quality/169-batch-functional-verification.md>)。23正式包仍open、八源码Skill仍draft；Android JS／新APK延期，九冻结／APK164固定163／129，PG100／原API及五项exclude不变。任意Office编辑和未知对象猜删不新增。
+
+
+### 上轮168实际结果（历史保留，非169重跑） / Retained168 results, not169 execution
+
 本轮统一检查已通过：原生 **13组／79记录**、Web **534**、共享移动端 **559**、运行器 **66**、批次门禁 **6**、受控发布 **45**、来源核对 **16**；Web／微信／抖音构建及Web 5项／H5 6项实际页面通过。已补 **9张截图、2段录屏、4个GIF**；当前服务器包schema136／803文件。JVM167、九个冻结版本及APK164明确复用。
 
 ## 增量168 / Increment168 — 全编号代码批次与功能闭环

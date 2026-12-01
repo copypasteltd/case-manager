@@ -1,0 +1,44 @@
+{
+  "increment": 169,
+  "phase": "native-windows",
+  "attempt": "repair1",
+  "steps": [
+    {
+      "step": "initdb",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "b675ea0ac40bc8e82c2bd24fa39c4b813a4e2d9dc3b89d90b576ca8f464f08f8"
+    },
+    {
+      "step": "pg-start",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+    },
+    {
+      "step": "app-role",
+      "exit_code": 2,
+      "passed": false,
+      "log_sha256": "8827d49a2ca99837400d5eb4a5ebd7d6c478e1488156b70b42571505ccd6beab"
+    },
+    {
+      "step": "pg-stop",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+    }
+  ],
+  "passed": false,
+  "source_unchanged": true,
+  "source_sha256": "572b5f1b7c402778d765c5415e182e1b901b4a374f546c528ed0fe7160fc81eb",
+  "native_cleanup": {
+    "started": true,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "tests_executed": false,
+  "formal_acceptance": false,
+  "real_external_integrations_executed": false,
+  "virtualization_used": false,
+  "error_type": "RuntimeError"
+}

@@ -45,7 +45,7 @@ class Effects:
         if self.fail_start:
             raise ReleaseError('injected start failure')
 
-    def healthy(self, names):
+    def healthy(self, names, configuration):
         self.calls.append(('healthy', list(names)))
         if self.fail_health:
             self.fail_health -= 1
@@ -84,7 +84,7 @@ class Fixture(unittest.TestCase):
         self.pointers = NativePointers() if sys.platform == 'linux' else FilePointers()
         self.coordinator = Coordinator(self.paths, self.effects, strict=False, pointers=self.pointers)
 
-    def package(self, marker='first', migrations=1):
+    def package(self, marker='first', migrations=1, runtime_sha=None):
         root = self.base / ('input-' + marker)
         root.mkdir()
         for name in ['bin/platform', 'bin/agent-native', 'bin/status-bridge', 'web/index.html',
@@ -92,6 +92,8 @@ class Fixture(unittest.TestCase):
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(marker, encoding='utf-8')
+        if runtime_sha is not None:
+            (root / 'metadata/runtime.json').write_bytes(canonical({'release_sha256': runtime_sha}))
         for name in catalog.SERVICES:
             path = root / 'systemd' / catalog.unit(name)
             path.parent.mkdir(exist_ok=True)
@@ -615,14 +617,21 @@ class NativeCommandBoundaryTests(unittest.TestCase):
     def test_migration_password_is_not_a_process_argument_or_public_error(self):
         effect = NativeEffects()
         calls = []
-        responses = iter(['t\n', json.dumps(schema(1))])
+        responses = iter(['180006\n', 't\n', json.dumps(schema(1))])
         def run(command, env):
             calls.append((command, env))
             return next(responses)
         effect.run = run
         connection = 'postgresql://migrator:synthetic-only-password@db.example.invalid/company?sslmode=verify-full'
         self.assertEqual(effect.schema({'CP_MIGRATION_DATABASE_URL': connection, 'CP_IRRELEVANT': 'no'}), schema(1))
-        self.assertTrue(all(connection not in ' '.join(command) and environment['PGDATABASE'] == connection
+        self.assertTrue(all(connection not in ' '.join(command)
+                            and 'synthetic-only-password' not in ' '.join(command)
+                            and environment['PGDATABASE'] == 'company'
+                            and environment['PGHOST'] == 'db.example.invalid'
+                            and environment['PGPORT'] == '5432'
+                            and environment['PGUSER'] == 'migrator'
+                            and environment['PGPASSWORD'] == 'synthetic-only-password'
+                            and environment['PGSSLMODE'] == 'verify-full'
                             and 'CP_IRRELEVANT' not in environment for command, environment in calls))
 
     def test_native_process_failures_emit_only_fixed_non_secret_diagnoses(self):

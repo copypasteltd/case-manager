@@ -1,0 +1,1146 @@
+{
+  "increment": 169,
+  "base_commit": "bf8a47a4de8f278d649d8297f90d32a5c2a1d46f",
+  "schema_target": 137,
+  "records": [
+    {
+      "path": "docs/quality/evidence/batch-round-169/clients-initial.json",
+      "sha256": "6d58472820d9ca5b9025b3cbe259636cdb940ac42f92f2687e2c1cc02d95dffa",
+      "phase": "clients",
+      "attempt": "initial",
+      "passed": false,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "typecheck",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "47c0844b4d8ce60a9fe88ee6f739782b1bbdfc643fb387a2bdd6aaa9ed047d5e"
+        },
+        {
+          "step": "web-tests",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "4ebff9b57ed4b27296b11d159152780abc0b511ad93e7d831c3a0dd9b983c3a6"
+        },
+        {
+          "step": "mobile-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "886de2e7181456db8b9c449c088ed71fba2f39c7d12f1925732b142c7abbf690"
+        },
+        {
+          "step": "initialization-client-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "929a51a0a59bfda005d506b5e82f8ad2ed63d92964ed0904c2fc677258633a51"
+        },
+        {
+          "step": "web-build",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "d2771c292d158a665da42a2e80411bad4f3a2d0261d4b12ebb2f7115d96666d4"
+        },
+        {
+          "step": "weapp-build",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "b0dd3bb146e2cf8f5594c1b40bbe7504bce21c77b4db3903d92be91e8568fc42"
+        },
+        {
+          "step": "douyin-build",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "44ee50684ac6fdb421c78092da68a03aa905e62ec17e5fc558f24a2d858c7564"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/clients-repair1.json",
+      "sha256": "eac75b2b0553468efd7e94b1a81bf9477d6f545564471f622591f0cb641051ce",
+      "phase": "clients",
+      "attempt": "repair1",
+      "passed": true,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "typecheck",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a"
+        },
+        {
+          "step": "web-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "2d8844858da385a0e25fbfe5ffb6bd1a28fdddb11e2b1d7b15a54ca0bdeba134"
+        },
+        {
+          "step": "web-build",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "926febb677bbd6abfe04841d1f2a02bd788b1df3755a81f34ec9641fb270ffad"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/native-unit-initial.json",
+      "sha256": "d6b3b8ac21012e0d6e1233077ee1679e4612df0ee4763eaad53d3201f8c8813a",
+      "phase": "native-unit",
+      "attempt": "initial",
+      "passed": false,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": []
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/native-unit-repair1.json",
+      "sha256": "654d6d250dfa94532ccf21222c9773ac505b0c604aa5228fa7a8eb510ade9847",
+      "phase": "native-unit",
+      "attempt": "repair1",
+      "passed": true,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "native-unit-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "09a131abf9da99ca5578054d7df996a7b83910dab141de83663a097494df2b04"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/native-windows-repair1-fixture2.json",
+      "sha256": "8451b1cfbf4044adb507afcadabfb8e500c276da98c12e8d3b03224ae6595c4b",
+      "phase": "native-windows",
+      "attempt": "repair1",
+      "passed": false,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": true,
+        "stopped": true,
+        "production_database_used": false
+      },
+      "steps": [
+        {
+          "step": "initdb",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "60b5b73c5d3122d43fcf0c7e67b3476a59c31425b2121fb619ef5d51fbc6bbdb"
+        },
+        {
+          "step": "pg-start",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+        },
+        {
+          "step": "app-role",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+        },
+        {
+          "step": "native-tests",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "26e4fe7f83699fb74566d0397be1a88e9664015a2af344b354953786f41bf808"
+        },
+        {
+          "step": "pg-stop",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/native-windows-repair1.json",
+      "sha256": "f661c373a975678297d9a6da2181ad158fd114b09f55d5135b57938d4a841ea5",
+      "phase": "native-windows",
+      "attempt": "repair1",
+      "passed": false,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": true,
+        "stopped": true,
+        "production_database_used": false
+      },
+      "steps": [
+        {
+          "step": "initdb",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "b675ea0ac40bc8e82c2bd24fa39c4b813a4e2d9dc3b89d90b576ca8f464f08f8"
+        },
+        {
+          "step": "pg-start",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+        },
+        {
+          "step": "app-role",
+          "exit_code": 2,
+          "passed": false,
+          "log_sha256": "8827d49a2ca99837400d5eb4a5ebd7d6c478e1488156b70b42571505ccd6beab"
+        },
+        {
+          "step": "pg-stop",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/native-windows-repair2.json",
+      "sha256": "6030f63ba511ce31a85042b5a9e95baa1188cc29d8af97ac631f52aef5e21ae3",
+      "phase": "native-windows",
+      "attempt": "repair2",
+      "passed": false,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": true,
+        "stopped": true,
+        "production_database_used": false
+      },
+      "steps": [
+        {
+          "step": "initdb",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "aae04f5134b983b15621f44c7180144d1f3688ba8cdb50770bd12bc7b266e917"
+        },
+        {
+          "step": "pg-start",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+        },
+        {
+          "step": "app-role",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+        },
+        {
+          "step": "native-tests",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "fa7554885ab4da98fb590206dce427f8be904f1e88a971798beba952cde5baab"
+        },
+        {
+          "step": "pg-stop",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/native-windows-repair3.json",
+      "sha256": "e50dcab8567484040f27575df99f41d4b8be12a2915cb77d01145b3bf000870f",
+      "phase": "native-windows",
+      "attempt": "repair3",
+      "passed": true,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": true,
+        "stopped": true,
+        "production_database_used": false
+      },
+      "steps": [
+        {
+          "step": "initdb",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "8e7a612442fb98faebc2ea5cea36ad712c1d6f410338de1bb95a946a853d004f"
+        },
+        {
+          "step": "pg-start",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+        },
+        {
+          "step": "app-role",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+        },
+        {
+          "step": "native-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "ff914e66d730626576adcae78c9bf16bb2ab736f66e2ad521ef74d7ae2b7d2ff"
+        },
+        {
+          "step": "pg-stop",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/release-initial.json",
+      "sha256": "735e666431c84d5171d1d1f9582c4f1f776e741f3ddab9935d06958b41c85ccf",
+      "phase": "release",
+      "attempt": "initial",
+      "passed": false,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "wave-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "9dd9fc76f7a9069ee09500b584efb9ab5feaac3d8e92622ba40da08513c77cec"
+        },
+        {
+          "step": "batch-runner-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "950a90f0f4109a90c36c142781f3f7c27716a83907143224c106fcb996275a6e"
+        },
+        {
+          "step": "release-tests",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "75e84a6abec3f6dd11ce258c68a509ba07c0c5fce4885fd672c788400a8c04bc"
+        },
+        {
+          "step": "bootstrap-tests",
+          "exit_code": 1,
+          "passed": false,
+          "log_sha256": "2196bd3b2c055e4a9befb3551ab3ce9a0c32c49421d3289643beacde0d8e265a"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/release-repair1.json",
+      "sha256": "b0eb3974e95c749de6572d7e6c8b97fe35b942d3026ecf4aa3e16558ee7125ec",
+      "phase": "release",
+      "attempt": "repair1",
+      "passed": true,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "batch-runner-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "c43fd6027fc19e4b7f8029c006680b003b8c693eb9b588a846b510da1d2ad5bb"
+        },
+        {
+          "step": "release-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "27d0194adebec713c997585f645890b773a0b4a1d9a3598a7e70003373ede2c0"
+        },
+        {
+          "step": "bootstrap-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "90ffe254d6b5ad00e6144148947f030d7908861404e2e242d293399769d0f459"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/release-repair4.json",
+      "sha256": "65ee03b30745cab6ba73674e28ac561442a66cd80ca3717510d43c577761e012",
+      "phase": "release",
+      "attempt": "repair4",
+      "passed": true,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "batch-runner-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "48460a82603559a216b8a6c32aab2018d342f5695468e50679d99033a3272c44"
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-169/runtime-initial.json",
+      "sha256": "e454c5ba134eec7f44e95e3f711744f5a1ea386416ce196d229336c72fd6d56a",
+      "phase": "runtime",
+      "attempt": "initial",
+      "passed": true,
+      "source_unchanged": true,
+      "native_cleanup": {
+        "started": false,
+        "stopped": true
+      },
+      "steps": [
+        {
+          "step": "runtime-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "81666f786328302b44870187ebc00dc29babe856a92c243b8f6dbee1f849faf8"
+        },
+        {
+          "step": "skill-packaging-tests",
+          "exit_code": 0,
+          "passed": true,
+          "log_sha256": "d7b37c8f9d96d7ce032cea1162885e53277cd61ea17c22937dc6c559ba742a71"
+        }
+      ]
+    }
+  ],
+  "native_logs": [
+    {
+      "path": "app/.local/batch-round-169/native-unit-repair1/native-unit-tests.log",
+      "sha256": "09a131abf9da99ca5578054d7df996a7b83910dab141de83663a097494df2b04",
+      "outcome_records": 14,
+      "pass": 14,
+      "fail": 0,
+      "skip": 0,
+      "top_level": [
+        {
+          "test": "TestTemplateFilesLegacyDigestAndBounds",
+          "result": "pass"
+        },
+        {
+          "test": "TestTemplateFileJobFixedInput",
+          "result": "pass"
+        },
+        {
+          "test": "TestProjectTemplateWriterSeparateCredentials",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "path": "app/.local/batch-round-169/native-windows-repair1-fixture2/native-tests.log",
+      "sha256": "26e4fe7f83699fb74566d0397be1a88e9664015a2af344b354953786f41bf808",
+      "outcome_records": 85,
+      "pass": 77,
+      "fail": 8,
+      "skip": 0,
+      "top_level": [
+        {
+          "test": "TestProjectCloseoutAndArchive",
+          "result": "pass"
+        },
+        {
+          "test": "TestProjectTemplateInitialization",
+          "result": "fail"
+        },
+        {
+          "test": "TestProjectTemplateManagement",
+          "result": "pass"
+        },
+        {
+          "test": "TestRound163FileOriginalSessions",
+          "result": "pass"
+        },
+        {
+          "test": "TestRound168MiniOrdinaryUploads",
+          "result": "pass"
+        },
+        {
+          "test": "TestUploadIntegrity",
+          "result": "pass"
+        },
+        {
+          "test": "TestUploadPromotionAndCommit",
+          "result": "pass"
+        },
+        {
+          "test": "TestUploadQueue",
+          "result": "fail"
+        },
+        {
+          "test": "TestUploadFullSourceExpectation",
+          "result": "pass"
+        },
+        {
+          "test": "TestUploadControl",
+          "result": "fail"
+        }
+      ]
+    },
+    {
+      "path": "app/.local/batch-round-169/native-windows-repair2/native-tests.log",
+      "sha256": "fa7554885ab4da98fb590206dce427f8be904f1e88a971798beba952cde5baab",
+      "outcome_records": 19,
+      "pass": 17,
+      "fail": 2,
+      "skip": 0,
+      "top_level": [
+        {
+          "test": "TestProjectTemplateInitialization",
+          "result": "fail"
+        },
+        {
+          "test": "TestUploadQueue",
+          "result": "pass"
+        },
+        {
+          "test": "TestUploadControl",
+          "result": "pass"
+        }
+      ]
+    },
+    {
+      "path": "app/.local/batch-round-169/native-windows-repair3/native-tests.log",
+      "sha256": "ff914e66d730626576adcae78c9bf16bb2ab736f66e2ad521ef74d7ae2b7d2ff",
+      "outcome_records": 2,
+      "pass": 2,
+      "fail": 0,
+      "skip": 0,
+      "top_level": [
+        {
+          "test": "TestProjectTemplateInitialization",
+          "result": "pass"
+        }
+      ]
+    }
+  ],
+  "native_latest_outcomes": [
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/SQL_cannot_invent_legacy_acceptance_as_a_substitute_for_real_evidence",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/SQL_review_accepts_an_exact_control_and_rejects_invented_MFA_or_missing_atomic_state",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/active_and_future_cancellation_subscriptions_block_even_with_no_cost_currently_payable",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/actual_allocation_settles_the_cost_and_unattributed_refunds_independently_block_closure",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/actual_current_MFA_is_required_before_a_review_can_commit",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/archive_and_replay_commit_one_exact_immutable_retrospective",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/audit_failure_rolls_back_review_state_evidence_audit_outbox_and_operation_result",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/concurrent_independent_archives_commit_exactly_one_version",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/legacy_transition_cannot_archive_and_direct_SQL_cannot_invent_an_archive",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/new_roles_start_unbound_and_unavailable_categories_disclose_neither_counts_nor_fingerprints",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/open_and_missed_milestones_remain_explicit_archive_blockers",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/reopening_preserves_old_review_and_rearchiving_creates_a_new_version_with_bound_cursors",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/revoked_source_authority_denies_historical_records_and_idempotent_result_replay",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/settled_financial_project_archives_with_fixed_evidence_and_cannot_append_evidence_later",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/stale_version_stale_exact_basis_and_missing_independent_declarations_are_denied",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/unclosed_draft_claims_blocks_its_own_project",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/unclosed_draft_contracts_blocks_its_own_project",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/unclosed_draft_purchases_blocks_its_own_project",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectCloseoutAndArchive/unconfirmed_and_unpaid_shared_actual_costs_block_closure_without_using_approved_budgets",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateInitialization",
+      "attempt": "native-windows-repair3",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateInitialization/disabled_scanner_is_a_visible_failure_and_never_a_clean_or_waived_template",
+      "attempt": "native-windows-repair3",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateInitialization/literal_bytes_require_normal_scan_promotion_and_exact_atomic_first_version",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateInitialization/logout_stops_original_authority_and_fresh_MFA_retry_uses_new_attempt_and_upload",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateInitialization/old_project_without_files_remains_complete_and_has_no_invented_history",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/concurrent_revision_creation_permits_only_one_current_draft",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/configuration_and_creation_authority_remain_separate",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/create_durable_draft_and_replay_exact_command_only",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/draft_edits_require_exact_version_and_retain_prior_snapshot",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/failed_task_initialization_leaves_no_project_or_logical_directories",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/family_and_history_pagination_bind_cursor_to_scope",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/history_failure_rolls_back_draft_and_idempotency_receipt_together",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/managed_drafts_cannot_bypass_exact_history_using_SQL",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/new_revision_has_independent_identity_and_cannot_alter_existing_projects",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/ordinary_creators_cannot_enumerate_drafts_or_their_history",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/publication_requires_exact_hash_and_freezes_content_in_PostgreSQL",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/published_revision_is_selectable_and_initializes_all_logical_content_atomically",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/retirement_prevents_new_initialization_and_preserves_existing_content",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestProjectTemplateManagement/schema_validation_rejects_paths_Unicode_collisions_unknown_fields_and_oversized_manifests",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/expiry_during_scan_stops_worker_and_sql_evidence",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/legacy_bytes_remain_readable_and_explicit_recovery_binds_new_login",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/live_create_keeps_ordinary_receipt",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/live_update_keeps_ordinary_receipt",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/logout_and_new_login_cannot_revive_create",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/logout_and_new_login_cannot_revive_update",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/logout_during_external_draft_io_stops_stage_receipt",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound163FileOriginalSessions/logout_during_promotion_stops_ready_publication",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound168MiniOrdinaryUploads",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound168MiniOrdinaryUploads/douyin",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestRound168MiniOrdinaryUploads/wechat",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/abort_during_external_creation_records_a_superseded_receipt_without_reactivating",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/admission_requires_explicit_storage_and_capacity_and_limits_platforms",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/audit_failure_rolls_back_admission_and_outbox_atomically",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/incomplete_finalization_returns_to_uploading_and_can_finalize_a_new_lifecycle",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/old_prepare_worker_cannot_publish_after_lease_takeover",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/part_hints_do_not_prove_cloud_progress_and_signed_secrets_are_never_persisted",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/quota_reservations_serialize_concurrent_uploads",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/storage_epoch_changes_stop_fresh_signatures_and_commands",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadControl/uncertain_completion_reconciles_the_immutable_source_before_any_repeat_RPC",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadFullSourceExpectation",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadFullSourceExpectation/match",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadFullSourceExpectation/mismatch",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/clean_label_without_provenance_cannot_produce_a_scan_receipt",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/complete_looking_receipt_cannot_replace_reading_the_source",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/disabled_scanning_blocks_while_rescan_preserves_authoritative_hash_and_append_only_reports",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/retry_reads_only_ranges_after_the_durable_checkpoint",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/revocation_during_stream_prevents_authoritative_progress",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/scan_report_audit_and_job_completion_roll_back_together",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadIntegrity/superseded_lease_cannot_advance_a_hash_checkpoint",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/abort_during_candidate_upload_cannot_create_ready_or_formal_state",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/matching_length_and_ETag_cannot_hide_corrupted_target_bytes",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/name_collision_preserves_ready_candidate_and_audit_rejection_rolls_back_commit",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/partial_copy_resumes_the_same_multipart_and_skips_confirmed_source_ranges",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/ready_requires_target_readback_and_commit_is_atomic_idempotent_and_queues_a_separate_replica",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/two_ready_replacements_cannot_both_advance_one_base_version",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadPromotionAndCommit/unknown_candidate_completion_is_reconciled_by_unique_key_before_another_completion",
+      "attempt": "native-windows-repair1-fixture2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadQueue",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadQueue/active_scope_omits_expired_and_terminal_sessions_and_unsupported_channels",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadQueue/control_configuration_and_folder_capability_have_distinct_meaning",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/httpapi",
+      "test": "TestUploadQueue/owner_paging_rechecks_ACL_before_limit_and_binds_authorization",
+      "attempt": "native-windows-repair2",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFileJobFixedInput",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/bare_cr",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/empty",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/invalid_utf8",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/key",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/mixed",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/nul",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/oversize",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/path_name",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/unknown_folder",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/wrong_extension",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/project",
+      "test": "TestTemplateFilesLegacyDigestAndBounds/wrong_format",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    },
+    {
+      "package": "copypaste.hk/platform/internal/storageconfig",
+      "test": "TestProjectTemplateWriterSeparateCredentials",
+      "attempt": "native-unit-repair1",
+      "result": "pass"
+    }
+  ],
+  "native_latest_all_pass": true,
+  "server_package": {
+    "release_id": "r-c9d78e97b9cf0093e34f099a",
+    "manifest_sha256": "c9d78e97b9cf0093e34f099a08591bd1756c6b91e58d62b8fbf09e6456fdfd15",
+    "archive_sha256": "42ee6d812a2f5350c7d2743e385e2fb7a0443776f12f6c9122ed66366cbe35cc",
+    "bytes": 70899417,
+    "files": 806,
+    "migrations": 137,
+    "build_receipt_sha256": "077c12938eed766cc8b1592e9c223e27c98ecff3820a7882467fc9914e472c45",
+    "deployed": false,
+    "linux_executed": false
+  },
+  "limits": {
+    "real_cloud_model_telegram": false,
+    "production_ready": false,
+    "all23_formal_packages_open": true,
+    "all8_repository_skills_draft": true,
+    "linux_symlink_tests_skipped_on_windows": 4,
+    "browser_media": "not captured; Agent Window daemon could not start under host Job Object",
+    "deployment": "not executed; user restoration of credential-staging filesystem permissions required",
+    "historical_failures_preserved": true
+  }
+}

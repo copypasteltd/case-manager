@@ -126,6 +126,9 @@ func (s *UploadService) workerAllowed(ctx context.Context, tx pgx.Tx, j jobqueue
 	if u.RetirementPlanID != nil {
 		return core.Fail(409, "UPLOAD_RETIRED", "此上传已批准清理")
 	}
+	if err := projectTemplateWorkerAllowed(ctx, tx, u); err != nil {
+		return err
+	}
 	var a core.Actor
 	var status string
 	a.OrgID = j.OrgID

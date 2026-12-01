@@ -27,6 +27,7 @@ type TemplateSchema struct {
 	Folders    []string            `json:"folders"`
 	Tasks      []TemplateTask      `json:"tasks"`
 	Milestones []TemplateMilestone `json:"milestones"`
+	Files      []TemplateFile      `json:"files,omitempty"`
 }
 type Template struct {
 	ID          string         `json:"id"`
@@ -127,6 +128,11 @@ func validTemplateSchema(in TemplateSchema) (TemplateSchema, error) {
 			return in, err
 		}
 	}
+	files, err := validTemplateFiles(in.Files, in.Folders)
+	if err != nil {
+		return in, err
+	}
+	in.Files = files
 	body, _ := json.Marshal(in)
 	if len(body) > 262144 {
 		return in, core.Invalid("schema", "模板内容最多256KiB")

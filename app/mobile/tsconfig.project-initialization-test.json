@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "../.local/mobile-project-initialization-tests"
+  },
+  "include": [
+    "src/pages/project/initialization.test.ts",
+    "../packages/contracts/src/project-initialization.ts",
+    "../packages/contracts/test/project-initialization-cases.ts"
+  ],
+  "exclude": []
+}

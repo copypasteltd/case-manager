@@ -1,5 +1,33 @@
 # CopyPaste Case Manager · Solution and usage guide
 
+## Current delivery: Local-server intranet HTTP deployed; formal acceptance remains partial
+
+Open [http://192.168.196.204:18480](<http://192.168.196.204:18480>). Release r-f1bca0c9715d9930cd4953d6, schema137/806files, configuration local-server-169; operation817256b1e3844fc89e5d229e63d3201a is committed with no pending/maintenance gate. DB plus API/notification/subscription/report-export are active and enabled; Web/API/internal-ready return200 and public health404. All68 preexisting running services are preserved, with73 running afterward; an outside-server Node client received HTTP200 and actual HTML. See [deployment receipt](<quality/evidence/batch-round-169/169-http-deployment.json>) and [verification receipt](<quality/evidence/batch-round-169/169-http-verification.json>).
+
+PG18.6 uses loopback18432, SSL off and SCRAM; separate runtime/migrator identities have no elevated privileges, all137 migration names/hashes match and pg_trgm is available. Administrator creation/password validation succeeded; next is **mfa_enroll, not enrolled yet**. No password was printed and no production dev-seed was used.
+
+Repair9 seals2878 sources: release88pass/4native-Linux skips, bootstrap38pass and platform checks pass. Repair8's three Go binaries/Web/runtime build inputs remain unchanged. The first bootstrap failed on an incorrectly loaded PG lib14 after creating five OS users but before DB initialization. A new isolated lib18 tool copy and owned psql launcher preserved original binaries/modes, followed by an exact manually reviewed phase continuation; this was not one successful first apply.
+
+No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. No Git commit/push or full business acceptance is claimed. [HTTP runbook](<operations/08-http-local-server.md>).
+
+### Earlier pre-deployment waves and HTTPS designs below are historical
+
+
+> **Follow-up C169-07 verified locally:** repair6 seals2876 sources; six affected native PostgreSQL18.6 groups/30 outcomes pass, with the owned cluster stopped. The approved-session binding preserves AI audit, later runs and old no-files/manual behavior. Current build and independent inspection: `r-e83b85516908089bd0c654a9`, schema137/806files. Earlier repair5 numbers and packages below remain historical; [exact follow-up](<development/169-project-plan-followup.md>). No deployment, commit or push is claimed.
+
+## Increment169: local verification complete for confirmed code; deployment paused (partial)
+
+The six confirmed application/consumer/fixture/tool classes are implemented, with2873 sources sealed before unified checks and separate initial/repair1–5 failure/repair waves. Bounded TXT/Markdown project templates, four-client initialization, signed independent Skill artifacts, trusted broker paths/five release tools, IP-SAN HTTPS/high ports/forward repair and root infrastructure preparation retain ordinary authorization.
+
+Actual local results: Web **552**, shared mobile **554＋14**, runtime **77**, Skill packing **8**; workspace types and Web/WeChat/Douyin builds pass. Windows nativePG18.6 HTTP85＋unit14 gives **99 latest all-pass records**, not an all-tests replay. Release **69pass／4native-Linux skips**, bootstrap24, wave6, runner8. Final build and independent inspection pass: schema137／806files, r-c2f2fccde9c6468ba419fe26; [exact final receipt](<quality/evidence/batch-round-169/169-final-verification.json>).
+
+**Local-server has no new application startup, DB initialization or CA preparation.** Only Node22.23.4/Go1.27.3/PG18.6 tools were installed; pg_trgm is unconfirmed. OS ACL denial on local .ops/private credential staging pauses deployment until user permission restoration; no bypass. ExistingPG14/80/443 remain unchanged; broker>=255 stays disabled on249 and unconfigured cloud/TG/model services remain off. Agent Window failed under JobObject before tabs or media: **no screenshots/recordings/GIFs**; synthetic SSR is not interactive acceptance.
+
+[Design](<development/169-batch-functional-closure.md>) · [All23 audits](<development/169-audit/README.md>) · [Remaining formal packages](<delivery/05-functional-closure-169.md>) · [Results/failures/limits](<quality/169-batch-functional-verification.md>). All23 formal packages stay open, eight source Skills draft; Android JS/newAPK deferred, nine freezes/APK164 retained163/129, PG100/originalAPI and five exclusions unchanged.
+
+
+### 上轮168实际结果（历史保留，非169重跑） / Retained168 results, not169 execution
+
 Current selected checks pass: native **13 families/79 records**, Web **534**, shared mobile **559**, runtime **66**, wave guards **6**, release tools **45**, and source verification **16**. Web/WeChat/Douyin builds and Web 5/H5 6 actual views pass; **9 PNG,2 MP4,4 GIF** are linked below. Native schema136 package:803 files. JVM167, nine freezes and APK164 are retained.
 
 ## Increment168 — complete numbered code wave and functional closure

@@ -37,6 +37,8 @@ type UploadService struct {
 	Queue         jobqueue.Queue
 	Backend       *UploadBackend
 	ReplicaTarget *UploadBackend
+	// Nonempty only on a trusted in-process template coordinator, never HTTP input.
+	templateAttemptID string
 }
 type UploadCreate struct {
 	FolderID          string  `json:"folder_id"`
@@ -210,6 +212,9 @@ func (s *UploadService) authorize(ctx context.Context, db platform.DBTX, a core.
 	if u.OwnerID != a.UserID {
 		return Upload{}, Folder{}, core.Missing()
 	}
+	if err = s.projectTemplateUploadAccess(ctx, db, a, u); err != nil {
+		return Upload{}, Folder{}, err
+	}
 	f, err := uploadTarget(ctx, db, a, u.FolderID, u.FileID)
 	if err == nil && (u.Classification == nil || *u.Classification != f.Classification) {
 		return Upload{}, Folder{}, core.Missing()
@@ -237,9 +242,13 @@ func currentUploadActor(ctx context.Context, db platform.DBTX, a core.Actor) err
 	return nil
 }
 func (s *UploadService) Get(ctx context.Context, a core.Actor, id string) (Upload, error) {
-	u, _, err := s.authorize(ctx, s.Files.DB, a, id)
+	var db platform.DBTX = s.Files.DB
+	if s.templateAttemptID != "" && s.Files.Commands.Tx != nil {
+		db = s.Files.Commands.Tx
+	}
+	u, _, err := s.authorize(ctx, db, a, id)
 	if err == nil {
-		err = confirmed(ctx, s.Files.DB, &u)
+		err = confirmed(ctx, db, &u)
 	}
 	return u, err
 }
@@ -340,6 +349,9 @@ func (s *UploadService) Create(ctx context.Context, c core.Command, in UploadCre
 	}
 	var target Folder
 	return s.Files.Commands.Do(ctx, c, func(tx pgx.Tx) error {
+		if err := s.projectTemplateCreateAccess(ctx, tx, c.Actor, in); err != nil {
+			return err
+		}
 		var err error
 		target, err = uploadTarget(ctx, tx, c.Actor, in.FolderID, in.FileID)
 		return err

@@ -47,12 +47,13 @@ export default function ProjectCloseout({ project, me, viewer }: { project: Proj
   const history = useInfiniteQuery({ queryKey: ['project-archives', project.id], initialPageParam: '', queryFn: ({ pageParam, signal }) => api<Schemas['ProjectArchiveList']>('/projects/' + project.id + '/archives?' + new URLSearchParams({ limit: '10', ...(pageParam ? { cursor: pageParam } : {}) }), { signal }), getNextPageParam: page => page.next_cursor ?? undefined });
   const refresh = async () => { await Promise.all(['project-closeout', 'project-archives', 'project', 'projects', 'dashboard', 'tasks'].map(key => cache.invalidateQueries({ queryKey: [key] }))); };
   const p = query.error ? undefined : query.data;
+  const initializationBlocked = !!p && p.project.initialization_state !== 'complete';
   const archives = history.error ? [] : history.data?.pages.flatMap(page => page.items) ?? [];
   return <div className="project-closeout"><div className="section-heading compact"><div><h2>结项与归档</h2><p className="muted">逐项处理未结事项，记录复盘，再由有权限的人员确认归档。</p></div>
     <button className="button secondary" disabled={query.isFetching || history.isFetching} onClick={() => void refresh()}>重新核查</button></div>
     <ErrorNotice error={query.error} />{query.isPending && <Busy label="正在核对项目与财务事项" />}
-    {p && <><p className={'notice ' + (p.visibility === 'restricted' ? 'neutral' : p.groups.some(g => (g.open_count ?? 0) > 0) ? 'warning' : 'success')}>
-      {p.visibility === 'restricted' ? '部分依据尚未核实。权限受限不代表没有未结事项。' : p.groups.some(g => (g.open_count ?? 0) > 0) ? '仍有事项需要处置。请按下方清单查看原记录。' : '当前规则下未发现阻塞事项。请继续核对复盘与实际情况。'}</p>
+    {p && <>{initializationBlocked && <p className="notice warning" role="status">已选模板文件仍待补齐，请回项目初始化核对/重试后结项。 <Link to={'/projects/' + project.id + '?tab=initialization'}>查看项目初始化</Link></p>}<p className={'notice ' + (p.visibility === 'restricted' ? 'neutral' : initializationBlocked || p.groups.some(g => (g.open_count ?? 0) > 0) ? 'warning' : 'success')}>
+      {p.visibility === 'restricted' ? '部分依据尚未核实。权限受限不代表没有未结事项。' : initializationBlocked || p.groups.some(g => (g.open_count ?? 0) > 0) ? '仍有事项需要处置。请按下方清单查看原记录。' : '当前规则下未发现阻塞事项。请继续核对复盘与实际情况。'}</p>
       <div className="closeout-context"><span>项目版本 {p.project.version}</span><span>核查于 {new Intl.DateTimeFormat('zh-HK', { timeZone: 'Asia/Hong_Kong', dateStyle: 'medium', timeStyle: 'short' }).format(new Date(p.as_of))}</span></div>
       <Checklist groups={p.groups} projectID={project.id} />
       {!viewer && <div className="closeout-actions">{p.can_close && me.actions.includes('project.update') && <button className="button primary" onClick={() => setDialog('closing')}>进入结项核查阶段</button>}

@@ -1,0 +1,39 @@
+{
+  "increment": 169,
+  "attempt": "repair8",
+  "tasks": [
+    "C169-08",
+    "C169-09"
+  ],
+  "source_sha256": "37ce2dd073d7a63ad107d6c2488f1f53b71a8a781d4bf0a28f302702d8d2c416",
+  "source_freeze_sha256": "67cc790abf5cac1c8e819ac47f4473ef422432b1537478b50b558ad410df2151",
+  "steps": [
+    {
+      "step": "release",
+      "passed": true,
+      "exit_code": 0,
+      "private_log": "app/.local/batch-round-169/http-checks-repair8/release.log",
+      "log_sha256": "f223d49a208f49f7d91b2f6ba0dac7a2d82ba4112a9712dbbc92fbc10b78d10c"
+    },
+    {
+      "step": "bootstrap",
+      "passed": false,
+      "exit_code": 1,
+      "private_log": "app/.local/batch-round-169/http-checks-repair8/bootstrap.log",
+      "log_sha256": "5534fe9b5cbbe60605dd5538f0201f44f0a31f7ccee07958aaecfe15a238fc1f"
+    },
+    {
+      "step": "platform",
+      "passed": true,
+      "exit_code": 0,
+      "private_log": "app/.local/batch-round-169/http-checks-repair8/platform.log",
+      "log_sha256": "b63f0a61a6cc740fddacf15ccf9a84e7c84fde10eacd2d5198bc372f78d01499"
+    }
+  ],
+  "source_unchanged": true,
+  "native_target_integration": false,
+  "virtualization_used": false,
+  "secrets_used": false,
+  "deployment_executed": false,
+  "passed": false
+}

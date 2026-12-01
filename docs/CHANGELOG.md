@@ -1,5 +1,32 @@
 # 更新记录 / Changelog
 
+## 当前交付：Local-server内网HTTP已部署，正式验收仍partial
+
+入口：[http://192.168.196.204:18480](<http://192.168.196.204:18480>)。当前release为r-f1bca0c9715d9930cd4953d6（schema137／806文件），配置local-server-169；操作817256b1e3844fc89e5d229e63d3201a已committed，无pending／维护gate。独立DB和api／notification／subscription／report-export共五个服务active且enabled；Web／API／内部ready为200，公网health为404。部署前68个运行服务全部保留，之后为73个；服务器外客户端Node读取HTTP200并确认实际HTML。实际来源见[HTTP部署回执](<quality/evidence/batch-round-169/169-http-deployment.json>)及[HTTP验证回执](<quality/evidence/batch-round-169/169-http-verification.json>)。
+
+PG18.6位于loopback18432，ssl-off／SCRAM，普通runtime与migrator独立且无高权；137项迁移name／hash全部吻合，pg_trgm可用。管理员已创建并验证密码，下一步为**mfa_enroll，尚未完成MFA绑定**；密码未打印、不使用dev-seed，仅保留root私有密码文件供批准渠道读取。
+
+repair9先封存2878源码，发布88通过／4原生Linux跳过、bootstrap38通过及platform检查通过；repair8包的三个Go程序／Web／runtime构建通过，包输入未漂移。首次bootstrap在只创建五个OS用户、尚未建DB时因误载PG lib14失败；之后新增独立lib18工具副本与owned psql launcher，保留原二进制／权限并按准确阶段人工续接，不冒称首次apply一遍成功。
+
+遵照用户要求，**零TLS／CA／HTTPS，未修改任何既有路径权限**；根0777与旧PG工具0700保持，旧PG14、80／443和无关服务保留。HTTP仅限批准内网、没有传输加密；CF由用户后配，须明确调整public origin和allowed origins，不能盲信代理头。23正式包仍open、八源码Skill仍draft、broker249不启用、cloud／TG／model未配置仍停用、Android延期；不声称Git commit／push或完整业务验收已完成。见[使用及续接边界](<operations/08-http-local-server.md>)。
+
+### 以下为部署前各批次／旧HTTPS设计的历史记录（当前状态以上述回执为准）
+
+
+> **补充C169-07已实现并验证：** repair6封存2876份源码，准确批准session只供模板初始化、保留外层Agent权限／审计，受影响六顶层／30结果通过。当前修复后包`r-e83b85516908089bd0c654a9`构建及独立验包通过，新交接5项检查通过；原repair5结果和包保留历史，详见[补充记录](<development/169-project-plan-followup.md>)。目标部署与Git提交／推送仍未执行。
+
+## 169 — Confirmed code locally verified; deployment paused / 确认代码本机验证、部署暂停（partial）
+
+- Complete the six confirmed code/consumer/fixture/tool classes, append137 and preserve1–136. Seal2873 sources before unified checks; retain initial/repair1–5 raw waves/failures and rerun affected inputs only.
+- Local results: Web552, mobile554+14, runtime77/Skill packing8, workspace types and Web/WeChat/Douyin builds pass; Windows nativePG18.6 HTTP85+unit14 latest99 all pass; release69pass/4Linux skips, bootstrap24/wave6/runner8.
+- Preserve the supplemental Windows collector outside the first2873-file archive, its PGDATABASE setup failure/cleanup, and initial empty-step native runner premature tests_executed flag. None is retroactively treated as executed Go business tests.
+- Fix three Skill guide version drifts/old paragraphs; reference hashes change while eight source manifests stay draft. Repair5 runtime77/packing8 and rebuilt schema137/806-file server package bind current references. Final build and independent bundle inspection pass: r-c2f2fccde9c6468ba419fe26; [final receipt](<quality/evidence/batch-round-169/169-final-verification.json>). Preserve proxy-failed and obsolete cached packages.
+- Local-server only has Node22.23.4/Go1.27.3/PG18.6 tools, not app startup/DBinit/CA; pg_trgm unconfirmed. Deployment pauses at local .ops/private OS ACL refusal until user restores permission, with no bypass. Bootstrap precedes any release-state directory creation. Keep broker>=255 disabled on249, cloud/TG/model off without configuration.
+- Browser daemon JobObject failed before tabs/media; no screenshots/recordings/GIFs. Synthetic component SSR is not interactive business evidence; all temporary PG/SSR services are stopped.
+- 全23正式包保持open、八源码draft、Android JS／新APK延期、九冻结／APK164及PG100／原API／五项exclude保持；不发明任意Office编辑或未知对象猜删。
+- [开发](<development/169-batch-functional-closure.md>) · [结果／失败／阻断](<quality/169-batch-functional-verification.md>) · [23余项](<delivery/05-functional-closure-169.md>)。
+
+
 ## 168 — Whole-register code wave / 全编号代码批次与功能闭环
 
 - Review all23 active packages and preserve nine independent refutations. Complete all12 confirmed application/consumer/fixture/tool tasks before the first2843-file source freeze and unified checks; add the permanent batch-development policy and reusable source-wave runner.

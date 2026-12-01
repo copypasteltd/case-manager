@@ -247,7 +247,8 @@ add("Capability", {"platform": enum("web", "weixin", "douyin", "android"),
     ("platform", "max_upload_bytes", "agent_enabled"))
 
 template_task = obj({"title": NAME, "body": TEXT, "priority": enum("low", "normal", "high", "urgent"), "review_required": {"type": "boolean"}}, ("title", "body", "priority", "review_required"))
-add("ProjectTemplateSchema", {"folders": array(NAME, maxItems=100), "tasks": array(template_task, maxItems=200), "milestones": array(obj({"title": NAME}, ("title",)), maxItems=100)}, ("folders", "tasks", "milestones"))
+template_file = obj({"key": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"}, "folder": {"type": "string", "maxLength": 200}, "name": NAME, "media_type": enum("text/plain", "text/markdown"), "content": {"type": "string", "minLength": 1, "maxLength": 49152}}, ("key", "folder", "name", "media_type", "content"))
+add("ProjectTemplateSchema", {"folders": array(NAME, maxItems=100), "tasks": array(template_task, maxItems=200), "milestones": array(obj({"title": NAME}, ("title",)), maxItems=100), "files": array(template_file, maxItems=20)}, ("folders", "tasks", "milestones"))
 template_content = {"name": NAME, "description": {"type": "string", "maxLength": 2000}, "schema": ref("ProjectTemplateSchema")}
 template_key = {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"}
 add("ProjectTemplateCreate", {**template_content, "key": template_key, "reason": NAME}, ("name", "description", "schema", "key", "reason"))
@@ -258,6 +259,14 @@ add("ProjectTemplate", {**RECORD, **template_content, "key": template_key, "revi
     ("id", "version", "created_at", "updated_at", "name", "description", "schema", "key", "revision", "state", "content_hash", "creator_id", "based_on_id", "published_at", "published_by", "retired_at", "retired_by"))
 add("ProjectTemplateEvent", {"id": ID, "template_id": ID, "version": VERSION, "kind": enum("created", "revised", "updated", "published", "retired"), "actor_id": ID, "reason": NAME, "content_hash": HASH, "snapshot": ref("ProjectTemplate"), "created_at": TIME},
     ("id", "template_id", "version", "kind", "actor_id", "reason", "content_hash", "snapshot", "created_at"))
+
+initialization_item = {"id": ID, "key": {"type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$"}, "folder_id": ID, "name": NAME, "media_type": enum("text/plain", "text/markdown"), "size_bytes": BYTES, "sha256": HASH, "state": enum("pending", "processing", "complete", "failed", "needs_reauthorization"), "error_code": nullable(NAME), "upload_id": nullable(ID), "file_id": nullable(ID), "file_version_id": nullable(ID)}
+add("ProjectInitializationItem", initialization_item, tuple(initialization_item))
+initialization_fields = {"project_id": ID, "version": VERSION, "basis_hash": HASH, "state": enum("pending", "complete", "partial_failed"), "items": array(ref("ProjectInitializationItem"), maxItems=20), "can_retry": {"type": "boolean"}}
+add("ProjectInitialization", initialization_fields, tuple(initialization_fields))
+add("ProjectInitializationRetry", {**EXPECTED, "basis_hash": HASH, "reason": NAME}, ("expected_version", "basis_hash", "reason"))
+initialization_event = {"id": ID, "project_id": ID, "version": VERSION, "kind": enum("created", "retried", "progress", "failed", "completed"), "actor_id": nullable(ID), "reason": {"type": "string", "maxLength": 200}, "error_code": nullable(NAME), "snapshot": ref("ProjectInitialization"), "created_at": TIME}
+add("ProjectInitializationEvent", initialization_event, tuple(initialization_event))
 
 project_fields = {"name": NAME, "scope": TEXT, "type": NAME, "owner_id": ID,
     "member_ids": array(ID, uniqueItems=True), "start_date": DATE, "due_date": DATE,
@@ -1570,6 +1579,10 @@ operation("/project-templates/{id}", "patch", "updateProjectTemplate", "ProjectT
 operation("/project-templates/{id}/history", "get", "listProjectTemplateHistory", "ProjectTemplateEvent", listing=True)
 for action in ("publish", "retire", "revise"):
     operation("/project-templates/{id}/" + action, "post", action + "ProjectTemplate", "ProjectTemplate", "ProjectTemplateAction", 201 if action == "revise" else 200)
+
+operation("/projects/{id}/initialization", "get", "getProjectInitialization", "ProjectInitialization")
+operation("/projects/{id}/initialization/history", "get", "listProjectInitializationHistory", "ProjectInitializationEvent", listing=True)
+operation("/projects/{id}/initialization/retry", "post", "retryProjectInitialization", "ProjectInitialization", "ProjectInitializationRetry", 202)
 
 operation("/me", "get", "getMe", "Me")
 

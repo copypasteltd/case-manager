@@ -1,0 +1,65 @@
+{
+  "increment": 169,
+  "phase": "native-windows",
+  "attempt": "repair3",
+  "steps": [
+    {
+      "step": "initdb",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "8e7a612442fb98faebc2ea5cea36ad712c1d6f410338de1bb95a946a853d004f"
+    },
+    {
+      "step": "pg-start",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+    },
+    {
+      "step": "app-role",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+    },
+    {
+      "step": "native-tests",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "ff914e66d730626576adcae78c9bf16bb2ab736f66e2ad521ef74d7ae2b7d2ff",
+      "test_results": [
+        {
+          "Time": "2026-12-01T16:46:24.476861+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization/disabled_scanner_is_a_visible_failure_and_never_a_clean_or_waived_template",
+          "Elapsed": 15.12
+        },
+        {
+          "Time": "2026-12-01T16:46:24.476861+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization",
+          "Elapsed": 15.12
+        }
+      ]
+    },
+    {
+      "step": "pg-stop",
+      "exit_code": 0,
+      "passed": true,
+      "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+    }
+  ],
+  "passed": true,
+  "source_unchanged": true,
+  "source_sha256": "cd0b12b4f0227905da98150b53888f0860eeaa55cc75b98dcf69a57c1aa0e16b",
+  "native_cleanup": {
+    "started": true,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "tests_executed": true,
+  "formal_acceptance": false,
+  "real_external_integrations_executed": false,
+  "virtualization_used": false
+}

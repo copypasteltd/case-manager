@@ -1,0 +1,43 @@
+{
+  "increment": 169,
+  "supplementary_task": "C169-07",
+  "kind": "credential-free-offline-handoff",
+  "source_verification": "docs/quality/evidence/batch-round-169/169-followup-repair6-verification.json",
+  "handoff": {
+    "path": "app/.local/batch-round-169/deployment-handoff-repair6/case-manager-169-repair6-handoff.zip",
+    "archive_bytes": 32356914,
+    "archive_sha256": "f5caf38c896d705f57977d0d4319bfc3b9789b481c4d6cebc58060aacb1fcb5b",
+    "manifest_sha256": "0dc1f3468ff25ca1938781b88b986ffb5d0b299a431035269300203bdc858f61",
+    "files": 15
+  },
+  "server_artifact": {
+    "release_id": "r-e83b85516908089bd0c654a9",
+    "manifest_sha256": "e83b85516908089bd0c654a9ef647d71fc8027612d32026228fd82ccba32f402",
+    "archive_sha256": "5c7f2ce24a6b9a7357d8470b5bd89d1ea4cc0a16ed76b6992ad731d8eca852b1",
+    "archive_bytes": 32175553,
+    "file_payload_bytes": 70914866,
+    "files": 806,
+    "migrations": 137
+  },
+  "checks": {
+    "passed": 5,
+    "failed": 0,
+    "cases": [
+      "complete handoff and exact inner bytes",
+      "independent digest mismatch rejection",
+      "public README tamper rejection",
+      "directory traversal rejection without extraction",
+      "duplicate entry rejection"
+    ],
+    "server_connections_executed": false,
+    "application_or_database_executed": false
+  },
+  "limits": {
+    "secrets_included": false,
+    "deployment_executed": false,
+    "git_commit_created": false,
+    "formal_acceptance": false,
+    "initial_source_wave_member": false,
+    "prior_records_unchanged": true
+  }
+}

@@ -67,7 +67,7 @@ def copy_release_tools(destination):
         shutil.copyfile(APP / 'deploy/release' / name, destination / name)
 
 
-def build(output):
+def build(output, skill_releases=(), trust_policy=None, trust_sha256=None):
     output = Path(output).absolute()
     require(not output.exists() and (APP / '.local').resolve() in output.resolve().parents, 'Use a new output directory within app/.local.')
     output.mkdir(parents=True, mode=0o700)
@@ -100,7 +100,8 @@ def build(output):
     specification = importlib.util.spec_from_file_location('production_runtime_packaging', APP / 'scripts/build_native_runtime_release.py')
     runtime_packaging = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(runtime_packaging)
-    runtime = runtime_packaging.create_release(output / 'runtime-input')
+    runtime = runtime_packaging.create_release(output / 'runtime-input', skill_releases=skill_releases,
+                                               trust_policy=trust_policy, trust_sha256=trust_sha256)
     copy_public_tree(output / 'runtime-input', package / 'runtime')
     metadata = package / 'metadata'
     metadata.mkdir()
@@ -139,8 +140,14 @@ def build(output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--skill-release', type=Path, action='append', default=[])
+    parser.add_argument('--skill-release-sha256', action='append', default=[])
+    parser.add_argument('--skill-trust-policy', type=Path)
+    parser.add_argument('--skill-trust-sha256')
     args = parser.parse_args()
-    report = build(args.output)
+    require(len(args.skill_release) == len(args.skill_release_sha256), 'Each explicit Skill artifact requires its independently supplied release digest.')
+    report = build(args.output, list(zip(args.skill_release, args.skill_release_sha256)),
+                   args.skill_trust_policy, args.skill_trust_sha256)
     print(json.dumps({k: report[k] for k in ('passed', 'release_id', 'manifest_sha256', 'files', 'migrations', 'production_ready')}))
 
 

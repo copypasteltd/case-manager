@@ -11,6 +11,15 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 const catalog = await loadSkills(root), id = randomUUID(), version = randomUUID();
 const baseResult = (): ProposedResult => ({ status: 'completed', summary: '来源与业务执行结果已核对。', resource_refs: [], source_refs: [], operation_ids: [], missing_fields: [], next_action: '' });
 
+test('current Skill instructions identify the exact draft manifest rather than stale versions', async () => {
+  for (const id of ['file-update', 'project-briefing', 'oa-assist']) {
+    const skill = catalog.get(id)!;
+    const instruction = await readFile(path.join(root, 'docs/skills', id, 'SKILL.md'), 'utf8');
+    assert.equal(skill.manifest.state, 'draft');
+    assert.ok(instruction.includes(skill.manifest.version), id + ' current instructions lost the exact manifest version');
+  }
+});
+
 test('contract-body creation accepts exact draft context but never grants human adoption tools', () => {
   const skill = catalog.get('file-update')!;
   const input = { folder_id: randomUUID(), expected_folder_version: 2, name: 'contract-body.md', media_type: 'text/markdown', instructions: 'Draft the complete body from exact facts; human adoption remains separate', contract_body: { contract_id: randomUUID(), expected_version: 3, base_revision_id: randomUUID(), content_hash: 'a'.repeat(64), reason: 'Use this exact draft' } };

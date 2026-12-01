@@ -176,7 +176,13 @@ func TestUploadControl(t *testing.T) {
 		}
 		mini := f.f.login("alice", "wechat").AccessToken
 		rec, result = f.f.request("POST", "/v1/uploads", mini, core.NewID(), input, nil)
-		expect(t, rec, 403, result)
+		// Increment168 permits only <=20MiB/full-source-SHA miniapp uploads;
+		// this 120GB/legacy-fingerprint input remains a precise admission rejection.
+		// Authenticated miniapp positives are TestRound168MiniOrdinaryUploads.
+		expect(t, rec, 422, result)
+		if result.Error.Code != "REQUIRED_BUSINESS_FIELD" || len(result.Error.Details) != 1 || result.Error.Details[0].Field != "size_bytes" || result.Error.Details[0].Code != "INVALID_VALUE" {
+			t.Fatal("miniapp bounded admission rejected for an unrelated reason", result.Error)
+		}
 		key := core.NewID()
 		rec, result = f.f.request("POST", "/v1/uploads", f.f.aliceToken, key, input, nil)
 		expect(t, rec, 201, result)

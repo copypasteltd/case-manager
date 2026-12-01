@@ -83,6 +83,9 @@ func run(logger *slog.Logger) error {
 	if command == "worker-file-text" {
 		return runTextWorker(ctx, logger)
 	}
+	if command == "worker-project-template" {
+		return runProjectTemplateWorker(ctx, logger)
+	}
 	if command == "worker-report-export" {
 		return runReportExportWorker(ctx, logger)
 	}

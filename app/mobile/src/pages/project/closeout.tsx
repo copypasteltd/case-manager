@@ -77,8 +77,9 @@ function CloseoutWorkspace({ initial, me, onCommitted }: { initial: Context; me:
         <Fact label='本次核查'><Text>{overviewClock(value.basis.as_of)}</Text><Text className='cp-muted cp-small'>项目版本 {value.basis.project.version} · 仅表示当前系统规则与已录入资料，仍须人工核对实际义务。</Text></Fact>
         <View className='cp-pad'><Action secondary onClick={() => go('project', value.basis.project.id)}>返回项目资料</Action></View>
       </Section>
+      {value.basis.project.initialization_state !== 'complete' && <View className='cp-notice'><Text>已选模板文件仍待补齐，请回项目初始化核对/重试后结项。</Text><Action secondary onClick={() => void Taro.navigateTo({ url: '/pages/project/index?id=' + value.basis.project.id + '&section=overview' })}>查看项目初始化</Action></View>}
       <View className='cp-notice'><Text>{value.basis.visibility === 'restricted' ? '部分依据权限受限，尚未完整核实；不能将缺项当作零阻塞。'
-        : value.basis.groups.some(g => (g.open_count ?? 0) > 0) ? '仍有事项需要处置。请按清单读取原记录；结项阶段需要先恢复进行。'
+        : value.basis.project.initialization_state !== 'complete' || value.basis.groups.some(g => (g.open_count ?? 0) > 0) ? '仍有事项需要处置。请按清单读取原记录；结项阶段需要先恢复进行。'
           : '当前完整核查未发现规则阻塞。归档前仍需复盘、分别核实业务与财务，并完成本人验证。'}</Text></View>
       <Checklist groups={value.basis.groups} projectID={value.basis.project.id} />
       <StageForm key={'stage:' + value.basis.project.version + ':' + serial} context={value} me={me} disabled={refreshing} onCommitted={onCommitted} />

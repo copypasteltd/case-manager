@@ -1,0 +1,77 @@
+{
+  "increment": 169,
+  "phase": "clients",
+  "attempt": "initial",
+  "started_at": "2026-12-01T07:28:20.525220+00:00",
+  "steps": [
+    {
+      "step": "typecheck",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 47.204,
+      "log_sha256": "47c0844b4d8ce60a9fe88ee6f739782b1bbdfc643fb387a2bdd6aaa9ed047d5e",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\typecheck.log"
+    },
+    {
+      "step": "web-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 15.843,
+      "log_sha256": "4ebff9b57ed4b27296b11d159152780abc0b511ad93e7d831c3a0dd9b983c3a6",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\web-tests.log"
+    },
+    {
+      "step": "mobile-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 9.25,
+      "log_sha256": "886de2e7181456db8b9c449c088ed71fba2f39c7d12f1925732b142c7abbf690",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\mobile-tests.log"
+    },
+    {
+      "step": "initialization-client-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.609,
+      "log_sha256": "929a51a0a59bfda005d506b5e82f8ad2ed63d92964ed0904c2fc677258633a51",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\initialization-client-tests.log"
+    },
+    {
+      "step": "web-build",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 2.531,
+      "log_sha256": "d2771c292d158a665da42a2e80411bad4f3a2d0261d4b12ebb2f7115d96666d4",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\web-build.log"
+    },
+    {
+      "step": "weapp-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 167.844,
+      "log_sha256": "b0dd3bb146e2cf8f5594c1b40bbe7504bce21c77b4db3903d92be91e8568fc42",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\weapp-build.log"
+    },
+    {
+      "step": "douyin-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 73.594,
+      "log_sha256": "44ee50684ac6fdb421c78092da68a03aa905e62ec17e5fc558f24a2d858c7564",
+      "private_log": "app\\.local\\batch-round-169\\clients-initial\\douyin-build.log"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "eb597ff33e54b504a58c05a86af95fa3eed726c2c2655f0fcbd3a0523c5b2e7d",
+  "freeze_record_sha256": "b00664164ff0cdd361360c7f162e0a060aafb9b3cd9cc6a04e23e254167bb966",
+  "passed": false,
+  "tests_executed": true,
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false
+}

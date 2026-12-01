@@ -1,0 +1,53 @@
+{
+  "increment": 169,
+  "phase": "release",
+  "attempt": "initial",
+  "started_at": "2026-12-01T07:23:48.624253+00:00",
+  "steps": [
+    {
+      "step": "wave-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.468,
+      "log_sha256": "9dd9fc76f7a9069ee09500b584efb9ab5feaac3d8e92622ba40da08513c77cec",
+      "private_log": "app\\.local\\batch-round-169\\release-initial\\wave-tests.log"
+    },
+    {
+      "step": "batch-runner-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.422,
+      "log_sha256": "950a90f0f4109a90c36c142781f3f7c27716a83907143224c106fcb996275a6e",
+      "private_log": "app\\.local\\batch-round-169\\release-initial\\batch-runner-tests.log"
+    },
+    {
+      "step": "release-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 43.515,
+      "log_sha256": "75e84a6abec3f6dd11ce258c68a509ba07c0c5fce4885fd672c788400a8c04bc",
+      "private_log": "app\\.local\\batch-round-169\\release-initial\\release-tests.log"
+    },
+    {
+      "step": "bootstrap-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 0.766,
+      "log_sha256": "2196bd3b2c055e4a9befb3551ab3ce9a0c32c49421d3289643beacde0d8e265a",
+      "private_log": "app\\.local\\batch-round-169\\release-initial\\bootstrap-tests.log"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "eb597ff33e54b504a58c05a86af95fa3eed726c2c2655f0fcbd3a0523c5b2e7d",
+  "freeze_record_sha256": "b00664164ff0cdd361360c7f162e0a060aafb9b3cd9cc6a04e23e254167bb966",
+  "passed": false,
+  "tests_executed": true,
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false
+}

@@ -60,10 +60,23 @@ func TestUploadQueue(t *testing.T) {
 		if len(data[core.Page[storage.Upload]](t, result).Items) != 1 {
 			t.Fatal("expired history unavailable")
 		}
-		for _, channel := range []string{"wechat", "douyin", "telegram"} {
+		// Increment168 admits bounded ordinary miniapp uploads. Full authenticated
+		// hash/scan/promotion/commit positives remain TestRound168MiniOrdinaryUploads;
+		// a channel label without its original live session still grants nothing.
+		for _, channel := range []string{"wechat", "douyin"} {
 			a := core.Actor{OrgID: f.f.org, UserID: f.f.alice, Channel: channel}
-			if _, err := f.service.List(context.Background(), a, "", "", 20); core.PublicError(err).Code != "UPLOAD_CHANNEL_UNSUPPORTED" {
-				t.Fatal("non-upload channel admitted", channel, err)
+			_, err := f.service.List(context.Background(), a, "", "", 20)
+			if e := core.PublicError(err); e.Status != 412 || e.Code != "AUTHORIZATION_CHANGED" {
+				t.Fatal("miniapp queue failed to require the original live session", channel, err)
+			}
+		}
+		for _, a := range []core.Actor{
+			{OrgID: f.f.org, UserID: f.f.alice, Channel: "telegram"},
+			{OrgID: f.f.org, UserID: f.f.alice, Channel: "web", RunID: core.NewID()},
+		} {
+			_, err := f.service.List(context.Background(), a, "", "", 20)
+			if e := core.PublicError(err); e.Status != 403 || e.Code != "UPLOAD_CHANNEL_UNSUPPORTED" {
+				t.Fatal("nonordinary upload channel admitted", a.Channel, err)
 			}
 		}
 	})

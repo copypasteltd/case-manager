@@ -1,5 +1,17 @@
 # 代码实施与验证台账
 
+## 当前169：确认源码本机验证，目标部署暂停（partial）
+
+补充C169-07已完成：repair6封存2876份源码后六个原生PG18.6顶层／30结果通过，准确批准session仅供模板初始化，Agent业务鉴权／审计和旧路径保持。当前修复后包`r-e83b85516908089bd0c654a9`／schema137／806文件构建和独立验包通过，交接5项检查通过；[补充回执](<../quality/evidence/batch-round-169/169-followup-repair6-verification.json>)、[交接回执](<../quality/evidence/batch-round-169/169-handoff-repair6.json>)。下文repair5结果及旧包保留原来源，不代表补充路径，30与原99不重复相加。服务器部署和Git提交／推送仍未执行。
+
+六类确认源码／调用方／夹具／工具先完成并封存2873文件，initial及repair1–5收齐失败后集中修复、仅复测受影响输入。Web552、移动554＋14、运行器77／packing8、类型及Web／微信／抖音构建通过；Windows真实隔离PG18.6 HTTP85＋unit14合并latest99通过，不是全部反复重跑；发布69pass／4Linux skip、bootstrap24／wave6／runner8。最终r-c2f2fccde9c6468ba419fe26／schema137／806文件包构建及独立inspect通过。
+
+[最终回执](<../quality/evidence/batch-round-169/169-final-verification.json>)与[完整验证披露](<../quality/169-batch-functional-verification.md>)分别保留追加Windows采集包装器非首封存、PGDATABASE准备失败、自清理、初native空steps／过早标志、Skill引用hash变化和过期旧包。浏览器daemon受JobObject限制未启动，无截图／录屏／GIF；SSR不算交互业务证据。
+
+Local-server仅安装Node22.23.4／Go1.27.3／PG18.6，pg_trgm未确认、未DBinit／CA／app启动；本机凭据暂存ACL拒绝暂停部署，待用户恢复，不绕过。23正式包仍open、八源码draft；Android新包延期，九冻结／APK164仍163／129，PG100／原API／五项exclude不变。[169开发](<../development/169-batch-functional-closure.md>) · [23项余项](<05-functional-closure-169.md>)。
+
+### 先前166记录（历史保留，非当前轮次）
+
 **当前166 · 全部7项代码后统一验证 / Complete code wave first**
 
 新增订阅当地日期结项依据、TG预授权三阶段通知/授权失效停止、独立原生监控与私密TG受控发布。全部代码、用例、工具及23编号处置先封存；原生4族40结果、Web527/共享移动553、7客户端步骤通过；发布42及监控原生规则/配置已核对。实际页面/媒体与所有失败记录见[166验证](../quality/166-batch-functional-verification.md)。普通131/132升级，PG100/API、九冻结/APK164不改；23正式包与八项draft Skills仍开放。
