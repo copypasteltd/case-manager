@@ -34599,7 +34599,7 @@ export interface operations {
             query?: {
                 cursor?: string;
                 limit?: number;
-                kind?: "incurred" | "cash" | "forecast";
+                kind?: "incurred" | "cash" | "forecast" | "amortization";
                 state?: "queued" | "running" | "retry_wait" | "succeeded" | "dead" | "cancelled" | "expired";
             };
             header?: never;

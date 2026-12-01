@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 171首批优化已构建验证并部署／First optimization wave deployed (partial)
+
+[内网入口](<http://192.168.196.204:18480>)：当前r-c1d3e58479d3c1880690524a，schema137／887文件，配置local-server-171。首批10任务在完整盘点34OPT／23有效GAP后整批封存2924source，统一检查、集中修复并仅复测受影响输入；全部原失败保留。六项确定性修复、Web20s／refresh10s功能deadline、默认关闭DB观察、默认不变的连接池、只读consumer lag、六原生发布工具、确定性gzip、实际依赖绑定组件组装与证据台账已按限定范围交付。**不是34项全完成或23项正式验收关闭。**
+
+实际：Web602、移动原有554＋首页53＋初始化14、运行器77；原生latest 164条全部通过（含子测试，来源混合fresh/reused，不是全仓重跑）。Windows release90pass／4Linux skip；独立Linuxrelease94全部pass、bootstrap38pass与实际隔离PG18目的地及cleanup已核对。类型与Web／微信／抖音构建通过。五组件显式pin复用commands=[]、compiled=false，manifest和归档与fresh字节一致；静态文本1766909→526084字节，实际HTTPgzip／Vary／缓存和精确hash核对。单次响应不作为p95／页面速度／容量结论。
+
+Current release r-c1d3e58479d3c1880690524a, schema137/887files, configuration local-server-171. The declared ten-task source/consumer/fixture/tool wave is sealed before unified verification; all failures and affected-only rechecks remain preserved. Actual Web602, mobile554+home53+initialization14, runtime77, and 164 latest native outcomes pass, with explicit mixed provenance. All five components can assemble with no compiler commands and byte-identical package identity. Deterministic static compression is checked on the real HTTP origin. This is **partial optimization delivery, not complete34-item or23-package acceptance**.
+
+PG18.6仍loopback18432／SSL-off／SCRAM，runtime／migrator无高权，137迁移hash不变。五个普通服务active-enabled，旧服务保留；root0777／旧PG0700及既有路径权限保持，零TLS／HTTPS／CA，未提高pool／PG／worker参数。broker249不启用、未配置cloud／TG／model仍关闭、8源Skills draft、Android JS／新APK延期。Current HTTP has no transport confidentiality; user-managed CF/origin changes remain separate. No new administrator/MFA enrollment, company policy or real-model/cloud acceptance is invented.
+
+[当前分层台账](<docs/delivery/06-optimization-progress-171.md>) · [源码与使用](<docs/development/171-batch-functional-closure.md>) · [运行指南](<docs/operations/09-optimization-runtime171.md>) · [完整验证与失败](<docs/quality/171-batch-functional-verification.md>) · [最终准确回执](<docs/quality/evidence/batch-round-171/171-final-verification.json>)。
+
+### 以下169及更早记录是保留历史，当前身份以上述171回执为准／Retained history below
+
 ## 当前交付：Local-server内网HTTP已部署，正式验收仍partial
 
 入口：[http://192.168.196.204:18480](<http://192.168.196.204:18480>)。当前release为r-f1bca0c9715d9930cd4953d6（schema137／806文件），配置local-server-169；操作817256b1e3844fc89e5d229e63d3201a已committed，无pending／维护gate。独立DB和api／notification／subscription／report-export共五个服务active且enabled；Web／API／内部ready为200，公网health为404。部署前68个运行服务全部保留，之后为73个；服务器外客户端Node读取HTTP200并确认实际HTML。实际来源见[HTTP部署回执](<docs/quality/evidence/batch-round-169/169-http-deployment.json>)及[HTTP验证回执](<docs/quality/evidence/batch-round-169/169-http-verification.json>)。

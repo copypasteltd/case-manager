@@ -1,0 +1,85 @@
+{
+  "increment": 171,
+  "phase": "clients",
+  "attempt": "initial",
+  "steps": [
+    {
+      "step": "typecheck",
+      "exit_code": 2,
+      "passed": false,
+      "elapsed_seconds": 165.719,
+      "private_log": "app/.local/batch-round-171/clients-initial/typecheck.log",
+      "log_sha256": "7fafb07a1b2ba6f22cd906be02d3a9c09884addc24cc463129e7757441c14449"
+    },
+    {
+      "step": "web-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 62.187,
+      "private_log": "app/.local/batch-round-171/clients-initial/web-tests.log",
+      "log_sha256": "3822c2d6f6917a5306334502210c125d730946e69582a9e64accacf6e3462b81"
+    },
+    {
+      "step": "mobile-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 56.563,
+      "private_log": "app/.local/batch-round-171/clients-initial/mobile-tests.log",
+      "log_sha256": "b1af9001d6c1417ba0a4b969816be641992b0adf802fd36db8e05684bca00e0f"
+    },
+    {
+      "step": "mobile-home-tests",
+      "exit_code": 2,
+      "passed": false,
+      "elapsed_seconds": 2.156,
+      "private_log": "app/.local/batch-round-171/clients-initial/mobile-home-tests.log",
+      "log_sha256": "c9b832dcf6a7f4d27c965b235d3ebbc8db97b9f6a2c61a55244dd224bcda3bdc"
+    },
+    {
+      "step": "mobile-initialization-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.938,
+      "private_log": "app/.local/batch-round-171/clients-initial/mobile-initialization-tests.log",
+      "log_sha256": "1736aa67a1bd3629df8cd59eadfddf3b5b9785aaee329f958e7de10d78e90af3"
+    },
+    {
+      "step": "web-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 112.36,
+      "private_log": "app/.local/batch-round-171/clients-initial/web-build.log",
+      "log_sha256": "93829b3152379dab0219bb31f825a4c3664af3349bdac9ef69b11826c76574b3"
+    },
+    {
+      "step": "weapp-build",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 495.297,
+      "private_log": "app/.local/batch-round-171/clients-initial/weapp-build.log",
+      "log_sha256": "756214fca176e2ba8955e010bf671299e04dc5314d83fdd3d43d97d8ff9d78b4"
+    },
+    {
+      "step": "douyin-build",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 42.141,
+      "private_log": "app/.local/batch-round-171/clients-initial/douyin-build.log",
+      "log_sha256": "e9c76b2b16f84e6b64da3c217df7d550b6391c84acb2cd9617b74a406e3d6456"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8",
+  "freeze_record_sha256": "0373fe49f08be7cfa221043353e4dfd36eb5c2848508eae43882701d0a8bd8cc",
+  "runner_sha256": "ad3c374e0f9a01dbb4155c6f4f0e9202ce3b6e4f4241fc847a434f55c52aa2a1",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": false,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

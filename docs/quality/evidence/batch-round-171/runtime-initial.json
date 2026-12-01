@@ -1,0 +1,29 @@
+{
+  "increment": 171,
+  "phase": "runtime",
+  "attempt": "initial",
+  "steps": [
+    {
+      "step": "runtime-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 70.547,
+      "private_log": "app/.local/batch-round-171/runtime-initial/runtime-tests.log",
+      "log_sha256": "c1b771283d9fd87631750031e38371c44d5b784259740feb6ff7e86d675dc075"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8",
+  "freeze_record_sha256": "0373fe49f08be7cfa221043353e4dfd36eb5c2848508eae43882701d0a8bd8cc",
+  "runner_sha256": "ad3c374e0f9a01dbb4155c6f4f0e9202ce3b6e4f4241fc847a434f55c52aa2a1",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": true,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

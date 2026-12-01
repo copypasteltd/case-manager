@@ -1,0 +1,302 @@
+{
+  "sampled_at": "2026-12-01T17:46:12.145331+00:00",
+  "kind": "bounded-readonly-optimization-baseline",
+  "no_configuration_changes": true,
+  "no_business_writes": true,
+  "no_load_test": true,
+  "database": {
+    "version_num": 180006,
+    "settings": {
+      "autovacuum": "on",
+      "checkpoint_timeout": "300",
+      "effective_cache_size": "524288",
+      "jit": "on",
+      "maintenance_work_mem": "65536",
+      "max_connections": "80",
+      "max_wal_size": "1024",
+      "random_page_cost": "4",
+      "shared_buffers": "16384",
+      "track_io_timing": "off",
+      "wal_buffers": "512",
+      "work_mem": "4096"
+    },
+    "database_size_bytes": 28112575,
+    "db_stats": {
+      "numbackends": 5,
+      "xact_commit": 160567,
+      "xact_rollback": 62363,
+      "blks_read": 344,
+      "blks_hit": 1062419,
+      "deadlocks": 0,
+      "temp_files": 0,
+      "temp_bytes": 0,
+      "stats_reset": null
+    },
+    "connections": [
+      {
+        "state": "active",
+        "n": 1
+      },
+      {
+        "state": "idle",
+        "n": 4
+      }
+    ],
+    "job_counts": [],
+    "outbox_unpublished": 0,
+    "pg_stat_statements_installed": false,
+    "table_statistics_top": [
+      {
+        "relname": "outbox_events",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 62366,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "subscription_revisions",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 267,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "finance_report_snapshots",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 264,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "organizations",
+        "n_live_tup": 1,
+        "n_dead_tup": 0,
+        "seq_scan": 52,
+        "idx_scan": 336,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "agent_tool_receipts",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 28,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "agent_execution_observations",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 25,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "agent_run_mutations",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 24,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "roles",
+        "n_live_tup": 62,
+        "n_dead_tup": 0,
+        "seq_scan": 23,
+        "idx_scan": 286,
+        "last_analyze": null,
+        "last_autoanalyze": "2026-12-01T13:29:32.195904+00:00",
+        "last_autovacuum": null
+      },
+      {
+        "relname": "file_version_references",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 16,
+        "idx_scan": 0,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      },
+      {
+        "relname": "upload_sessions",
+        "n_live_tup": 0,
+        "n_dead_tup": 0,
+        "seq_scan": 15,
+        "idx_scan": 1,
+        "last_analyze": null,
+        "last_autoanalyze": null,
+        "last_autovacuum": null
+      }
+    ]
+  },
+  "units": {
+    "copypaste-db.service": {
+      "NRestarts": "0",
+      "MemoryCurrent": "115982336",
+      "CPUUsageNSec": "105338750000",
+      "TasksCurrent": "13",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Tue 2026-12-01 13:20:16 UTC"
+    },
+    "copypaste-release-api.service": {
+      "NRestarts": "0",
+      "MemoryCurrent": "33333248",
+      "CPUUsageNSec": "4819521000",
+      "TasksCurrent": "14",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Tue 2026-12-01 13:22:58 UTC"
+    },
+    "copypaste-release-notification.service": {
+      "NRestarts": "0",
+      "MemoryCurrent": "9428992",
+      "CPUUsageNSec": "106734636000",
+      "TasksCurrent": "13",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Tue 2026-12-01 13:22:58 UTC"
+    },
+    "copypaste-release-subscription.service": {
+      "NRestarts": "0",
+      "MemoryCurrent": "7905280",
+      "CPUUsageNSec": "19825034000",
+      "TasksCurrent": "12",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Tue 2026-12-01 13:22:58 UTC"
+    },
+    "copypaste-release-report-export.service": {
+      "NRestarts": "0",
+      "MemoryCurrent": "7688192",
+      "CPUUsageNSec": "19705448000",
+      "TasksCurrent": "12",
+      "ActiveState": "active",
+      "SubState": "running",
+      "ActiveEnterTimestamp": "Tue 2026-12-01 13:22:58 UTC"
+    }
+  },
+  "host": {
+    "cpus": 8,
+    "loadavg": [
+      2.2099609375,
+      1.5830078125,
+      1.52587890625
+    ],
+    "memory": {
+      "MemTotal": "61775620 kB",
+      "MemAvailable": "49391972 kB",
+      "SwapTotal": "8388604 kB",
+      "SwapFree": "8388604 kB"
+    }
+  },
+  "http_samples": {
+    "/": [
+      {
+        "status": 200,
+        "elapsed_ms": 1.6,
+        "wire_bytes": 358,
+        "headers": {
+          "Content-Type": "text/html",
+          "Content-Encoding": "gzip",
+          "Cache-Control": "no-store",
+          "ETag": "W/\"6b0ec9ee-21a\"",
+          "Last-Modified": "Tue, 01 Dec 2026 13:21:50 GMT"
+        }
+      },
+      {
+        "status": 200,
+        "elapsed_ms": 0.39,
+        "wire_bytes": 358,
+        "headers": {
+          "Content-Type": "text/html",
+          "Content-Encoding": "gzip",
+          "Cache-Control": "no-store",
+          "ETag": "W/\"6b0ec9ee-21a\"",
+          "Last-Modified": "Tue, 01 Dec 2026 13:21:50 GMT"
+        }
+      },
+      {
+        "status": 200,
+        "elapsed_ms": 0.43,
+        "wire_bytes": 358,
+        "headers": {
+          "Content-Type": "text/html",
+          "Content-Encoding": "gzip",
+          "Cache-Control": "no-store",
+          "ETag": "W/\"6b0ec9ee-21a\"",
+          "Last-Modified": "Tue, 01 Dec 2026 13:21:50 GMT"
+        }
+      }
+    ],
+    "/v1/auth/miniapps": [
+      {
+        "status": 200,
+        "elapsed_ms": 0.85,
+        "wire_bytes": 129,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Encoding": null,
+          "Cache-Control": "no-store",
+          "ETag": null,
+          "Last-Modified": null
+        }
+      },
+      {
+        "status": 200,
+        "elapsed_ms": 0.64,
+        "wire_bytes": 129,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Encoding": null,
+          "Cache-Control": "no-store",
+          "ETag": null,
+          "Last-Modified": null
+        }
+      },
+      {
+        "status": 200,
+        "elapsed_ms": 0.55,
+        "wire_bytes": 129,
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Encoding": null,
+          "Cache-Control": "no-store",
+          "ETag": null,
+          "Last-Modified": null
+        }
+      }
+    ]
+  },
+  "asset_samples": [],
+  "coverage_limit": "Single low-traffic read-only snapshot with three serial anonymous HTTP requests per endpoint; not business latency p95/p99, capacity or network acceptance.",
+  "interpretation": {
+    "single_low_traffic_snapshot_not_capacity_test": true,
+    "no_parameter_change_warranted_by_this_sample": true,
+    "unpublished_outbox_count_is_not_consumer_lag": true,
+    "cumulative_rollbacks_include_idle_polls_not_business_failure_rate": true,
+    "pg_settings_are_unitless_server_fields": true,
+    "active_observer_included_in_backend_count": true,
+    "no_business_data_or_credentials_included": true,
+    "asset_sample_empty_because_html_was_gzip_encoded": true
+  }
+}

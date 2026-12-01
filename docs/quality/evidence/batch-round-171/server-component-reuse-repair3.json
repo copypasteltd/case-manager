@@ -1,0 +1,51 @@
+{
+  "increment": 171,
+  "passed": true,
+  "source_attempt": "repair3",
+  "commands": [],
+  "component_builds": [
+    {
+      "compiled_this_attempt": false,
+      "component": "platform",
+      "key": "cp-component-v1-2a8da5f2f34ad9827eeb5e0b935bbd2f5b774ec48a13232da16efdf5802a3500",
+      "status": "reused"
+    },
+    {
+      "compiled_this_attempt": false,
+      "component": "agent-native",
+      "key": "cp-component-v1-a16064ffd0f3757f6ca5be1e331e51eeaa329f180d51a67b5caad4199722efc6",
+      "status": "reused"
+    },
+    {
+      "compiled_this_attempt": false,
+      "component": "status-bridge",
+      "key": "cp-component-v1-c3ff9da10b7241ee698d1f7edc537160c26f8bce067f7017a4c9ba26eac22b6d",
+      "status": "reused"
+    },
+    {
+      "compiled_this_attempt": false,
+      "component": "web",
+      "key": "cp-component-v1-4ca938d8dd7b3649e22ae2d464ce4597a3b2a3826d11109945ab8287a25dc537",
+      "status": "reused"
+    },
+    {
+      "compiled_this_attempt": false,
+      "component": "runtime",
+      "key": "cp-component-v1-2d2ce26a28626d34631a03871df01d3dfb1cb13e7a8572b08400a27c253ef194",
+      "status": "reused"
+    }
+  ],
+  "manifest_sha256": "c1d3e58479d3c1880690524a667a72024f6da7a979f7340edbb18738e78da73a",
+  "archive_sha256": "c29b953a8a00eb0ba5d58e61159f97175a7a6131b1b5851d320e6ca81543410e",
+  "component_receipt_sha256": "2ecd9cb397ff74115772655fc106fb36a37b7ecdefbc92dfd59b3117f58f59e6",
+  "reuse": {
+    "checksums_verified": true,
+    "package_manifest_sha256": "c1d3e58479d3c1880690524a667a72024f6da7a979f7340edbb18738e78da73a",
+    "receipt_sha256": "2ecd9cb397ff74115772655fc106fb36a37b7ecdefbc92dfd59b3117f58f59e6"
+  },
+  "manifest_equal_fresh": true,
+  "archive_equal_fresh": true,
+  "source_files": 1649,
+  "full_component_receipt": "app/.local/batch-round-171/server-package-repair3-reuse/components.json",
+  "production_ready": false
+}

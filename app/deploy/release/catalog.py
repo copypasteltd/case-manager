@@ -2,7 +2,7 @@
 import ipaddress
 import re
 
-RELEASE_TOOLS = ('bundle.py', 'catalog.py', 'controller.py', 'telegram_config.py', 'broker_service.py')
+RELEASE_TOOLS = ('bundle.py', 'catalog.py', 'controller.py', 'telegram_config.py', 'broker_service.py', 'pg_native.py')
 ENDPOINT_KEYS = ('listen_address', 'https_port', 'api_port', 'http_port', 'transport')
 INTRANET_NETWORKS = tuple(ipaddress.IPv4Network(value) for value in (
     '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8'))
@@ -209,6 +209,8 @@ def nginx_site(configuration):
     if (-f /var/lib/copypaste-release/maintenance) {{ return 503; }}
     location /assets/ {{
         alias /opt/copypaste/assets/;
+        gzip_static on;
+        gzip_vary on;
         expires 1y;
     }}
     location /v1/ {{
@@ -248,6 +250,8 @@ server {{
     if (-f /var/lib/copypaste-release/maintenance) {{ return 503; }}
     location /assets/ {{
         alias /opt/copypaste/assets/;
+        gzip_static on;
+        gzip_vary on;
         expires 1y;
     }}
     location /v1/ {{

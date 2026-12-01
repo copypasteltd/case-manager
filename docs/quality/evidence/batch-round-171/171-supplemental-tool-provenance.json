@@ -1,0 +1,32 @@
+{
+  "increment": 171,
+  "kind": "supplemental-execution-helpers-not-in-first-source-wave",
+  "files": [
+    {
+      "path": "docs/quality/evidence/batch-round-171/target-deploy_171_verified.py",
+      "sha256": "3f157a77e33eed84196eafeeaece4070d704bf67a678e633147c9525913e176f",
+      "bytes": 8136
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/target-verify_171_deployment.py",
+      "sha256": "bf795017a72199070d889a90914e07e1e283dc8889305f2d4b6e4745d044592b",
+      "bytes": 6810
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/target-run_linux_backend171.sh",
+      "sha256": "b61d8ae8c242b22415dd9a4b7ec599cd8591a2027b1374d1fd052397fd1c0fd4",
+      "bytes": 5076
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/target-run_171_supplemental.py",
+      "sha256": "10c7d17dc4ee164777beab4d52852d8681d7ad05a2cf6a40228f367b99e6c266",
+      "bytes": 1339
+    }
+  ],
+  "credential_files": false,
+  "credentials_included": false,
+  "application_sources_changed_after_final_artifact": false,
+  "linux_dependency_seed_sha256": "bc35169180bf8e91e7241049ff36d1093eb5de3407a249547278ab4b575b1683",
+  "native_windows_setup_failures_retained": true,
+  "reviewed_target_effects_override": true
+}

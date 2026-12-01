@@ -1,0 +1,1079 @@
+{
+  "increment": 171,
+  "phase": "native",
+  "attempt": "repair1",
+  "steps": [
+    {
+      "step": "pg-initdb",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 28.797,
+      "private_log": "app/.local/batch-round-171/native-repair1/pg-initdb.log",
+      "log_sha256": "23ec7c55425626dff3dfe4c44441db2b380d270b4a206a90806e9cd921976748"
+    },
+    {
+      "step": "pg-start",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.125,
+      "private_log": "app/.local/batch-round-171/native-repair1/pg-start.log",
+      "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+    },
+    {
+      "step": "pg-app-role",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.344,
+      "private_log": "app/.local/batch-round-171/native-repair1/pg-app-role.log",
+      "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+    },
+    {
+      "step": "native-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 624.562,
+      "private_log": "app/.local/batch-round-171/native-repair1/native-tests.log",
+      "log_sha256": "9137549ae277e7e8377267993336cd51e62df8e5acd66a402bda6c88fa21ed4a",
+      "test_results": [
+        {
+          "Time": "2026-12-02T02:36:52.5458897+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/later_run_uses_exact_approving_session_and_device_while_project_audit_retains_AI_run",
+          "Elapsed": 34.35
+        },
+        {
+          "Time": "2026-12-02T02:37:51.0149292+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/public_payload_and_Actor_cannot_inject_approved_initialization_provenance",
+          "Elapsed": 58.48
+        },
+        {
+          "Time": "2026-12-02T02:39:03.5937694+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/logged_out_approving_session_cannot_borrow_new_login_and_denial_is_atomic",
+          "Elapsed": 72.58
+        },
+        {
+          "Time": "2026-12-02T02:39:24.381318+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/worker_stops_original_approval_session_and_new_MFA_retry_uses_distinct_attempt_and_upload",
+          "Elapsed": 20.79
+        },
+        {
+          "Time": "2026-12-02T02:39:43.7790037+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/manual_plan_commit_uses_its_own_current_human_session_instead_of_old_approval",
+          "Elapsed": 19.4
+        },
+        {
+          "Time": "2026-12-02T02:40:06.986318+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/legacy_no_files_model_approval_survives_original_logout_without_invented_attempts",
+          "Elapsed": 23.21
+        },
+        {
+          "Time": "2026-12-02T02:40:06.9868239+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization",
+          "Elapsed": 228.8
+        },
+        {
+          "Time": "2026-12-02T02:40:47.5756773+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/incurred_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.12
+        },
+        {
+          "Time": "2026-12-02T02:40:47.6844777+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/cash_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.11
+        },
+        {
+          "Time": "2026-12-02T02:40:47.8035859+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/forecast_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.12
+        },
+        {
+          "Time": "2026-12-02T02:40:47.920098+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/amortization_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.12
+        },
+        {
+          "Time": "2026-12-02T02:40:47.9889635+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/invalid_kinds_are_rejected_before_jobs_are_inserted",
+          "Elapsed": 0.07
+        },
+        {
+          "Time": "2026-12-02T02:40:48.0141023+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/all_four_kinds_are_owner_only_even_for_another_report_exporter",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-02T02:40:48.0401934+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/required_session_mfa_is_not_bypassed_by_report_kind",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-02T02:40:48.0778064+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/amortization_history_cursor_binds_kind_state_owner_and_versions",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-02T02:40:48.3141194+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/plan_changes_do_not_rewrite_any_completed_csv_or_relax_recent_mfa",
+          "Elapsed": 0.14
+        },
+        {
+          "Time": "2026-12-02T02:40:48.3779163+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/source_revocation_hides_cost_snapshots_without_relying_on_epoch_bumps",
+          "Elapsed": 0.16
+        },
+        {
+          "Time": "2026-12-02T02:40:48.5037164+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/export_revocation_blocks_all_kinds_and_replay_before_mutating_jobs",
+          "Elapsed": 0.13
+        },
+        {
+          "Time": "2026-12-02T02:40:48.5398817+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/organization_and_user_versions_continue_to_revoke_old_exports",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-02T02:40:50.6169351+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority",
+          "Elapsed": 43.63
+        },
+        {
+          "Time": "2026-12-02T02:44:30.6899613+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/original_currency_project_shares_reversals_and_drafts_match_fixed_manual_totals",
+          "Elapsed": 0.17
+        },
+        {
+          "Time": "2026-12-02T02:44:31.5888415+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/all_filters_are_applied_and_source_pagination_is_signed",
+          "Elapsed": 0.9
+        },
+        {
+          "Time": "2026-12-02T02:44:31.5958354+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/strict_queries_reject_unknown_duplicate_malformed_and_incompatible_scopes",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-02T02:44:31.7941334+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/cash_and_forecast_views_keep_independent_facts_and_honest_coverage",
+          "Elapsed": 0.2
+        },
+        {
+          "Time": "2026-12-02T02:44:32.0318298+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/source_derived_filter_choices_are_paged_and_do_not_reveal_hidden_records",
+          "Elapsed": 0.24
+        },
+        {
+          "Time": "2026-12-02T02:44:32.1327148+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/queued_export_is_idempotent_and_not_a_synchronous_download",
+          "Elapsed": 0.1
+        },
+        {
+          "Time": "2026-12-02T02:44:33.0427757+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/native_fenced_job_freezes_complete_sources_and_exact_safe_csv",
+          "Elapsed": 0.91
+        },
+        {
+          "Time": "2026-12-02T02:44:33.5884652+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/later_facts_do_not_rewrite_ready_export",
+          "Elapsed": 0.55
+        },
+        {
+          "Time": "2026-12-02T02:44:33.6024426+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/cancelled_export_cannot_be_claimed_or_downloaded",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-02T02:44:33.9735273+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/cash_and_forecast_exports_use_their_own_complete_sources",
+          "Elapsed": 0.37
+        },
+        {
+          "Time": "2026-12-02T02:44:34.1606654+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/export_history_is_owner_only_signed_and_actually_paged",
+          "Elapsed": 0.19
+        },
+        {
+          "Time": "2026-12-02T02:44:34.3046695+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/database_guards_preserve_fixed_requests_and_live_snapshots",
+          "Elapsed": 0.14
+        },
+        {
+          "Time": "2026-12-02T02:44:34.7302435+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_no_default_policy_and_publishing_requires_specific_authority",
+          "Elapsed": 0.31
+        },
+        {
+          "Time": "2026-12-02T02:44:34.7438562+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_publish_is_attributed_idempotent_and_updates_explicit_company_base",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-02T02:44:35.3766284+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_totals_fold_every_authorized_fact_and_keep_three_bases_independent",
+          "Elapsed": 0.63
+        },
+        {
+          "Time": "2026-12-02T02:44:35.4374212+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_quote_gaps_do_not_turn_into_one_or_zero",
+          "Elapsed": 0.06
+        },
+        {
+          "Time": "2026-12-02T02:44:35.7209716+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_reversal_inherits_original_quote_date_outside_its_own_month",
+          "Elapsed": 0.28
+        },
+        {
+          "Time": "2026-12-02T02:44:35.7795243+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_read_context_does_not_expand_project_only_finance_access",
+          "Elapsed": 0.06
+        },
+        {
+          "Time": "2026-12-02T02:44:35.8816866+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_overlaps_zero_quotes_and_unacknowledged_updates_are_rejected",
+          "Elapsed": 0.1
+        },
+        {
+          "Time": "2026-12-02T02:44:36.2597812+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_concurrent_publish_serializes_before_shared_org_locks",
+          "Elapsed": 0.38
+        },
+        {
+          "Time": "2026-12-02T02:44:36.3034144+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_books_are_immutable_and_pagination_binds_project_context",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-02T02:44:37.0771247+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_export_freezes_book_quotes_and_preserves_legacy_csv",
+          "Elapsed": 0.77
+        },
+        {
+          "Time": "2026-12-02T02:44:37.1430889+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/expiry_hides_derived_metadata_and_purges_only_payload",
+          "Elapsed": 0.07
+        },
+        {
+          "Time": "2026-12-02T02:44:37.3450644+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/changed_authority_revokes_generation_and_old_downloads",
+          "Elapsed": 0.2
+        },
+        {
+          "Time": "2026-12-02T02:44:41.0652738+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports",
+          "Elapsed": 230.45
+        },
+        {
+          "Time": "2026-12-02T02:44:41.0652738+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationTemplateStatusAndRedaction",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:44:41.133218+08:00",
+          "Action": "fail",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationUnmatchedCORSAndPreflight",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseObservationPostgreSQL",
+          "Elapsed": 0.13
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseObservationDefaultsOffAndBoundedSampling",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTracerDropsSQLArgsAndCountsSamplingDenominators",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseDurationHistogramClipsOnlyTotalsAndKeepsOverflow",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTransactionBoundariesAreTopLevelAndClientSide",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTracerFixedMemoryConcurrentCounters",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabasePoolSettingsDefaultAndExplicitBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseBudgetReportsExactParametersWithoutTuning",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestExplicitIntranetHTTPProfile",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:20.0586893+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestCursorRejectsChangedAuthorityAndTampering",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0664303+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/incurred",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0664303+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/cash",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/forecast",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/#00",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/cost",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/payment",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/all",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/Amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/AMORTIZATION",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/_amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/amortization_",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0669481+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/amortisation",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/cash,forecast",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/amortization\\x00",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/cash'_OR_true--",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0674718+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0679833+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0684927+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0690012+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0695108+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/incurred",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0744784+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/cash",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0767645+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/forecast",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0767645+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:45:44.0767645+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:46:15.8395174+08:00",
+          "Action": "fail",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagPostgreSQL",
+          "Elapsed": 27.17
+        },
+        {
+          "Time": "2026-12-02T02:46:15.8395174+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagDisabledUnknownAndInputBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:46:15.8395174+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagUsesConsumerEventRangeAndReadOnlySnapshot",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T02:46:15.8395174+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagFailureNoHistoryFutureAndClaimDelay",
+          "Elapsed": 0
+        }
+      ]
+    },
+    {
+      "step": "pg-stop",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.594,
+      "private_log": "app/.local/batch-round-171/native-repair1/pg-stop.log",
+      "log_sha256": "3589d2bd01f8295cc7c9ec3f5e07625fcd347ccb6f33f2d80edafe5f5217c1fb"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17",
+  "freeze_record_sha256": "f451ffd1ce01e808654e61f1a7fa4ca06997a7a3d79985b395de475baffeff40",
+  "runner_sha256": "404d717cd9e79450d97b7b2b322d6117a7fc8a3cfbe8c51d219dd57b3cb32c1b",
+  "native_cleanup": {
+    "started": true,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "passed": false,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

@@ -1,0 +1,92 @@
+{
+  "increment": 171,
+  "phase": "native",
+  "attempt": "repair3",
+  "steps": [
+    {
+      "step": "pg-initdb",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 278.515,
+      "private_log": "app/.local/batch-round-171/native-repair3/pg-initdb.log",
+      "log_sha256": "7635aee30881769cd3c36311f1bd84c57c10e08419bd9544b8beacd7298a745f"
+    },
+    {
+      "step": "pg-start",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 8.047,
+      "private_log": "app/.local/batch-round-171/native-repair3/pg-start.log",
+      "log_sha256": "02e3bb8e3225a32289da50d1603c497159da119319809ebdb291af4d7462b9d9"
+    },
+    {
+      "step": "pg-app-role",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.546,
+      "private_log": "app/.local/batch-round-171/native-repair3/pg-app-role.log",
+      "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+    },
+    {
+      "step": "native-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 2750.297,
+      "private_log": "app/.local/batch-round-171/native-repair3/native-tests.log",
+      "log_sha256": "09f0975e0fd1fd75c131a6d523be3aae1f50c52526c656a8974454eb8f2b9bcc",
+      "test_results": [
+        {
+          "Time": "2026-12-02T04:14:54.1810198+08:00",
+          "Action": "fail",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagPostgreSQL",
+          "Elapsed": 609.3
+        },
+        {
+          "Time": "2026-12-02T04:14:54.1810198+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagDisabledUnknownAndInputBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T04:14:54.1810198+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagUsesConsumerEventRangeAndReadOnlySnapshot",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T04:14:54.1810198+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagFailureNoHistoryFutureAndClaimDelay",
+          "Elapsed": 0
+        }
+      ]
+    },
+    {
+      "step": "pg-stop",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.89,
+      "private_log": "app/.local/batch-round-171/native-repair3/pg-stop.log",
+      "log_sha256": "3a6747065de8c2dbc66a6baa73d5ab09c2c03eb8851704f973ac4b886e6805f2"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+  "freeze_record_sha256": "ec5ee4c7ab2e26f5e9771dbf13a52d09b7b005e36d45bd7a3c96f06ad4b35193",
+  "runner_sha256": "404d717cd9e79450d97b7b2b322d6117a7fc8a3cfbe8c51d219dd57b3cb32c1b",
+  "native_cleanup": {
+    "started": true,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "passed": false,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

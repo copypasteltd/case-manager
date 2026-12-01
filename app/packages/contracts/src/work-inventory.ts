@@ -46,7 +46,7 @@ export function mergeInventory(pages:WorkInventory[],kind:InventoryKind):Invento
  return all;
 }
 export function inventoryURL(kind:InventoryKind,item:InventoryItem,client:'web'|'mobile'):string {
- if(taskInventoryKinds.includes(kind as typeof taskInventoryKinds[number])) { if(!uuid(item.id)||!uuid(item.project_id))throw invalid(); return (client==='web'?'/tasks/':'/pages/detail/index?kind=task&id=')+item.id; }
+ if(taskInventoryKinds.includes(kind as typeof taskInventoryKinds[number])) { if(!uuid(item.id)||!uuid(item.project_id))throw invalid(); return client==='web'?'/projects/'+item.project_id+'?task='+item.id:'/pages/detail/index?kind=task&id='+item.id; }
  if(followupKinds.includes(kind as typeof followupKinds[number]))return followupURL(kind as typeof followupKinds[number],item as FollowupItem,client);
  return workbenchURL(kind as typeof workbenchKinds[number],item as WorkbenchItem,client);
 }

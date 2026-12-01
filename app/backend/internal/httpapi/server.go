@@ -91,20 +91,7 @@ func (s *Server) Handler() http.Handler {
 	s.notificationRoutes(mux)
 	s.telegramRoutes(mux)
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { s.fail(w, r, core.Missing()) })
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		started := time.Now()
-		r = r.WithContext(context.WithValue(r.Context(), requestKey{}, core.NewID()))
-		w.Header().Set("X-Request-ID", requestID(r))
-		w.Header().Set("X-Content-Type-Options", "nosniff")
-		w.Header().Set("Referrer-Policy", "no-referrer")
-		w.Header().Set("Cache-Control", "no-store")
-		defer func() {
-			if recover() != nil {
-				s.Logger.Error("request panic", "request_id", requestID(r))
-				s.fail(w, r, core.Fail(500, "INTERNAL_ERROR", "请求未能完成"))
-			}
-			s.Logger.Info("request", "request_id", requestID(r), "method", r.Method, "path", r.URL.Path, "duration_ms", time.Since(started).Milliseconds())
-		}()
+	return s.observeHTTP(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
 		if origin != "" {
 			w.Header().Add("Vary", "Origin")
@@ -128,7 +115,7 @@ func (s *Server) Handler() http.Handler {
 			return
 		}
 		mux.ServeHTTP(w, r)
-	})
+	}))
 }
 func (s *Server) write(w http.ResponseWriter, status int, body []byte) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -149,9 +136,11 @@ func (s *Server) respond(w http.ResponseWriter, r *http.Request, status int, sch
 }
 func (s *Server) fail(w http.ResponseWriter, r *http.Request, err error) {
 	if errors.Is(err, context.Canceled) && r.Context().Err() != nil {
+		recordRequestError(r, "REQUEST_CANCELED")
 		return
 	}
 	public := core.PublicError(platform.DatabaseError(err))
+	recordRequestError(r, public.Code)
 	if public.Status >= 500 {
 		fields := []any{"request_id", requestID(r), "code", public.Code, "error_type", fmt.Sprintf("%T", err)}
 		var databaseError *pgconn.PgError

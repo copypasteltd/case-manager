@@ -1,0 +1,14 @@
+{
+  "increment": 171,
+  "attempt": "repair2",
+  "passed": false,
+  "stage": "static-assets-public-root-member",
+  "source_freeze": "docs/quality/evidence/batch-round-171/freeze-code-repair2.json",
+  "error": "Unapproved public root member refused.",
+  "observed_existing_public_file": "app/web/public/theme-init.js",
+  "partial_output_retained": "app/.local/batch-round-171/server-package-repair2",
+  "release_sealed": false,
+  "deployed": false,
+  "repair": "Exact existing theme-init.js allowlist only, no root gzip or arbitrary public member. Fixture and rawrepair3 sealed before rerun.",
+  "unsafe_fallback_used": false
+}

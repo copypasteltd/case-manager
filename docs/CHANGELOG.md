@@ -1,5 +1,16 @@
 # 更新记录 / Changelog
 
+## 171 — Source-bound optimization wave / 整批优化实现、构建与HTTP部署（partial）
+
+- Implement the declared10-task source/consumer/fixture/tool wave, inventory all34OPT/23activeGAP, seal2924sources and preserve initial/repair1–3 failures and exact affected rechecks. Keep schema137, historical169 receipts and170 proposal untouched.
+- Repair task links, finance intent lifetime/exact next revisions/captured callbacks, mobile30s expiry/home failure partitions, four-kind report exports and nativeCI explicit PG identity. Add bounded JSON/refresh, redacted route logs, defaultoff bounded DB tracing and readonly consumer lag without raising parameters.
+- Deliver six release tools, native Python suite discovery, deterministic gzip and pinned five-component source/tools/flags/profile/actual runtime dependency assembly. Fresh package r-c1d3e58479d3c1880690524a/887files builds and independently inspects; real reuse has0compile commands and exact manifest/archive equality.
+- Exact latest results: Web602, mobile554+53+14, runtime77, native164pass; Windows release90pass/4Linuxskip versus independent Linux94pass/boot38 and real isolatedPG18 destination+cleanup. No full all-suite replay, device or cloud/model acceptance claim.
+- Deploy only approved intranet HTTP local-server-171; verify actualgzip/hash/Vary/cache, five owned services, unchanged137schema hashes, separate non-elevated DB roles, defaults and oldservices/modes. No TLS/CA/HTTPS, permission or pool/PG increases. All23 formalpackages/eightdraftSkills/externalgaps/Androiddeferral stay open.
+- [Implementation](<development/171-batch-functional-closure.md>) · [Usage](<operations/09-optimization-runtime171.md>) · [Verification](<quality/171-batch-functional-verification.md>) · [Exact receipt](<quality/evidence/batch-round-171/171-final-verification.json>)。
+
+### Older170/169entries below are preserved history, not current171state
+
 ## 170 — Systematic optimization proposal / 全面迭代优化方案（文档交付，未实施）
 
 - Review current169 at baseline7f948cc through four independent source-only domain reviews and lead validation. Produce34 proposed items, six first-batch correctness fixes, five waves and complete23 active-gap mappings without changing formal scope.

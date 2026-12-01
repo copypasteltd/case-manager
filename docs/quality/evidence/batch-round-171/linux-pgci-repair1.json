@@ -1,0 +1,38 @@
+{
+  "kind": "exact-target-tool-execution",
+  "ssh_exit_code": 0,
+  "stdout": "{\"increment\": 171, \"source_attempt\": \"repair1\", \"kind\": \"native-linux-isolated-pg-ci-actual-destination\", \"source_archive_sha256\": \"8aa4eea09f3ffc458ae137bdf8c6e470ef337bae1c39a74d65f0f12a39cb983b\", \"production_database_used\": false, \"production_services_touched\": false, \"full_ci_or_model_executed\": false, \"actual_target\": {\"actual_destination_checked\": true, \"database\": \"postgres\", \"host\": \"127.0.0.1\", \"libpq_fields_explicit\": true, \"linkage_observed\": false, \"password_present\": true, \"port\": 58765, \"sslmode\": \"disable\", \"toolchain_opt_in\": true, \"uri_or_password_in_argv\": false, \"user\": \"postgres\"}, \"toolchain_metadata_manifest_sha256\": \"c6247e31808b2c1bbf8319e1c6010142a90a911569871286e7bf0c09c3eefab4\", \"actual_pg18_psql_executed\": true, \"cleanup\": {\"cluster_started\": true, \"stopped\": true, \"production_database_used\": false}, \"passed\": true}\n",
+  "stderr": "",
+  "secrets_included": false,
+  "production_changed": false,
+  "structured_result": {
+    "increment": 171,
+    "source_attempt": "repair1",
+    "kind": "native-linux-isolated-pg-ci-actual-destination",
+    "source_archive_sha256": "8aa4eea09f3ffc458ae137bdf8c6e470ef337bae1c39a74d65f0f12a39cb983b",
+    "production_database_used": false,
+    "production_services_touched": false,
+    "full_ci_or_model_executed": false,
+    "actual_target": {
+      "actual_destination_checked": true,
+      "database": "postgres",
+      "host": "127.0.0.1",
+      "libpq_fields_explicit": true,
+      "linkage_observed": false,
+      "password_present": true,
+      "port": 58765,
+      "sslmode": "disable",
+      "toolchain_opt_in": true,
+      "uri_or_password_in_argv": false,
+      "user": "postgres"
+    },
+    "toolchain_metadata_manifest_sha256": "c6247e31808b2c1bbf8319e1c6010142a90a911569871286e7bf0c09c3eefab4",
+    "actual_pg18_psql_executed": true,
+    "cleanup": {
+      "cluster_started": true,
+      "stopped": true,
+      "production_database_used": false
+    },
+    "passed": true
+  }
+}

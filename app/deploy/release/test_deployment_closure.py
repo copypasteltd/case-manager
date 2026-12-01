@@ -35,17 +35,59 @@ class InstalledToolTests(unittest.TestCase):
             self.assertIn('activate', child.stdout)
             self.assertIn('recover', child.stdout)
             self.assertIn('repair-forward', child.stdout)
-            self.assertTrue((tools / 'broker_service.py').is_file())
+            self.assertEqual({path.name for path in tools.iterdir()}, set(catalog.RELEASE_TOOLS))
+            self.assertIn('pg_native.py', catalog.RELEASE_TOOLS)
+            for name in catalog.RELEASE_TOOLS:
+                self.assertEqual((tools / name).read_bytes(), (APP / 'deploy/release' / name).read_bytes())
             broker = subprocess.run([sys.executable, '-I', '-B', str(tools / 'broker_service.py'), '--help'],
                                     cwd=temporary, capture_output=True, text=True, timeout=30)
             self.assertEqual(broker.returncode, 0, broker.stderr)
             self.assertIn('serve', broker.stdout)
-            # Reproduce the omitted-module boundary: it must really be needed.
-            (tools / 'telegram_config.py').unlink()
-            missing = subprocess.run([sys.executable, '-I', '-B', '-c', program, str(tools)],
+            # Both dependencies must really be needed in an isolated installed tree.
+            for name in ('telegram_config.py', 'pg_native.py'):
+                source = (tools / name).read_bytes()
+                (tools / name).unlink()
+                missing = subprocess.run([sys.executable, '-I', '-B', '-c', program, str(tools)],
+                                         cwd=temporary, capture_output=True, text=True, timeout=30)
+                self.assertNotEqual(missing.returncode, 0)
+                self.assertIn(Path(name).stem, missing.stderr)
+                (tools / name).write_bytes(source)
+
+    def test_bootstrap_shared_pg_dependency_is_complete_in_an_isolated_source_layout(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            bootstrap = root / 'deploy/bootstrap/local_server.py'
+            helper = root / 'deploy/release/pg_native.py'
+            for source, destination in ((APP / 'deploy/bootstrap/local_server.py', bootstrap),
+                                        (APP / 'deploy/release/pg_native.py', helper)):
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(source.read_bytes())
+            result = subprocess.run([sys.executable, '-I', '-B', str(bootstrap), '--help'],
+                                    cwd=temporary, capture_output=True, text=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn('--intranet-http', result.stdout)
+            helper.unlink()
+            missing = subprocess.run([sys.executable, '-I', '-B', str(bootstrap), '--help'],
                                      cwd=temporary, capture_output=True, text=True, timeout=30)
             self.assertNotEqual(missing.returncode, 0)
-            self.assertIn('telegram_config', missing.stderr)
+            self.assertIn('pg_native', missing.stderr)
+
+    def test_broker_checks_catalog_before_import_and_every_declared_helper(self):
+        import ast
+        source = (APP / 'deploy/release/broker_service.py').read_text(encoding='utf-8')
+        tree = ast.parse(source)
+        main = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == 'main')
+        calls = [(index, node) for index, node in enumerate(main.body) if isinstance(node, ast.Expr)
+                 and isinstance(node.value, ast.Call) and isinstance(node.value.func, ast.Name)
+                 and node.value.func.id == 'trusted_source']
+        self.assertTrue(calls)
+        imported = next(index for index, node in enumerate(main.body) if isinstance(node, ast.ImportFrom) and node.module == 'catalog')
+        self.assertLess(calls[0][0], imported)
+        loop = next(node for node in main.body if isinstance(node, ast.For) and isinstance(node.iter, ast.Name)
+                    and node.iter.id == 'RELEASE_TOOLS')
+        self.assertTrue(any(isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+                            and isinstance(node.value.func, ast.Name) and node.value.func.id == 'trusted_source'
+                            for node in loop.body))
 
     def test_every_dispatched_background_worker_has_one_controlled_unit(self):
         # Read dispatch consumers, independent of the catalog's declared count.

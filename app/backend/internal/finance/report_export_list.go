@@ -12,7 +12,7 @@ import (
 
 func (s *Service) ReportExports(ctx context.Context, a core.Actor, kind, state, cursor string, limit int) (core.Page[ReportExport], error) {
 	out := core.Page[ReportExport]{Items: []ReportExport{}}
-	if a.RunID != "" || !slices.Contains([]string{"", "incurred", "cash", "forecast"}, kind) || !slices.Contains([]string{"", "queued", "running", "retry_wait", "succeeded", "dead", "cancelled", "expired"}, state) || limit < 1 || limit > 100 {
+	if a.RunID != "" || !validReportKindFilter(kind) || !slices.Contains([]string{"", "queued", "running", "retry_wait", "succeeded", "dead", "cancelled", "expired"}, state) || limit < 1 || limit > 100 {
 		return out, core.Invalid("filter", "导出类型、状态或分页无效")
 	}
 	bound := core.CursorBinding(a, "financial-report-exports", kind, state)

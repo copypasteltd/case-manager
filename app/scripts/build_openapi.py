@@ -2290,7 +2290,7 @@ PATHS["/finance/reports"]["get"]["parameters"] += [{"name":key,"in":"query","req
 PATHS["/finance/reports"]["get"]["parameters"] += [{"name":"cursor","in":"query","schema":CURSOR},{"name":"limit","in":"query","schema":{"type":"integer","minimum":1,"maximum":100,"default":20}}]
 operation("/finance/report-exports","post","createFinancialReportExport","FinancialReportExport","FinancialReportExportCreate",202)
 operation("/finance/report-exports","get","listFinancialReportExports","FinancialReportExport",listing=True)
-PATHS["/finance/report-exports"]["get"]["parameters"] += [{"name":"kind","in":"query","schema":enum("incurred","cash","forecast")},{"name":"state","in":"query","schema":export_fields["state"]}]
+PATHS["/finance/report-exports"]["get"]["parameters"] += [{"name":"kind","in":"query","schema":enum("incurred","cash","forecast","amortization")},{"name":"state","in":"query","schema":export_fields["state"]}]
 operation("/finance/report-exports/{id}","get","readFinancialReportExport","FinancialReportExport")
 operation("/finance/report-exports/{id}/cancel","post","cancelFinancialReportExport","FinancialReportExport","FinancialReportExportCancel")
 operation("/finance/report-exports/{id}/chunks","get","readFinancialReportExportChunk","FinancialReportExportChunk")

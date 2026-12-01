@@ -19,9 +19,12 @@ import stat
 import subprocess
 import sys
 import time
-from urllib.parse import parse_qs, unquote, urlencode, urlsplit
+from urllib.parse import urlencode
 
 sys.dont_write_bytecode = True
+# The reviewed sibling module is also included in installed release-tools.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'release'))
+from pg_native import PgNativeError, psql_environment as shared_psql_environment
 OWNER = 'copypaste-local-server-169'
 PG = Path('/opt/copypaste/tools/pgsql18.6')
 STATE = Path('/var/lib/copypaste-bootstrap-local169')
@@ -180,82 +183,11 @@ class NativeEffects:
 
 
 def psql_environment(connection, tls_environment=None, *, allow_intranet=False):
-    """Expand one verified-TLS URI into literal libpq defaults, never conninfo argv.
-
-    PGDATABASE is a database name, not a URI-expansion entry point. Keep this
-    standalone helper in sync with the other native deployment entry point.
-    """
-    message = 'Production database identities require verified TLS and no address/login overrides.'
-    def plain(value):
-        return isinstance(value, str) and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)
-    require(plain(connection) and 0 < len(connection) <= 16384 and connection == connection.strip(), message)
+    """Compatibility error boundary around the one shared native PG parser."""
     try:
-        require(not re.search(r'%(?![0-9a-fA-F]{2})', connection), message)
-        connection.encode('utf-8', errors='strict')
-        parsed = urlsplit(connection)
-        query = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True,
-                         errors='strict', max_num_fields=16)
-        mapped = {'sslmode': 'PGSSLMODE', 'sslrootcert': 'PGSSLROOTCERT',
-                  'sslcert': 'PGSSLCERT', 'sslkey': 'PGSSLKEY',
-                  'ssl_min_protocol_version': 'PGSSLMINPROTOCOLVERSION',
-                  'ssl_max_protocol_version': 'PGSSLMAXPROTOCOLVERSION',
-                  'application_name': 'PGAPPNAME', 'connect_timeout': 'PGCONNECT_TIMEOUT'}
-        require(parsed.scheme in ('postgres', 'postgresql') and not parsed.fragment
-                and parsed.netloc.count('@') == 1 and parsed.path.startswith('/')
-                and set(query) <= mapped.keys()
-                and all(len(values) == 1 and values[0] for values in query.values())
-                and query.get('sslmode') == (['disable'] if allow_intranet else ['verify-full']), message)
-        host = unquote(parsed.hostname or '', errors='strict').lower()
-        user = unquote(parsed.username or '', errors='strict')
-        password = unquote(parsed.password or '', errors='strict')
-        database = unquote(parsed.path[1:], errors='strict')
-        port = parsed.port if parsed.port is not None else 5432
-        require(host and user and database and 1 <= port <= 65535
-                and not parsed.netloc.rsplit('@', 1)[1].endswith(':')
-                and '=' not in database
-                and not database.lower().startswith(('postgres://', 'postgresql://')), message)
-        authority = parsed.netloc.rsplit('@', 1)[1]
-        if ':' in host:
-            import ipaddress
-            require(re.fullmatch(r'\[[^]\[]+\](?::[0-9]+)?', authority)
-                    and re.fullmatch(r'[0-9a-f:.]+', host), message)
-            ipaddress.IPv6Address(host)
-        else:
-            require(re.fullmatch(r'[^:]+(?::[0-9]+)?', authority)
-                    and re.fullmatch(r'[a-z0-9][a-z0-9.-]{0,252}', host), message)
-        values = (host, user, password, database, *(v[0] for v in query.values()))
-        require(all(plain(value) for value in values), message)
-        for value in values:
-            value.encode('utf-8', errors='strict')
-        if allow_intranet:
-            import ipaddress
-            require(ipaddress.ip_address(host).is_loopback
-                    and not (set(query) - {'sslmode', 'application_name', 'connect_timeout'})
-                    and not any(key in (tls_environment or {}) for key in ('PGSSLROOTCERT', 'PGSSLCERT', 'PGSSLKEY')),
-                    'Explicit intranet database transport must use loopback without TLS configuration.')
-        timeout = query.get('connect_timeout', ['5'])[0]
-        require(re.fullmatch(r'[0-9]{1,10}', timeout) and 0 < int(timeout) <= 2147483647, message)
-        versions = ('TLSv1', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3')
-        minimum = query.get('ssl_min_protocol_version', [None])[0]
-        maximum = query.get('ssl_max_protocol_version', [None])[0]
-        require((minimum is None or minimum in versions) and (maximum is None or maximum in versions), message)
-        require(minimum is None or maximum is None or versions.index(minimum) <= versions.index(maximum), message)
-        env = {'PGHOST': host, 'PGPORT': str(port), 'PGUSER': user, 'PGPASSWORD': password,
-               'PGDATABASE': database, 'PGSSLMODE': 'disable' if allow_intranet else 'verify-full', 'PGCONNECT_TIMEOUT': timeout}
-        # Only these three explicit configuration fallbacks retain their libpq
-        # meaning. URI options override them; never forward PGSERVICE/PGOPTIONS
-        # or arbitrary PGSSL-prefixed variables, nor inherit the process env.
-        for key in ('PGSSLROOTCERT', 'PGSSLCERT', 'PGSSLKEY'):
-            if tls_environment is not None and key in tls_environment:
-                value = tls_environment[key]
-                require(plain(value) and value, message)
-                value.encode('utf-8', errors='strict')
-                env[key] = value
-        env.update({mapped[key]: values[0] for key, values in query.items()})
-        return env
-    except (ValueError, TypeError, UnicodeError):
-        raise BootstrapError(message) from None
-
+        return shared_psql_environment(connection, tls_environment, allow_intranet=allow_intranet)
+    except PgNativeError as error:
+        raise BootstrapError(str(error)) from None
 
 def connection(user, password, *, intranet_http=False):
     require(user in ('copypaste_migrator', 'copypaste_app') and re.fullmatch('[0-9a-f]{64}', password),

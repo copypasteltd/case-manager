@@ -1,0 +1,63 @@
+{
+  "increment": 171,
+  "phase": "native",
+  "attempt": "initial",
+  "steps": [
+    {
+      "step": "pg-initdb",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 177.407,
+      "private_log": "app/.local/batch-round-171/native-initial/pg-initdb.log",
+      "log_sha256": "ecc6fab463a5bc069cf8b6661098f865fdb7d6e3769dae1e9b9dceedd977ddb5"
+    },
+    {
+      "step": "pg-start",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.953,
+      "private_log": "app/.local/batch-round-171/native-initial/pg-start.log",
+      "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+    },
+    {
+      "step": "pg-app-role",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.109,
+      "private_log": "app/.local/batch-round-171/native-initial/pg-app-role.log",
+      "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+    },
+    {
+      "step": "native-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 835.39,
+      "private_log": "app/.local/batch-round-171/native-initial/native-tests.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_results": []
+    },
+    {
+      "step": "pg-stop",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.36,
+      "private_log": "app/.local/batch-round-171/native-initial/pg-stop.log",
+      "log_sha256": "3a6747065de8c2dbc66a6baa73d5ab09c2c03eb8851704f973ac4b886e6805f2"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8",
+  "freeze_record_sha256": "0373fe49f08be7cfa221043353e4dfd36eb5c2848508eae43882701d0a8bd8cc",
+  "runner_sha256": "ad3c374e0f9a01dbb4155c6f4f0e9202ce3b6e4f4241fc847a434f55c52aa2a1",
+  "native_cleanup": {
+    "started": true,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "passed": false,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

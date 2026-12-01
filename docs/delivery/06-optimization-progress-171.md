@@ -1,0 +1,153 @@
+<!-- current-state-projection:v1 source=docs/delivery/current-state.json -->
+# 171优化进度与当前状态 / Optimization progress and current state
+
+> **状态：verified_partial。计划不是实现，本机通过不是目标启用，目标启用不是正式验收。**
+> Source-only/current projection: no automatic promotion from declared plans or a passing aggregate receipt.
+
+单一结构化来源：[current-state.json](<current-state.json>)。23个正式包保持open；5项excluded原样保留，34项171初始status均为pending。
+
+## 1. 基线事实 / Receipt-bound baseline
+
+以下是169已有回执的reused事实，不是171重新访问服务器或重新执行测试。
+
+| 层 / Layer | 状态 / State | 证据 / Evidence | 解释 / Boundary |
+| --- | --- | --- | --- |
+| code | partial | reused | 169已封存源码2878项；只说明该精确source inventory，不据此认定171优化已实现或23包全部闭合。 |
+| local-test | partial | reused | 169 repair9 release/bootstrap/platform选定检查已有回执；包含明确非native-target边界，不重标为171新测。 |
+| deployed | recorded | reused | 169真实内网HTTP部署已committed；普通DB/API/notification/subscription/report-export active-enabled，不表示持续消费或整包验收。 |
+| config | partial | reused | local-server-169已采用；MFA enrollment未完，cloud/model/TG未配置停用、249不启broker；不配置TLS/HTTPS/CA。 |
+| accepted | open | reused | 23正式工作包保持open；已有源码、本机结果与目标服务状态均不代替真实业务签署。 |
+
+| 事实 / Fact | 精确回执值 / Exact receipt value |
+| --- | --- |
+| release_id | r-f1bca0c9715d9930cd4953d6 |
+| schema | 137 |
+| artifact_files | 806 |
+| origin | http://192.168.196.204:18480 |
+| configuration_id | local-server-169 |
+| configuration_sha256 | c41883ba8c8133709be3ce75092dfd932f193d0b90a0deb6ac436b624d5f33b3 |
+| active_enabled_units | ["copypaste-db.service", "copypaste-release-api.service", "copypaste-release-notification.service", "copypaste-release-subscription.service", "copypaste-release-report-export.service"] |
+| database_identity_checks | [{"elevated": false, "exact_schema_entries": 137, "loopback": true, "postgres_major": 18, "role": "copypaste_app", "ssl": false}, {"elevated": false, "exact_schema_entries": 137, "loopback": true, "postgres_major": 18, "role": "copypaste_migrator", "ssl": false}] |
+| source_sha256 | 0d5005dfed2f952b78379bb9dafa7bd5d5af52a14bc57598fdd7854b640a7826 |
+| admin_mfa_enrollment_pending | True |
+| broker249_not_started | True |
+| unconfigured_external_disabled | True |
+| source8_skills_remain_draft | True |
+| tls_configured | False |
+| production_ready | False |
+| initial_apply_failed | True |
+| manual_owned_continuation | True |
+
+active/ready只说明已有回执时点；不证明worker持续消费、后续可用性或完整业务签署。八Skill仍draft；249不启broker；未配置cloud/model/TG保持停用；Android延期。
+
+## 2. 34项逐项进度 / All optimization items
+
+本轮列是声明的待做范围；只有带immutable receipt和source-hash的后续实际记录才能改变结果。测量列是待验证契约，不是已经达到的指标。
+
+| ID / 状态 | 优化项 | 本轮所做（声明/实证分开） | 后续 | 公司输入 | 测量 |
+| --- | --- | --- | --- | --- | --- |
+| OPT-01 / partial | 统一任务清单深链接与Web路由 | 计划: C171-01；实证: Canonical work task deep links, shared Web/mobile contract fixtures | 统一canonical任务URL，复用现有项目task入口或明确新增解析路由；共享URL与客户端路由契约同批更新。 | 公司项目模板/角色/目录/结项制度及业务签字人; 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 遍历任务四分组：链接打开准确project/task，不落404；移动详情与撤权拒绝保持。 |
+| OPT-02 / partial | 财务提交中的关闭保护与未知结果续接 | 计划: C171-01；实证: Session-only finance intent controller, exact confirmed next revision, captured attempt callbacks and pagehide unknown marker | 将pending传入Dialog.busy；统一提交中/结果未知/已确认状态及会话内来源标识与幂等键，不自动重放写入。 | 审批人、金额阈值、本人审批/撤回例外与真实样本; 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 延迟/丢响应/X/Esc/返回重开不生成新经济意图；原来源和operation可对账；不能声称当前后端已经重复入账。 |
+| OPT-03 / partial | 移动完整待办到期状态机 | 计划: C171-02；实证: Explicit inventory initial/paging/expired/error/cancelled state and actual-deadline ownership | 区分initial_loading/paging/expired/error；30秒到期结束busy并允许重核对，旧权限数据继续隐藏。 | 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: fake clock覆盖29–31秒初载/分页交错；到期重试可用、晚到响应不回填、Scope关闭不留永久Busy。 |
+| OPT-04 / partial | 移动首页只读分区故障隔离 | 计划: C171-02；实证: Common identity gate plus four independent home read partitions and permission invalidation | 保留/me共同权限门；将dashboard/notification/business/followup区独立成功、失败、取消和重试。 | 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 通知摘要单独失败时其他授权区域及导航可用；/me失效或授权epoch变化时整体清空。 |
+| OPT-05 / partial | 财务导出类型创建与列表一致 | 计划: C171-03；实证: One closed four-kind report/export filter source and exact OpenAPI query consumer | 将amortization导出创建/筛选/列表/下载类型集中定义，并同步OpenAPI与四端消费者。 | 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 每种合法kind创建→列表→状态→下载可达，非法kind仍拒绝；本次未调用真实账户接口验证422。 |
+| OPT-06 / partial | 修复原生CI数据库连接参数遗留 | 计划: C171-04；实证: Shared explicit libpq coordinates, random nondefault CI destination and nonsecret cleanup failure handling | nativeCI不再把完整URI只放PGDATABASE，复用经过验证的显式libpq目标参数适配；合并重复解析实现的发布依赖闭包。 | 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20; 正式发布依赖/签名/产物安全签核与Android正式产物; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 纯契约验证argv无密码/URI、host/port/user/db准确；授权隔离原生Linux中实际随机端口和错误默认5432不误连，失败也清理。 |
+| OPT-07 / partial | 请求、池等待、事务和业务结果分层观测 | 计划: C171-05；实证: Route-template/status/error/time request logs and opt-in fixed-cardinality PG client duration histograms | 添加route模板/status/error_code/request_id/release/config维度，采集pool acquire/SQL/事务时间和等待分布，标签禁userID/原SQL/凭据高基数。 | 实际管理员与审计/运行/TG/存储治理配置; 独立监控目标、外部接收通道及主机故障仍送达的验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: 同一请求可定位HTTP/池/SQL/锁瓶颈；错误率分母与统计窗口清楚；无秘密、无权限泄漏。 |
+| OPT-08 / partial | 按服务的数据库连接预算及有界参数化 | 计划: C171-05；实证: Bounded explicit pool/deadline settings and pure cross-process budget report; defaults retained | API/通知/订阅/报表分别配置有上下界的pool和deadline，先保持10/1基线再按等待曲线选择；预算含迁移、管理及未来Worker。 | 独立监控目标、外部接收通道及主机故障仍送达的验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: 在合成受控业务负载记录吞吐/p95/池等待/PGwait；总池上限加预留不超DB可用连接；没有证据不抬80上限。 |
+| OPT-09 / pending | 文件页内能力和保留信息集合投影 | 计划: measurement_gate；实证: 无171实际完成回执 | 测20/100条页的DB往返后，将当前页能力/项目可写/hold状态集合计算；不跨请求缓存授权真值。 | Q-14逐格式真实业务样本、OCR准确性判定; 完整四端业务旅程样本/签字人；平台准入另行验收; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: 减少随页长线性增长的往返；公司/项目/trashed/hold/撤权矩阵结果等价；索引只经EXPLAIN确认后追加。 |
+| OPT-10 / pending | 财务导出与分页的重复重建优化 | 计划: measurement_gate；实证: 无171实际完成回执 | 分离导出不可变字节与每段当前权限校验；评估导出列表一次projection、避免每段重render/hash完整CSV。 | 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 完整四端业务旅程样本/签字人；平台准入另行验收; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: 1/8/16MiB合成快照不同chunk数CPU/alloc/SQL曲线改善；相同CSVhash、过期/撤权/来源失效中途仍中断。 |
+| OPT-11 / pending | 订阅调度公平性与Worker租约契约 | 计划: measurement_gate；实证: 无171实际完成回执 | 先观测scheduler/claim/执行分段时间，必要时一次projection+有界小批；定义deadline/lease/renew/退出与错误分类，保持fence及去重。 | 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 完整四端业务旅程样本/签字人；平台准入另行验收; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: 多组织/时区/1000上下规模不饥饿；重启/锁等待/lease到期旧fence不能提交，不重复账期或副作用。 |
+| OPT-12 / partial | 按启用consumer监测outbox与作业进展 | 计划: C171-05；实证: Read-only per-enabled-consumer/EventTypes/processed lag projection | 监测consumer+EventTypes的未processed数/最老年龄、claim延迟、最后成功、dead/retry；区分未启用/degraded/unknown，不能拿published_at为空当积压。 | 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 独立监控目标、外部接收通道及主机故障仍送达的验收; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: active但不消费显示degraded；未启用consumer不假告警；每consumer去重及事务语义不变；独立告警通道仍待真实配置。 |
+| OPT-13 / pending | PG参数与正常持久性的证据化调优 | 计划: measurement_gate；实证: 无171实际完成回执 | 只读确认有效设置、shared cache/I/O/temp/locks；在独立原生PG评估buffer/work_mem/checkpoint等单因子曲线，保留fsync/full_page_writes/synchronous_commit。 | 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 无业务统计时不改128MB/80基线；有收益且资源预算明确才生成配置新版本；正常提交/重启验证不扩成灾备或历史迁移。 |
+| OPT-14 / partial | 普通JSON/refresh功能超时与取消 | 计划: C171-07；实证: Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification | 合并调用方取消与有界deadline；区分取消/读取超时/写结果未知；refresh singleflight超时释放，不对POST自动重试。 | 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 永不settle传输替身在讨论时限内结束Busy；写请求原键保留，下载/上传使用独立契约。 |
+| OPT-15 / pending | 统一导航错误、筛选和返回位置 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 统一Promise-aware导航及失败反馈；非敏感筛选同步URL，返回恢复分页/滚动，不保存失权资料。 | 公司项目模板/角色/目录/结项制度及业务签字人; 审批人、金额阈值、本人审批/撤回例外与真实样本; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 拒绝跳转/重复点击/详情返回/前进后退保持输入和上下文，四端canonical目标一致。 |
+| OPT-16 / pending | 读状态与领域词汇一致性 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 区分初载/后台核对/下一页并保留稳定布局焦点；按领域共享label/tone/description及安全错误details，不继续展示未重核对的敏感旧内容。 | 公司项目模板/角色/目录/结项制度及业务签字人; 审批人、金额阈值、本人审批/撤回例外与真实样本; 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 完整四端业务旅程样本/签字人；平台准入另行验收 | not_measured: 读屏status/alert可识别；字段错误/到期/无权/未知结果不同；state枚举四端无裸英文，焦点和撤权测试通过。 |
+| OPT-17 / partial | 静态资源压缩与构建体积预算 | 计划: C171-08；实证: Deterministic precompressed hash-named assets with exact bytes/digest budget receipt and app-only Nginx static gzip | 保留已有lazy拆包；先对hash静态JS/CSS生成并核验压缩副本，改本应用renderer而非全局Nginx；按profile设置体积预算。 | 完整四端业务旅程样本/签字人；平台准入另行验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正式发布依赖/签名/产物安全签核与Android正式产物 | not_measured: 当前主包291916B，构建估算gzip93.70kB，不混同wire/首屏；静态压缩hash/Content-Encoding/Vary正确、HTML/API no-store不变，真实UI指标后测。 |
+| OPT-18 / pending | 面向管理员的人用能力与启用向导 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 从现有描述器/配置/receipt投影源码支持、发布候选、安装启用、当前会话可用；MFA/角色/禁用原因给下一步，不让用户把配置缺失当代码未实现。 | 开户核验、可信交付、角色授予、MFA恢复/离职制度; 实际管理员与审计/运行/TG/存储治理配置; 真实Codex供应商/模型、专用私有凭据与可用目标; systemd&gt;=255/cgroup-v2等合格目标及隔离验收; 公司L1/L2预授权范围与真实模型计划/审批/撤权样本; 真实Codex与公司样本、八项Skill逐项签署; 真实样本评测、签名/信任策略、公司发布批准和精确安装; 真实Bot/群/话题/人员绑定及送达验收; 实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置 | not_measured: draft/249/缺provider/无权/未绑定MFA分别准确解释；不显示秘密，不绕过门禁或自动启用。 |
+| OPT-19 / pending | AI可信结果与未完成动作证据链 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 统一意图→准确来源→工具回执→operation/正式版本→尚需人动作的只读摘要，复用当前强校验，不重造执行器。 | Q-14逐格式真实业务样本、OCR准确性判定; 真实Codex供应商/模型、专用私有凭据与可用目标; 公司L1/L2预授权范围与真实模型计划/审批/撤权样本; 真实Codex与公司样本、八项Skill逐项签署; 真实Bot/群/话题/人员绑定及送达验收 | not_measured: succeeded+pending不能显示业务已完成；队列接受不等于送达；失权来源隐藏；不展示CoT/凭据。 |
+| OPT-20 / pending | 草稿恢复资格与文件流水线阶段解释 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 投影每草稿可恢复/不可恢复依据及scan/verify/promotion/commit阶段；interrupted先准确对账，恢复仍新run、新会话授权、新scan。 | Q-14逐格式真实业务样本、OCR准确性判定; 公司保留制度、未知外部对象的可信生成者/准确原生身份/完整清单; 真实Codex供应商/模型、专用私有凭据与可用目标; 公司L1/L2预授权范围与真实模型计划/审批/撤权样本; 真实Codex与公司样本、八项Skill逐项签署; 实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置 | not_measured: 已提交/blocked/放弃不可恢复；原session失效新登录不能接管；无云配置不能伪报clean/已生成，读取不触发重试。 |
+| OPT-21 / pending | 脱密外部接入与Skill安装一致性清单 | 计划: external_decision_or_later_complete_wave；实证: 无171实际完成回执 | 汇总已有签名/候选/SDK/配置摘要/broker pins/安装回执；公司批准、真实模型/存储/Bot/平台资料分项登记，不自动发布draft。 | 真实Codex供应商/模型、专用私有凭据与可用目标; systemd&gt;=255/cgroup-v2等合格目标及隔离验收; 真实样本评测、签名/信任策略、公司发布批准和精确安装; 真实Bot/群/话题/人员绑定及送达验收; AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）; 实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置; 正式发布依赖/签名/产物安全签核与Android正式产物 | not_measured: 漂移定位责任层；249仍拒broker；实际成功必须有真实配置和受控调用回执；文档不带secret。 |
+| OPT-22 / pending | Office按操作能力与真实样本矩阵 | 计划: external_decision_or_later_complete_wave；实证: 无171实际完成回执 | 分别记录读取/提取/创建/精确unit编辑/恢复的支持和限制，关联Q-14样本、OCR误差与引擎版本，不扩成任意Office无损编辑。 | Q-14逐格式真实业务样本、OCR准确性判定; 真实Codex与公司样本、八项Skill逐项签署 | not_measured: 不支持特征明确只读/拒绝，摘录不冒充完整diff/版式；公司样本未提供保持待验收。 |
+| OPT-23 / pending | 公司字面模板与业务政策采纳 | 计划: external_decision_or_later_complete_wave；实证: 无171实际完成回执 | 意图→目录/任务/里程碑/字面文件覆盖表及公司审批/财务口径决定；每样本固定revision/hash，缺制度不代码猜填。 | 公司项目模板/角色/目录/结项制度及业务签字人; 审批人、金额阈值、本人审批/撤回例外与真实样本; 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 公司L1/L2预授权范围与真实模型计划/审批/撤权样本; 真实Codex与公司样本、八项Skill逐项签署 | not_measured: 旧无files兼容、旧项目不换新模板，不加URL/插值/Office执行；决策人和采纳记录明确。 |
+| OPT-24 / pending | 已知生命周期屏障与释放证据导航 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 串联准确draft/version/plan的恢复→放弃→观察批准→实际清理证明；unknown只说明缺身份/生成者/制度，不给猜删入口。 | 公司保留制度、未知外部对象的可信生成者/准确原生身份/完整清单; 实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置 | not_measured: 放弃不显示空间已释放；unknown不能删除，真实absence必须精确证明，hold/引用/恢复屏障保持。 |
+| OPT-25 / partial | 统一原生PG工具与动态库闭包 | 计划: C171-04；实证: Shared strict PG adapter and opt-in read-only binary/libpq/extension digest/reachability manifest | toolchain manifest绑定工具路径/binary/libpq/扩展/loader环境和身份；root可达及service-user可执行分阶段验证，CI/bootstrap/controller使用同契约。 | 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20; 正式发布依赖/签名/产物安全签核与Android正式产物 | not_measured: 系统PG14＋旧0700安装＋独立PG18复制情景不误载；不改已有权限/系统库，不继承任意LD变量，所有失败不留模糊身份。 |
+| OPT-26 / pending | 可审阅的owned阶段续接代替一次性脚本 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 增加inspect-failure→resume-plan→exact-phase resume，不放宽fresh apply；事件绑定源/工具/UID/路径/摘要，只接管可证明本次归属。 | 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 每阶段中断重入无重复initDB/secret/role，未知状态继续拒绝，旧失败保留；已部署目标不重新bootstrap。 |
+| OPT-27 / partial | 组件DAG、build once与可解释复用 | 计划: C171-08；实证: Five-component exact prior sealed output assembly with source/tool/flags/profile/runtime-installed-dependency binding | 源码＋lockfile＋工具版本＋flags/profile形成内容键，验证产物后只组装；分清测试输入和运行包输入闭包。 | 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正式发布依赖/签名/产物安全签核与Android正式产物; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 同键二次组装零编译且digest一致；源码/工具/profile任一变化必须失效；不重标cached为fresh。 |
+| OPT-28 / pending | 版本化配置与用户未来CF origin迁移 | 计划: external_decision_or_later_complete_wave；实证: 无171实际完成回执 | 分清监听IP/loopback API/外部origin/allowed origins/cookie；用户确定CF域名后生成新不可变configuration版本与脱密diff，原profile保持。 | 实际管理员与审计/运行/TG/存储治理配置; AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正式发布依赖/签名/产物安全签核与Android正式产物 | not_measured: 未知域名不猜填；旧/新origin、CSRF、刷新/退出契约完整；本轮不配置CF、TLS、HTTPS或改既有权限。 |
+| OPT-29 / pending | 普通服务依赖、停止和诊断闭环 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | profile级owned DB依赖和就绪策略，结构化诊断unit/restarts/heartbeat/release/config，优雅退出与租约可解释。 | 独立监控目标、外部接收通道及主机故障仍送达的验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20 | not_measured: 隔离native情景DB晚启动/短断/worker重启可恢复，无重复事实；目标不擅自reboot或重启无关服务。 |
+| OPT-30 / partial | 原生CI完整发现、影响集和证据分层 | 计划: C171-04, C171-09；实证: Complete native Python test inventory/outcome layers and source-sealed affected batch collector | 统一portable/LinuxFS/systemd/业务/客户端套件清单，changed paths→consumer→testIDs→fresh/reused/deferred解释，Linux必测不能隐式skip。 | 正式签名/版本发布资料；Android JS/新APK按授权延期; 完整四端业务旅程样本/签字人；平台准入另行验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正式发布依赖/签名/产物安全签核与Android正式产物; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 已知四Linux-only用例真实被发现和执行才给native proof；shared contract变化覆盖四端；每日影响集与周期全量区分。 |
+| OPT-31 / partial | 单一当前状态与23GAP分层台账 | 计划: C171-06；实证: Evidence-bound current-state source/ref validation and controlled generated progress projection | 结构化current-state生成双语入口/启用矩阵/余项投影；每GAP拆源码、本机验证、目标启用、公司决策、真实验收；历史明确as-of/superseded。 | 公司项目模板/角色/目录/结项制度及业务签字人; 审批人、金额阈值、本人审批/撤回例外与真实样本; 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 开户核验、可信交付、角色授予、MFA恢复/离职制度; 实际管理员与审计/运行/TG/存储治理配置; 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 完整四端业务旅程样本/签字人；平台准入另行验收; 独立监控目标、外部接收通道及主机故障仍送达的验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20; 正式发布依赖/签名/产物安全签核与Android正式产物; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 当前投影不同时声称已部署与ACL暂停；普通Worker/PG已启子项准确，23ID/5exclude保持，旧receipt不改。 |
+| OPT-32 / pending | 未来证据内容寻址与历史可发现性 | 计划: queued_next_complete_wave；实证: 无171实际完成回执 | 只对未来波次采用不可变attempt manifest＋内容对象/增量引用，生成已有freeze/APK/business/schema索引，不重写已存ZIP/失败/九freeze。 | 正式发布依赖/签名/产物安全签核与Android正式产物; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 未来任意attempt离线可还原并同full digest；first fail/fresh/reused语义保留；本地缺远端tag对象不推断远端不存在。 |
+| OPT-33 / partial | 四端依赖、SDK与产物兼容矩阵 | 计划: C171-09；实证: Compatibility/verification source scopes and fresh/reused evidence separation for this wave | 锁定Node22/Taro/RN/Codex及本地compat包的owner/测试/维护路径；分小批评估升级，不仅看npm audit=0，Android源码/JS/APK对应关系明确。 | 正式签名/版本发布资料；Android JS/新APK按授权延期; 完整四端业务旅程样本/签字人；平台准入另行验收; AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）; 正式发布依赖/签名/产物安全签核与Android正式产物 | not_measured: 依赖升级实际consumer编译/业务契约无漂移，正式签名与平台配置单独验收；不强迫本轮重建延期Android或做真机专项。 |
+| OPT-34 / partial | 公司决策、真实旅程及正式验收计划 | 计划: C171-10；实证: All34 per-item and all23 formal-gap dispositions with explicit missing inputs/measurement/follow-up | 按项目→申请审批→费用→付款→结项和文件/AI/TG独立旅程选小范围试点；指定业务签字人、样本、准确版本、负向场景、外部输入owner。 | 公司项目模板/角色/目录/结项制度及业务签字人; 审批人、金额阈值、本人审批/撤回例外与真实样本; 公司币种/汇率日期/舍入/税费/摊销政策与实际算例; 开户核验、可信交付、角色授予、MFA恢复/离职制度; 实际管理员与审计/运行/TG/存储治理配置; 跨渠道收件人/投递规则、真实群/个人接收与未知状态对账; 真实Codex供应商/模型、专用私有凭据与可用目标; systemd&gt;=255/cgroup-v2等合格目标及隔离验收; 公司L1/L2预授权范围与真实模型计划/审批/撤权样本; 真实Codex与公司样本、八项Skill逐项签署; 真实样本评测、签名/信任策略、公司发布批准和精确安装; 真实Bot/群/话题/人员绑定及送达验收; 正式签名/版本发布资料；Android JS/新APK按授权延期; 完整四端业务旅程样本/签字人；平台准入另行验收; AppID/私钥/Secret/受信域名/合法主体/审核材料（不写入此文档）; 实际OSS/R2/Bucket/CORS/独立身份/原生版本及扫描复制配置; 独立监控目标、外部接收通道及主机故障仍送达的验收; 真实原生CI runner、受控发布/回退签字；未来CF origin由用户提供; 正常事务/重启持久性业务样本；正式对象存储按GAP-20; 正式发布依赖/签名/产物安全签核与Android正式产物; 适用30AC/72TC、公司制度/真实配置/正式交付签字 | not_measured: 本机通过/target启用/真实业务签署分层；缺公司阈值、Bot、Bucket、平台主体保待决定，不能用继续写代码代替批准。 |
+
+## 3. 23GAP分层 / Formal packages stay open
+
+不把子项源码或普通Worker/PG已启用误成整包完成；not_assessed表示尚未在此表逐包聚合覆盖，不能从总通过数推断。
+
+| GAP / 名称 | code | local-test | deployed | config | accepted | 仍待完成 |
+| --- | --- | --- | --- | --- | --- | --- |
+| GAP-01 项目完整管理 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 有界初始化/任务链已有实现不等于完整项目验收；公司真实模板、角色、结项制度和任务→交付→OA→归档完整旅程仍开放。 |
+| GAP-02 合同、采购、报销 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 公司审批制度/金额权限和真实采购、合同、报销的正常/退回/冲突/部分履行旅程仍开放。 |
+| GAP-03 费用、订阅与报表 | partial/reused | not_assessed/deferred | partial/reused | partial/reused | open/reused | 普通subscription/report-export已在169部署回执active-enabled；持续消费、公司会计政策采纳和完整财务旅程仍待独立验收。 |
+| GAP-04 文件正文、预览与检索 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 有界读取/提取/创建/精确编辑与真实样本准确性分开；Q-14、PDF/OCR与目标原生引擎逐项验收仍开放，不承诺任意Office无损版式。 |
+| GAP-05 文件生命周期 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 保留既有已知对象/派生文字屏障；未知对象缺可信身份仍拒绝猜删，保留制度和真实云受控删除仍开放。 |
+| GAP-06 账号生命周期 | not_assessed/deferred | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 169管理员已创建但MFA仍待enroll；公司身份核验/可信凭据交付/角色/MFA恢复/离职制度及实际管理员验收仍开放。 |
+| GAP-07 统一后台管理 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 既有后台源码和独立候选不是实际模型/Skill安装；真实组织治理、TG/存储/运行配置与完整验收仍开放。 |
+| GAP-08 工作台与通知 | partial/reused | not_assessed/deferred | partial/reused | partial/reused | open/reused | 169普通notification服务已active-enabled；不由active推断持续消费或跨渠道送达，真实收件人/未知状态对账与完整工作台验收仍开放。 |
+| GAP-09 真实Codex秘书接入 | partial/reused | not_assessed/deferred | blocked/reused | awaiting_input/deferred | open/reused | systemd249目标不启broker；真实模型/精确候选安装/合格原生运行和完整会话工具执行仍开放。 |
+| GAP-10 AI原生执行隔离 | not_assessed/deferred | not_assessed/deferred | blocked/reused | awaiting_input/deferred | open/reused | 隔离源码/本地证据不等于目标运行；必须合格systemd&gt;=255目标、cgroup-v2/可信路径/pins与真实限制验收。 |
+| GAP-11 AI计划与授权 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 已有准确授权/原会话/MFA边界保留；公司预授权采纳和真实模型计划→审批→取消/撤权旅程仍开放。 |
+| GAP-12 秘书业务工具 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 有界普通业务工具已存在，不把所有open重报为待开发；更广工具须明确需求，真实Codex/业务样本/Skill验收仍开放。 |
+| GAP-13 八项Skill正式发布 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/reused | open/reused | 八源码包仍draft；真实评测、信任/签名/公司批准、合格目标精确安装与正式发布/回退验收仍开放。 |
+| GAP-15 股东TG入口 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/reused | open/reused | 真实Bot/群/人员绑定/入站/执行/独立披露及送达/人工对账验收仍开放，未知结果不自动重发。 |
+| GAP-16 Android构建与发布 | partial/reused | not_assessed/deferred | deferred/reused | awaiting_input/deferred | open/reused | Android JS/新APK按用户授权延期；九freeze/APK164保持业务163/schema129，正式签名/发布资料和准确产物验收仍开放。 |
+| GAP-18 四端业务覆盖 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 四端目标和共享源码保留；完整真实正常/失败/冲突跨模块旅程、平台准入和正式Android产物仍开放，旧APK不冒充171。 |
+| GAP-19 微信／抖音平台接入与发布准备 | not_assessed/deferred | not_assessed/deferred | not_assessed/deferred | awaiting_input/reused | open/reused | 微信/抖音真实平台主体、AppID、密钥/域名、审核资料及真实配置/发布仍开放，构建不代替准入。 |
+| GAP-20 实际OSS＋R2 | not_assessed/deferred | not_assessed/deferred | not_assessed/deferred | awaiting_input/reused | open/reused | 未配置cloud workers保持停用；真实OSS/R2身份/版本/CORS、扫描/复制/恢复/准确清理验收仍开放。 |
+| GAP-23 服务监控与告警 | partial/reused | not_assessed/deferred | not_assessed/deferred | awaiting_input/deferred | open/reused | 已有资源/站内提醒源码不能替代独立目标安装；真实故障/恢复/采集断流unknown与独立外部告警仍开放。 |
+| GAP-24 生产部署与发布工程 | partial/reused | partial/reused | partial/reused | partial/reused | open/reused | 169内网HTTP/普通服务已部署，不再当前宣称ACL暂停/HTTPS必需；171优化实际部署、原生CI/故障处置/回退仍待受控证据。 |
+| GAP-25 生产数据持久化 | not_assessed/deferred | not_assessed/deferred | partial/reused | partial/reused | open/reused | 169独立PG18已运行、137迁移/角色核对已有真实回执；普通持久性/实际事务与后续升级验收仍开放，不引入历史迁移或灾备门槛。 |
+| GAP-26 依赖安全与产物 | partial/reused | partial/reused | partial/reused | partial/reused | open/reused | 169精确包已构建并部署；当前正式依赖风险签核/签名/正式Android等产物仍开放，历史audit不冒充171新跑。 |
+| GAP-28 当前范围完整验收 | partial/reused | not_assessed/deferred | partial/reused | partial/reused | open/reused | 23正式包及适用30AC/72TC继续开放；本机源码/选定通过/HTTP部署均不替代完整真实制度、配置与业务签署。 |
+
+excluded（不是通过）: GAP-14, GAP-17, GAP-21, GAP-22, GAP-27.
+
+## 4. Immutable refs、as-of与未来结果 / Provenance
+
+| Source | 保留策略 | SHA-256（精确bytes） | 本次读取状态 |
+| --- | --- | --- | --- |
+| [04-current-scope.json](<04-current-scope.json>) | immutable | df319d5248a3370e9c5a42699c7f17ab08791d6f3ab6f52756255082b132e7ac | verified |
+| [170-optimization-backlog.json](<../development/170-optimization-backlog.json>) | immutable | af09608d81281a7f51aa3106de1acd060e6ab4c149e4e2c6435920a162ee2609 | verified |
+| [171-batch-code-plan.json](<../development/171-batch-code-plan.json>) | snapshot | f24f47b222e69036f0ceb99f26a53584f85f0980946630b5244f8c9a7a7e9609 | verified |
+| [freeze-code-repair9.json](<../quality/evidence/batch-round-169/freeze-code-repair9.json>) | immutable | 636fc168582d18fca16f95f50a1c58aa3e42633ced4f7d713f87b49304d10c5f | verified |
+| [169-http-deployment.json](<../quality/evidence/batch-round-169/169-http-deployment.json>) | immutable | 191cb63a94cc6a0a806a8757d4b3e078cfd52b4de6cfe56af39c00994ace455a | verified |
+| [169-http-verification.json](<../quality/evidence/batch-round-169/169-http-verification.json>) | immutable | d4322f549cfe0dd578fcb0e1c6b1e6152aa81c166184aa354c2bbc00d0cf2a31 | verified |
+| [http-deployment-checks-repair9.json](<../quality/evidence/batch-round-169/http-deployment-checks-repair9.json>) | immutable | 6ea979273b376cc3037e8af77b12c01decb076ff78d30b516010f47936876ed8 | verified |
+| [clients-initial.json](<../quality/evidence/batch-round-171/clients-initial.json>) | future | pending / 未pin | available_unpinned |
+| [native-windows-initial.json](<../quality/evidence/batch-round-171/native-windows-initial.json>) | future | pending / 未pin | pending |
+| [release-initial.json](<../quality/evidence/batch-round-171/release-initial.json>) | future | pending / 未pin | available_unpinned |
+| [freeze-code-repair3.json](<../quality/evidence/batch-round-171/freeze-code-repair3.json>) | immutable | ec5ee4c7ab2e26f5e9771dbf13a52d09b7b005e36d45bd7a3c96f06ad4b35193 | verified |
+| [171-final-verification.json](<../quality/evidence/batch-round-171/171-final-verification.json>) | immutable | 990c20228858c0725a68e7b11052a3d0a024041c17791b18734eed51ca6f32a9 | verified |
+
+可变171计划只保留as-of hash；漂移显示warning并要求显式刷新，不阻断独立结果引用。future文件不存在或未pin时保持pending，不猜测未来receipt schema。
+
+169历史文档中的ACL暂停、未部署、旧HTTPS设计是各自as-of记录；当前部署/配置层只采用真实HTTP回执，不更改任何旧receipt。
+
+### 读取提示 / Warnings
+
+- clients-171: available but not adopted; explicitly pin hash/projections before use
+- release-171: available but not adopted; explicitly pin hash/projections before use
+
+## 5. 受控CLI / Controlled projection
+
+仅验证离线JSON/哈希，不运行tests/build/network；render默认只给计划，显式apply还须相同plan hash。唯一可写目标是本页。
+
+```text
+python app/scripts/current_state.py validate
+python app/scripts/current_state.py plan
+python app/scripts/current_state.py render
+python app/scripts/current_state.py render --apply --expect-plan-sha256 <plan-sha256>
+```
+
+不会写README、CHANGELOG、root AGENTS、169历史文档或原receipt；不自动启用服务、不自动重试写业务、不把计划名当实现。

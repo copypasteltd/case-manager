@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "../.local/mobile-home-tests"
+  },
+  "include": [
+    "src/pages/home/inventory-controller.test.ts",
+    "src/pages/home/home-controller.test.ts",
+    "src/pages/home/task-inventory-links.test.ts",
+    "src/pages/home/controller-fixtures.test.ts",
+    "src/pages/home/read-lifetime.ts",
+    "src/pages/home/inventory-controller.ts",
+    "src/pages/home/home-controller.ts",
+    "../packages/contracts/test/task-inventory-cases.ts"
+  ],
+  "exclude": []
+}

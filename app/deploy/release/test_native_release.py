@@ -94,6 +94,10 @@ class Fixture(unittest.TestCase):
             path.write_text(marker, encoding='utf-8')
         if runtime_sha is not None:
             (root / 'metadata/runtime.json').write_bytes(canonical({'release_sha256': runtime_sha}))
+        for name in catalog.RELEASE_TOOLS:
+            path = root / 'metadata/release-tools' / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(Path(__file__).with_name(name).read_bytes())
         for name in catalog.SERVICES:
             path = root / 'systemd' / catalog.unit(name)
             path.parent.mkdir(exist_ok=True)

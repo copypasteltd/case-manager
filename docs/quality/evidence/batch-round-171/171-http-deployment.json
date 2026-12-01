@@ -1,0 +1,21 @@
+{
+  "increment": 171,
+  "activation": {
+    "state": "committed",
+    "operation_id": "b2b9c6e8bc7b4765afb5fe5cf07b102f",
+    "release_id": "r-c1d3e58479d3c1880690524a"
+  },
+  "configuration": {
+    "configuration_id": "local-server-171",
+    "configuration_sha256": "e8563a3504b8801430838b651b635547525a62e031ebf93317282ffd9736881d",
+    "transport": "intranet-http",
+    "units": [
+      "api",
+      "notification",
+      "subscription",
+      "report-export"
+    ]
+  },
+  "existing_path_modes_changed": false,
+  "tls_configured": false
+}

@@ -1,0 +1,22 @@
+{
+  "increment": 171,
+  "attempt": "initial",
+  "phase": "collector-invocation",
+  "passed": false,
+  "tests_executed": false,
+  "application_sources_changed": false,
+  "phases": [
+    "clients",
+    "release",
+    "native",
+    "runtime"
+  ],
+  "error": "Python -I omitted the script directory from sys.path, so local development_wave import failed before any tests/cluster started.",
+  "repair": "Invoke the existing sealed script with python -B (the repository collectors use ordinary local module imports). No source change or replacement result claimed.",
+  "job_ids": [
+    "bash-b8ad35985e704083",
+    "bash-dd62a5790c5b47ae",
+    "bash-7375b96c72634898",
+    "bash-6fb4264b80dd428c"
+  ]
+}

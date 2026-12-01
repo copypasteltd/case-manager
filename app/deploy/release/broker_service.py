@@ -72,9 +72,11 @@ def main():
     if sys.platform != "linux" or os.geteuid() != 0:
         raise ValueError("Native Linux root is required.")
     directory = Path(__file__).absolute().parent
-    for name in ("broker_service.py", "bundle.py", "catalog.py", "controller.py", "telegram_config.py"):
-        trusted_source(directory / name)
+    trusted_source(directory / "catalog.py")
     sys.path.insert(0, str(directory))
+    from catalog import RELEASE_TOOLS
+    for name in RELEASE_TOOLS:
+        trusted_source(directory / name)
     from controller import Coordinator
     command = managed_broker_command(Coordinator(), args.action)
     # No inherited loaders, Python paths, providers, DB credentials or proxies.

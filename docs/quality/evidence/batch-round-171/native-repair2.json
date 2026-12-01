@@ -1,0 +1,183 @@
+{
+  "increment": 171,
+  "phase": "native",
+  "attempt": "repair2",
+  "steps": [
+    {
+      "step": "pg-initdb",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 216.343,
+      "private_log": "app/.local/batch-round-171/native-repair2/pg-initdb.log",
+      "log_sha256": "f298595f52144453b329e34ddb1faada1eaca55c9a2f32329be14d2288c26eff"
+    },
+    {
+      "step": "pg-start",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.25,
+      "private_log": "app/.local/batch-round-171/native-repair2/pg-start.log",
+      "log_sha256": "46038efb813fbca18a92272496901190638dea3f97b51f7af0daa1ca2eb13818"
+    },
+    {
+      "step": "pg-app-role",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.672,
+      "private_log": "app/.local/batch-round-171/native-repair2/pg-app-role.log",
+      "log_sha256": "b19f01d8b54a5086c0daf21e6040616cf5757106625806bc05691f2b72335b5b"
+    },
+    {
+      "step": "native-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 1662.735,
+      "private_log": "app/.local/batch-round-171/native-repair2/native-tests.log",
+      "log_sha256": "f6bd9519158fda1223ec4dc96bae1ebb04a2e481bb7111dcc2457b77b214e5e4",
+      "test_results": [
+        {
+          "Time": "2026-12-02T03:08:43.5480023+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationTemplateStatusAndRedaction",
+          "Elapsed": 0.02
+        },
+        {
+          "Time": "2026-12-02T03:08:43.5480023+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationUnmatchedCORSAndPreflight",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-02T03:08:43.5480023+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationPanicCancelAndStreamCommit",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:08:43.5480023+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationWriterPreservesControllerAndDownloadCapabilities",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:08:43.5485104+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationIdentityRejectsUnboundedEnvironment",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseObservationPostgreSQL",
+          "Elapsed": 8.32
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseObservationDefaultsOffAndBoundedSampling",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTracerDropsSQLArgsAndCountsSamplingDenominators",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseDurationHistogramClipsOnlyTotalsAndKeepsOverflow",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTransactionBoundariesAreTopLevelAndClientSide",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTracerFixedMemoryConcurrentCounters",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabasePoolSettingsDefaultAndExplicitBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:15:17.5594734+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseBudgetReportsExactParametersWithoutTuning",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:20:51.6458328+08:00",
+          "Action": "fail",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagPostgreSQL",
+          "Elapsed": 124.6
+        },
+        {
+          "Time": "2026-12-02T03:20:51.6458328+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagDisabledUnknownAndInputBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:20:51.6458328+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagUsesConsumerEventRangeAndReadOnlySnapshot",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-02T03:20:51.6458328+08:00",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagFailureNoHistoryFutureAndClaimDelay",
+          "Elapsed": 0
+        }
+      ]
+    },
+    {
+      "step": "pg-stop",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.609,
+      "private_log": "app/.local/batch-round-171/native-repair2/pg-stop.log",
+      "log_sha256": "3a6747065de8c2dbc66a6baa73d5ab09c2c03eb8851704f973ac4b886e6805f2"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7",
+  "freeze_record_sha256": "48abdad942ef81c0b50d10546cb1c4a5f626d3aa217b10a0ecc2b0ef9abc4706",
+  "runner_sha256": "404d717cd9e79450d97b7b2b322d6117a7fc8a3cfbe8c51d219dd57b3cb32c1b",
+  "native_cleanup": {
+    "started": true,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "passed": false,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

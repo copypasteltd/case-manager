@@ -1,0 +1,2196 @@
+{
+  "increment": 171,
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-171/freeze-code-repair3.json",
+    "sha256": "ec5ee4c7ab2e26f5e9771dbf13a52d09b7b005e36d45bd7a3c96f06ad4b35193",
+    "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+    "files": 2924
+  },
+  "passed": true,
+  "source_receipts": [
+    {
+      "path": "docs/quality/evidence/batch-round-171/clients-initial.json",
+      "sha256": "cd074e093d7cab7c36acd254fdafe7f74a57cb6f83fb8504da39ff05a3a0cedc",
+      "passed": false,
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/runtime-initial.json",
+      "sha256": "35599bcd80d3bb9bb9aa51f9b2f522eb17ea6246bedf63fce0b67f07386adb52",
+      "passed": true,
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/release-initial.json",
+      "sha256": "f65b2a0c5d63ed48778a9ca126770c593aa5520e8e5396b23f1e66e8f6af3150",
+      "passed": false,
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/native-initial.json",
+      "sha256": "6a2527d41e5647d74c78836e7a0d2bef220b23cbddf6ab060dabe5bbf522cb64",
+      "passed": false,
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/clients-repair1.json",
+      "sha256": "67ba28ae3b6dc99ee358cd4cabd4cf4301cc161b5cceaeb16ee62f352a32f043",
+      "passed": false,
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/release-repair1.json",
+      "sha256": "0d327f6731640358640f6e84f216db1df721743c834a3dfca200d041c77c444c",
+      "passed": true,
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/native-repair1.json",
+      "sha256": "dd7dc2ac4842340d61817bc23dbc30f62e70deff6abece804b0bdb75fa6ab3e6",
+      "passed": false,
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/clients-repair2.json",
+      "sha256": "d7a64d59ce5dec79f828c2e6b83b4b39c1fb6a6e73547d779ccd7bd44dad1c7a",
+      "passed": true,
+      "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/native-repair2.json",
+      "sha256": "f76eaf2c557f6634a32c482b943a575a0fd1cf6fac01f9885d962636a9d97f17",
+      "passed": false,
+      "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/release-repair3.json",
+      "sha256": "6a977745d4d3254e57888c07e3154929382d2444b1d51d9abdff5f3a826136b3",
+      "passed": true,
+      "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/native-repair3.json",
+      "sha256": "0ec13f1d6247d8c07a63cf7f4cd05e53148bf44dfc784a9b5f7108f9279a56a6",
+      "passed": false,
+      "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/native-repair3-extra.json",
+      "sha256": "00a29690c8ce859c1d99d7501054ebddbd721ab550a03cd9dd4ceb9504773ac6",
+      "passed": false,
+      "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-171/native-linux-repair3.json",
+      "sha256": "c69dd0bd2ea81b20e3c32863a959996aa04b635a3b31988d6e1be33a88ed23c7",
+      "passed": true,
+      "source_archive_sha256": "6530e35ea0e9f254d006e0b2a4738712f6971dd5b477124bea3c8f18809bbc30"
+    }
+  ],
+  "latest_checks": {
+    "typecheck": {
+      "step": "typecheck",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 159.593,
+      "private_log": "app/.local/batch-round-171/clients-repair2/typecheck.log",
+      "log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-repair2.json",
+      "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7"
+    },
+    "web-tests": {
+      "step": "web-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 6.281,
+      "private_log": "app/.local/batch-round-171/clients-repair1/web-tests.log",
+      "log_sha256": "c340226518fe86c654502ca6b52091d9dc4139d2c126132a5c94aaea38f47479",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-repair1.json",
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17",
+      "passed_test_count": 602
+    },
+    "mobile-tests": {
+      "step": "mobile-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 56.563,
+      "private_log": "app/.local/batch-round-171/clients-initial/mobile-tests.log",
+      "log_sha256": "b1af9001d6c1417ba0a4b969816be641992b0adf802fd36db8e05684bca00e0f",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-initial.json",
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8",
+      "test_records": 554,
+      "passed_test_count": 554
+    },
+    "mobile-home-tests": {
+      "step": "mobile-home-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.781,
+      "private_log": "app/.local/batch-round-171/clients-repair2/mobile-home-tests.log",
+      "log_sha256": "c71af05f544b362d7117c371609409c3b2b45db5fbd060f1ba5e1b96d8cede73",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-repair2.json",
+      "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7",
+      "test_records": 53,
+      "passed_test_count": 53
+    },
+    "mobile-initialization-tests": {
+      "step": "mobile-initialization-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.938,
+      "private_log": "app/.local/batch-round-171/clients-initial/mobile-initialization-tests.log",
+      "log_sha256": "1736aa67a1bd3629df8cd59eadfddf3b5b9785aaee329f958e7de10d78e90af3",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-initial.json",
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8",
+      "test_records": 14,
+      "passed_test_count": 14
+    },
+    "web-build": {
+      "step": "web-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.266,
+      "private_log": "app/.local/batch-round-171/clients-repair1/web-build.log",
+      "log_sha256": "10d5729b228c07ffef59b8b2d9837438bad630a479c8e279d781e7afe230e28a",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-repair1.json",
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    "weapp-build": {
+      "step": "weapp-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1164.781,
+      "private_log": "app/.local/batch-round-171/clients-repair2/weapp-build.log",
+      "log_sha256": "2a91612558621cb824bfb14d75bf6265b3386b198c325f2869856621f659d196",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-repair2.json",
+      "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7"
+    },
+    "douyin-build": {
+      "step": "douyin-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 674.781,
+      "private_log": "app/.local/batch-round-171/clients-repair2/douyin-build.log",
+      "log_sha256": "331a9e3b6f14b0ed5563768d8dc2976eacf6eae41d48750b8fad0f7cf18f9984",
+      "source_receipt": "docs/quality/evidence/batch-round-171/clients-repair2.json",
+      "source_sha256": "8e3fca3a883bbacc586ddcf244f6dec61c5a9ce22972c40e936abce0e43f82a7"
+    },
+    "runtime-tests": {
+      "step": "runtime-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 70.547,
+      "private_log": "app/.local/batch-round-171/runtime-initial/runtime-tests.log",
+      "log_sha256": "c1b771283d9fd87631750031e38371c44d5b784259740feb6ff7e86d675dc075",
+      "source_receipt": "docs/quality/evidence/batch-round-171/runtime-initial.json",
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8",
+      "test_records": 77
+    },
+    "release-tests": {
+      "step": "release-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 114.938,
+      "private_log": "app/.local/batch-round-171/release-repair1/release-tests.log",
+      "log_sha256": "ac627af747270f6996d23ef59dc82aed4abc2cf45872f7edbfd2bf375fa7ae81",
+      "discovered_tests": 94,
+      "skipped_tests": 4,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-repair1.json",
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    "bootstrap-tests": {
+      "step": "bootstrap-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.047,
+      "private_log": "app/.local/batch-round-171/release-initial/bootstrap-tests.log",
+      "log_sha256": "f504e3550dddf7df3e27386e63e579e7feed88e4389fdc1c31302c809ac80f30",
+      "discovered_tests": 38,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-initial.json",
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    "optimization-tool-tests": {
+      "step": "optimization-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.64,
+      "private_log": "app/.local/batch-round-171/release-initial/optimization-tool-tests.log",
+      "log_sha256": "19230602713600fdc4d5fb9700d2fa3658ad2960dcea9244037f30b92af68a4d",
+      "discovered_tests": 5,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-initial.json",
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    "pg-ci-contract-tests": {
+      "step": "pg-ci-contract-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.016,
+      "private_log": "app/.local/batch-round-171/release-repair1/pg-ci-contract-tests.log",
+      "log_sha256": "447abcb48dd03071f5c65a61d392475ea407e2811320dc8f25a7827c48bec3ae",
+      "discovered_tests": 20,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-repair1.json",
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    "current-state-tests": {
+      "step": "current-state-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.703,
+      "private_log": "app/.local/batch-round-171/release-repair1/current-state-tests.log",
+      "log_sha256": "1c5ae54654ac23bb2f13e5ef1e89566e0995be7033bff8c6aa2b115f9972cae9",
+      "discovered_tests": 19,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-repair1.json",
+      "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17"
+    },
+    "static-asset-tests": {
+      "step": "static-asset-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.344,
+      "private_log": "app/.local/batch-round-171/release-repair3/static-asset-tests.log",
+      "log_sha256": "c26e065fb18124c5ccf7adc940bc62e756f7de2b290f3ddb087b9bf2a4a16268",
+      "discovered_tests": 10,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-repair3.json",
+      "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b"
+    },
+    "component-receipt-tests": {
+      "step": "component-receipt-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.031,
+      "private_log": "app/.local/batch-round-171/release-repair3/component-receipt-tests.log",
+      "log_sha256": "e860d983bc9c42b51810c09e3436d77db5f4722b41af527b05be0144c8aca7de",
+      "discovered_tests": 13,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-repair3.json",
+      "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b"
+    },
+    "wave-tool-tests": {
+      "step": "wave-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.969,
+      "private_log": "app/.local/batch-round-171/release-initial/wave-tool-tests.log",
+      "log_sha256": "86b94d9e60625723adc6e514a066dfe5b08052a229f7e1a08d3fa9e0858b892f",
+      "discovered_tests": 6,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-171/release-initial.json",
+      "source_sha256": "34eaede1225ff587064826493ab8c57ec67fab21feee2b77719eea5387e7dda8"
+    },
+    "native-tests": {
+      "step": "native-tests",
+      "passed": true,
+      "exit_code": 0,
+      "source_receipt": "docs/quality/evidence/batch-round-171/native-linux-repair3.json",
+      "source_archive_sha256": "6530e35ea0e9f254d006e0b2a4738712f6971dd5b477124bea3c8f18809bbc30",
+      "execution_platform": "native-linux",
+      "test_results": [
+        {
+          "Time": "2026-12-01T20:25:38.786203635Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/later_run_uses_exact_approving_session_and_device_while_project_audit_retains_AI_run",
+          "Elapsed": 3.37
+        },
+        {
+          "Time": "2026-12-01T20:25:41.630180794Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/public_payload_and_Actor_cannot_inject_approved_initialization_provenance",
+          "Elapsed": 2.84
+        },
+        {
+          "Time": "2026-12-01T20:25:44.875503499Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/logged_out_approving_session_cannot_borrow_new_login_and_denial_is_atomic",
+          "Elapsed": 3.25
+        },
+        {
+          "Time": "2026-12-01T20:25:48.040918261Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/worker_stops_original_approval_session_and_new_MFA_retry_uses_distinct_attempt_and_upload",
+          "Elapsed": 3.17
+        },
+        {
+          "Time": "2026-12-01T20:25:51.06334989Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/manual_plan_commit_uses_its_own_current_human_session_instead_of_old_approval",
+          "Elapsed": 3.02
+        },
+        {
+          "Time": "2026-12-01T20:25:54.019291585Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization/legacy_no_files_model_approval_survives_original_logout_without_invented_attempts",
+          "Elapsed": 2.96
+        },
+        {
+          "Time": "2026-12-01T20:25:54.019338527Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestAgentProjectTemplateInitialization",
+          "Elapsed": 18.61
+        },
+        {
+          "Time": "2026-12-01T20:25:57.583587422Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/incurred_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.05
+        },
+        {
+          "Time": "2026-12-01T20:25:57.640336944Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/cash_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.06
+        },
+        {
+          "Time": "2026-12-01T20:25:57.698188541Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/forecast_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.06
+        },
+        {
+          "Time": "2026-12-01T20:25:57.76611839Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/amortization_create_filter_list_status_and_exact_csv",
+          "Elapsed": 0.07
+        },
+        {
+          "Time": "2026-12-01T20:25:57.787690306Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/invalid_kinds_are_rejected_before_jobs_are_inserted",
+          "Elapsed": 0.02
+        },
+        {
+          "Time": "2026-12-01T20:25:57.802001769Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/all_four_kinds_are_owner_only_even_for_another_report_exporter",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:25:57.807492211Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/required_session_mfa_is_not_bypassed_by_report_kind",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:25:57.823178059Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/amortization_history_cursor_binds_kind_state_owner_and_versions",
+          "Elapsed": 0.02
+        },
+        {
+          "Time": "2026-12-01T20:25:57.85026297Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/plan_changes_do_not_rewrite_any_completed_csv_or_relax_recent_mfa",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-01T20:25:57.865093182Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/source_revocation_hides_cost_snapshots_without_relying_on_epoch_bumps",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:25:57.909927541Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/export_revocation_blocks_all_kinds_and_replay_before_mutating_jobs",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:25:57.923033745Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority/organization_and_user_versions_continue_to_revoke_old_exports",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:25:57.965973876Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportKindsLifecycleAndAuthority",
+          "Elapsed": 3.95
+        },
+        {
+          "Time": "2026-12-01T20:26:01.997566513Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/original_currency_project_shares_reversals_and_drafts_match_fixed_manual_totals",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:26:02.033553125Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/all_filters_are_applied_and_source_pagination_is_signed",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:26:02.038203586Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/strict_queries_reject_unknown_duplicate_malformed_and_incompatible_scopes",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:02.069743046Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/cash_and_forecast_views_keep_independent_facts_and_honest_coverage",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-01T20:26:02.098575608Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/source_derived_filter_choices_are_paged_and_do_not_reveal_hidden_records",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-01T20:26:02.106919351Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/queued_export_is_idempotent_and_not_a_synchronous_download",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.147989555Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/native_fenced_job_freezes_complete_sources_and_exact_safe_csv",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:26:02.185972262Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/later_facts_do_not_rewrite_ready_export",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:26:02.194601996Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/cancelled_export_cannot_be_claimed_or_downloaded",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.220409308Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/cash_and_forecast_exports_use_their_own_complete_sources",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-01T20:26:02.247641814Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/export_history_is_owner_only_signed_and_actually_paged",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-01T20:26:02.248586265Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/database_guards_preserve_fixed_requests_and_live_snapshots",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:02.269909639Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_no_default_policy_and_publishing_requires_specific_authority",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.277597426Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_publish_is_attributed_idempotent_and_updates_explicit_company_base",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.315602784Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_totals_fold_every_authorized_fact_and_keep_three_bases_independent",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:26:02.356281314Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_quote_gaps_do_not_turn_into_one_or_zero",
+          "Elapsed": 0.04
+        },
+        {
+          "Time": "2026-12-01T20:26:02.403925536Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_reversal_inherits_original_quote_date_outside_its_own_month",
+          "Elapsed": 0.05
+        },
+        {
+          "Time": "2026-12-01T20:26:02.409058393Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_read_context_does_not_expand_project_only_finance_access",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.412670573Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_overlaps_zero_quotes_and_unacknowledged_updates_are_rejected",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:02.422503195Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_concurrent_publish_serializes_before_shared_org_locks",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.435538008Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_books_are_immutable_and_pagination_binds_project_context",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.497649219Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/fx_export_freezes_book_quotes_and_preserves_legacy_csv",
+          "Elapsed": 0.06
+        },
+        {
+          "Time": "2026-12-01T20:26:02.510393593Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/expiry_hides_derived_metadata_and_purges_only_payload",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.521825671Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports/changed_authority_revokes_generation_and_old_downloads",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.554872804Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestFinancialReportsAndExports",
+          "Elapsed": 4.59
+        },
+        {
+          "Time": "2026-12-01T20:26:02.555078722Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationTemplateStatusAndRedaction",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:02.562316918Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationUnmatchedCORSAndPreflight",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:02.562453817Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationPanicCancelAndStreamCommit",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:02.562529226Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationWriterPreservesControllerAndDownloadCapabilities",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:02.562572962Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestHTTPObservationIdentityRejectsUnboundedEnvironment",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:05.523075529Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization/literal_bytes_require_normal_scan_promotion_and_exact_atomic_first_version",
+          "Elapsed": 2.96
+        },
+        {
+          "Time": "2026-12-01T20:26:08.593008913Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization/disabled_scanner_is_a_visible_failure_and_never_a_clean_or_waived_template",
+          "Elapsed": 3.07
+        },
+        {
+          "Time": "2026-12-01T20:26:11.868899535Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization/logout_stops_original_authority_and_fresh_MFA_retry_uses_new_attempt_and_upload",
+          "Elapsed": 3.28
+        },
+        {
+          "Time": "2026-12-01T20:26:14.591787994Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization/old_project_without_files_remains_complete_and_has_no_invented_history",
+          "Elapsed": 2.72
+        },
+        {
+          "Time": "2026-12-01T20:26:14.591808505Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestProjectTemplateInitialization",
+          "Elapsed": 12.03
+        },
+        {
+          "Time": "2026-12-01T20:26:17.322082474Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/application_identity_has_no_superuser_or_audit_mutation_privileges",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:17.346697921Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/resource_ACL_filters_lists_and_rejects_foreign_projects_before_pagination",
+          "Elapsed": 0.02
+        },
+        {
+          "Time": "2026-12-01T20:26:17.363633147Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/idempotency_commits_once,_detects_changed_content_and_reauthorizes_replays",
+          "Elapsed": 0.02
+        },
+        {
+          "Time": "2026-12-01T20:26:17.369459281Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/optimistic_conflict_and_failed_mutation_leave_no_outbox_or_idempotency_record",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:17.422475643Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/dependency_blocking,_review_and_parent_cycles_enforce_a_real_task_lifecycle",
+          "Elapsed": 0.05
+        },
+        {
+          "Time": "2026-12-01T20:26:17.451073519Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/concurrent_opposing_edges_cannot_form_a_dependency_cycle",
+          "Elapsed": 0.03
+        },
+        {
+          "Time": "2026-12-01T20:26:21.05232011Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/archived_projects_remain_read_only_and_cannot_close_with_open_tasks",
+          "Elapsed": 3.6
+        },
+        {
+          "Time": "2026-12-01T20:26:21.141450659Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/web_cookies_require_CSRF_and_refresh_replay_revokes_the_family",
+          "Elapsed": 0.09
+        },
+        {
+          "Time": "2026-12-01T20:26:21.384405706Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/administrator_MFA_does_not_grant_content_and_credentials_reject_old_challenges",
+          "Elapsed": 0.24
+        },
+        {
+          "Time": "2026-12-01T20:26:21.387240194Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration/schema_prevents_actor_injection,_invalid_dates_and_missing_required_fields",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.421769752Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/httpapi",
+          "Test": "TestPlatformIntegration",
+          "Elapsed": 6.83
+        },
+        {
+          "Time": "2026-12-01T20:26:21.884943976Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseObservationPostgreSQL",
+          "Elapsed": 0.01
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885133264Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseObservationDefaultsOffAndBoundedSampling",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885199279Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTracerDropsSQLArgsAndCountsSamplingDenominators",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.88522386Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseDurationHistogramClipsOnlyTotalsAndKeepsOverflow",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885251621Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTransactionBoundariesAreTopLevelAndClientSide",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885401867Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseTracerFixedMemoryConcurrentCounters",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.88544148Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabasePoolSettingsDefaultAndExplicitBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885468772Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestDatabaseBudgetReportsExactParametersWithoutTuning",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885623177Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestExplicitIntranetHTTPProfile",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:21.885773874Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/platform",
+          "Test": "TestCursorRejectsChangedAuthorityAndTampering",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640425956Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/incurred",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640451931Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/cash",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640475611Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/forecast",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640498719Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract/amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640509871Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsQueryAndSourceContract",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640561974Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/#00",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64058579Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/cost",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640610941Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/payment",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640636144Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/all",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640657372Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/Amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640680156Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/AMORTIZATION",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640705525Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/_amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640729347Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/amortization_",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640750695Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/amortisation",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640774035Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/cash,forecast",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640796338Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/amortization\\x00",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640820587Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess/cash'_OR_true--",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640831674Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640864329Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640886816Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640914817Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640939168Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640960088Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.640980799Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641003862Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641027656Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641048767Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64106975Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641091069Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641120796Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641142393Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641164101Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641184999Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/incurred/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641208281Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641231036Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641254274Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641275113Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64129938Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641384407Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641421937Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641442902Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641471861Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641490629Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641520784Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641539042Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641556173Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641577748Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641596619Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/cash/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641615609Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641632753Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641662299Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641715087Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641742651Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641765155Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64179373Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641815923Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641840123Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641861877Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641888147Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641911893Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641935897Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641958506Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.641983417Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/forecast/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64200744Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_from",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642029702Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_to",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642051575Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/empty_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642077948Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/reversed_interval",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642100053Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/over_366_days",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64212278Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/lowercase_currency",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64215831Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/long_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642187854Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/long_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642217597Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/nul_category",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64224033Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/nul_query",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642265531Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/mixed_scope",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642288817Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_project",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642309505Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_supplier",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642347992Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_owner",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642369983Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation/amortization/invalid_fx_book",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642381578Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsRetainDateAndFilterValidation",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.64270459Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/incurred",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642827561Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/cash",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.642930929Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/forecast",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.643081378Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes/amortization",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:23.643097111Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/finance",
+          "Test": "TestReportKindsCSVShapesAndCanonicalBytes",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:25.281185465Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagPostgreSQL",
+          "Elapsed": 1.2
+        },
+        {
+          "Time": "2026-12-01T20:26:25.281219569Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagDisabledUnknownAndInputBounds",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:25.281241715Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagUsesConsumerEventRangeAndReadOnlySnapshot",
+          "Elapsed": 0
+        },
+        {
+          "Time": "2026-12-01T20:26:25.281267143Z",
+          "Action": "pass",
+          "Package": "copypaste.hk/platform/internal/jobqueue",
+          "Test": "TestConsumerLagFailureNoHistoryFutureAndClaimDelay",
+          "Elapsed": 0
+        }
+      ]
+    }
+  },
+  "native_latest": {
+    "records": 164,
+    "passed": 164,
+    "failed": 0,
+    "skipped": 0,
+    "top_level": [
+      "TestAgentProjectTemplateInitialization",
+      "TestFinancialReportKindsLifecycleAndAuthority",
+      "TestFinancialReportsAndExports",
+      "TestHTTPObservationTemplateStatusAndRedaction",
+      "TestHTTPObservationUnmatchedCORSAndPreflight",
+      "TestDatabaseObservationPostgreSQL",
+      "TestDatabaseObservationDefaultsOffAndBoundedSampling",
+      "TestDatabaseTracerDropsSQLArgsAndCountsSamplingDenominators",
+      "TestDatabaseDurationHistogramClipsOnlyTotalsAndKeepsOverflow",
+      "TestDatabaseTransactionBoundariesAreTopLevelAndClientSide",
+      "TestDatabaseTracerFixedMemoryConcurrentCounters",
+      "TestDatabasePoolSettingsDefaultAndExplicitBounds",
+      "TestDatabaseBudgetReportsExactParametersWithoutTuning",
+      "TestExplicitIntranetHTTPProfile",
+      "TestCursorRejectsChangedAuthorityAndTampering",
+      "TestReportKindsQueryAndSourceContract",
+      "TestReportKindsRejectNoncanonicalValuesBeforeDatabaseAccess",
+      "TestReportKindsRetainDateAndFilterValidation",
+      "TestReportKindsCSVShapesAndCanonicalBytes",
+      "TestConsumerLagPostgreSQL",
+      "TestConsumerLagDisabledUnknownAndInputBounds",
+      "TestConsumerLagUsesConsumerEventRangeAndReadOnlySnapshot",
+      "TestConsumerLagFailureNoHistoryFutureAndClaimDelay",
+      "TestHTTPObservationPanicCancelAndStreamCommit",
+      "TestHTTPObservationWriterPreservesControllerAndDownloadCapabilities",
+      "TestHTTPObservationIdentityRejectsUnboundedEnvironment",
+      "TestProjectTemplateInitialization",
+      "TestPlatformIntegration"
+    ]
+  },
+  "artifact": {
+    "release_id": "r-c1d3e58479d3c1880690524a",
+    "manifest_sha256": "c1d3e58479d3c1880690524a667a72024f6da7a979f7340edbb18738e78da73a",
+    "archive": "app/.local/batch-round-171/server-package-repair3/copypaste-linux-amd64.tar.gz",
+    "archive_sha256": "c29b953a8a00eb0ba5d58e61159f97175a7a6131b1b5851d320e6ca81543410e",
+    "files": 887,
+    "bytes": 72386696,
+    "migrations": 137,
+    "component_receipt": "app/.local/batch-round-171/server-package-repair3/components.json",
+    "component_receipt_sha256": "2ecd9cb397ff74115772655fc106fb36a37b7ecdefbc92dfd59b3117f58f59e6",
+    "static_assets": {
+      "budget": {
+        "limits": {
+          "largest_js_gzip_bytes": 196608,
+          "largest_js_original_bytes": 524288,
+          "total_gzip_bytes": 8388608,
+          "total_original_bytes": 16777216
+        },
+        "measured": {
+          "largest_js_gzip_bytes": 92208,
+          "largest_js_original_bytes": 292303,
+          "total_gzip_bytes": 526084,
+          "total_original_bytes": 1766909
+        },
+        "measurement": "artifact-bytes-only-not-wire-or-UI-performance",
+        "passed": true
+      },
+      "files": [
+        {
+          "bytes": 10103,
+          "gzip_bytes": 3122,
+          "gzip_path": "assets/AccountSecurity-BX1Srhew.js.gz",
+          "gzip_sha256": "982f6759ad2c364aeffda0c36425bde5bb18268a0de0d3c81bf408e2cec9eaf5",
+          "path": "assets/AccountSecurity-BX1Srhew.js",
+          "sha256": "3fbee942e96891d38ee7dba4a7d9e7b3efdee902836c0b3661b2fb1a27df94c8"
+        },
+        {
+          "bytes": 17194,
+          "gzip_bytes": 5233,
+          "gzip_path": "assets/Administration-BIGBWh5r.js.gz",
+          "gzip_sha256": "c84a5a5cae250dd05b823cf0de6beeb4a3535191cac533687f33d0dad94dac47",
+          "path": "assets/Administration-BIGBWh5r.js",
+          "sha256": "85ac1d40d4f5cb0bb32af3b3d0ef36c2c962e034a28638b5cbe50e75e72e1339"
+        },
+        {
+          "bytes": 4958,
+          "gzip_bytes": 2049,
+          "gzip_path": "assets/AgentBudget-C2KyI3ba.js.gz",
+          "gzip_sha256": "d7b66576ac52020863ba8d55a3985bc043eb2c9a225a5f372ff34540caf401d0",
+          "path": "assets/AgentBudget-C2KyI3ba.js",
+          "sha256": "f23a813d3f9a8808854b4998fd864d59f4e6f26fb60da6ca487577d598ea9ae8"
+        },
+        {
+          "bytes": 12285,
+          "gzip_bytes": 4098,
+          "gzip_path": "assets/AgentRuntime-x6D9gEeU.js.gz",
+          "gzip_sha256": "3cba5912865c43fc2cf6bfb8b998128d30df1519a37886dacd459321c94258d1",
+          "path": "assets/AgentRuntime-x6D9gEeU.js",
+          "sha256": "03f61ed240b44716a17de045c435ab4d33abdf30444e580d9a2c8d52d3a9fe66"
+        },
+        {
+          "bytes": 16285,
+          "gzip_bytes": 5918,
+          "gzip_path": "assets/AuditConsole-BiKY7GVj.js.gz",
+          "gzip_sha256": "033661ec2f1f96992ab6d6e567c5247be5b91d0b6ec38754f1011b64a879c188",
+          "path": "assets/AuditConsole-BiKY7GVj.js",
+          "sha256": "293892f0578c97645792e7071fcb19d9e9ada8a6855c52104d9369af319d7656"
+        },
+        {
+          "bytes": 1123,
+          "gzip_bytes": 714,
+          "gzip_path": "assets/BusinessCostEntry-PitzPrmE.js.gz",
+          "gzip_sha256": "3fb024c36ffc45bebf695d76d6e35520c64187b36173e95585a8e263762dcf72",
+          "path": "assets/BusinessCostEntry-PitzPrmE.js",
+          "sha256": "6172a3eb6f5a53d1d70b9f2bb1b44d6242f567b7000d1a35c405c85d7bdc9146"
+        },
+        {
+          "bytes": 1711,
+          "gzip_bytes": 988,
+          "gzip_path": "assets/BusinessScope-Dfrrk99e.js.gz",
+          "gzip_sha256": "d6e4c010ceebb695421782257a0f08d7120489414149c64248944e89d48d2477",
+          "path": "assets/BusinessScope-Dfrrk99e.js",
+          "sha256": "f5c2f1557b8c544fe015f4879df6362d61c7d5c7a91d456d511b6e96f1ce1936"
+        },
+        {
+          "bytes": 6762,
+          "gzip_bytes": 2502,
+          "gzip_path": "assets/BusinessSelectors-FYKXrhrT.js.gz",
+          "gzip_sha256": "4f0cc7f84b2a787c6176ea130dd4459a1d7e44a407326382166aeebe255f214b",
+          "path": "assets/BusinessSelectors-FYKXrhrT.js",
+          "sha256": "efdbf788c0ab7517dc9e367101ae0cec35ed39c5142658192328a0e7c34b50cb"
+        },
+        {
+          "bytes": 186,
+          "gzip_bytes": 171,
+          "gzip_path": "assets/CashReport-Dy-YoKlw.js.gz",
+          "gzip_sha256": "a6621c0e1b02e82fe692601bd7d766df2496dd25fb87546cc8eadb7db20bb0e5",
+          "path": "assets/CashReport-Dy-YoKlw.js",
+          "sha256": "fb23adad22c3e6087e7b544e8175b33e3e0d95aae6aad7eefedd1b7f978a5bf2"
+        },
+        {
+          "bytes": 7578,
+          "gzip_bytes": 2963,
+          "gzip_path": "assets/ClassificationPolicies-CW5N3Fuo.js.gz",
+          "gzip_sha256": "c2b8543b14721c33f0e5a7d9ed1e0329f282f8a0266ff8518fad71a46da3e9fc",
+          "path": "assets/ClassificationPolicies-CW5N3Fuo.js",
+          "sha256": "90b53e77e52b3cc8d930c227b792ae5d2b8c759002570ab74c24fa87131857a8"
+        },
+        {
+          "bytes": 18222,
+          "gzip_bytes": 6187,
+          "gzip_path": "assets/ContractDisplay-CUa518ap.js.gz",
+          "gzip_sha256": "7b83bc8afac981300beeb128022362001000442c7b6ddf0011c3f41e3ee0a2c5",
+          "path": "assets/ContractDisplay-CUa518ap.js",
+          "sha256": "2682df5a2a3d15699428180ac34b1cac7c65aa6842fa3029ca51121bf9101027"
+        },
+        {
+          "bytes": 59546,
+          "gzip_bytes": 15176,
+          "gzip_path": "assets/Contracts-C87ghDuB.js.gz",
+          "gzip_sha256": "1abe22aba924a3830b31eeee1fec7f97f6767ccfbf535962adfd4f3fc920c0ca",
+          "path": "assets/Contracts-C87ghDuB.js",
+          "sha256": "0138eacc42b36f7c1b1aaf07b39eda300240d80b32f41404e7a9dfd1ace7e5d2"
+        },
+        {
+          "bytes": 237152,
+          "gzip_bytes": 59293,
+          "gzip_path": "assets/Conversations-IhcWwBXm.js.gz",
+          "gzip_sha256": "1e43b88ac459acabe320ceb8ccea6a1d26cbc7771f0c7dfdc13c5325e0c3ef16",
+          "path": "assets/Conversations-IhcWwBXm.js",
+          "sha256": "2de2eca28cbbc7544b6557c795a258e131ef20e2283b06174db4463f4c0c6137"
+        },
+        {
+          "bytes": 26465,
+          "gzip_bytes": 9026,
+          "gzip_path": "assets/CostEditor-B5fGHSyk.js.gz",
+          "gzip_sha256": "4e8dc1aafc7b4311b1fff127c7546d6db36e0b1d833f92510c43454bb4857ed4",
+          "path": "assets/CostEditor-B5fGHSyk.js",
+          "sha256": "52aa5cbedd7f03d0c3a73b56599bf2910e4f52ed7e5808ee0c4e1fba1d7e72d7"
+        },
+        {
+          "bytes": 190,
+          "gzip_bytes": 173,
+          "gzip_path": "assets/CostReport-CRxbQojz.js.gz",
+          "gzip_sha256": "70bba051ecc60879ae9b48d4a28869e9324f80186a198231107c177db2b19f9c",
+          "path": "assets/CostReport-CRxbQojz.js",
+          "sha256": "681d98bda4e1710d2fe4d7a163e44efaf69a24f3fbc762fac806dfcf69d48ba8"
+        },
+        {
+          "bytes": 44729,
+          "gzip_bytes": 13991,
+          "gzip_path": "assets/Costs-BSlFq5BB.js.gz",
+          "gzip_sha256": "6f2d2c90fcc607bca59840fe0f9698b75c93f91d2e2bd0c1b3c7edb45ff3ec16",
+          "path": "assets/Costs-BSlFq5BB.js",
+          "sha256": "88ab76b58624c2e6999507c9e5c49c9a3b928c69a0998b35b98c554773acba16"
+        },
+        {
+          "bytes": 8766,
+          "gzip_bytes": 4013,
+          "gzip_path": "assets/DownloadDialog-DEq1TICd.js.gz",
+          "gzip_sha256": "37336a9fee977a0704489542f65c2fba1eb12cc20fcabcc141012110059596f0",
+          "path": "assets/DownloadDialog-DEq1TICd.js",
+          "sha256": "2f64194b5c356e6bedbbea32eaf2a65426171aea02692c558ae35efdc53fc000"
+        },
+        {
+          "bytes": 370,
+          "gzip_bytes": 220,
+          "gzip_path": "assets/Files-B9-Uwp77.css.gz",
+          "gzip_sha256": "56d049648e6e8bb95d33ae6a6025e824ccedf22c56278dc7265f9acbbb676d3c",
+          "path": "assets/Files-B9-Uwp77.css",
+          "sha256": "e85da7f2279bc3264612944e0953363d723796fdd70a9698d33bee97ec45dac5"
+        },
+        {
+          "bytes": 132932,
+          "gzip_bytes": 36206,
+          "gzip_path": "assets/Files-CQ0RnPCY.js.gz",
+          "gzip_sha256": "2d1720633a83b64484e6b1bb80bb5f3dffe679691e9fa2fb47534780b731ed89",
+          "path": "assets/Files-CQ0RnPCY.js",
+          "sha256": "93f7d3d5041e1126f2f2ed50fa215800c1e15895d247c70797b7381c64c23407"
+        },
+        {
+          "bytes": 26297,
+          "gzip_bytes": 8558,
+          "gzip_path": "assets/FinancialReports-4xiU4jJH.js.gz",
+          "gzip_sha256": "33fde4a07fbb9dda7645aaaf90046e9f2f8f1e1009cb17b3af1b91af8cfe4ece",
+          "path": "assets/FinancialReports-4xiU4jJH.js",
+          "sha256": "83d70b2c5fd704018fc5f0942ac07385f6facfa009362ae2d0d3fb6b4199a676"
+        },
+        {
+          "bytes": 190,
+          "gzip_bytes": 174,
+          "gzip_path": "assets/ForecastReport-B4FAq3Kb.js.gz",
+          "gzip_sha256": "b303c4feab00f4e459db3667a2aa8683c9496ef1b20e1ad00b5f0bce4f7d8ff1",
+          "path": "assets/ForecastReport-B4FAq3Kb.js",
+          "sha256": "8d3337dbe8de374e3c2faf79a22eec4ed8ab9a2891b82f73355d228919dc7fd2"
+        },
+        {
+          "bytes": 20110,
+          "gzip_bytes": 6385,
+          "gzip_path": "assets/Knowledge-C3JeWZWC.js.gz",
+          "gzip_sha256": "424f9aaf783edfdf8c48a97bc77aeb9201122a592dd9fcf0cb4ffe4b7820f075",
+          "path": "assets/Knowledge-C3JeWZWC.js",
+          "sha256": "24e1c044ea9b858c9756905f19f2a004895dfce4f890200c862af102589922c6"
+        },
+        {
+          "bytes": 1846,
+          "gzip_bytes": 1104,
+          "gzip_path": "assets/MFAConfirmation-DXgsfbdj.js.gz",
+          "gzip_sha256": "a0d773d563aeb37d5e0ec30862689c0b957c4307293e72681b4941ad56818af2",
+          "path": "assets/MFAConfirmation-DXgsfbdj.js",
+          "sha256": "43803001355118f5cf8357faceb2ef8593c653b5d2766ccfe5ef1d703db7ee26"
+        },
+        {
+          "bytes": 1931,
+          "gzip_bytes": 891,
+          "gzip_path": "assets/Markdown-BL-_EnFI.js.gz",
+          "gzip_sha256": "dc009bbc81082c579e7778a57d85c072fdbf8ea89c56b8fe39718954bc375806",
+          "path": "assets/Markdown-BL-_EnFI.js",
+          "sha256": "d886323cd83cd42a6b2f7297d59851704ec5e469148f851383fd6763f24fe24f"
+        },
+        {
+          "bytes": 31090,
+          "gzip_bytes": 8759,
+          "gzip_path": "assets/Notifications-DFV4RvlF.js.gz",
+          "gzip_sha256": "020e46028f7e2b44abcae73ce570d2e4e6364e25a66e961d5f5c451bed018eec",
+          "path": "assets/Notifications-DFV4RvlF.js",
+          "sha256": "71531c7426ec680e402b03a7640874b56340f138e276c35f760122109c64cb16"
+        },
+        {
+          "bytes": 13228,
+          "gzip_bytes": 4556,
+          "gzip_path": "assets/Parties-CwCYX7-G.js.gz",
+          "gzip_sha256": "b82ffe23a2fa99cbd8d6942c65cca0f4b4cbf507fbaab9b8ac832dc1a0db372e",
+          "path": "assets/Parties-CwCYX7-G.js",
+          "sha256": "2c0d0dc97cb6614f17467c6ebf320700a1ea6fb0272ceec6d9ff6911285396f5"
+        },
+        {
+          "bytes": 8850,
+          "gzip_bytes": 2943,
+          "gzip_path": "assets/PaymentDisplay-6kq3Fu93.js.gz",
+          "gzip_sha256": "0086356852edf1c4b16ee28d99d2cc27411b55ecf5d0081559a3d31ccc15ad7a",
+          "path": "assets/PaymentDisplay-6kq3Fu93.js",
+          "sha256": "6af1f1ecc3d25887b24a320805ca9e8a15c02986b6f5641671539dc527ee7493"
+        },
+        {
+          "bytes": 10828,
+          "gzip_bytes": 4012,
+          "gzip_path": "assets/PaymentEditor-D5LcbP7m.js.gz",
+          "gzip_sha256": "aded1c54013400b88811dd8297cba870279691d6f4093164f8e9ac8b15974ee0",
+          "path": "assets/PaymentEditor-D5LcbP7m.js",
+          "sha256": "8bc241d5ea746b39041ffddb6b0d5588c586d1a043eb9d5bf72fd448b849974f"
+        },
+        {
+          "bytes": 50319,
+          "gzip_bytes": 13652,
+          "gzip_path": "assets/Payments-B0wjvaK0.js.gz",
+          "gzip_sha256": "9b02fddeff2ebd44d2d78d6ae389faa372efa74f8ac4c26b51d40ffb293eb1f0",
+          "path": "assets/Payments-B0wjvaK0.js",
+          "sha256": "dcb1f3571664406d780d08dac29f1337c8685eec4845c7532c172fe0e8764cfe"
+        },
+        {
+          "bytes": 2733,
+          "gzip_bytes": 1436,
+          "gzip_path": "assets/ProjectBusinessScope-C62gRhq6.js.gz",
+          "gzip_sha256": "e9ed10fe3a14bf91f8f6655a40bf8d0741d853ea52b335c01fbcabf7eb62de8a",
+          "path": "assets/ProjectBusinessScope-C62gRhq6.js",
+          "sha256": "b558478e14d30456bd4f6c7b201756cc8c69afc89247dcf19f08a89b058619a5"
+        },
+        {
+          "bytes": 4565,
+          "gzip_bytes": 1545,
+          "gzip_path": "assets/ProjectChangeFacts--AmNb5dG.js.gz",
+          "gzip_sha256": "97a73cc6bafff590ef4a41dba80aafcc9ab94918566a67b3ef5d17ab1ffa308d",
+          "path": "assets/ProjectChangeFacts--AmNb5dG.js",
+          "sha256": "f3e45a573b80932e3ca7e6e53e744d436830f07ba5e256e14088c0d0df5be6b9"
+        },
+        {
+          "bytes": 1272,
+          "gzip_bytes": 496,
+          "gzip_path": "assets/ProjectChangeFacts-B9aqwAxQ.css.gz",
+          "gzip_sha256": "fcc4c27a920f791ce58fc5ec40bb626f630f603559844d5f9103ee643ebbdd03",
+          "path": "assets/ProjectChangeFacts-B9aqwAxQ.css",
+          "sha256": "eda282aa4c4cf5f4e4baeb908cd7694c557fdf7e93f86e0524f8f5462da9cbcd"
+        },
+        {
+          "bytes": 1960,
+          "gzip_bytes": 624,
+          "gzip_path": "assets/ProjectChanges-C3trnqJz.css.gz",
+          "gzip_sha256": "8326d389c2981773bcbec4ffd3a00e7b8a1c36d14fa6747b9457bb9e942205f2",
+          "path": "assets/ProjectChanges-C3trnqJz.css",
+          "sha256": "35f7fdec9812c25e65f75bb80a6bf791832137518070e8a1650e72f01627228f"
+        },
+        {
+          "bytes": 39100,
+          "gzip_bytes": 11509,
+          "gzip_path": "assets/ProjectChanges-lin5hdb6.js.gz",
+          "gzip_sha256": "40ccb5088c11938f5b0dab1913ec5c3ae7c88d0c571d5ac354a977dae6462e72",
+          "path": "assets/ProjectChanges-lin5hdb6.js",
+          "sha256": "2d0b550c31590c6d8815312308aee4409617e0b9d1058fa7d6c6176a03082b35"
+        },
+        {
+          "bytes": 1620,
+          "gzip_bytes": 995,
+          "gzip_path": "assets/ProjectReferenceSelect-BYSCTkmv.js.gz",
+          "gzip_sha256": "17af91e85e608152be519e6ec43fee9eb9fe3eda0857be7f76d70539647cf3ac",
+          "path": "assets/ProjectReferenceSelect-BYSCTkmv.js",
+          "sha256": "1684dd47da2a4e71cafd320bd8cf736c7b7095ff76602b04c375c9d9394b3b51"
+        },
+        {
+          "bytes": 30216,
+          "gzip_bytes": 9655,
+          "gzip_path": "assets/ProjectTemplates-B60meUow.js.gz",
+          "gzip_sha256": "a08c2ed793f97243cd6558a3631b7ae7bdafa9f4b69ffbb3f329835275c6febf",
+          "path": "assets/ProjectTemplates-B60meUow.js",
+          "sha256": "8619ed8fc51681f740769535a8ac3738a96337c40448c944b455c74130d0b447"
+        },
+        {
+          "bytes": 785,
+          "gzip_bytes": 357,
+          "gzip_path": "assets/ProjectTemplates-BJkD6Bpn.css.gz",
+          "gzip_sha256": "1a0a6efe1c73896ede7321c4f8adb309a05186cc5905c917009d0de22fc4caf4",
+          "path": "assets/ProjectTemplates-BJkD6Bpn.css",
+          "sha256": "9b3bd47b6ff1a837fa56f1bd86b02568a95ad06e7cf6c9fe29fd48edc1c5e0ec"
+        },
+        {
+          "bytes": 111589,
+          "gzip_bytes": 29076,
+          "gzip_path": "assets/Projects-B_lTcAdy.js.gz",
+          "gzip_sha256": "5821031e15bb03f08bfabadb989758f45f4f65c56c288bb936ea69aba3a69c17",
+          "path": "assets/Projects-B_lTcAdy.js",
+          "sha256": "c11c27831bc4367ab2d045b949e7f8a077e9273accd80a1b10c65341e21cf77e"
+        },
+        {
+          "bytes": 5365,
+          "gzip_bytes": 1421,
+          "gzip_path": "assets/Projects-yua64_QY.css.gz",
+          "gzip_sha256": "f57fceab55a47cbae18f8ec050022c169a89cc14f7a5bb8d7b1e123153e2a809",
+          "path": "assets/Projects-yua64_QY.css",
+          "sha256": "d6a2400a4f065974d1109d57ecccf0cb0c262c5c1cce32d609921e0672df7e94"
+        },
+        {
+          "bytes": 10560,
+          "gzip_bytes": 3569,
+          "gzip_path": "assets/PurchaseVariances-g70mfaZn.js.gz",
+          "gzip_sha256": "1e72f8fe95f2d4392c87f6bb08f51ee24cdac70f250a1f57ac642c6f8c41932e",
+          "path": "assets/PurchaseVariances-g70mfaZn.js",
+          "sha256": "d7dafd05972e60a8144a308e6767628f8c0d2cb3ae7d99c5af5184779ae5053b"
+        },
+        {
+          "bytes": 31046,
+          "gzip_bytes": 8191,
+          "gzip_path": "assets/Requests-CSzoLOGv.js.gz",
+          "gzip_sha256": "51350d3003f4b434b40a0df9f0bd57f9af8d784482ef03a08a976fe61e677572",
+          "path": "assets/Requests-CSzoLOGv.js",
+          "sha256": "91ed7f16505687bce5a85cde14945e18a7c9eb123eb5482f119d1db77ffd1132"
+        },
+        {
+          "bytes": 26496,
+          "gzip_bytes": 8582,
+          "gzip_path": "assets/Retention-HhoJ5sFz.js.gz",
+          "gzip_sha256": "c04f01ce3cfe736b52fdfbdc15cc7956cb3df3137d6fa1426dd2dd45439b7d3f",
+          "path": "assets/Retention-HhoJ5sFz.js",
+          "sha256": "e814557df5c0038b6dcb27b782e0d6e4e7b3c1aa85debed662bd281996e06a21"
+        },
+        {
+          "bytes": 16374,
+          "gzip_bytes": 5342,
+          "gzip_path": "assets/ScanWaivers-BFe4BuW2.js.gz",
+          "gzip_sha256": "a38c3ef3497ed44c397fc5bf21d4d97f834a4f494f43c9b04f281fa0e2009cc9",
+          "path": "assets/ScanWaivers-BFe4BuW2.js",
+          "sha256": "3f6e76d1b41cf301e636ee2497a517e5f409317e6f76818f7ad7238001150366"
+        },
+        {
+          "bytes": 6443,
+          "gzip_bytes": 2631,
+          "gzip_path": "assets/Search-D7DrRy5O.js.gz",
+          "gzip_sha256": "0f6f4c8b5364a688a49d2eb08996bad340fbf8adad9fd729c826e0bdfc40735f",
+          "path": "assets/Search-D7DrRy5O.js",
+          "sha256": "bba0b8501a1cfd60d9f1e91f1af44b50943dadd50f04843622bc7f8c6ec0f11a"
+        },
+        {
+          "bytes": 43766,
+          "gzip_bytes": 11991,
+          "gzip_path": "assets/Services-C3--7vpH.js.gz",
+          "gzip_sha256": "78bb3fa0767c4181f8ef6702f40d548b5e95384fc80072c7cb37a5db6cae09d5",
+          "path": "assets/Services-C3--7vpH.js",
+          "sha256": "f75f3f7bd979310fe244364e52b51fa3bba55d61d1d227ac10cd5b79ab1770af"
+        },
+        {
+          "bytes": 13540,
+          "gzip_bytes": 4603,
+          "gzip_path": "assets/SpendEditor-JYB1IC2I.js.gz",
+          "gzip_sha256": "cd1f7317bf4a530759e16b1f585497ef857f5aa0e07ac9818241ce9c4057d112",
+          "path": "assets/SpendEditor-JYB1IC2I.js",
+          "sha256": "ff45e336381409c43d5949e6c4a525e14eaac75b97c467991667430751b03918"
+        },
+        {
+          "bytes": 53602,
+          "gzip_bytes": 12748,
+          "gzip_path": "assets/Spends-DQiCdcff.js.gz",
+          "gzip_sha256": "e6bbb91a6d6eb0ed4dcb86946f09d0c97bcad8c91732a1386e08b4cf6821c2b1",
+          "path": "assets/Spends-DQiCdcff.js",
+          "sha256": "145d3495aeb7fb0deaa4d89ec8dd016d6ad2601c108d43b53386a46c21bc7ead"
+        },
+        {
+          "bytes": 16727,
+          "gzip_bytes": 5453,
+          "gzip_path": "assets/StatusIncidents-CjkkTWTt.js.gz",
+          "gzip_sha256": "c8df0c6bcb8288d00acc726de290cac6ec9fe31953e1eaf1fc464b341ed4df52",
+          "path": "assets/StatusIncidents-CjkkTWTt.js",
+          "sha256": "b805744918404f5cc3a79f0d5d7e3aba4ef1881cc96bfcb97641176d6eef2732"
+        },
+        {
+          "bytes": 3171,
+          "gzip_bytes": 1850,
+          "gzip_path": "assets/StatusShared-C1GT7fVe.js.gz",
+          "gzip_sha256": "e3dfc8c6996303d5a2333a10cfb4d1755cab07859abc971a8973f0e15a2d6886",
+          "path": "assets/StatusShared-C1GT7fVe.js",
+          "sha256": "949f7c6cf6945ada19cef18c3daf31b83b92156236338caaeccacd5d4d791b26"
+        },
+        {
+          "bytes": 12661,
+          "gzip_bytes": 4576,
+          "gzip_path": "assets/StorageOperations-CaX1BeTo.js.gz",
+          "gzip_sha256": "1122219be3f8683383997bc18c68446a874599c92e5aef3ebbff179f11c551bf",
+          "path": "assets/StorageOperations-CaX1BeTo.js",
+          "sha256": "2d242c737001501be55660b37c632cf74fcdef5cbedd592d6f46c0abae0c64f0"
+        },
+        {
+          "bytes": 5970,
+          "gzip_bytes": 2387,
+          "gzip_path": "assets/SubscriptionDisplay-Rk8swdhZ.js.gz",
+          "gzip_sha256": "1b6d5ac45e992be01deb0368f79e2c4d13e30c5a846b2ff5ce705f97cf21833b",
+          "path": "assets/SubscriptionDisplay-Rk8swdhZ.js",
+          "sha256": "1509ceca7789fc8f5b88a812be053c5cc697336f24eab45533950f7a6c6b9675"
+        },
+        {
+          "bytes": 10185,
+          "gzip_bytes": 3770,
+          "gzip_path": "assets/SubscriptionEditor-CLzZC3f6.js.gz",
+          "gzip_sha256": "7f9b40fb15344842e63971873d9d7e283c104560ae0ef8b07b00a7826c8f9b19",
+          "path": "assets/SubscriptionEditor-CLzZC3f6.js",
+          "sha256": "fb76758daa1969828cbbe13465bf5b4ba1b17ba860a4e9ed462d09fab199b8cf"
+        },
+        {
+          "bytes": 15278,
+          "gzip_bytes": 4886,
+          "gzip_path": "assets/SubscriptionPeriods-Cw6SHIrx.js.gz",
+          "gzip_sha256": "6787488827a144df290ed75ece9090a9936a804b1c62c84a9cc3df794a42049e",
+          "path": "assets/SubscriptionPeriods-Cw6SHIrx.js",
+          "sha256": "470d5cace4ebb2365fba601c99ae84016e7df2cf32d68308b095155eac8cb080"
+        },
+        {
+          "bytes": 23543,
+          "gzip_bytes": 7140,
+          "gzip_path": "assets/Subscriptions-Cl12OV9q.js.gz",
+          "gzip_sha256": "817329416eaea95dcebea8a4c7670c43ba4641b1a116e998caea6bf88584dc99",
+          "path": "assets/Subscriptions-Cl12OV9q.js",
+          "sha256": "8eafe2d25b3e212e7b1c0d33c0b568e3730a09d9ff764d4e33c1debfe83a57ea"
+        },
+        {
+          "bytes": 50536,
+          "gzip_bytes": 12621,
+          "gzip_path": "assets/Telegram-B_QdETJO.js.gz",
+          "gzip_sha256": "cd8726b971b62dfe24e8a98943dfc89909017c407f9e12c34645a5ab35ff988f",
+          "path": "assets/Telegram-B_QdETJO.js",
+          "sha256": "274be625d5ad64f6999bd12b1b954ce64c8c5a5ef794e7bc9256d456a9d73aee"
+        },
+        {
+          "bytes": 15181,
+          "gzip_bytes": 5256,
+          "gzip_path": "assets/Workflows-Btpn9WHP.js.gz",
+          "gzip_sha256": "691e6d388d1901b8fd5233af248925f072983e2fc1faae147236a3786b47224f",
+          "path": "assets/Workflows-Btpn9WHP.js",
+          "sha256": "8b3f96d29894142795599b3cfda2691b870ea636e76586a7f7b269d1986058c4"
+        },
+        {
+          "bytes": 4324,
+          "gzip_bytes": 2127,
+          "gzip_path": "assets/agent-runtime-shi9_nEi.js.gz",
+          "gzip_sha256": "0dd91729bd15b0eb71afa4ce163ed1e5a3282f8df9291c7f193dea25ff13c2d4",
+          "path": "assets/agent-runtime-shi9_nEi.js",
+          "sha256": "e76b083573fe29720b948a6919e3b2ee32aeb1ba6c6a09b010178846a782569e"
+        },
+        {
+          "bytes": 41574,
+          "gzip_bytes": 15090,
+          "gzip_path": "assets/components-CIh-J_Mg.js.gz",
+          "gzip_sha256": "19e67a10254731786281fb5bc4f3bc35eab66d7b6637f58719705a3968a2f718",
+          "path": "assets/components-CIh-J_Mg.js",
+          "sha256": "bdceea668fc657c7238d8abe2ffcaac7f4c42c6ae90811d242495d01038c54ce"
+        },
+        {
+          "bytes": 5772,
+          "gzip_bytes": 2404,
+          "gzip_path": "assets/contract-body-BUVrbwVs.js.gz",
+          "gzip_sha256": "973c25aea7db5f09927d57f5a7e6e53e1fab71bcd8a6f4a09851f5563a786398",
+          "path": "assets/contract-body-BUVrbwVs.js",
+          "sha256": "ab96705cfd58b88e3f63e8358327971c07d2df24d9964e39fc04b17d5da231d8"
+        },
+        {
+          "bytes": 419,
+          "gzip_bytes": 271,
+          "gzip_path": "assets/file-text-O9kz-9AQ.js.gz",
+          "gzip_sha256": "6e3f4321239ef0f7a232cc6e596ed178f83e561656ae3c3eb1a581622f44bb66",
+          "path": "assets/file-text-O9kz-9AQ.js",
+          "sha256": "ab4b051f8c998332768475a9ff52c8e40bff2306de151b6aa2e87893d1f505cd"
+        },
+        {
+          "bytes": 12231,
+          "gzip_bytes": 5009,
+          "gzip_path": "assets/financial-reports-BXMqrTD1.js.gz",
+          "gzip_sha256": "d8da0132177ccf6710cad393647c895f62c5c337346af720b8843502f546f080",
+          "path": "assets/financial-reports-BXMqrTD1.js",
+          "sha256": "166d14123b2dde8490dca28d690e74c0d2c4c221149e5883bce04fece00702ae"
+        },
+        {
+          "bytes": 3987,
+          "gzip_bytes": 1142,
+          "gzip_path": "assets/financial-reports-YPJuWbCC.css.gz",
+          "gzip_sha256": "9eb71cadaf0c8de4b17ed0ffebba0e038eeefd92fa584e5c1ed23306ad183214",
+          "path": "assets/financial-reports-YPJuWbCC.css",
+          "sha256": "e6ce2e3d7ff74ba2e4ba6a2d8a359000a3c7e620a1b72ea2f789846b2bcb1f29"
+        },
+        {
+          "bytes": 292303,
+          "gzip_bytes": 92208,
+          "gzip_path": "assets/index-BLSEetqV.js.gz",
+          "gzip_sha256": "878559fc4dfc2574c3c4a00ccd32e6927f5eff47214e5b3e7a7aef810a0b41b1",
+          "path": "assets/index-BLSEetqV.js",
+          "sha256": "d8448b305d0a92244f9e0c5b8cdd250779f845feb041c62424bb238ade465a75"
+        },
+        {
+          "bytes": 56302,
+          "gzip_bytes": 10828,
+          "gzip_path": "assets/index-DTxesG2S.css.gz",
+          "gzip_sha256": "17969bb85a9cd5a62815d4e7d5e762f78d9a82be1c69b02d59dfd81f60029932",
+          "path": "assets/index-DTxesG2S.css",
+          "sha256": "7d3bc631e647011db3e5afb266f3d332c5f58262bde6ede67939ef3878a33868"
+        },
+        {
+          "bytes": 4502,
+          "gzip_bytes": 1890,
+          "gzip_path": "assets/payment-fees-CUNvDRJs.js.gz",
+          "gzip_sha256": "c82b8d8de3f8c19191724dcda85a70faa2a9fe0a69b96b1d140429c45437a39a",
+          "path": "assets/payment-fees-CUNvDRJs.js",
+          "sha256": "4df3c5ed82d8213151e7c48ab5540320a26f837c69440f564b627520671df8d6"
+        },
+        {
+          "bytes": 8193,
+          "gzip_bytes": 3003,
+          "gzip_path": "assets/payment-fx-CbS2QiZs.js.gz",
+          "gzip_sha256": "c81b2e27573426da13bf3d84cabe20bd1975c86328a8c4572cd428ee8eef3329",
+          "path": "assets/payment-fx-CbS2QiZs.js",
+          "sha256": "eb6ae37ac4e68ee722b11cfc441b8a1d2a0e11df84e9eccd7b9b0d76cce155d9"
+        },
+        {
+          "bytes": 310,
+          "gzip_bytes": 247,
+          "gzip_path": "assets/pencil-DLyZZMKx.js.gz",
+          "gzip_sha256": "96e57f1dfcc2565628fe291ded60be084f7c81cf118340388bdd8ec59452df6c",
+          "path": "assets/pencil-DLyZZMKx.js",
+          "sha256": "eed357d87a191bab1d1051bb6c3c8ce4a13faecb30b43875aa0798c98780712d"
+        },
+        {
+          "bytes": 187,
+          "gzip_bytes": 172,
+          "gzip_path": "assets/plus-CFARoK8q.js.gz",
+          "gzip_sha256": "27b5efe848832af4f7f4f42af1076382c45e52ec190fe52353da0356ad0f4fb7",
+          "path": "assets/plus-CFARoK8q.js",
+          "sha256": "123bcdce787b618bfcfedacf039a932ed8d4fbff945cbea0c0143f365308d625"
+        },
+        {
+          "bytes": 2630,
+          "gzip_bytes": 1165,
+          "gzip_path": "assets/project-business-4xDM3QoP.js.gz",
+          "gzip_sha256": "152446b99fdfca68f5c5df041b7ffce3da3a9708e3a39c2df743f2f89bbeeafd",
+          "path": "assets/project-business-4xDM3QoP.js",
+          "sha256": "16e0161c536cc668ad283d433b8a4463cc513356bd54950bf49e31e4bf45cb0b"
+        },
+        {
+          "bytes": 355,
+          "gzip_bytes": 246,
+          "gzip_path": "assets/refresh-cw-BzeOQbG_.js.gz",
+          "gzip_sha256": "fcff6d5ff55934047a4c09257485f39b9802e0561c36a523beae5747c102bed2",
+          "path": "assets/refresh-cw-BzeOQbG_.js",
+          "sha256": "311b5ad81b614ebaf5693890794ed38bd6f1b1d8dbf3f59d025db11faac05be0"
+        },
+        {
+          "bytes": 234,
+          "gzip_bytes": 202,
+          "gzip_path": "assets/rotate-ccw-C5yjC7sd.js.gz",
+          "gzip_sha256": "872db6d15bfa8c992f0dc2694b0a42e11270e6d627cd1e4f99af728f7ff28cf1",
+          "path": "assets/rotate-ccw-C5yjC7sd.js",
+          "sha256": "f9eeb619339df26f1aad0a6c5e072e1ad8dab5dfecac054429569cf927753050"
+        },
+        {
+          "bytes": 300,
+          "gzip_bytes": 240,
+          "gzip_path": "assets/rotate-ccw-clock-DfJWm_nh.js.gz",
+          "gzip_sha256": "8ff409e7b926ac0ca2d6529deb8ce0b30c89e40b55c2b6e223dc80bd18ba7140",
+          "path": "assets/rotate-ccw-clock-DfJWm_nh.js",
+          "sha256": "eb34618ad4d77f3b6faf6cdff685b056597c72b850309bb0f8b82bb4de19024b"
+        },
+        {
+          "bytes": 4125,
+          "gzip_bytes": 2036,
+          "gzip_path": "assets/search-CWJiv5vS.js.gz",
+          "gzip_sha256": "191fc6a4ad8812c3c0dd21969f4754c65fbfbba9da03844f3fea6f97f1be789d",
+          "path": "assets/search-CWJiv5vS.js",
+          "sha256": "e747e3acf19da50dcca3b30be17f7ee42c70f3c81a1ca2846cdebf7df090b3e7"
+        },
+        {
+          "bytes": 208,
+          "gzip_bytes": 189,
+          "gzip_path": "assets/search-Dt3NHk2S.js.gz",
+          "gzip_sha256": "51a1c040c610e7b80d71a79558721f3101153e7b618b8aa37dadde1958bc8b28",
+          "path": "assets/search-Dt3NHk2S.js",
+          "sha256": "bd103a9fdd46646f837fb50db9bf629beb58b70e98e583161201dd02876654d5"
+        },
+        {
+          "bytes": 458,
+          "gzip_bytes": 261,
+          "gzip_path": "assets/sliders-horizontal-BkjnR1wU.js.gz",
+          "gzip_sha256": "096469f1b2d9f951c76a484541957ba00ee925f55d85b527e97fb618efd5220c",
+          "path": "assets/sliders-horizontal-BkjnR1wU.js",
+          "sha256": "531ae98776d0254417f94dcf51a49577d4875eb189e7c636d085ce13798d950e"
+        },
+        {
+          "bytes": 2241,
+          "gzip_bytes": 1064,
+          "gzip_path": "assets/telegram-grants-DveCgkzM.js.gz",
+          "gzip_sha256": "afef262eb9fbfdf3340a85703ce8a68dbbd65c1eca6ff77731dd5acb82bd212d",
+          "path": "assets/telegram-grants-DveCgkzM.js",
+          "sha256": "8101af471b1d8f25e19d4f401975f3f585801d6324f5fd8d612073693127e6f8"
+        },
+        {
+          "bytes": 380,
+          "gzip_bytes": 249,
+          "gzip_path": "assets/trash-DQA_ecqj.js.gz",
+          "gzip_sha256": "7bfab51ccfe9a049ab2a228d78234bd508de29ab684355daa05cd2c488404924",
+          "path": "assets/trash-DQA_ecqj.js",
+          "sha256": "bfcc8cef5369fb9bdc64f6efe2e97fe93bb4291b0e7cc54e43f0925ec695220a"
+        },
+        {
+          "bytes": 344,
+          "gzip_bytes": 254,
+          "gzip_path": "assets/user-plus-B9W3wV01.js.gz",
+          "gzip_sha256": "d66037af4ab64b0b485c5f577b0e392696b3fa5872e91d5ea5ee578d45343567",
+          "path": "assets/user-plus-B9W3wV01.js",
+          "sha256": "9f281d3d119a1f26ade46949826d3d88b134e9a02b17adc08cddf3899fe9f950"
+        }
+      ],
+      "format": 1,
+      "gzip": {
+        "filename": "",
+        "level": 9,
+        "mtime": 0
+      },
+      "profile": "linux-amd64"
+    },
+    "component_builds": [
+      {
+        "compiled_this_attempt": true,
+        "component": "platform",
+        "key": "cp-component-v1-2a8da5f2f34ad9827eeb5e0b935bbd2f5b774ec48a13232da16efdf5802a3500",
+        "status": "fresh"
+      },
+      {
+        "compiled_this_attempt": true,
+        "component": "agent-native",
+        "key": "cp-component-v1-a16064ffd0f3757f6ca5be1e331e51eeaa329f180d51a67b5caad4199722efc6",
+        "status": "fresh"
+      },
+      {
+        "compiled_this_attempt": true,
+        "component": "status-bridge",
+        "key": "cp-component-v1-c3ff9da10b7241ee698d1f7edc537160c26f8bce067f7017a4c9ba26eac22b6d",
+        "status": "fresh"
+      },
+      {
+        "compiled_this_attempt": true,
+        "component": "web",
+        "key": "cp-component-v1-4ca938d8dd7b3649e22ae2d464ce4597a3b2a3826d11109945ab8287a25dc537",
+        "status": "fresh"
+      },
+      {
+        "compiled_this_attempt": true,
+        "component": "runtime",
+        "key": "cp-component-v1-2d2ce26a28626d34631a03871df01d3dfb1cb13e7a8572b08400a27c253ef194",
+        "status": "fresh"
+      }
+    ]
+  },
+  "archive_bytes": 33074752,
+  "artifact_packaged_inputs_unchanged": true,
+  "deployed": false,
+  "limits": {
+    "not_a_fresh_all_suite_regression": true,
+    "old_failures_and_sources_retained": true,
+    "real_model_cloud_telegram_not_executed": true,
+    "all8_source_skills_draft": true,
+    "all23_formal_packages_open": true,
+    "schema137_unchanged": true,
+    "android_new_js_apk_not_claimed": true,
+    "no_tls_https_or_existing_permission_changes": true,
+    "performance_gain_not_inferred_from_pass_count": true
+  }
+}

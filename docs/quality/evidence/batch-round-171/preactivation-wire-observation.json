@@ -1,0 +1,29 @@
+{
+  "increment": 171,
+  "observed_at": "2026-12-01T19:56:20.472Z",
+  "release": "r-f1bca0c9715d9930cd4953d6",
+  "observations": [
+    {
+      "path": "/assets/index-Cxz2hqTG.js",
+      "requested_encoding": "identity",
+      "status": 200,
+      "response_encoding": "identity",
+      "bytes": 291916,
+      "elapsed_ms": 84.12,
+      "vary": null,
+      "cache": "max-age=31536000"
+    },
+    {
+      "path": "/assets/index-Cxz2hqTG.js",
+      "requested_encoding": "gzip",
+      "status": 200,
+      "response_encoding": "identity",
+      "bytes": 291916,
+      "elapsed_ms": 10.21,
+      "vary": null,
+      "cache": "max-age=31536000"
+    }
+  ],
+  "single_request_not_ui_or_capacity_measurement": true,
+  "production_configuration_changed": false
+}

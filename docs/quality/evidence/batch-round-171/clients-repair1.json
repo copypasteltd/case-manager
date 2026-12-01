@@ -1,0 +1,69 @@
+{
+  "increment": 171,
+  "phase": "clients",
+  "attempt": "repair1",
+  "steps": [
+    {
+      "step": "typecheck",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 29.859,
+      "private_log": "app/.local/batch-round-171/clients-repair1/typecheck.log",
+      "log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a"
+    },
+    {
+      "step": "web-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 6.281,
+      "private_log": "app/.local/batch-round-171/clients-repair1/web-tests.log",
+      "log_sha256": "c340226518fe86c654502ca6b52091d9dc4139d2c126132a5c94aaea38f47479"
+    },
+    {
+      "step": "mobile-home-tests",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 2.047,
+      "private_log": "app/.local/batch-round-171/clients-repair1/mobile-home-tests.log",
+      "log_sha256": "dbbb7a0fa9dbd841ae49b8b3a3d427a3dc1debfb5760bb7c57c7e0dcacb5a535"
+    },
+    {
+      "step": "web-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.266,
+      "private_log": "app/.local/batch-round-171/clients-repair1/web-build.log",
+      "log_sha256": "10d5729b228c07ffef59b8b2d9837438bad630a479c8e279d781e7afe230e28a"
+    },
+    {
+      "step": "weapp-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 95.25,
+      "private_log": "app/.local/batch-round-171/clients-repair1/weapp-build.log",
+      "log_sha256": "be503e0bdd2261a6d58443fddd10609eb868af2eb63830d0be22dde8143d4cd8"
+    },
+    {
+      "step": "douyin-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 58.562,
+      "private_log": "app/.local/batch-round-171/clients-repair1/douyin-build.log",
+      "log_sha256": "bcf5be13e1d7344e86b7d33229ee618dcf36b007e12d8e16f3754f90ed0f6dba"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "5a48f96ccba1c22b9ee790d58b877617ed0d5e327d7f2c410d7560681b322f17",
+  "freeze_record_sha256": "f451ffd1ce01e808654e61f1a7fa4ca06997a7a3d79985b395de475baffeff40",
+  "runner_sha256": "404d717cd9e79450d97b7b2b322d6117a7fc8a3cfbe8c51d219dd57b3cb32c1b",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": false,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

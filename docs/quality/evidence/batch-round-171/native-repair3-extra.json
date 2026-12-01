@@ -1,0 +1,31 @@
+{
+  "increment": 171,
+  "phase": "native",
+  "attempt": "repair3-extra",
+  "steps": [
+    {
+      "step": "pg-initdb",
+      "exit_code": 1,
+      "passed": false,
+      "elapsed_seconds": 2.281,
+      "private_log": "app/.local/batch-round-171/native-repair3-extra/pg-initdb.log",
+      "log_sha256": "b8960d597d7d691dfce7c61728ea6f2fb6c02b001971628e16dcea293c05acd9"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+  "freeze_record_sha256": "b1a18c94f71a6dc25037d5393e9e6eae6c4a898883fe3d701b4c30631a7bd5ce",
+  "runner_sha256": "404d717cd9e79450d97b7b2b322d6117a7fc8a3cfbe8c51d219dd57b3cb32c1b",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true,
+    "production_database_used": false
+  },
+  "passed": false,
+  "tests_executed": false,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false,
+  "runner_error_type": "RuntimeError"
+}

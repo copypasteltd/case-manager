@@ -3,7 +3,7 @@ package platform
 import (
 	"context"
 	"errors"
-	"time"
+	"strconv"
 
 	"copypaste.hk/platform/internal/core"
 	"github.com/jackc/pgx/v5"
@@ -22,12 +22,23 @@ func OpenDatabase(ctx context.Context, connection string) (*pgxpool.Pool, error)
 	if err != nil {
 		return nil, errors.New("invalid PostgreSQL configuration")
 	}
-	c.MaxConns = 10
-	c.MinConns = 1
-	c.MaxConnLifetime = 30 * time.Minute
+	settings, err := LoadDatabasePoolSettings()
+	if err != nil {
+		return nil, err
+	}
+	tracer, err := configuredDatabaseTracer()
+	if err != nil {
+		return nil, err
+	}
+	c.MaxConns = settings.MaxConns
+	c.MinConns = settings.MinConns
+	c.MaxConnLifetime = settings.MaxConnLifetime
 	c.ConnConfig.RuntimeParams["timezone"] = "UTC"
-	c.ConnConfig.RuntimeParams["statement_timeout"] = "15000"
-	c.ConnConfig.RuntimeParams["idle_in_transaction_session_timeout"] = "15000"
+	c.ConnConfig.RuntimeParams["statement_timeout"] = strconv.FormatInt(settings.StatementTimeout.Milliseconds(), 10)
+	c.ConnConfig.RuntimeParams["idle_in_transaction_session_timeout"] = strconv.FormatInt(settings.IdleTransactionTimeout.Milliseconds(), 10)
+	if tracer != nil {
+		c.ConnConfig.Tracer = tracer
+	}
 	p, err := pgxpool.NewWithConfig(ctx, c)
 	if err != nil {
 		return nil, err

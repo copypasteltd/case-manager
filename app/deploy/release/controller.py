@@ -18,7 +18,6 @@ import sys
 sys.dont_write_bytecode = True
 import tarfile
 import time
-from urllib.parse import urlsplit, parse_qs, unquote
 from urllib.request import build_opener, ProxyHandler, HTTPRedirectHandler
 import uuid
 
@@ -27,6 +26,7 @@ from catalog import ENDPOINT_KEYS, RELEASE_TOOLS, SERVICES, TELEGRAM_CREDENTIALS
 
 ALLOW_WRITABLE_FILESYSTEM_ROOT = False
 from telegram_config import validate_telegram_file
+from pg_native import PgNativeError, psql_environment as shared_psql_environment
 
 
 def release_id(value):
@@ -97,82 +97,11 @@ class NativePointers:
 
 
 def psql_environment(connection, tls_environment=None, *, allow_intranet=False):
-    """Expand one verified-TLS URI into literal libpq defaults, never conninfo argv.
-
-    PGDATABASE is a database name, not a URI-expansion entry point. Keep this
-    standalone helper in sync with the other native deployment entry point.
-    """
-    message = 'Production database identities require verified TLS and no address/login overrides.'
-    def plain(value):
-        return isinstance(value, str) and not any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)
-    require(plain(connection) and 0 < len(connection) <= 16384 and connection == connection.strip(), message)
+    """Compatibility error boundary around the one shared native PG parser."""
     try:
-        require(not re.search(r'%(?![0-9a-fA-F]{2})', connection), message)
-        connection.encode('utf-8', errors='strict')
-        parsed = urlsplit(connection)
-        query = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True,
-                         errors='strict', max_num_fields=16)
-        mapped = {'sslmode': 'PGSSLMODE', 'sslrootcert': 'PGSSLROOTCERT',
-                  'sslcert': 'PGSSLCERT', 'sslkey': 'PGSSLKEY',
-                  'ssl_min_protocol_version': 'PGSSLMINPROTOCOLVERSION',
-                  'ssl_max_protocol_version': 'PGSSLMAXPROTOCOLVERSION',
-                  'application_name': 'PGAPPNAME', 'connect_timeout': 'PGCONNECT_TIMEOUT'}
-        require(parsed.scheme in ('postgres', 'postgresql') and not parsed.fragment
-                and parsed.netloc.count('@') == 1 and parsed.path.startswith('/')
-                and set(query) <= mapped.keys()
-                and all(len(values) == 1 and values[0] for values in query.values())
-                and query.get('sslmode') == (['disable'] if allow_intranet else ['verify-full']), message)
-        host = unquote(parsed.hostname or '', errors='strict').lower()
-        user = unquote(parsed.username or '', errors='strict')
-        password = unquote(parsed.password or '', errors='strict')
-        database = unquote(parsed.path[1:], errors='strict')
-        port = parsed.port if parsed.port is not None else 5432
-        require(host and user and database and 1 <= port <= 65535
-                and not parsed.netloc.rsplit('@', 1)[1].endswith(':')
-                and '=' not in database
-                and not database.lower().startswith(('postgres://', 'postgresql://')), message)
-        authority = parsed.netloc.rsplit('@', 1)[1]
-        if ':' in host:
-            import ipaddress
-            require(re.fullmatch(r'\[[^]\[]+\](?::[0-9]+)?', authority)
-                    and re.fullmatch(r'[0-9a-f:.]+', host), message)
-            ipaddress.IPv6Address(host)
-        else:
-            require(re.fullmatch(r'[^:]+(?::[0-9]+)?', authority)
-                    and re.fullmatch(r'[a-z0-9][a-z0-9.-]{0,252}', host), message)
-        values = (host, user, password, database, *(v[0] for v in query.values()))
-        require(all(plain(value) for value in values), message)
-        for value in values:
-            value.encode('utf-8', errors='strict')
-        if allow_intranet:
-            import ipaddress
-            require(ipaddress.ip_address(host).is_loopback
-                    and not (set(query) - {'sslmode', 'application_name', 'connect_timeout'})
-                    and not any(key in (tls_environment or {}) for key in ('PGSSLROOTCERT', 'PGSSLCERT', 'PGSSLKEY')),
-                    'Explicit intranet database transport must use loopback without TLS configuration.')
-        timeout = query.get('connect_timeout', ['5'])[0]
-        require(re.fullmatch(r'[0-9]{1,10}', timeout) and 0 < int(timeout) <= 2147483647, message)
-        versions = ('TLSv1', 'TLSv1.1', 'TLSv1.2', 'TLSv1.3')
-        minimum = query.get('ssl_min_protocol_version', [None])[0]
-        maximum = query.get('ssl_max_protocol_version', [None])[0]
-        require((minimum is None or minimum in versions) and (maximum is None or maximum in versions), message)
-        require(minimum is None or maximum is None or versions.index(minimum) <= versions.index(maximum), message)
-        env = {'PGHOST': host, 'PGPORT': str(port), 'PGUSER': user, 'PGPASSWORD': password,
-               'PGDATABASE': database, 'PGSSLMODE': 'disable' if allow_intranet else 'verify-full', 'PGCONNECT_TIMEOUT': timeout}
-        # Only these three explicit configuration fallbacks retain their libpq
-        # meaning. URI options override them; never forward PGSERVICE/PGOPTIONS
-        # or arbitrary PGSSL-prefixed variables, nor inherit the process env.
-        for key in ('PGSSLROOTCERT', 'PGSSLCERT', 'PGSSLKEY'):
-            if tls_environment is not None and key in tls_environment:
-                value = tls_environment[key]
-                require(plain(value) and value, message)
-                value.encode('utf-8', errors='strict')
-                env[key] = value
-        env.update({mapped[key]: values[0] for key, values in query.items()})
-        return env
-    except (ValueError, TypeError, UnicodeError):
-        raise ReleaseError(message) from None
-
+        return shared_psql_environment(connection, tls_environment, allow_intranet=allow_intranet)
+    except PgNativeError as error:
+        raise ReleaseError(str(error)) from None
 
 def database_identity(connection, *, allow_intranet=False):
     env = psql_environment(connection, allow_intranet=allow_intranet)
@@ -393,7 +322,7 @@ class Coordinator:
                 else:
                     require(not {'CP_MFA_KEY', 'CP_CURSOR_KEY'} & env.keys(), 'Worker must not receive browser security keys.')
                 database_ids.add(database_identity(env.get('CP_DATABASE_URL', ''), allow_intranet=self.intranet_http))
-                runtime_user = unquote(urlsplit(env['CP_DATABASE_URL']).username or '')
+                runtime_user = psql_environment(env['CP_DATABASE_URL'], env, allow_intranet=self.intranet_http)['PGUSER']
                 require(runtime_user and runtime_user not in ('postgres', 'root'), 'Runtime must use a dedicated non-admin database login.')
                 runtime_users.add(runtime_user)
             else:
@@ -405,7 +334,7 @@ class Coordinator:
                 and (not self.intranet_http or migration.get('CP_ENV') == 'intranet'), 'Dedicated migration environment matching the transport is required.')
         database_ids.add(database_identity(migration['CP_MIGRATION_DATABASE_URL'], allow_intranet=self.intranet_http))
         require(len(database_ids) == 1, 'Runtime and migration identities must address the same database.')
-        migration_user = unquote(urlsplit(migration['CP_MIGRATION_DATABASE_URL']).username or '')
+        migration_user = psql_environment(migration['CP_MIGRATION_DATABASE_URL'], migration, allow_intranet=self.intranet_http)['PGUSER']
         require(migration_user and migration_user not in runtime_users, 'Migration and runtime database logins must be separate.')
         return {'configuration_id': root.name, 'configuration_sha256': digest(b''.join(f.name.encode() + b'\0' + f.read_bytes() + b'\0' for f in files)),
                 'hostname': value['hostname'], **{key: value[key] for key in ENDPOINT_KEYS if key in value},

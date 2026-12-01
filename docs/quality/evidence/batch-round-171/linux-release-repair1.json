@@ -1,0 +1,27 @@
+{
+  "kind": "exact-target-tool-execution",
+  "ssh_exit_code": 0,
+  "stdout": "{\"increment\": 171, \"source_attempt\": \"repair1\", \"kind\": \"native-linux-release-complete-source-projection\", \"source_archive_sha256\": \"8aa4eea09f3ffc458ae137bdf8c6e470ef337bae1c39a74d65f0f12a39cb983b\", \"omitted_consumer_added\": \"app/backend/cmd/platform/main.go\", \"code_changed\": false, \"exit_code\": 0, \"discovered\": 94, \"counts\": {\"pass\": 94}, \"all_discovered_passed\": true, \"log_sha256\": \"63b74ef56684fcdfc5dec0e9f88a93bb6fa9b91eff5b9dd8882062fbeaac2ab9\", \"evidence_sha256\": \"5827e3e8293dc093b97f2e5f7cb9518f7ad056bb0f1fd3f3a0cd1a8754c9cecd\", \"production_services_touched\": false, \"production_database_used\": false, \"kernel_broker_execution_tested\": false}\n",
+  "stderr": "",
+  "secrets_included": false,
+  "production_changed": false,
+  "structured_result": {
+    "increment": 171,
+    "source_attempt": "repair1",
+    "kind": "native-linux-release-complete-source-projection",
+    "source_archive_sha256": "8aa4eea09f3ffc458ae137bdf8c6e470ef337bae1c39a74d65f0f12a39cb983b",
+    "omitted_consumer_added": "app/backend/cmd/platform/main.go",
+    "code_changed": false,
+    "exit_code": 0,
+    "discovered": 94,
+    "counts": {
+      "pass": 94
+    },
+    "all_discovered_passed": true,
+    "log_sha256": "63b74ef56684fcdfc5dec0e9f88a93bb6fa9b91eff5b9dd8882062fbeaac2ab9",
+    "evidence_sha256": "5827e3e8293dc093b97f2e5f7cb9518f7ad056bb0f1fd3f3a0cd1a8754c9cecd",
+    "production_services_touched": false,
+    "production_database_used": false,
+    "kernel_broker_execution_tested": false
+  }
+}

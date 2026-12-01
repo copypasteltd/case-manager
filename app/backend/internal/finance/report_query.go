@@ -3,7 +3,6 @@ package finance
 import (
 	"context"
 	"encoding/json"
-	"slices"
 	"strings"
 	"time"
 
@@ -64,7 +63,7 @@ type ReportPage struct {
 func (f ReportQuery) Validate() error {
 	start, err := time.Parse(time.DateOnly, f.From)
 	end, last := time.Parse(time.DateOnly, f.To)
-	if err != nil || last != nil || !end.After(start) || end.Sub(start) > 366*24*time.Hour || !slices.Contains([]string{"incurred", "cash", "forecast", "amortization"}, f.Kind) {
+	if err != nil || last != nil || !end.After(start) || end.Sub(start) > 366*24*time.Hour || !validReportKind(f.Kind) {
 		return core.Invalid("report", "明确选择预测／发生／现金／摊销及1至366个自然日的期间，结束日不包含在内")
 	}
 	if (f.Currency != "" && !currencyPatternForFilter(f.Currency)) || len([]rune(f.Category)) > 50 || len([]rune(f.Query)) > 200 || strings.ContainsAny(f.Query+f.Category, "\x00") || f.CompanyOnly && f.ProjectID != nil {
@@ -106,6 +105,8 @@ func reportSummary(ctx context.Context, tx pgx.Tx, a core.Actor, f ReportQuery) 
 		v, err = cashFilteredReportInTx(ctx, tx, a, PaymentFilter{Query: f.Query, From: f.From, To: f.To, Currency: f.Currency, Category: f.Category, ProjectID: f.ProjectID, CompanyOnly: f.CompanyOnly}, f.SupplierID, f.OwnerID)
 	case "forecast":
 		v, err = forecastReportInTx(ctx, tx, a, SubscriptionFilter{Query: f.Query, From: f.From, To: f.To, Currency: f.Currency, Category: f.Category, ProjectID: f.ProjectID, CompanyOnly: f.CompanyOnly, SupplierID: f.SupplierID, OwnerID: f.OwnerID})
+	default:
+		return nil, core.Invalid("kind", "报表类型无效")
 	}
 	if err != nil {
 		return nil, err

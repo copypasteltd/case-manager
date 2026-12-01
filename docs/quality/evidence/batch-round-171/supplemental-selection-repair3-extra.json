@@ -1,0 +1,11 @@
+{
+  "increment": 171,
+  "source_unchanged": true,
+  "selection": "Test(PlatformIntegration|ProjectTemplateInitialization)",
+  "packages": [
+    "./internal/httpapi"
+  ],
+  "why": "Initial HTTP package panic prevented later platform/template groups; explicitly run previously unexecuted groups, not a passing outcome substitution.",
+  "selection_wrapper_sha256": "10c7d17dc4ee164777beab4d52852d8681d7ad05a2cf6a40228f367b99e6c266",
+  "collector_sha256": "404d717cd9e79450d97b7b2b322d6117a7fc8a3cfbe8c51d219dd57b3cb32c1b"
+}
