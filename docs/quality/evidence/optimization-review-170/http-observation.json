@@ -1,0 +1,102 @@
+{
+  "sampledAt": "2026-12-01T15:03:00.962Z",
+  "kind": "bounded-anonymous-http-observation",
+  "requests": 9,
+  "parallelism": 1,
+  "observations": [
+    {
+      "path": "/",
+      "samples": [
+        {
+          "status": 200,
+          "elapsedMs": 23.34,
+          "bodyBytes": 538
+        },
+        {
+          "status": 200,
+          "elapsedMs": 3.91,
+          "bodyBytes": 538
+        },
+        {
+          "status": 200,
+          "elapsedMs": 2,
+          "bodyBytes": 538
+        }
+      ],
+      "headers": {
+        "content-type": "text/html",
+        "content-encoding": null,
+        "cache-control": "no-store",
+        "etag": "\"6b0ec9ee-21a\"",
+        "last-modified": "Tue, 01 Dec 2026 13:21:50 GMT"
+      }
+    },
+    {
+      "path": "/v1/auth/miniapps",
+      "samples": [
+        {
+          "status": 200,
+          "elapsedMs": 2.43,
+          "bodyBytes": 129
+        },
+        {
+          "status": 200,
+          "elapsedMs": 3.17,
+          "bodyBytes": 129
+        },
+        {
+          "status": 200,
+          "elapsedMs": 3.09,
+          "bodyBytes": 129
+        }
+      ],
+      "headers": {
+        "content-type": "application/json; charset=utf-8",
+        "content-encoding": null,
+        "cache-control": "no-store",
+        "etag": null,
+        "last-modified": null
+      }
+    },
+    {
+      "path": "/assets/index-Cxz2hqTG.js",
+      "status": 200,
+      "decodedBodyBytes": 291916,
+      "headers": {
+        "content-type": "application/javascript",
+        "content-encoding": null,
+        "cache-control": "max-age=31536000",
+        "etag": "\"6b0ec9ee-4744c\""
+      }
+    },
+    {
+      "path": "/assets/components-GOgY11vT.js",
+      "status": 200,
+      "decodedBodyBytes": 39751,
+      "headers": {
+        "content-type": "application/javascript",
+        "content-encoding": null,
+        "cache-control": "max-age=31536000",
+        "etag": "\"6b0ec9ee-9b47\""
+      }
+    },
+    {
+      "path": "/assets/index-DTxesG2S.css",
+      "status": 200,
+      "decodedBodyBytes": 56302,
+      "headers": {
+        "content-type": "text/css",
+        "content-encoding": null,
+        "cache-control": "max-age=31536000",
+        "etag": "\"6b0ec9ee-dbee\""
+      }
+    }
+  ],
+  "limits": [
+    "Not a load test or network-performance acceptance",
+    "Three samples per anonymous endpoint are not a p95 or business-latency baseline",
+    "Fetch may decode compression; asset length is decodedBodyBytes, not guaranteed wire length",
+    "No authentication, account, configuration or database writes; normal access logs may be generated",
+    "Fresh SSH database/CPU counters unavailable because vault is locked; no alternate credential path used"
+  ]
+}

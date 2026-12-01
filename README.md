@@ -22,6 +22,12 @@ Repair9 seals2878 sources: release88pass/4native-Linux skips, bootstrap38pass an
 
 No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. Implementation and actual deployment evidence are committed and pushed as `d2a6f6f` with the user-authorized carzygod identity; full business acceptance is not claimed. [HTTP runbook](<docs/operations/08-http-local-server.md>).
 
+### 170优化评估／Optimization proposal（未实施）
+
+已基于当前源码、四个领域独立只读审查及9次有界匿名HTTP观察形成[全面优化方案](<docs/development/170-comprehensive-optimization-plan.md>)和[34项结构化清单](<docs/development/170-optimization-backlog.json>)，覆盖全部23有效GAP；建议先修6项确定性问题，再建立观测、正规化交付并按实验调优。99处证据引用、依赖DAG与正反GAP映射已核对。本轮只交付方案，未改应用／线上参数、未实测业务p95，不改变169已部署版本。
+
+The [optimization proposal](<docs/development/170-comprehensive-optimization-plan.md>) contains34 evidence-linked items,23 active-gap mappings, six first-batch fixes and five delivery waves. This is a reviewed plan, not implemented optimization or a new application release; production settings and169 artifacts are unchanged.
+
 ### Earlier pre-deployment waves and HTTPS designs below are historical
 
 

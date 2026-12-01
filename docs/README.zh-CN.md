@@ -10,6 +10,10 @@ repair9先封存2878源码，发布88通过／4原生Linux跳过、bootstrap38�
 
 遵照用户要求，**零TLS／CA／HTTPS，未修改任何既有路径权限**；根0777与旧PG工具0700保持，旧PG14、80／443和无关服务保留。HTTP仅限批准内网、没有传输加密；CF由用户后配，须明确调整public origin和allowed origins，不能盲信代理头。23正式包仍open、八源码Skill仍draft、broker249不启用、cloud／TG／model未配置仍停用、Android延期；实现及实际部署回执已提交并推送为`d2a6f6f`（作者为用户指定的carzygod）；这不等于完整业务验收。见[使用及续接边界](<operations/08-http-local-server.md>)。
 
+### 170全面优化方案（仅评估，待批准实施）
+
+[总方案](<development/170-comprehensive-optimization-plan.md>) · [34项待办及依赖](<development/170-optimization-backlog.json>) · [最终文档一致性核对](<quality/evidence/optimization-review-170/plan-validation-final.json>)。覆盖23有效工作包，先六项确定性修复，再观测／可重复交付／数据驱动调优。9次串行匿名HTTP不是压测；本轮没有应用／生产／TLS／权限改动，169部署版本不变。
+
 ### 以下为部署前各批次／旧HTTPS设计的历史记录（当前状态以上述回执为准）
 
 

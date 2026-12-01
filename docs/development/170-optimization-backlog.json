@@ -1,0 +1,1753 @@
+{
+  "format": 1,
+  "review": 170,
+  "kind": "comprehensive-optimization-proposal-not-implementation",
+  "created_at": "2026-12-01T15:18:53.415Z",
+  "baseline_commit": "7f948cc4734fb825ec6b4d3ef7bcd0d041cf8eec",
+  "deployed_release": "r-f1bca0c9715d9930cd4953d6",
+  "source_version": 169,
+  "prior_artifact_receipt": "docs/quality/evidence/batch-round-169/169-http-deployment.json",
+  "current_environment": {
+    "web_origin": "http://192.168.196.204:18480",
+    "active_ordinary_services": [
+      "api",
+      "notification",
+      "subscription",
+      "report-export"
+    ],
+    "database": {
+      "major": 18,
+      "pool_max_per_process": 10,
+      "pool_min_per_process": 1,
+      "configured_processes": 4,
+      "aggregate_pool_upper_bound": 40,
+      "max_connections": 80,
+      "shared_buffers": "128MB",
+      "values_are_configuration_not_actual_utilization": true
+    },
+    "source_skills_state": "8 draft",
+    "broker": "disabled on systemd249; minimum255 unchanged"
+  },
+  "restrictions": [
+    "no production mutation in this review",
+    "no TLS/HTTPS/CA configuration",
+    "no existing path permission changes",
+    "CF configured later by user",
+    "no local Docker/WSL/VM/emulator",
+    "preserve all four clients",
+    "do not reintroduce real-device/network120GB/history migration/disaster recovery/AI fee-control gates",
+    "never weaken authorization/current session/version binding for tuning"
+  ],
+  "evidence_limits": [
+    "read-only source review by four independent domain agents and lead",
+    "9 serial anonymous HTTP reads only; not a load test, business p95 or visual check",
+    "fresh SSH/database/runtime counters unavailable: vault locked; no credential bypass",
+    "existing build logs and previous real deployment receipts explicitly reused",
+    "no new application tests/build/benchmark/restart or actual optimization executed"
+  ],
+  "first_batch_ids": [
+    "OPT-01",
+    "OPT-02",
+    "OPT-03",
+    "OPT-04",
+    "OPT-05",
+    "OPT-06"
+  ],
+  "waves": [
+    {
+      "id": "A",
+      "name": "正确性与交付阻断",
+      "objective": "六项确定性问题＋CI发现先行",
+      "entry": "只需现有源码和合成fixtures；nativeCI实证另需合格原生runner",
+      "exit": "六条有正反例的业务/工具契约通过；無上线参数变更"
+    },
+    {
+      "id": "B",
+      "name": "可观测、可解释、可重复",
+      "objective": "统一状态台账/能力说明/metrics及toolchain和owned resume",
+      "entry": "A完成；观测schema先设计脱密与cardinality",
+      "exit": "下一次发布与故障无需从会话拼接指令；有可信测量分层"
+    },
+    {
+      "id": "C",
+      "name": "数据驱动性能与体验调优",
+      "objective": "按指标选择查询批量/CSV/worker/pool/资源压缩",
+      "entry": "B形成基线及数据规模；每实验有control和rollback",
+      "exit": "同数据和资源下可复现改善，语义/权限/哈希不回退"
+    },
+    {
+      "id": "D",
+      "name": "真实业务及外部集成收口",
+      "objective": "能力/证据解释/公司制度/签批/实际样本和分端发布",
+      "entry": "真实资料和用户/业务owner决定，按依赖并行",
+      "exit": "每GAP逐子项完成来源与真实验收，不一键关闭23包"
+    },
+    {
+      "id": "E",
+      "name": "长期工程效率",
+      "objective": "未来证据DAG/兼容矩阵/维护计划",
+      "entry": "组件输入和套件边界已标准化",
+      "exit": "可离线还原、可维护且不重写历史"
+    }
+  ],
+  "effort_units": {
+    "S": "约0.5–2工程人日",
+    "M": "约2–5工程人日",
+    "L": "约5–10工程人日；跨域拆分后复估",
+    "limit": "仅粗粒度复杂度估算，项目总量不可直接逐项相加（有共享工作）；没有承诺日期或已授权排期"
+  },
+  "items": [
+    {
+      "id": "OPT-01",
+      "title": "统一任务清单深链接与Web路由",
+      "priority": "P1",
+      "wave": "A",
+      "evidence_class": "confirmed_source_behavior",
+      "gaps": [
+        "GAP-01",
+        "GAP-08",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/packages/contracts/src/work-inventory.ts",
+          "start_line": 48,
+          "end_line": 51
+        },
+        {
+          "path": "app/web/src/WorkInventory.tsx",
+          "start_line": 6,
+          "end_line": 11
+        },
+        {
+          "path": "app/web/src/App.tsx",
+          "start_line": 158,
+          "end_line": 171
+        }
+      ],
+      "action": "统一canonical任务URL，复用现有项目task入口或明确新增解析路由；共享URL与客户端路由契约同批更新。",
+      "acceptance": "遍历任务四分组：链接打开准确project/task，不落404；移动详情与撤权拒绝保持。",
+      "dependencies": [],
+      "owner": "前端＋共享契约",
+      "effort": "S",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-02",
+      "title": "财务提交中的关闭保护与未知结果续接",
+      "priority": "P1",
+      "wave": "A",
+      "evidence_class": "confirmed_source_behavior",
+      "gaps": [
+        "GAP-02",
+        "GAP-03",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/web/src/components.tsx",
+          "start_line": 14,
+          "end_line": 30
+        },
+        {
+          "path": "app/web/src/CostPayment.tsx",
+          "start_line": 25,
+          "end_line": 50
+        },
+        {
+          "path": "app/web/src/CostEditor.tsx",
+          "start_line": 18,
+          "end_line": 32
+        }
+      ],
+      "action": "将pending传入Dialog.busy；统一提交中/结果未知/已确认状态及会话内来源标识与幂等键，不自动重放写入。",
+      "acceptance": "延迟/丢响应/X/Esc/返回重开不生成新经济意图；原来源和operation可对账；不能声称当前后端已经重复入账。",
+      "dependencies": [],
+      "owner": "前端＋财务",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-03",
+      "title": "移动完整待办到期状态机",
+      "priority": "P1",
+      "wave": "A",
+      "evidence_class": "confirmed_source_behavior",
+      "gaps": [
+        "GAP-08",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/mobile/src/pages/home/inventory.tsx",
+          "start_line": 9,
+          "end_line": 18
+        }
+      ],
+      "action": "区分initial_loading/paging/expired/error；30秒到期结束busy并允许重核对，旧权限数据继续隐藏。",
+      "acceptance": "fake clock覆盖29–31秒初载/分页交错；到期重试可用、晚到响应不回填、Scope关闭不留永久Busy。",
+      "dependencies": [],
+      "owner": "移动共享端",
+      "effort": "S",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-04",
+      "title": "移动首页只读分区故障隔离",
+      "priority": "P1",
+      "wave": "A",
+      "evidence_class": "confirmed_source_behavior",
+      "gaps": [
+        "GAP-08",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/mobile/src/pages/home/index.tsx",
+          "start_line": 14,
+          "end_line": 30
+        },
+        {
+          "path": "app/mobile/src/platform/page.ts",
+          "start_line": 6,
+          "end_line": 36
+        }
+      ],
+      "action": "保留/me共同权限门；将dashboard/notification/business/followup区独立成功、失败、取消和重试。",
+      "acceptance": "通知摘要单独失败时其他授权区域及导航可用；/me失效或授权epoch变化时整体清空。",
+      "dependencies": [],
+      "owner": "移动共享端",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-05",
+      "title": "财务导出类型创建与列表一致",
+      "priority": "P1",
+      "wave": "A",
+      "evidence_class": "confirmed_source_mismatch",
+      "gaps": [
+        "GAP-03",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/finance/report_query.go",
+          "start_line": 64,
+          "end_line": 78
+        },
+        {
+          "path": "app/backend/internal/finance/report_export.go",
+          "start_line": 50,
+          "end_line": 80
+        },
+        {
+          "path": "app/backend/internal/finance/report_export_list.go",
+          "start_line": 13,
+          "end_line": 16
+        }
+      ],
+      "action": "将amortization导出创建/筛选/列表/下载类型集中定义，并同步OpenAPI与四端消费者。",
+      "acceptance": "每种合法kind创建→列表→状态→下载可达，非法kind仍拒绝；本次未调用真实账户接口验证422。",
+      "dependencies": [],
+      "owner": "后端＋契约",
+      "effort": "S",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-06",
+      "title": "修复原生CI数据库连接参数遗留",
+      "priority": "P0",
+      "wave": "A",
+      "evidence_class": "confirmed_source_mismatch_with_prior_runtime_evidence",
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "app/scripts/native_ci_release.py",
+          "start_line": 69,
+          "end_line": 93
+        },
+        {
+          "path": "app/deploy/release/controller.py",
+          "start_line": 96,
+          "end_line": 190
+        },
+        {
+          "path": "docs/development/169-target-deployment-followup.md",
+          "start_line": 18,
+          "end_line": 23
+        }
+      ],
+      "action": "nativeCI不再把完整URI只放PGDATABASE，复用经过验证的显式libpq目标参数适配；合并重复解析实现的发布依赖闭包。",
+      "acceptance": "纯契约验证argv无密码/URI、host/port/user/db准确；授权隔离原生Linux中实际随机端口和错误默认5432不误连，失败也清理。",
+      "dependencies": [],
+      "owner": "发布工程＋后端",
+      "effort": "S",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-07",
+      "title": "请求、池等待、事务和业务结果分层观测",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "source_observed_measurement_needed",
+      "gaps": [
+        "GAP-07",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/httpapi/server.go",
+          "start_line": 94,
+          "end_line": 106
+        },
+        {
+          "path": "app/backend/internal/httpapi/server.go",
+          "start_line": 150,
+          "end_line": 164
+        },
+        {
+          "path": "app/backend/internal/platform/database.go",
+          "start_line": 20,
+          "end_line": 39
+        }
+      ],
+      "action": "添加route模板/status/error_code/request_id/release/config维度，采集pool acquire/SQL/事务时间和等待分布，标签禁userID/原SQL/凭据高基数。",
+      "acceptance": "同一请求可定位HTTP/池/SQL/锁瓶颈；错误率分母与统计窗口清楚；无秘密、无权限泄漏。",
+      "dependencies": [
+        "OPT-06"
+      ],
+      "owner": "后端＋运维",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-08",
+      "title": "按服务的数据库连接预算及有界参数化",
+      "priority": "P1",
+      "wave": "C",
+      "evidence_class": "source_observed_measurement_needed",
+      "gaps": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/platform/database.go",
+          "start_line": 25,
+          "end_line": 30
+        },
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 337,
+          "end_line": 339
+        }
+      ],
+      "action": "API/通知/订阅/报表分别配置有上下界的pool和deadline，先保持10/1基线再按等待曲线选择；预算含迁移、管理及未来Worker。",
+      "acceptance": "在合成受控业务负载记录吞吐/p95/池等待/PGwait；总池上限加预留不超DB可用连接；没有证据不抬80上限。",
+      "dependencies": [
+        "OPT-07",
+        "OPT-12"
+      ],
+      "owner": "后端＋运维",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-09",
+      "title": "文件页内能力和保留信息集合投影",
+      "priority": "P1",
+      "wave": "C",
+      "evidence_class": "confirmed_query_amplification_not_measured_bottleneck",
+      "gaps": [
+        "GAP-04",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/files/files.go",
+          "start_line": 53,
+          "end_line": 64
+        },
+        {
+          "path": "app/backend/internal/files/files.go",
+          "start_line": 107,
+          "end_line": 146
+        },
+        {
+          "path": "app/backend/internal/authz/policy.go",
+          "start_line": 18,
+          "end_line": 28
+        }
+      ],
+      "action": "测20/100条页的DB往返后，将当前页能力/项目可写/hold状态集合计算；不跨请求缓存授权真值。",
+      "acceptance": "减少随页长线性增长的往返；公司/项目/trashed/hold/撤权矩阵结果等价；索引只经EXPLAIN确认后追加。",
+      "dependencies": [
+        "OPT-07"
+      ],
+      "owner": "后端＋文件",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-10",
+      "title": "财务导出与分页的重复重建优化",
+      "priority": "P1",
+      "wave": "C",
+      "evidence_class": "confirmed_query_shape_measurement_needed",
+      "gaps": [
+        "GAP-03",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/finance/report_export_list.go",
+          "start_line": 36,
+          "end_line": 69
+        },
+        {
+          "path": "app/backend/internal/finance/report_csv.go",
+          "start_line": 135,
+          "end_line": 158
+        },
+        {
+          "path": "app/backend/internal/httpapi/finance_reports.go",
+          "start_line": 108,
+          "end_line": 165
+        }
+      ],
+      "action": "分离导出不可变字节与每段当前权限校验；评估导出列表一次projection、避免每段重render/hash完整CSV。",
+      "acceptance": "1/8/16MiB合成快照不同chunk数CPU/alloc/SQL曲线改善；相同CSVhash、过期/撤权/来源失效中途仍中断。",
+      "dependencies": [
+        "OPT-05",
+        "OPT-07"
+      ],
+      "owner": "后端＋财务",
+      "effort": "L",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-11",
+      "title": "订阅调度公平性与Worker租约契约",
+      "priority": "P1",
+      "wave": "C",
+      "evidence_class": "source_observed_measurement_needed",
+      "gaps": [
+        "GAP-03",
+        "GAP-08",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/finance/subscription_jobs.go",
+          "start_line": 73,
+          "end_line": 154
+        },
+        {
+          "path": "app/backend/cmd/platform/subscription_worker.go",
+          "start_line": 33,
+          "end_line": 59
+        },
+        {
+          "path": "app/backend/cmd/platform/report_export_worker.go",
+          "start_line": 43,
+          "end_line": 60
+        },
+        {
+          "path": "app/backend/internal/jobqueue/queue.go",
+          "start_line": 137,
+          "end_line": 154
+        }
+      ],
+      "action": "先观测scheduler/claim/执行分段时间，必要时一次projection+有界小批；定义deadline/lease/renew/退出与错误分类，保持fence及去重。",
+      "acceptance": "多组织/时区/1000上下规模不饥饿；重启/锁等待/lease到期旧fence不能提交，不重复账期或副作用。",
+      "dependencies": [
+        "OPT-07",
+        "OPT-12"
+      ],
+      "owner": "后端＋作业",
+      "effort": "L",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-12",
+      "title": "按启用consumer监测outbox与作业进展",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "confirmed_semantics_observation_needed",
+      "gaps": [
+        "GAP-08",
+        "GAP-23",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/jobqueue/outbox.go",
+          "start_line": 30,
+          "end_line": 51
+        },
+        {
+          "path": "app/backend/internal/jobqueue/outbox.go",
+          "start_line": 96,
+          "end_line": 102
+        },
+        {
+          "path": "app/deploy/release/controller.py",
+          "start_line": 291,
+          "end_line": 304
+        }
+      ],
+      "action": "监测consumer+EventTypes的未processed数/最老年龄、claim延迟、最后成功、dead/retry；区分未启用/degraded/unknown，不能拿published_at为空当积压。",
+      "acceptance": "active但不消费显示degraded；未启用consumer不假告警；每consumer去重及事务语义不变；独立告警通道仍待真实配置。",
+      "dependencies": [
+        "OPT-07"
+      ],
+      "owner": "后端＋运维",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-13",
+      "title": "PG参数与正常持久性的证据化调优",
+      "priority": "P1",
+      "wave": "C",
+      "evidence_class": "source_config_not_runtime_measurement",
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 320,
+          "end_line": 339
+        },
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 612,
+          "end_line": 627
+        },
+        {
+          "path": "app/backend/migrations/migrate.go",
+          "start_line": 24,
+          "end_line": 68
+        }
+      ],
+      "action": "只读确认有效设置、shared cache/I/O/temp/locks；在独立原生PG评估buffer/work_mem/checkpoint等单因子曲线，保留fsync/full_page_writes/synchronous_commit。",
+      "acceptance": "无业务统计时不改128MB/80基线；有收益且资源预算明确才生成配置新版本；正常提交/重启验证不扩成灾备或历史迁移。",
+      "dependencies": [
+        "OPT-07",
+        "OPT-08"
+      ],
+      "owner": "数据库＋运维",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-14",
+      "title": "普通JSON/refresh功能超时与取消",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "source_observed_failure_mode",
+      "gaps": [
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/web/src/api.ts",
+          "start_line": 18,
+          "end_line": 46
+        },
+        {
+          "path": "app/mobile/src/platform/taro.ts",
+          "start_line": 4,
+          "end_line": 14
+        }
+      ],
+      "action": "合并调用方取消与有界deadline；区分取消/读取超时/写结果未知；refresh singleflight超时释放，不对POST自动重试。",
+      "acceptance": "永不settle传输替身在讨论时限内结束Busy；写请求原键保留，下载/上传使用独立契约。",
+      "dependencies": [
+        "OPT-02",
+        "OPT-03"
+      ],
+      "owner": "Web＋共享契约",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-15",
+      "title": "统一导航错误、筛选和返回位置",
+      "priority": "P2",
+      "wave": "C",
+      "evidence_class": "source_observed_ux_candidate",
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/mobile/src/platform/page.ts",
+          "start_line": 38,
+          "end_line": 75
+        },
+        {
+          "path": "app/web/src/Projects.tsx",
+          "start_line": 22,
+          "end_line": 33
+        },
+        {
+          "path": "app/web/src/Requests.tsx",
+          "start_line": 24,
+          "end_line": 45
+        }
+      ],
+      "action": "统一Promise-aware导航及失败反馈；非敏感筛选同步URL，返回恢复分页/滚动，不保存失权资料。",
+      "acceptance": "拒绝跳转/重复点击/详情返回/前进后退保持输入和上下文，四端canonical目标一致。",
+      "dependencies": [
+        "OPT-01",
+        "OPT-14"
+      ],
+      "owner": "四端前端",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-16",
+      "title": "读状态与领域词汇一致性",
+      "priority": "P2",
+      "wave": "C",
+      "evidence_class": "source_observed_ux_candidate",
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-08",
+        "GAP-18"
+      ],
+      "evidence": [
+        {
+          "path": "app/web/src/WorkInventory.tsx",
+          "start_line": 7,
+          "end_line": 11
+        },
+        {
+          "path": "app/web/src/components.tsx",
+          "start_line": 5,
+          "end_line": 12
+        },
+        {
+          "path": "app/mobile/src/ui.tsx",
+          "start_line": 21,
+          "end_line": 31
+        }
+      ],
+      "action": "区分初载/后台核对/下一页并保留稳定布局焦点；按领域共享label/tone/description及安全错误details，不继续展示未重核对的敏感旧内容。",
+      "acceptance": "读屏status/alert可识别；字段错误/到期/无权/未知结果不同；state枚举四端无裸英文，焦点和撤权测试通过。",
+      "dependencies": [
+        "OPT-03",
+        "OPT-04",
+        "OPT-14"
+      ],
+      "owner": "前端＋设计",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-17",
+      "title": "静态资源压缩与构建体积预算",
+      "priority": "P2",
+      "wave": "C",
+      "evidence_class": "measured_http_and_build_candidate",
+      "gaps": [
+        "GAP-18",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "evidence": [
+        {
+          "path": "docs/quality/evidence/optimization-review-170/http-observation.json",
+          "start_line": 1,
+          "end_line": 1
+        },
+        {
+          "path": "app/web/src/App.tsx",
+          "start_line": 11,
+          "end_line": 76
+        },
+        {
+          "path": "app/web/vite.config.ts",
+          "start_line": 9,
+          "end_line": 13
+        }
+      ],
+      "action": "保留已有lazy拆包；先对hash静态JS/CSS生成并核验压缩副本，改本应用renderer而非全局Nginx；按profile设置体积预算。",
+      "acceptance": "当前主包291916B，构建估算gzip93.70kB，不混同wire/首屏；静态压缩hash/Content-Encoding/Vary正确、HTML/API no-store不变，真实UI指标后测。",
+      "dependencies": [
+        "OPT-07",
+        "OPT-27"
+      ],
+      "owner": "Web＋发布",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-18",
+      "title": "面向管理员的人用能力与启用向导",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "existing_capability_improvement",
+      "gaps": [
+        "GAP-06",
+        "GAP-07",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-13",
+        "GAP-15",
+        "GAP-20"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/agent/runs.go",
+          "start_line": 145,
+          "end_line": 195
+        },
+        {
+          "path": "app/backend/internal/agentworker/mcp.go",
+          "start_line": 330,
+          "end_line": 349
+        },
+        {
+          "path": "docs/operations/08-http-local-server.md",
+          "start_line": 23,
+          "end_line": 33
+        }
+      ],
+      "action": "从现有描述器/配置/receipt投影源码支持、发布候选、安装启用、当前会话可用；MFA/角色/禁用原因给下一步，不让用户把配置缺失当代码未实现。",
+      "acceptance": "draft/249/缺provider/无权/未绑定MFA分别准确解释；不显示秘密，不绕过门禁或自动启用。",
+      "dependencies": [
+        "OPT-31"
+      ],
+      "owner": "后端＋四端",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-19",
+      "title": "AI可信结果与未完成动作证据链",
+      "priority": "P1",
+      "wave": "D",
+      "evidence_class": "existing_capability_improvement",
+      "gaps": [
+        "GAP-04",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-15"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/agent/execution_results.go",
+          "start_line": 94,
+          "end_line": 141
+        },
+        {
+          "path": "app/backend/internal/agent/execution_tools.go",
+          "start_line": 20,
+          "end_line": 34
+        },
+        {
+          "path": "app/web/src/ConversationMessages.tsx",
+          "start_line": 137,
+          "end_line": 143
+        }
+      ],
+      "action": "统一意图→准确来源→工具回执→operation/正式版本→尚需人动作的只读摘要，复用当前强校验，不重造执行器。",
+      "acceptance": "succeeded+pending不能显示业务已完成；队列接受不等于送达；失权来源隐藏；不展示CoT/凭据。",
+      "dependencies": [
+        "OPT-18",
+        "OPT-21"
+      ],
+      "owner": "AI后端＋四端",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-20",
+      "title": "草稿恢复资格与文件流水线阶段解释",
+      "priority": "P1",
+      "wave": "D",
+      "evidence_class": "existing_capability_improvement",
+      "gaps": [
+        "GAP-04",
+        "GAP-05",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-20"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/agent/file_recovery.go",
+          "start_line": 172,
+          "end_line": 197
+        },
+        {
+          "path": "app/backend/internal/agent/execution_reconcile.go",
+          "start_line": 99,
+          "end_line": 128
+        },
+        {
+          "path": "app/backend/internal/agent/file_update_tools.go",
+          "start_line": 277,
+          "end_line": 340
+        }
+      ],
+      "action": "投影每草稿可恢复/不可恢复依据及scan/verify/promotion/commit阶段；interrupted先准确对账，恢复仍新run、新会话授权、新scan。",
+      "acceptance": "已提交/blocked/放弃不可恢复；原session失效新登录不能接管；无云配置不能伪报clean/已生成，读取不触发重试。",
+      "dependencies": [
+        "OPT-18",
+        "OPT-19"
+      ],
+      "owner": "AI＋文件＋四端",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-21",
+      "title": "脱密外部接入与Skill安装一致性清单",
+      "priority": "P1",
+      "wave": "D",
+      "evidence_class": "configuration_and_acceptance_dependency",
+      "gaps": [
+        "GAP-09",
+        "GAP-10",
+        "GAP-13",
+        "GAP-15",
+        "GAP-19",
+        "GAP-20",
+        "GAP-26"
+      ],
+      "evidence": [
+        {
+          "path": "app/agent-runtime/src/describe-profile.ts",
+          "start_line": 7,
+          "end_line": 19
+        },
+        {
+          "path": "app/backend/internal/deployment/provision.go",
+          "start_line": 238,
+          "end_line": 305
+        },
+        {
+          "path": "app/scripts/build_native_runtime_release.py",
+          "start_line": 134,
+          "end_line": 169
+        }
+      ],
+      "action": "汇总已有签名/候选/SDK/配置摘要/broker pins/安装回执；公司批准、真实模型/存储/Bot/平台资料分项登记，不自动发布draft。",
+      "acceptance": "漂移定位责任层；249仍拒broker；实际成功必须有真实配置和受控调用回执；文档不带secret。",
+      "dependencies": [
+        "OPT-18",
+        "OPT-25",
+        "OPT-30"
+      ],
+      "owner": "集成＋运维",
+      "effort": "L",
+      "status": "proposed_not_implemented",
+      "conditional_dependencies": [
+        {
+          "id": "OPT-28",
+          "when": "Only when a future user-approved external CF origin is part of the selected integration; intranet setup does not wait for CF."
+        }
+      ]
+    },
+    {
+      "id": "OPT-22",
+      "title": "Office按操作能力与真实样本矩阵",
+      "priority": "P2",
+      "wave": "D",
+      "evidence_class": "bounded_feature_content_acceptance",
+      "gaps": [
+        "GAP-04",
+        "GAP-12"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/agent/file_updates.go",
+          "start_line": 60,
+          "end_line": 92
+        },
+        {
+          "path": "app/web/src/ConversationFileUpdate.tsx",
+          "start_line": 19,
+          "end_line": 28
+        }
+      ],
+      "action": "分别记录读取/提取/创建/精确unit编辑/恢复的支持和限制，关联Q-14样本、OCR误差与引擎版本，不扩成任意Office无损编辑。",
+      "acceptance": "不支持特征明确只读/拒绝，摘录不冒充完整diff/版式；公司样本未提供保持待验收。",
+      "dependencies": [
+        "OPT-20",
+        "OPT-21"
+      ],
+      "owner": "文件＋业务代表",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-23",
+      "title": "公司字面模板与业务政策采纳",
+      "priority": "P2",
+      "wave": "D",
+      "evidence_class": "company_content_decision_dependency",
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-11",
+        "GAP-12"
+      ],
+      "evidence": [
+        {
+          "path": "app/web/src/ProjectTemplatesFiles.tsx",
+          "start_line": 4,
+          "end_line": 19
+        },
+        {
+          "path": "app/backend/internal/project/initialization.go",
+          "start_line": 241,
+          "end_line": 270
+        }
+      ],
+      "action": "意图→目录/任务/里程碑/字面文件覆盖表及公司审批/财务口径决定；每样本固定revision/hash，缺制度不代码猜填。",
+      "acceptance": "旧无files兼容、旧项目不换新模板，不加URL/插值/Office执行；决策人和采纳记录明确。",
+      "dependencies": [
+        "OPT-18",
+        "OPT-31"
+      ],
+      "owner": "业务负责人＋产品",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-24",
+      "title": "已知生命周期屏障与释放证据导航",
+      "priority": "P2",
+      "wave": "D",
+      "evidence_class": "existing_capability_improvement",
+      "gaps": [
+        "GAP-05",
+        "GAP-20"
+      ],
+      "evidence": [
+        {
+          "path": "app/backend/internal/files/retention_assessment.go",
+          "start_line": 124,
+          "end_line": 150
+        },
+        {
+          "path": "app/backend/internal/files/retention_assessment.go",
+          "start_line": 193,
+          "end_line": 211
+        },
+        {
+          "path": "app/backend/internal/agent/file_abandonment.go",
+          "start_line": 58,
+          "end_line": 84
+        }
+      ],
+      "action": "串联准确draft/version/plan的恢复→放弃→观察批准→实际清理证明；unknown只说明缺身份/生成者/制度，不给猜删入口。",
+      "acceptance": "放弃不显示空间已释放；unknown不能删除，真实absence必须精确证明，hold/引用/恢复屏障保持。",
+      "dependencies": [
+        "OPT-20",
+        "OPT-21",
+        "OPT-23"
+      ],
+      "owner": "文件＋运维",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-25",
+      "title": "统一原生PG工具与动态库闭包",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "confirmed_prior_deployment_failure",
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26"
+      ],
+      "evidence": [
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 418,
+          "end_line": 438
+        },
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 469,
+          "end_line": 473
+        },
+        {
+          "path": "docs/quality/evidence/batch-round-169/169-http-deployment.json",
+          "start_line": 115,
+          "end_line": 127
+        },
+        {
+          "path": "app/deploy/release/controller.py",
+          "start_line": 212,
+          "end_line": 223
+        }
+      ],
+      "action": "toolchain manifest绑定工具路径/binary/libpq/扩展/loader环境和身份；root可达及service-user可执行分阶段验证，CI/bootstrap/controller使用同契约。",
+      "acceptance": "系统PG14＋旧0700安装＋独立PG18复制情景不误载；不改已有权限/系统库，不继承任意LD变量，所有失败不留模糊身份。",
+      "dependencies": [
+        "OPT-06"
+      ],
+      "owner": "原生发布工程",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-26",
+      "title": "可审阅的owned阶段续接代替一次性脚本",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "confirmed_operational_gap",
+      "gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 485,
+          "end_line": 505
+        },
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 665,
+          "end_line": 747
+        },
+        {
+          "path": "docs/quality/evidence/batch-round-169/target-owned-bootstrap-continuation.py",
+          "start_line": 11,
+          "end_line": 23
+        }
+      ],
+      "action": "增加inspect-failure→resume-plan→exact-phase resume，不放宽fresh apply；事件绑定源/工具/UID/路径/摘要，只接管可证明本次归属。",
+      "acceptance": "每阶段中断重入无重复initDB/secret/role，未知状态继续拒绝，旧失败保留；已部署目标不重新bootstrap。",
+      "dependencies": [
+        "OPT-25"
+      ],
+      "owner": "发布工程",
+      "effort": "L",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-27",
+      "title": "组件DAG、build once与可解释复用",
+      "priority": "P1",
+      "wave": "C",
+      "evidence_class": "source_observed_delivery_cost",
+      "gaps": [
+        "GAP-24",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "app/scripts/build_production_release.py",
+          "start_line": 21,
+          "end_line": 27
+        },
+        {
+          "path": "app/scripts/build_production_release.py",
+          "start_line": 74,
+          "end_line": 125
+        },
+        {
+          "path": "app/scripts/development_wave.py",
+          "start_line": 68,
+          "end_line": 86
+        }
+      ],
+      "action": "源码＋lockfile＋工具版本＋flags/profile形成内容键，验证产物后只组装；分清测试输入和运行包输入闭包。",
+      "acceptance": "同键二次组装零编译且digest一致；源码/工具/profile任一变化必须失效；不重标cached为fresh。",
+      "dependencies": [
+        "OPT-25",
+        "OPT-30"
+      ],
+      "owner": "构建工程",
+      "effort": "L",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-28",
+      "title": "版本化配置与用户未来CF origin迁移",
+      "priority": "P1",
+      "wave": "D",
+      "evidence_class": "user_future_configuration_dependency",
+      "gaps": [
+        "GAP-07",
+        "GAP-19",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "evidence": [
+        {
+          "path": "app/deploy/release/catalog.py",
+          "start_line": 11,
+          "end_line": 38
+        },
+        {
+          "path": "app/deploy/release/controller.py",
+          "start_line": 391,
+          "end_line": 410
+        },
+        {
+          "path": "app/backend/internal/platform/config.go",
+          "start_line": 60,
+          "end_line": 76
+        },
+        {
+          "path": "docs/operations/08-http-local-server.md",
+          "start_line": 19,
+          "end_line": 21
+        }
+      ],
+      "action": "分清监听IP/loopback API/外部origin/allowed origins/cookie；用户确定CF域名后生成新不可变configuration版本与脱密diff，原profile保持。",
+      "acceptance": "未知域名不猜填；旧/新origin、CSRF、刷新/退出契约完整；本轮不配置CF、TLS、HTTPS或改既有权限。",
+      "dependencies": [
+        "OPT-18",
+        "OPT-31"
+      ],
+      "owner": "发布＋Web＋用户配置",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-29",
+      "title": "普通服务依赖、停止和诊断闭环",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "source_observed_lifecycle_gap",
+      "gaps": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "evidence": [
+        {
+          "path": "app/deploy/release/catalog.py",
+          "start_line": 149,
+          "end_line": 182
+        },
+        {
+          "path": "app/deploy/bootstrap/local_server.py",
+          "start_line": 355,
+          "end_line": 386
+        },
+        {
+          "path": "app/deploy/release/controller.py",
+          "start_line": 291,
+          "end_line": 304
+        }
+      ],
+      "action": "profile级owned DB依赖和就绪策略，结构化诊断unit/restarts/heartbeat/release/config，优雅退出与租约可解释。",
+      "acceptance": "隔离native情景DB晚启动/短断/worker重启可恢复，无重复事实；目标不擅自reboot或重启无关服务。",
+      "dependencies": [
+        "OPT-12",
+        "OPT-25",
+        "OPT-26"
+      ],
+      "owner": "后端＋运维",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-30",
+      "title": "原生CI完整发现、影响集和证据分层",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "confirmed_coverage_gap",
+      "gaps": [
+        "GAP-16",
+        "GAP-18",
+        "GAP-24",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "app/scripts/native_ci_release.py",
+          "start_line": 107,
+          "end_line": 115
+        },
+        {
+          "path": "app/scripts/development_wave.py",
+          "start_line": 68,
+          "end_line": 86
+        },
+        {
+          "path": "app/scripts/development_wave.py",
+          "start_line": 136,
+          "end_line": 150
+        },
+        {
+          "path": "app/deploy/release/test_deployment_boundary.py",
+          "start_line": 228,
+          "end_line": 297
+        }
+      ],
+      "action": "统一portable/LinuxFS/systemd/业务/客户端套件清单，changed paths→consumer→testIDs→fresh/reused/deferred解释，Linux必测不能隐式skip。",
+      "acceptance": "已知四Linux-only用例真实被发现和执行才给native proof；shared contract变化覆盖四端；每日影响集与周期全量区分。",
+      "dependencies": [
+        "OPT-06"
+      ],
+      "owner": "QA＋发布工程",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-31",
+      "title": "单一当前状态与23GAP分层台账",
+      "priority": "P1",
+      "wave": "B",
+      "evidence_class": "confirmed_documentation_drift",
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-18",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "docs/delivery/05-functional-closure-169.md",
+          "start_line": 3,
+          "end_line": 18
+        },
+        {
+          "path": "docs/delivery/05-functional-closure-169.md",
+          "start_line": 24,
+          "end_line": 44
+        },
+        {
+          "path": "README.md",
+          "start_line": 3,
+          "end_line": 25
+        },
+        {
+          "path": "docs/quality/evidence/batch-round-169/169-git-delivery.json",
+          "start_line": 1,
+          "end_line": 22
+        }
+      ],
+      "action": "结构化current-state生成双语入口/启用矩阵/余项投影；每GAP拆源码、本机验证、目标启用、公司决策、真实验收；历史明确as-of/superseded。",
+      "acceptance": "当前投影不同时声称已部署与ACL暂停；普通Worker/PG已启子项准确，23ID/5exclude保持，旧receipt不改。",
+      "dependencies": [
+        "OPT-30"
+      ],
+      "owner": "产品＋QA＋文档",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-32",
+      "title": "未来证据内容寻址与历史可发现性",
+      "priority": "P2",
+      "wave": "E",
+      "evidence_class": "source_observed_growth_candidate",
+      "gaps": [
+        "GAP-26",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "app/scripts/development_wave.py",
+          "start_line": 99,
+          "end_line": 115
+        },
+        {
+          "path": "app/scripts/build_production_release.py",
+          "start_line": 74,
+          "end_line": 79
+        }
+      ],
+      "action": "只对未来波次采用不可变attempt manifest＋内容对象/增量引用，生成已有freeze/APK/business/schema索引，不重写已存ZIP/失败/九freeze。",
+      "acceptance": "未来任意attempt离线可还原并同full digest；first fail/fresh/reused语义保留；本地缺远端tag对象不推断远端不存在。",
+      "dependencies": [
+        "OPT-27",
+        "OPT-30",
+        "OPT-31"
+      ],
+      "owner": "QA＋构建工程",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-33",
+      "title": "四端依赖、SDK与产物兼容矩阵",
+      "priority": "P2",
+      "wave": "E",
+      "evidence_class": "configuration_and_release_dependency",
+      "gaps": [
+        "GAP-16",
+        "GAP-18",
+        "GAP-19",
+        "GAP-26"
+      ],
+      "evidence": [
+        {
+          "path": "app/package.json",
+          "start_line": 6,
+          "end_line": 13
+        },
+        {
+          "path": "app/package.json",
+          "start_line": 28,
+          "end_line": 86
+        },
+        {
+          "path": "docs/operations/08-http-local-server.md",
+          "start_line": 31,
+          "end_line": 33
+        }
+      ],
+      "action": "锁定Node22/Taro/RN/Codex及本地compat包的owner/测试/维护路径；分小批评估升级，不仅看npm audit=0，Android源码/JS/APK对应关系明确。",
+      "acceptance": "依赖升级实际consumer编译/业务契约无漂移，正式签名与平台配置单独验收；不强迫本轮重建延期Android或做真机专项。",
+      "dependencies": [
+        "OPT-27",
+        "OPT-30",
+        "OPT-34"
+      ],
+      "owner": "四端构建负责人",
+      "effort": "M",
+      "status": "proposed_not_implemented"
+    },
+    {
+      "id": "OPT-34",
+      "title": "公司决策、真实旅程及正式验收计划",
+      "priority": "P1",
+      "wave": "D",
+      "evidence_class": "external_decision_and_acceptance_dependency",
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-13",
+        "GAP-15",
+        "GAP-16",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "evidence": [
+        {
+          "path": "docs/delivery/04-current-scope.json",
+          "start_line": 7,
+          "end_line": 38
+        },
+        {
+          "path": "docs/delivery/05-functional-closure-169.md",
+          "start_line": 22,
+          "end_line": 44
+        },
+        {
+          "path": "docs/development/00-batch-development-policy.md",
+          "start_line": 5,
+          "end_line": 24
+        }
+      ],
+      "action": "按项目→申请审批→费用→付款→结项和文件/AI/TG独立旅程选小范围试点；指定业务签字人、样本、准确版本、负向场景、外部输入owner。",
+      "acceptance": "本机通过/target启用/真实业务签署分层；缺公司阈值、Bot、Bucket、平台主体保待决定，不能用继续写代码代替批准。",
+      "dependencies": [
+        "OPT-01",
+        "OPT-02",
+        "OPT-03",
+        "OPT-04",
+        "OPT-05",
+        "OPT-18",
+        "OPT-21",
+        "OPT-23",
+        "OPT-30",
+        "OPT-31"
+      ],
+      "owner": "产品＋业务负责人＋QA",
+      "effort": "L",
+      "status": "proposed_not_implemented"
+    }
+  ],
+  "formal_gap_mapping": [
+    {
+      "gap_id": "GAP-01",
+      "name": "项目完整管理",
+      "optimization_ids": [
+        "OPT-01",
+        "OPT-15",
+        "OPT-16",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-02",
+      "name": "合同采购报销",
+      "optimization_ids": [
+        "OPT-02",
+        "OPT-15",
+        "OPT-16",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-03",
+      "name": "费用订阅报表",
+      "optimization_ids": [
+        "OPT-02",
+        "OPT-05",
+        "OPT-10",
+        "OPT-11",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-04",
+      "name": "文件正文预览检索",
+      "optimization_ids": [
+        "OPT-09",
+        "OPT-19",
+        "OPT-20",
+        "OPT-22"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-05",
+      "name": "文件生命周期",
+      "optimization_ids": [
+        "OPT-20",
+        "OPT-24"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-06",
+      "name": "账号生命周期",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-07",
+      "name": "统一后台管理",
+      "optimization_ids": [
+        "OPT-07",
+        "OPT-18",
+        "OPT-28",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-08",
+      "name": "工作台通知",
+      "optimization_ids": [
+        "OPT-01",
+        "OPT-03",
+        "OPT-04",
+        "OPT-11",
+        "OPT-12",
+        "OPT-16",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-09",
+      "name": "真实Codex",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-10",
+      "name": "原生隔离",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-11",
+      "name": "AI授权计划",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-23",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-12",
+      "name": "秘书工具",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-22",
+        "OPT-23",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-13",
+      "name": "Skill正式发布",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-15",
+      "name": "TG入口",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-21",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-16",
+      "name": "Android构建发布",
+      "optimization_ids": [
+        "OPT-30",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-18",
+      "name": "四端业务覆盖",
+      "optimization_ids": [
+        "OPT-01",
+        "OPT-02",
+        "OPT-03",
+        "OPT-04",
+        "OPT-05",
+        "OPT-09",
+        "OPT-10",
+        "OPT-11",
+        "OPT-14",
+        "OPT-15",
+        "OPT-16",
+        "OPT-17",
+        "OPT-30",
+        "OPT-31",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-19",
+      "name": "小程序平台",
+      "optimization_ids": [
+        "OPT-21",
+        "OPT-28",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-20",
+      "name": "OSS＋R2",
+      "optimization_ids": [
+        "OPT-18",
+        "OPT-20",
+        "OPT-21",
+        "OPT-24",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-23",
+      "name": "监控告警",
+      "optimization_ids": [
+        "OPT-07",
+        "OPT-08",
+        "OPT-12",
+        "OPT-29",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-24",
+      "name": "部署发布",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-07",
+        "OPT-08",
+        "OPT-13",
+        "OPT-17",
+        "OPT-25",
+        "OPT-26",
+        "OPT-27",
+        "OPT-28",
+        "OPT-29",
+        "OPT-30",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-25",
+      "name": "持久化",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-07",
+        "OPT-08",
+        "OPT-09",
+        "OPT-10",
+        "OPT-11",
+        "OPT-12",
+        "OPT-13",
+        "OPT-25",
+        "OPT-26",
+        "OPT-29",
+        "OPT-31",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-26",
+      "name": "依赖产物",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-17",
+        "OPT-21",
+        "OPT-25",
+        "OPT-27",
+        "OPT-28",
+        "OPT-30",
+        "OPT-31",
+        "OPT-32",
+        "OPT-33",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    },
+    {
+      "gap_id": "GAP-28",
+      "name": "完整验收",
+      "optimization_ids": [
+        "OPT-06",
+        "OPT-13",
+        "OPT-26",
+        "OPT-27",
+        "OPT-30",
+        "OPT-31",
+        "OPT-32",
+        "OPT-34"
+      ],
+      "formal_acceptance_state": "open_unchanged"
+    }
+  ],
+  "excluded_gap_ids": [
+    "GAP-14",
+    "GAP-17",
+    "GAP-21",
+    "GAP-22",
+    "GAP-27"
+  ],
+  "priority_note": "本次优化优先级不替换23正式GAP优先级；P0 OPT-06指原生CI前置缺陷，不代表线上业务全局不可用。",
+  "first_batch_note": "首批6项为拟实施范围，必须用户确认后再开发；OPT-30中CI完整发现清单与OPT-06契约随首批，后续影响图在B波完成。",
+  "baseline_metrics": {
+    "historical_build": {
+      "source": "app/.local/batch-round-169/server-package-repair8/private-logs/web.log",
+      "fresh_this_review": false,
+      "modules_transformed": 2203,
+      "vite_build_seconds": 66.9,
+      "entry_js_bytes_approx": 291916,
+      "entry_js_gzip_estimate_kb": 93.7,
+      "largest_lazy_js_kb": {
+        "conversations": 237.15,
+        "files": 132.93,
+        "projects": 111.58
+      }
+    },
+    "http_observation": "docs/quality/evidence/optimization-review-170/http-observation.json",
+    "fresh_database_runtime_counters": false,
+    "reason": "Credential vault locked; no SSH was issued and no alternate credential file was used."
+  },
+  "dependency_semantics": "dependencies are the proposed implementation prerequisites within this roadmap, not assertions of existing runtime dependence; conditional_dependencies apply only to their explicit scenario."
+}

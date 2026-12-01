@@ -1,5 +1,14 @@
 # 更新记录 / Changelog
 
+## 170 — Systematic optimization proposal / 全面迭代优化方案（文档交付，未实施）
+
+- Review current169 at baseline7f948cc through four independent source-only domain reviews and lead validation. Produce34 proposed items, six first-batch correctness fixes, five waves and complete23 active-gap mappings without changing formal scope.
+- Confirm source-level task-link, pending-dialog, mobile-expiry/failure-isolation, amortization-export kind and nativeCI PGDATABASE issues; distinguish static findings from performance hypotheses and external decisions.
+- Retain9 bounded anonymous HTTP observations; do not label them load/p95/UI evidence. Vault locked, so no fresh SSH/PG/CPU/pool metrics were collected, and no alternative credential path was used.
+- Validate99 source references/66 documents, acyclic ordered dependencies,23 mirrored GAP mappings/5excludes and proposed-only statuses. Independent final review found mapping and wave-summary inconsistencies; corrected both and removed CF as a mandatory dependency for intranet integrations.
+- No application code, schema, production configuration, TLS/HTTPS/CA or existing-path permissions changed. Deployed169 remains unchanged; this does not claim optimization gains, new business tests or completed23 formal acceptance.
+- [完整方案](<development/170-comprehensive-optimization-plan.md>) · [结构化待办](<development/170-optimization-backlog.json>) · [最终核对](<quality/evidence/optimization-review-170/plan-validation-final.json>)。
+
 ## 当前交付：Local-server内网HTTP已部署，正式验收仍partial
 
 入口：[http://192.168.196.204:18480](<http://192.168.196.204:18480>)。当前release为r-f1bca0c9715d9930cd4953d6（schema137／806文件），配置local-server-169；操作817256b1e3844fc89e5d229e63d3201a已committed，无pending／维护gate。独立DB和api／notification／subscription／report-export共五个服务active且enabled；Web／API／内部ready为200，公网health为404。部署前68个运行服务全部保留，之后为73个；服务器外客户端Node读取HTTP200并确认实际HTML。实际来源见[HTTP部署回执](<quality/evidence/batch-round-169/169-http-deployment.json>)及[HTTP验证回执](<quality/evidence/batch-round-169/169-http-verification.json>)。

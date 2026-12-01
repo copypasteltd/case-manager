@@ -10,6 +10,10 @@ Repair9 seals2878 sources: release88pass/4native-Linux skips, bootstrap38pass an
 
 No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. Implementation and actual deployment evidence are committed and pushed as `d2a6f6f` with the user-authorized carzygod identity; full business acceptance is not claimed. [HTTP runbook](<operations/08-http-local-server.md>).
 
+### Optimization review170: proposal only
+
+[Comprehensive plan](<development/170-comprehensive-optimization-plan.md>) · [34-item backlog](<development/170-optimization-backlog.json>) · [final document validation](<quality/evidence/optimization-review-170/plan-validation-final.json>). Based on source review and9 bounded anonymous HTTP reads; no application, production, TLS or existing permission changes. Six first-batch correctness fixes precede measurement-led tuning; all23 formal work packages remain open.
+
 ### Earlier pre-deployment waves and HTTPS designs below are historical
 
 
