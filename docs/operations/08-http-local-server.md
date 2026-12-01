@@ -24,7 +24,7 @@ HTTP没有传输加密，仅在用户批准的内网使用，不等于production
 
 管理员已通过正式bootstrap创建并验证密码，下一步为mfa_enroll，**尚未enroll MFA**。初始system_admin是配置权限，不自动等于业务全权；本人完成MFA并独立保存恢复码后，再明确授必要业务角色。未使用dev-seed或默认admin/admin，密码未打印。
 
-root私有密码文件位于`/var/lib/copypaste-bootstrap-local169/bootstrap-password`，用户可经SSH使用sudo私密读取；不保存Vault、不打印到本会话，仅由已批准私密渠道取用；不可复制到公开文档、Git、manifest或日志。不要把密码、DSN、恢复码、Vault值放argv或聊天；Git作者身份已经按用户授权确定，但本文不声称commit／push完成。
+root私有密码文件位于`/var/lib/copypaste-bootstrap-local169/bootstrap-password`，用户可经SSH使用sudo私密读取；不保存Vault、不打印到本会话，仅由已批准私密渠道取用；不可复制到公开文档、Git、manifest或日志。不要把密码、DSN、恢复码、Vault值放argv或聊天；实现和实际部署回执已经以用户指定的Git作者身份提交并推送至main，准确提交`d2a6f6fdbc9021797266be8bc7407f1ad0ab045e`；该提交不等于全部正式业务验收。
 
 ## 后续维护与未验收
 

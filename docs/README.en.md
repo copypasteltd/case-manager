@@ -8,7 +8,7 @@ PG18.6 uses loopback18432, SSL off and SCRAM; separate runtime/migrator identiti
 
 Repair9 seals2878 sources: release88pass/4native-Linux skips, bootstrap38pass and platform checks pass. Repair8's three Go binaries/Web/runtime build inputs remain unchanged. The first bootstrap failed on an incorrectly loaded PG lib14 after creating five OS users but before DB initialization. A new isolated lib18 tool copy and owned psql launcher preserved original binaries/modes, followed by an exact manually reviewed phase continuation; this was not one successful first apply.
 
-No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. No Git commit/push or full business acceptance is claimed. [HTTP runbook](<operations/08-http-local-server.md>).
+No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. Implementation and actual deployment evidence are committed and pushed as `d2a6f6f` with the user-authorized carzygod identity; full business acceptance is not claimed. [HTTP runbook](<operations/08-http-local-server.md>).
 
 ### Earlier pre-deployment waves and HTTPS designs below are historical
 

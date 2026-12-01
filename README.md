@@ -8,7 +8,7 @@ PG18.6位于loopback18432，ssl-off／SCRAM，普通runtime与migrator独立且�
 
 repair9先封存2878源码，发布88通过／4原生Linux跳过、bootstrap38通过及platform检查通过；repair8包的三个Go程序／Web／runtime构建通过，包输入未漂移。首次bootstrap在只创建五个OS用户、尚未建DB时因误载PG lib14失败；之后新增独立lib18工具副本与owned psql launcher，保留原二进制／权限并按准确阶段人工续接，不冒称首次apply一遍成功。
 
-遵照用户要求，**零TLS／CA／HTTPS，未修改任何既有路径权限**；根0777与旧PG工具0700保持，旧PG14、80／443和无关服务保留。HTTP仅限批准内网、没有传输加密；CF由用户后配，须明确调整public origin和allowed origins，不能盲信代理头。23正式包仍open、八源码Skill仍draft、broker249不启用、cloud／TG／model未配置仍停用、Android延期；不声称Git commit／push或完整业务验收已完成。见[使用及续接边界](<docs/operations/08-http-local-server.md>)。
+遵照用户要求，**零TLS／CA／HTTPS，未修改任何既有路径权限**；根0777与旧PG工具0700保持，旧PG14、80／443和无关服务保留。HTTP仅限批准内网、没有传输加密；CF由用户后配，须明确调整public origin和allowed origins，不能盲信代理头。23正式包仍open、八源码Skill仍draft、broker249不启用、cloud／TG／model未配置仍停用、Android延期；实现及实际部署回执已提交并推送为`d2a6f6f`（作者为用户指定的carzygod）；这不等于完整业务验收。见[使用及续接边界](<docs/operations/08-http-local-server.md>)。
 
 ### 以下为部署前各批次／旧HTTPS设计的历史记录（当前状态以上述回执为准）
 
@@ -20,7 +20,7 @@ PG18.6 uses loopback18432, SSL off and SCRAM; separate runtime/migrator identiti
 
 Repair9 seals2878 sources: release88pass/4native-Linux skips, bootstrap38pass and platform checks pass. Repair8's three Go binaries/Web/runtime build inputs remain unchanged. The first bootstrap failed on an incorrectly loaded PG lib14 after creating five OS users but before DB initialization. A new isolated lib18 tool copy and owned psql launcher preserved original binaries/modes, followed by an exact manually reviewed phase continuation; this was not one successful first apply.
 
-No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. No Git commit/push or full business acceptance is claimed. [HTTP runbook](<docs/operations/08-http-local-server.md>).
+No TLS/CA/HTTPS and no existing-path permission changes: root0777, old PG tools0700, PG14/80/443/unrelated services remain. HTTP has no transport confidentiality; user-configured CF later must explicitly update public/allowed origins, not blindly trust proxy headers. All23 formal packages remain open/eight source Skills draft, broker off on249, unconfigured cloud/TG/model off, Android deferred. Implementation and actual deployment evidence are committed and pushed as `d2a6f6f` with the user-authorized carzygod identity; full business acceptance is not claimed. [HTTP runbook](<docs/operations/08-http-local-server.md>).
 
 ### Earlier pre-deployment waves and HTTPS designs below are historical
 
