@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 178 — Real HTTP interruption, default-pool boundaries and exact current-target projection
+
+- Complete4-task test/runner/currentprojection wave sealed3011sourcebeforechecks; native16pass0fail/skip,14metrics:173115byte real loopbackHTTP fullcontrol/source+session revocation next2scheck→65536prefix+unexpectedEOF, cancellation gate release, twoDBsameexportID/currentowner/privatebuffer guards. OrgIDnotcolliding/fullcachetokencollisionnotclaimed.
+- Default10/1/15spool verifiedall10connections,9records covering100/200ms saturatedtimeout/cancel/release,SQL+lockcancel/commitrollback/recovery. No production sizing/tuning or app/migration/target changes. Normalrestart11byteprobeonly,ownedPGstopped.
+- Initial2Windowspathspellingfixturesretained;centralrepair1onlytest_validation178.py,12affectedpass/nativePython41pass; HTTP/PGnotrerun. Receiptboundcurrent177target+artifact/observeridentities separatefrom169history. CurrentOPT24/25/26/27scopeattributionrestoredoriginal170meaningwithoutrewritingold177receipts/plans.
+- [最终回执](<quality/evidence/batch-round-178/178-final-verification.json>) · [原生验证](<quality/evidence/batch-round-178/native-initial.json>)。No newserverpackage/deployment; current177unchanged,32partial2pending/23formalopen/eightdraft, noTLS/existingmode/poolPGworkerchange, AndroidJSAPK/CFdomain/realacceptanceopen.
+
 ## 177 — Exact compatible deployment of measured176 components
 
 - Complete3-task assembly/plan/apply/readonly-verifier/source-consumer wave sealed3006sources before unifiedchecks; five exact176components reused,0compilercommands. New888file/schema137 compatibilitymanifest preserves172fourunitbytes and installed172helpers/site, does not silently installfuture173dependencies.

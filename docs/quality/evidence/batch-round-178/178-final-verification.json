@@ -1,0 +1,782 @@
+{
+  "increment": 178,
+  "passed": true,
+  "deployed_this_increment": false,
+  "application_optimized_this_increment": false,
+  "source_sha256": "a6cf22e0831e45450793d58c06c1acea9ff5126095f65439042861e37ecf6a70",
+  "native_execution_source_sha256": "06aba3d54779bb65ac61a0d1e6010cba91804efa0002e89fdbe7a8350aa47ba1",
+  "execution_source_freeze": {
+    "path": "docs/quality/evidence/batch-round-178/freeze-code-initial.json",
+    "sha256": "a3ec18b974e582fec5a1838b1bd8cb5cb2b02b5888fefb9a3d75122a30777928"
+  },
+  "testonly_repair_paths": [
+    "app/scripts/test_validation178.py"
+  ],
+  "initial_failures_retained": {
+    "path": "docs/quality/evidence/batch-round-178/178-initial-findings.json",
+    "sha256": "24c44b1ebf8617ae2decc8b886735409493c9b71b9d5f1a9fd2a1fc30617032a"
+  },
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-178/freeze-code-repair1.json",
+    "sha256": "5156de249e56d16487b5056bfc167d6d518a66395b85bb5e266219ba82e4ea3e",
+    "files": 3011
+  },
+  "tool_contracts": {
+    "path": "docs/quality/evidence/batch-round-178/release-initial.json",
+    "sha256": "1e340f44160c4f404a57a41c4a12df624d4a81e4a16a6a59735e1736cdde18f4",
+    "passed": true,
+    "initial_overall_passed": false,
+    "steps": [
+      {
+        "step": "release-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 97.843,
+        "private_log": "app/.local/batch-round-178/release-initial/release-tests.log",
+        "log_sha256": "87bb8e3d735cc8c25d1094e30137f82adfd642864ff0316543b4e28b15645342",
+        "discovered_tests": 108,
+        "skipped_tests": 4,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "bootstrap-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 37.391,
+        "private_log": "app/.local/batch-round-178/release-initial/bootstrap-tests.log",
+        "log_sha256": "537c76e2c19961f44e0517c7d1fbf75e919f2ccc3160a48cb13c7bacfa594d44",
+        "discovered_tests": 55,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "optimization-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.656,
+        "private_log": "app/.local/batch-round-178/release-initial/optimization-tool-tests.log",
+        "log_sha256": "5e7ebbf83be2d61ea6f079b974e95db2e4c90053092f26d6c08fcdcb1c18516f",
+        "discovered_tests": 25,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "future-attempt-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 98.625,
+        "private_log": "app/.local/batch-round-178/release-initial/future-attempt-tests.log",
+        "log_sha256": "f7e7d43ab837414290cb1783a676049a6818158b9446f73986d0412dd30d1df9",
+        "discovered_tests": 20,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "evidence-history-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.047,
+        "private_log": "app/.local/batch-round-178/release-initial/evidence-history-tests.log",
+        "log_sha256": "68466679da4ef15af56e9e44eb509b1c48dd467a637198cc5225ecaac5977ab3",
+        "discovered_tests": 17,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "performance-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.406,
+        "private_log": "app/.local/batch-round-178/release-initial/performance-tool-tests.log",
+        "log_sha256": "6abf6f4b3e9d89cc121a6c8fa449ffc5b2c3b7847ff03c301100610a31f1f6cf",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "optimization-measurement-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.109,
+        "private_log": "app/.local/batch-round-178/release-initial/optimization-measurement-tool-tests.log",
+        "log_sha256": "58158105e325324b58e3d8a8d7a61e30a530613e285c0996cd70ac388856a6a0",
+        "discovered_tests": 29,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "compatible-assembly-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 9.468,
+        "private_log": "app/.local/batch-round-178/release-initial/compatible-assembly-tests.log",
+        "log_sha256": "670945c54350e655a961bc18c2176fd00ad3a8b5e2d39cccf9fffa6e93e3b1db",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "owned-deploy-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 2.468,
+        "private_log": "app/.local/batch-round-178/release-initial/owned-deploy-tests.log",
+        "log_sha256": "0267786aeed61ad22eef4a91a220f0dab3748f90df8458233070c2f07cbc8a89",
+        "discovered_tests": 11,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "owned-deploy-verification-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.625,
+        "private_log": "app/.local/batch-round-178/release-initial/owned-deploy-verification-tests.log",
+        "log_sha256": "cb2d0c572de7985ed328259d9a7aba924c213da0c1c054c88a5fec452cde096f",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "validation178-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.735,
+        "private_log": "app/.local/batch-round-178/release-repair1/validation178-tool-tests.log",
+        "log_sha256": "90409f54d4fb3af8c56398ccb039e0ecc3b40883afafcabf6cdb858dc5a371c0",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "pg-ci-contract-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.172,
+        "private_log": "app/.local/batch-round-178/release-initial/pg-ci-contract-tests.log",
+        "log_sha256": "a02b9d5f2f5cdf8c8136d81ac13d7c7175994e7a0322cb569db3dc37ffb9bdec",
+        "discovered_tests": 20,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "current-state-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 2.782,
+        "private_log": "app/.local/batch-round-178/release-initial/current-state-tests.log",
+        "log_sha256": "36ba1062ba9625ddf77e4b9abe3a79fe37b44ae7cc822ab92c3a1f0557c27edf",
+        "discovered_tests": 29,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "static-asset-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.438,
+        "private_log": "app/.local/batch-round-178/release-initial/static-asset-tests.log",
+        "log_sha256": "b75366a72f0f70162c7c3bcb6f91297e67a713c2a623d0f6e66b572bb60fe556",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "component-receipt-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 3.093,
+        "private_log": "app/.local/batch-round-178/release-initial/component-receipt-tests.log",
+        "log_sha256": "c52219ef56253220fef25556baed5c0dfeb2ea8220b3a378c728b259df78c8fa",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      },
+      {
+        "step": "wave-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.453,
+        "private_log": "app/.local/batch-round-178/release-initial/wave-tool-tests.log",
+        "log_sha256": "86b3c19cbe4f8a4880cb897e23c53e26cb74556f98c88850493800a8c37c7bc5",
+        "discovered_tests": 7,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false
+      }
+    ],
+    "affected_recheck": {
+      "path": "docs/quality/evidence/batch-round-178/release-repair1.json",
+      "sha256": "aef5b3aa442b497aac8a13082597af83eb78d00d3fd9551885dc2c3db238dac1",
+      "passed": true
+    },
+    "unchanged_steps_not_rerun": 15
+  },
+  "native": {
+    "path": "docs/quality/evidence/batch-round-178/native-initial.json",
+    "sha256": "3ed9573d2f9ee69d51570e7932f138049fc784e5a63b16680612953fc6a701fe",
+    "passed": true,
+    "test_counts": {
+      "fail": 0,
+      "pass": 16,
+      "skip": 0
+    },
+    "measurement_records": 14,
+    "kind_counts": {
+      "export_database_isolation": 1,
+      "export_stream": 4,
+      "pool_boundary": 9
+    },
+    "raw_log_sha256": "d9dcbc991da71325b01df7ed1c8d01074041f942b878135e742baa04c3ee14ae",
+    "cleanup": {
+      "cluster_preserved": true,
+      "own_process_stopped": true,
+      "pid_absent": true,
+      "status": "pass"
+    }
+  },
+  "measurements": {
+    "export_stream": {
+      "recorded": true,
+      "scenarios": [
+        {
+          "expected_bytes": 173115,
+          "full_sha256": "552450104b66193c46d63eefb86b1452009f0daaad30e8d21fbfb71d4bdb843f",
+          "interrupted": false,
+          "kind": "export_stream",
+          "read_error": "none",
+          "received_bytes": 173115,
+          "received_sha256": "552450104b66193c46d63eefb86b1452009f0daaad30e8d21fbfb71d4bdb843f",
+          "scenario": "complete",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_export_stream_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "httpapi",
+            "producer_increment": 178,
+            "test": "TestOptimization178ExportStream"
+          },
+          "validation_wait_ms": 0,
+          "warm_cache": true
+        },
+        {
+          "expected_bytes": 173115,
+          "full_sha256": "552450104b66193c46d63eefb86b1452009f0daaad30e8d21fbfb71d4bdb843f",
+          "interrupted": true,
+          "kind": "export_stream",
+          "read_error": "unexpected_eof",
+          "received_bytes": 65536,
+          "received_sha256": "0f995d6d7ecb3398a6fb66f00e69ea533070d6ad8d7cc1248341ef74afc60cf4",
+          "scenario": "source_revoked",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_export_stream_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "httpapi",
+            "producer_increment": 178,
+            "test": "TestOptimization178ExportStream"
+          },
+          "validation_wait_ms": 2101,
+          "warm_cache": true
+        },
+        {
+          "expected_bytes": 173115,
+          "full_sha256": "552450104b66193c46d63eefb86b1452009f0daaad30e8d21fbfb71d4bdb843f",
+          "interrupted": true,
+          "kind": "export_stream",
+          "read_error": "context_cancelled",
+          "received_bytes": 65536,
+          "received_sha256": "0f995d6d7ecb3398a6fb66f00e69ea533070d6ad8d7cc1248341ef74afc60cf4",
+          "scenario": "client_cancelled",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_export_stream_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "httpapi",
+            "producer_increment": 178,
+            "test": "TestOptimization178ExportStream"
+          },
+          "validation_wait_ms": 0,
+          "warm_cache": true
+        },
+        {
+          "expected_bytes": 173115,
+          "full_sha256": "552450104b66193c46d63eefb86b1452009f0daaad30e8d21fbfb71d4bdb843f",
+          "interrupted": true,
+          "kind": "export_stream",
+          "read_error": "unexpected_eof",
+          "received_bytes": 65536,
+          "received_sha256": "0f995d6d7ecb3398a6fb66f00e69ea533070d6ad8d7cc1248341ef74afc60cf4",
+          "scenario": "session_revoked",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_export_stream_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "httpapi",
+            "producer_increment": 178,
+            "test": "TestOptimization178ExportStream"
+          },
+          "validation_wait_ms": 2101,
+          "warm_cache": true
+        }
+      ],
+      "not_instant_zero_buffer_after_revocation": true,
+      "real_loopback_HTTP": true
+    },
+    "database_isolation": {
+      "recorded": true,
+      "authorized_current": true,
+      "content_diff": true,
+      "cross_pool_mix": false,
+      "database_count": 2,
+      "export_id_collision": true,
+      "kind": "export_database_isolation",
+      "org_id_collision": false,
+      "service_instances": 2,
+      "source_producer": {
+        "execution_increment": 178,
+        "filename": "optimization178_export_stream_test.go",
+        "measurement_prefix": "MEASUREMENT178",
+        "package": "httpapi",
+        "producer_increment": 178,
+        "test": "TestOptimization178ExportDatabaseIsolation"
+      },
+      "full_cachekey_collision_exercised": false
+    },
+    "default_pool": {
+      "recorded": true,
+      "records": [
+        {
+          "error_acquires": 0,
+          "error_class": "none",
+          "error_sql": 0,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 1,
+          "observed_transactions": 0,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "baseline",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 344013
+        },
+        {
+          "error_acquires": 1,
+          "error_class": "deadline",
+          "error_sql": 0,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 0,
+          "observed_transactions": 0,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "saturated_timeout",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 101450512
+        },
+        {
+          "error_acquires": 1,
+          "error_class": "deadline",
+          "error_sql": 0,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 0,
+          "observed_transactions": 0,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "saturated_timeout",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 200494031
+        },
+        {
+          "error_acquires": 1,
+          "error_class": "cancelled",
+          "error_sql": 0,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 0,
+          "observed_transactions": 0,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "saturated_cancel",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 101637570
+        },
+        {
+          "error_acquires": 0,
+          "error_class": "none",
+          "error_sql": 0,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 1,
+          "observed_transactions": 0,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "release_then_success",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 151459936
+        },
+        {
+          "error_acquires": 0,
+          "error_class": "deadline",
+          "error_sql": 1,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 1,
+          "observed_transactions": 0,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "statement_cancel",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 101877149
+        },
+        {
+          "error_acquires": 0,
+          "error_class": "deadline",
+          "error_sql": 2,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 3,
+          "observed_transactions": 1,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 0,
+          "scenario": "lock_wait_cancel",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 101882817
+        },
+        {
+          "error_acquires": 0,
+          "error_class": "none",
+          "error_sql": 0,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 3,
+          "observed_transactions": 1,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 1,
+          "scenario": "transaction_commit",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 1549379
+        },
+        {
+          "error_acquires": 0,
+          "error_class": "cancelled",
+          "error_sql": 1,
+          "idle_timeout_ms": 15000,
+          "kind": "pool_boundary",
+          "max_conns": 10,
+          "min_conns": 1,
+          "observed_acquires": 1,
+          "observed_sql": 4,
+          "observed_transactions": 1,
+          "pool_recovered": true,
+          "rollback_absent": true,
+          "rows_committed": 1,
+          "scenario": "transaction_rollback",
+          "source_producer": {
+            "execution_increment": 178,
+            "filename": "optimization178_pool_test.go",
+            "measurement_prefix": "MEASUREMENT178",
+            "package": "platform",
+            "producer_increment": 178,
+            "test": "TestOptimization178DefaultPoolBoundaries"
+          },
+          "statement_timeout_ms": 15000,
+          "wall_ns": 373830
+        }
+      ],
+      "production_sizing_or_tuning_justified": false,
+      "synthetic_waits_are_not_production_capacity": true
+    },
+    "normal_restart_sentinel": {
+      "recorded": true,
+      "sentinel": {
+        "before_after_equal": true,
+        "normal_commit_byte_persistence": true,
+        "payload_bytes": 11,
+        "payload_sha256": "1ccad8e600a6ed8f7d0a8d2d39d20066824204060bf76c229bbbdc39fb00ff70",
+        "rolled_back_absent": true,
+        "row_count": 1
+      },
+      "settings": {
+        "initial": {
+          "app_restricted": true,
+          "destination_verified": true,
+          "fsync": "on",
+          "full_page_writes": "on",
+          "listen_addresses": "127.0.0.1",
+          "max_connections": 80,
+          "pg_stat_database": {
+            "blks_hit": 78804,
+            "blks_read": 665,
+            "deadlocks": 0,
+            "numbackends": 1,
+            "temp_bytes": 0,
+            "temp_files": 0,
+            "tup_deleted": 29,
+            "tup_fetched": 26729,
+            "tup_inserted": 16388,
+            "tup_returned": 73977,
+            "tup_updated": 621,
+            "xact_commit": 907,
+            "xact_rollback": 0
+          },
+          "server_version_num": 180006,
+          "shared_buffers": "128MB",
+          "ssl": "off",
+          "synchronous_commit": "on"
+        },
+        "post_restart": {
+          "app_restricted": true,
+          "destination_verified": true,
+          "fsync": "on",
+          "full_page_writes": "on",
+          "listen_addresses": "127.0.0.1",
+          "max_connections": 80,
+          "pg_stat_database": {
+            "blks_hit": 90334,
+            "blks_read": 1026,
+            "deadlocks": 0,
+            "numbackends": 1,
+            "temp_bytes": 0,
+            "temp_files": 0,
+            "tup_deleted": 917,
+            "tup_fetched": 30388,
+            "tup_inserted": 17319,
+            "tup_returned": 85567,
+            "tup_updated": 622,
+            "xact_commit": 1011,
+            "xact_rollback": 1
+          },
+          "server_version_num": 180006,
+          "shared_buffers": "128MB",
+          "ssl": "off",
+          "synchronous_commit": "on"
+        },
+        "pre_restart": {
+          "app_restricted": true,
+          "destination_verified": true,
+          "fsync": "on",
+          "full_page_writes": "on",
+          "listen_addresses": "127.0.0.1",
+          "max_connections": 80,
+          "pg_stat_database": {
+            "blks_hit": 87991,
+            "blks_read": 843,
+            "deadlocks": 0,
+            "numbackends": 1,
+            "temp_bytes": 0,
+            "temp_files": 0,
+            "tup_deleted": 917,
+            "tup_fetched": 29094,
+            "tup_inserted": 17319,
+            "tup_returned": 84159,
+            "tup_updated": 622,
+            "xact_commit": 1007,
+            "xact_rollback": 1
+          },
+          "server_version_num": 180006,
+          "shared_buffers": "128MB",
+          "ssl": "off",
+          "synchronous_commit": "on"
+        }
+      },
+      "restart": {
+        "reconnect_seconds": 0.158957,
+        "start_seconds": 0.184337,
+        "stop_seconds": 0.325215
+      },
+      "not_business_recovery_or_crashproof": true
+    }
+  },
+  "optimization_scopes": {
+    "OPT-10": {
+      "implemented": false,
+      "tested": true,
+      "scope": "RealHTTP173115byteexportwarmcacheperiodicrevocationContentLengthinterrupt/cancelgateandtwodatabaseexport-IDisolation;nohandlerchange"
+    },
+    "OPT-07": {
+      "implemented": false,
+      "tested": true,
+      "scope": "DefaultpoolrequestboundacquireSQLtransactionobservationdistinguishcontrolledwait/cancel/deadline"
+    },
+    "OPT-08": {
+      "implemented": false,
+      "tested": true,
+      "scope": "Measureddefault10/1/15saturationcancel/releaseandconnectionrecoverywithoutincreasingpool"
+    },
+    "OPT-30": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Sourcepinned178two-packageexactproducer/metric/outcomenativeownedPGvalidationrunner"
+    },
+    "OPT-31": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Receipt-boundcurrenttargetidentities/deployedverifiedandseparatecurrentvshistoricalprojection;currentsemanticcorrections"
+    }
+  },
+  "current_projection_corrections": [
+    {
+      "optimization": "OPT-24",
+      "original170meaning": "knownlifecyclebarriers/releaseevidencenavigation",
+      "incorrect177scope_key": "OPT-24",
+      "incorrect_scope": "Exact compatible HTTP application rollout through pinned installed172 coordinator; root0777 and existingmodesunchanged",
+      "correct_current_action": "Restore176currentknownplanreceiptbinding/172implementationonly; rolloutbelongsdeploymentlayernotOPT24implementation",
+      "history_rewritten": false
+    },
+    {
+      "optimization": "OPT-25",
+      "original170meaning": "nativePGtoolchain/dynamiclibraryclosure",
+      "incorrect177scope_key": "OPT-25",
+      "incorrect_scope": "PG18.6schema137/durability/nonElevatedroles and sameDBPID verified,noDBrestart/migrate/parameterschange",
+      "correct_current_action": "Restoreoriginaltoolchaincode/testrefs; record177PGoperationfactsaslimitedobservationonlynotnewclosureimplementation",
+      "history_rewritten": false
+    },
+    {
+      "optimization": "OPT-26",
+      "original170meaning": "ownedbootstrapinspect/resumeexactphase",
+      "incorrect177scope_key": "OPT-26",
+      "incorrect_scope": "Explicit fivecomponent176actualbyte reuse with independently inspected888file177compatiblemanifest",
+      "correct_current_action": "Restore173futureownedresumesource/testandnotinstalledboundary;177componentreusebelongsOPT27",
+      "history_rewritten": false
+    },
+    {
+      "optimization": "OPT-27",
+      "original170meaning": "componentDAG/buildonce/contentkeyreuse",
+      "incorrect177scope_key": "OPT-27",
+      "incorrect_scope": "ZeroeffectplanSHA, exclusiveidentityonlyconfigclone, originalrollbackowner, noautoretry or unit/tool/site replacements",
+      "correct_current_action": "Use177fivecomponentreusefactfromoriginalOPT26receiptplusactualassemblycommands=[]/component_builds;deploymentplanretainedseparately",
+      "history_rewritten": false
+    }
+  ],
+  "current_target": {
+    "unchanged": true,
+    "source_receipt": {
+      "path": "docs/quality/evidence/batch-round-177/177-final-verification.json",
+      "sha256": "0570e172316ec4f30d88561821d1476eae337af97b9c2338827426ce464dbc81"
+    },
+    "release_id": "r-cd0058a1f2acbd84cfb6e0ca",
+    "manifest_sha256": "cd0058a1f2acbd84cfb6e0ca03da98f88ec6e7b229299fbd452380e80e27a8aa",
+    "configuration_id": "local-server-177",
+    "configuration_sha256": "bd4e8e94d5186625c73ec3d26478eb335cecf1abc30c27537773d3b58eeeb675",
+    "deployed_observation_reused_not_reexecuted": true
+  },
+  "unchanged_application_inputs": {
+    "count": 1736,
+    "prior_freeze": "docs/quality/evidence/batch-round-177/freeze-code-repair4.json",
+    "prior_freeze_sha256": "e15f4c54ca89527f5b399a7c4ac244fa4d6180856e90e0b93f47b7ec66d622a9",
+    "testonly_backend_additions": 2,
+    "source_or_API_or_schema_change": false
+  },
+  "new_server_package_built": false,
+  "production_connections_or_data_used": false,
+  "PG_pool_worker_parameter_changes": false,
+  "TLS_HTTPS_CA_or_existing_permissions_changed": false,
+  "all_initial_failures_preserved": true,
+  "formal_open": 23,
+  "skills_draft": 8,
+  "partial": 32,
+  "pending": [
+    "OPT-13",
+    "OPT-28"
+  ],
+  "AndroidJS_APK_rebuilt": false,
+  "all34_complete": false,
+  "production_ready": false
+}

@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 178):
+        for bad in (True, 172.0, "172", 179):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -325,6 +325,88 @@ class CurrentStateBoundary(unittest.TestCase):
         self.state["optimizations"][0]["status"] = "partial"
         self.state["optimizations"][0]["layers"]["deployed"] = self.layer("partial", "fresh", [self.ref("freeze", "/code_wave_complete", True)], self.binding)
         with self.assertRaisesRegex(current.StateError, "Historical evidence"):
+            self.validate()
+
+    def target178_fixture(self):
+        self.state["increment"] = 178
+        self.sources[2]["increment"] = 178
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":178,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        inventory = {"app/artifact.py": "a" * 64}
+        bound = hashlib.sha256(b"app/artifact.py\0" + b"a" * 64 + b"\0").hexdigest()
+        freeze = self.add_source("artifact-freeze", "source-freeze", "docs/quality/evidence/artifact-freeze.json", {"source_file_sha256":inventory,"source_sha256":bound})
+        freeze["digest_binding"] = {"algorithm":"path-nul-sha256-nul","files_pointer":"/source_file_sha256","digest_pointer":"/source_sha256"}
+        manifest = "b" * 64
+        receipt = {"deployed":True,"source_sha256":self.digest,"artifact_source_sha256":bound,
+                   "artifact":{"release_id":"r-"+manifest[:24],"manifest_sha256":manifest},
+                   "target":{"verified":True,"configuration_id":"synthetic-current","configuration_sha256":"c"*64}}
+        source = self.add_source("current-deployment", "deployment", "docs/quality/evidence/current-deployment.json", receipt, increment=177)
+        source["source_links"] = [{"pointer":"/source_sha256","source":"freeze","source_pointer":"/source_sha256"},
+                                  {"pointer":"/artifact_source_sha256","source":"artifact-freeze","source_pointer":"/source_sha256"}]
+        values = {"release_id":receipt["artifact"]["release_id"],"manifest_sha256":manifest,
+                  "configuration_id":"synthetic-current","configuration_sha256":"c"*64,
+                  "artifact_source_sha256":bound,"observer_source_sha256":self.digest}
+        paths = {"release_id":"/artifact/release_id","manifest_sha256":"/artifact/manifest_sha256",
+                 "configuration_id":"/target/configuration_id","configuration_sha256":"/target/configuration_sha256",
+                 "artifact_source_sha256":"/artifact_source_sha256","observer_source_sha256":"/source_sha256"}
+        self.state["current_target"] = {**values,"source":"current-deployment","evidence":"reused","formal_acceptance":False,
+                 "refs":{k:self.ref("current-deployment",paths[k],v) for k,v in values.items()},
+                 "deployed_ref":self.ref("current-deployment","/deployed",True),
+                 "verified_ref":self.ref("current-deployment","/target/verified",True)}
+        return receipt, source
+
+    def test_current_target_exact_receipt_and_historical_baseline_render_separately(self):
+        self.target178_fixture()
+        report = self.validate()
+        text = current.render_markdown(self.state, report)
+        self.assertIn("Current verified deployment", text)
+        self.assertIn("synthetic-current", text)
+        self.assertIn("Historical169 facts, not the current target", text)
+        self.assertLess(text.index("Current verified deployment"), text.index("Historical169 facts"))
+        self.assertEqual(text, current.render_markdown(self.state, self.validate()))
+        self.assertFalse(self.state["current_target"]["formal_acceptance"])
+
+    def test_current_target_each_identity_near_miss_or_unpinned_ref_fails(self):
+        self.target178_fixture()
+        good = copy.deepcopy(self.state["current_target"])
+        for key in good["refs"]:
+            self.state["current_target"] = copy.deepcopy(good)
+            self.state["current_target"][key] = "near-miss"
+            with self.subTest(key=key), self.assertRaises(current.StateError):
+                self.validate()
+        for key, value in (("evidence","fresh"),("formal_acceptance",True),("source","plan"),("refs",{})):
+            self.state["current_target"] = {**copy.deepcopy(good),key:value}
+            with self.subTest(key=key), self.assertRaises(current.StateError):
+                self.validate()
+        self.state["current_target"] = copy.deepcopy(good)
+        self.state["current_target"]["refs"]["manifest_sha256"]["source"] = "future"
+        with self.assertRaises(current.StateError):
+            self.validate()
+
+    def test_current_target_requires_affirmative_deployed_and_verified_exact_source(self):
+        receipt, source = self.target178_fixture()
+        good = copy.deepcopy(receipt)
+        for path in ("deployed","verified"):
+            changed = copy.deepcopy(good)
+            if path == "deployed": changed["deployed"] = False
+            else: changed["target"]["verified"] = False
+            source["sha256"] = self.save(source["path"],changed)
+            with self.subTest(path=path), self.assertRaises(current.StateError):
+                self.validate()
+        source["sha256"] = self.save(source["path"],good)
+        for key in ("deployed_ref","verified_ref"):
+            original = self.state["current_target"][key]
+            self.state["current_target"][key] = self.ref("deploy","/deployed",True)
+            with self.subTest(key=key), self.assertRaises(current.StateError):
+                self.validate()
+            self.state["current_target"][key] = original
+        source["source_links"] = source["source_links"][:1]
+        with self.assertRaises(current.StateError):
+            self.validate()
+
+    def test_current_target_is_required_only_for_explicit178_projection(self):
+        self.target178_fixture()
+        del self.state["current_target"]
+        with self.assertRaises(current.StateError):
             self.validate()
 
     def test_cli_render_without_apply_only_plans(self):

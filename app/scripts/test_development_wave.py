@@ -92,7 +92,7 @@ class CompleteWaveBoundary(unittest.TestCase):
         child.assert_not_called()
 
     def test_release_consumers_bind_bootstrap_and_installed_release_closure(self):
-        names = ["app/deploy/bootstrap/local_server.py", "app/deploy/bootstrap/test_local_server.py", "app/deploy/release/controller.py", "app/scripts/development_wave.py", "app/scripts/future_attempt.py", "app/scripts/evidence_history.py", "app/scripts/performance_measurement176.py", "app/scripts/test_performance_measurement176.py", "app/scripts/compatible_release177.py", "app/scripts/owned_deploy177.py", "app/scripts/verify_owned_deploy177.py", "app/mobile/src/page.tsx"]
+        names = ["app/deploy/bootstrap/local_server.py", "app/deploy/bootstrap/test_local_server.py", "app/deploy/release/controller.py", "app/scripts/development_wave.py", "app/scripts/future_attempt.py", "app/scripts/evidence_history.py", "app/scripts/performance_measurement176.py", "app/scripts/test_performance_measurement176.py", "app/scripts/compatible_release177.py", "app/scripts/owned_deploy177.py", "app/scripts/verify_owned_deploy177.py", "app/scripts/validation178.py", "app/mobile/src/page.tsx"]
         with patch.object(wave.Wave, "sources", return_value=names):
             consumers = self.wave.consumers("release", "release-tests")
         self.assertIn("app/deploy/bootstrap/local_server.py", consumers)
@@ -103,6 +103,7 @@ class CompleteWaveBoundary(unittest.TestCase):
         self.assertIn("app/scripts/compatible_release177.py", consumers)
         self.assertIn("app/scripts/owned_deploy177.py", consumers)
         self.assertIn("app/scripts/verify_owned_deploy177.py", consumers)
+        self.assertIn("app/scripts/validation178.py", consumers)
         self.assertIn("app/scripts/future_attempt.py", consumers)
         self.assertIn("app/scripts/evidence_history.py", consumers)
         self.assertNotIn("app/mobile/src/page.tsx", consumers)

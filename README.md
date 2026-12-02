@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 178：补齐HTTP／连接池验证并纠正当前证据投影 / Guard validation, no new deployment
+
+在未改生产handler/cache/schema的前提下，新增隔离原生验证：**16条测试通过、14条测量**。真实173115字节HTTP导出，来源／会话失权在原2秒周期校验处中断，客户端仅收到准确65536字节前缀并报unexpected EOF；正向完整SHA、取消后gate释放和独立新合法请求通过。两个真实独立数据库同export ID、不同内容的私有Service无混用，**组织ID未碰撞，不冒full-key碰撞**。
+
+默认pool10/1/15s饱和100／200ms超时、显式取消、释放成功、SQL／锁等待取消、事务提交／回滚和连接恢复都取得实际记录，不据人工压力调大生产参数。正常11字节重启探针通过仅说明probe持久性，隔离PG已停止。工具首轮2处Windows路径fixture失败保留；集中repair1只修纯用例，12条定向通过；原生Python工具41条通过，数据库场景未重跑。
+
+当前台账现将177目标单列为严格receipt-bound字段，与169历史baseline分开；同时恢复原170OPT编号语义，不再把177兼容发布放进生命周期OPT24，或组件reuse放进ownedresume OPT26。五组件reuse事实归OPT27，旧177/170回执与计划不改。
+
+This test-only wave adds real loopback HTTP interruption and isolated default-pool boundary evidence. The original2-second authorization refresh remains periodic, not instantaneous zero buffered bytes. Two separate databases collide on export ID only, not the full content token. Current target identities now require exact immutable receipt refs and are rendered separately from historical169 facts. Misplaced177 scope descriptions are corrected only in the current projection; no historical receipt is rewritten and no additional optimization or acceptance credit is invented.
+
+[178最终回执](<docs/quality/evidence/batch-round-178/178-final-verification.json>) · [实际原生结果](<docs/quality/evidence/batch-round-178/native-initial.json>) · [实现及范围](<docs/development/178-batch-functional-closure.md>) · [来源分层](<docs/quality/178-batch-functional-verification.md>)。
+
+当前[服务](<http://192.168.196.204:18480>)仍为177 release r-cd0058a1f2acbd84cfb6e0ca/configlocal-server-177/schema137，**178没有新server包或部署**。32partial／2pending、23formalopen／8draft及CF域名/PG收益调优/AndroidJSAPK/真实外部与公司验收保持开放；noTLS／既有权限／poolPGworker变更，无Docker／WSL／VM／emulator。
+
 ## 177：176优化组件已兼容部署 / Verified compatible deployment
 
 当前服务：**[内网HTTP入口](<http://192.168.196.204:18480>)**，release **r-cd0058a1f2acbd84cfb6e0ca**，configuration **local-server-177**，888文件／schema137。受控操作675f8701415e4cb292041e73a1adad55已committed，无pending／maintenance gate，双指针吻合。

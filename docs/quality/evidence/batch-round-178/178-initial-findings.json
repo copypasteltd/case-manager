@@ -1,0 +1,33 @@
+{
+  "increment": 178,
+  "initial_results_collected": true,
+  "native_initial": {
+    "passed": true,
+    "pass": 16,
+    "fail": 0,
+    "skip": 0,
+    "metrics": 14,
+    "owned_cluster_stopped": true
+  },
+  "tools_initial": {
+    "passed": false,
+    "failed_step": "validation178-tool-tests",
+    "discovered": 12,
+    "failures": 2,
+    "errors": 0
+  },
+  "findings": [
+    {
+      "id": "F178-01",
+      "class": "portable-fixture-path-spelling",
+      "cause": "Two Python contracts compare Windows Path strings against literal POSIX slashes; runner nativeLinux behavior and actual178execution passed",
+      "repair": "Use str(Path(...)) for expected command and Go PATH prefix, no change to runner/environment or application"
+    }
+  ],
+  "repair_paths": [
+    "app/scripts/test_validation178.py"
+  ],
+  "initial_failures_preserved": true,
+  "native_HTTP_pool_measurements_repeated": false,
+  "production_target_177_unchanged": true
+}

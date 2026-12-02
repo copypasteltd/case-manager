@@ -145,7 +145,7 @@ def validate_state(state: dict, root: Path = ROOT) -> dict:
     pending. A mutable plan snapshot may drift and produces a warning; facts
     may not cite it. Only an explicit state edit refreshes that as-of snapshot.
     """
-    _require(isinstance(state, dict) and state.get("format") == 1 and type(state.get("increment")) is int and state["increment"] in {171, 172, 173, 174, 175, 176, 177},
+    _require(isinstance(state, dict) and state.get("format") == 1 and type(state.get("increment")) is int and state["increment"] in {171, 172, 173, 174, 175, 176, 177, 178},
              "Unsupported current-state format/increment")
     increment = state["increment"]
     scope_state = state.get("scope", {})
@@ -226,6 +226,43 @@ def validate_state(state: dict, root: Path = ROOT) -> dict:
                      else pointer(documents[other], link["source_pointer"]))
             _require(isinstance(left, str) and HASH.fullmatch(left) is not None and exact(left, right),
                      "Receipt/source hash binding mismatch")
+
+    if increment >= 178:
+        target = state.get("current_target")
+        fields = ("release_id", "manifest_sha256", "configuration_id", "configuration_sha256",
+                  "artifact_source_sha256", "observer_source_sha256")
+        _require(isinstance(target, dict) and target.get("evidence") == "reused"
+                 and target.get("formal_acceptance") is False, "Current target requires an explicit receipt-bound retained observation")
+        refs = target.get("refs")
+        _require(isinstance(refs, dict) and set(refs) == set(fields), "Current target fields need exact receipt refs")
+        source_id = target.get("source")
+        _require(source_id in documents and definitions[source_id]["role"] in EVIDENCE_ROLES
+                 and definitions[source_id]["retention"] == "immutable", "Current target requires pinned immutable deployment evidence")
+        for key in fields:
+            ref = refs[key]
+            _require(isinstance(ref, dict) and ref.get("source") == source_id
+                     and exact(ref.get("equals"), target.get(key)) and exact(assertion(ref), target[key]),
+                     "Current target identity differs from deployment receipt: " + key)
+            _require(isinstance(target[key], str), "Current target identity must be text")
+            if key.endswith("sha256"):
+                _require(HASH.fullmatch(target[key]) is not None, "Current target digest is not SHA-256")
+        _require(re.fullmatch(r"r-[a-f0-9]{24}", target["release_id"]) is not None
+                 and target["release_id"] == "r-" + target["manifest_sha256"][:24]
+                 and re.fullmatch(r"[a-z][a-z0-9-]{2,63}", target["configuration_id"]) is not None,
+                 "Current target release/configuration shape differs")
+        for key in ("deployed_ref", "verified_ref"):
+            ref = target.get(key)
+            _require(isinstance(ref, dict) and ref.get("source") == source_id
+                     and ref.get("pointer", "").split("/")[-1] == key.removesuffix("_ref")
+                     and ref.get("equals") is True and assertion(ref) is True,
+                     "Current target has no affirmative deployed/verified receipt")
+        _require(any(link.get("pointer") == refs["artifact_source_sha256"].get("pointer")
+                     and definitions[link["source"]]["role"] == "source-freeze"
+                     for link in definitions[source_id].get("source_links", []))
+                 and any(link.get("pointer") == refs["observer_source_sha256"].get("pointer")
+                         and definitions[link["source"]]["role"] == "source-freeze"
+                         for link in definitions[source_id].get("source_links", [])),
+                 "Current target artifact and observer sources need separate exact freeze links")
 
     for source in sources:
         binding = source.get("digest_binding")
@@ -371,14 +408,26 @@ def render_markdown(state: dict, report: dict) -> str:
              "> **状态：" + state["delivery_phase"] + "。计划不是实现，本机通过不是目标启用，目标启用不是正式验收。**",
              "> Source-only/current projection: no automatic promotion from declared plans or a passing aggregate receipt.", "",
              "单一结构化来源：" + _link(STATE_PATH) + "。23个正式包保持open；5项excluded原样保留，34项171初始status均为pending。", "",
-             "## 1. 基线事实 / Receipt-bound baseline", "",
-             "以下是169已有回执的reused事实，不是171重新访问服务器或重新执行测试。", "",
+             "## 1. 分层事实与历史基线 / Layered facts and retained baseline", "",
+             "下表各层按自身精确回执标注fresh/reused；原169历史事实在单独表中保留，不代表当前部署身份。", "",
              "| 层 / Layer | 状态 / State | 证据 / Evidence | 解释 / Boundary |",
              "| --- | --- | --- | --- |"]
     for name in LAYERS:
         item = state["baseline_layers"][name]
         lines.append("| " + " | ".join(_cell(value) for value in (name, item["state"], item["evidence"], item["note"])) + " |")
-    lines += ["", "| 事实 / Fact | 精确回执值 / Exact receipt value |", "| --- | --- |"]
+    target = state.get("current_target")
+    if state["increment"] >= 178 and target:
+        lines += ["", "### 当前已部署目标 / Current verified deployment", "",
+                  "仅采用明确pin的部署与独立核验回执；这是retained观察，不表示本次重新部署。", "",
+                  "| 当前字段 / Current field | 精确回执值 / Receipt-bound value |", "| --- | --- |"]
+        for key in ("release_id", "manifest_sha256", "configuration_id", "configuration_sha256",
+                    "artifact_source_sha256", "observer_source_sha256"):
+            lines.append("| " + _cell(key) + " | " + _cell(target[key]) + " |")
+        lines += ["", "部署来源：" + _link(definitions[target["source"]]["path"])
+                  + "；artifact与observer来源分开，未推得formal/business acceptance。"]
+    lines += ["", "### 原169历史事实 / Historical169 facts, not the current target", "",
+              "以下baseline facts保持原回执，不用旧release/config覆盖上方当前目标。", "",
+              "| 事实 / Fact | 精确历史回执值 / Exact historical value |", "| --- | --- |"]
     for fact in state["baseline_facts"]:
         lines.append("| " + _cell(fact["key"]) + " | " + _cell(fact["ref"]["equals"]) + " |")
     lines += ["", "active/ready只说明已有回执时点；不证明worker持续消费、后续可用性或完整业务签署。八Skill仍draft；249不启broker；未配置cloud/model/TG保持停用；Android延期。", "",
