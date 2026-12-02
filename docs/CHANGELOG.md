@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 177 — Exact compatible deployment of measured176 components
+
+- Complete3-task assembly/plan/apply/readonly-verifier/source-consumer wave sealed3006sources before unifiedchecks; five exact176components reused,0compilercommands. New888file/schema137 compatibilitymanifest preserves172fourunitbytes and installed172helpers/site, does not silently installfuture173dependencies.
+- Release r-cd0058a1f2acbd84cfb6e0ca / configuration local-server-177 / operation675f8701415e4cb292041e73a1adad55 committed; no pending/gate, pointersmatch. IndependentreadonlyHTTP/API/staticgzip/schema137/PG18.6nonElevatedroles/80connections128MBdurabilityon checks pass. All75priorrunningservices preserved, DBPID899938unchanged, oldconfig/modes/owner/xattrs preserved, noDBrestart/migrate orTLS/PGpoolworkerchange.
+- InitialWindowsportablefixtures andnativePythonenterContextfailure retained; postverify inventedimmutableheader and PostgreSQLinet hostmasknormalization refusals retained. Artifactrepair2 andobserverrepair4 keptdistinct, noactivationreplayafterobserverfixes. Native65pass+affectedobserver10pass/latest57retained+10fresh=67coverage, notfull67rerun. Anonymousbrowserdaemonfailedbeforeasession, no new screenshot/visualacceptance.
+- [最终部署回执](<quality/evidence/batch-round-177/177-final-verification.json>) · [独立核验](<quality/evidence/batch-round-177/177-deployment-verification-repair4.json>)。32partial2pending/23formalopen/eightdraft; CFdomain/PGtuning/AndroidJSAPK/realexternalbusinessacceptance remain open.
+
 ## 176 — Measured bounded file, CSV and scheduler optimizations
 
 - Complete4-task production/consumer/fixture/tool wave sealed2999 source files before unified checks. Actual non-empty file page client SQL=2 (company100:561→2; project100:661→2), original detail/seed capability oracle preserved. Scheduler1000:5001→4001 SQL, per-item DB clock/job transactions/dedup/fence unchanged; earlier control observation explicitly disclosed.

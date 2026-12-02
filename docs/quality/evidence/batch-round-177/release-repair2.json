@@ -1,0 +1,32 @@
+{
+  "increment": 177,
+  "phase": "release",
+  "attempt": "repair2",
+  "steps": [
+    {
+      "step": "compatible-assembly-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 11.781,
+      "private_log": "app/.local/batch-round-177/release-repair2/compatible-assembly-tests.log",
+      "log_sha256": "d958f9576e42e1ea341cb3b0d60af80aac4d1cec482566b56060dcac0244ad6b",
+      "discovered_tests": 12,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+  "freeze_record_sha256": "9f7fbe1abee6b44b5584a006f3cbdafddeb946e8dd9330bbb8e7bc87d5c6b784",
+  "runner_sha256": "dcd19a3cc0dcfc5b2120723ea031920c6f9e0daf9e63356ec3dd5b39dc2b5f59",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": true,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

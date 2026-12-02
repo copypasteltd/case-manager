@@ -1,0 +1,39 @@
+{
+  "increment": 177,
+  "all_initial_results_collected": true,
+  "assembly_initial": {
+    "passed": true,
+    "release_id": "r-e4f86e380354320c108dc3d8",
+    "manifest_sha256": "e4f86e380354320c108dc3d837e4b152c1d400cf026c03c21c97c6e55222e8d7",
+    "archive_sha256": "6bae2a82ca36a12ac1d89ea89aa271c969723cfd96d2b8f10e34e69058ea04fa",
+    "files": 888,
+    "schema": 137,
+    "compiled_this_attempt": false
+  },
+  "tool_failure": {
+    "step": "owned-deploy-tests",
+    "discovered": 11,
+    "errors": 4,
+    "failures": 1
+  },
+  "findings": [
+    {
+      "id": "F177-01",
+      "class": "portable-fixture",
+      "cause": "Path.write_text emitted Windows CRLF while exact Nginx expected UTF8 LF bytes",
+      "repair": "Write exact encoded bytes; keep production exact site validation"
+    },
+    {
+      "id": "F177-02",
+      "class": "zero-effect-fixture",
+      "cause": "Fixture forbade all os.open including tarfile O_RDONLY",
+      "repair": "Reject only mutation flags; explicitly allow read-only open, preserve no-lock/no-write assertions"
+    }
+  ],
+  "source_repair_paths": [
+    "app/scripts/test_owned_deploy177.py"
+  ],
+  "production_tool_changed": false,
+  "target_deployment_effects": false,
+  "initial_failures_preserved": true
+}

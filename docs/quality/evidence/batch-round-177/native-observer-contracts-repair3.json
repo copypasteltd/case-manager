@@ -1,0 +1,17 @@
+{
+  "increment": 177,
+  "source_attempt": "repair3",
+  "source_sha256": "a3a3c4183bbb9b95af73f5d0eb9277d574c05cfe68c91812fffe40a09009a36f",
+  "passed": true,
+  "tests": 9,
+  "errors": 0,
+  "failures": 0,
+  "skips": 0,
+  "output": "test_all_75_baseline_services_are_a_subset_with_no_count_equivalence (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_database_projection_excludes_unknown_private_fields (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_exact_committed_identity_and_no_pending_gate (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_legacy_one_year_static_cache_is_verified_without_invented_directive (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_loaded_legacy_dependencies_do_not_invent_database_requirement (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_private_configuration_identity_only_exact_bytes_and_no_disclosure (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_rejected_command_has_no_effect_and_cli_errors_are_fixed (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_request_projection_requires_current_identity_and_rejects_raw_request (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\ntest_xattr_hash_sorts_names_hashes_values_and_never_returns_them (test_verify_owned_deploy177.ReadonlyVerificationTests) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.003s\n\nOK\n",
+  "log_sha256": "6ba0f8e0b3b163657e4d6c6103da811af2ef1b16c8ddbdb21591a5017e659c3d",
+  "source_pins": {
+    "verify_owned_deploy177.py": "9ba73b65bd0e6957177fff6bb04fad2015d86c661e3a30df32c62a5f75aa7879",
+    "test_verify_owned_deploy177.py": "aaed85ec44c23c7094a7f86ed69104216acaff430585691815fee89106aef219"
+  },
+  "production_touched": false
+}

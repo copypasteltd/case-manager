@@ -1,0 +1,21 @@
+{
+  "increment": 177,
+  "activation_state": "committed",
+  "operation_id": "675f8701415e4cb292041e73a1adad55",
+  "release_id": "r-cd0058a1f2acbd84cfb6e0ca",
+  "readonly_refusal_attempt": "repair3",
+  "finding": {
+    "class": "PostgreSQL-inet-text-observer-normalization",
+    "cause": "inet_server_addr()::text renders127.0.0.1/32; actual loopback identity/durability/schema/roles correct but observer expected bare address",
+    "repair": "Accept only exact127.0.0.1/32 or::1/128 host representations plus bare host; reject broad subnets/other addresses"
+  },
+  "repair_scope": [
+    "app/scripts/verify_owned_deploy177.py",
+    "app/scripts/test_verify_owned_deploy177.py"
+  ],
+  "artifact_source_attempt": "repair2",
+  "observer_source_attempt": "repair4",
+  "activation_replayed": false,
+  "database_or_service_changes": false,
+  "failures_retained": true
+}

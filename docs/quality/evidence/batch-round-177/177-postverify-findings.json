@@ -1,0 +1,28 @@
+{
+  "increment": 177,
+  "activation_state": "committed",
+  "operation_id": "675f8701415e4cb292041e73a1adad55",
+  "release_id": "r-cd0058a1f2acbd84cfb6e0ca",
+  "configuration_id": "local-server-177",
+  "initial_postverification_passed": false,
+  "diagnostic_current": {
+    "pending_operation": null,
+    "maintenance_closed": false,
+    "pointers_match_committed": true
+  },
+  "finding": {
+    "class": "overstated-verifier-contract",
+    "cause": "Verifier required immutable Cache-Control directive despite preserved exact172 site providing max-age=31536000 only; actual identity/gzip SHA and decompression all pass",
+    "repair": "Verify preserved legacy max-age directive and byte integrity, report immutable directive presence separately; no site/header/application change"
+  },
+  "repair_scope": [
+    "app/scripts/verify_owned_deploy177.py",
+    "app/scripts/test_verify_owned_deploy177.py"
+  ],
+  "deployed_artifact_source_attempt": "repair2",
+  "postverify_repair_new_source_attempt": "repair3",
+  "reassembly_or_activation_required": false,
+  "activation_replayed": false,
+  "site_units_tools_or_permissions_changed": false,
+  "failures_retained": true
+}

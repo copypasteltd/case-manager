@@ -1,0 +1,26 @@
+{
+  "increment": 177,
+  "source_attempt": "repair1",
+  "source_sha256": "84d8ac58ab4bb474f774463ee67abfbf18f548694dccf677701445004dd39798",
+  "native_tool_execution": {
+    "uid": 1000,
+    "discovered": 65,
+    "pass": 53,
+    "errors": 12,
+    "failures": 0,
+    "skips": 0,
+    "passed": false
+  },
+  "finding": {
+    "class": "native-Python-test-fixture",
+    "cause": "Ubuntu Python TestCase lacks enterContext; assembly fixture setup aborted before twelve test bodies",
+    "repair": "Use ExitStack plus addCleanup(stack.close), no production tool change"
+  },
+  "raw_native_output_retained": "Tool execution transcript; no public log file captured before client exception",
+  "repair1_assembly": {
+    "state": "completed-before-cancellation-request; retained-not-final",
+    "reason": "Job was already completed with exit0 when stop was requested; source repair2 needs a new exact package, no target effects"
+  },
+  "target_writes": false,
+  "initial_failures_preserved": true
+}

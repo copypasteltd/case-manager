@@ -1,5 +1,21 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 177：176优化组件已兼容部署 / Verified compatible deployment
+
+当前服务：**[内网HTTP入口](<http://192.168.196.204:18480>)**，release **r-cd0058a1f2acbd84cfb6e0ca**，configuration **local-server-177**，888文件／schema137。受控操作675f8701415e4cb292041e73a1adad55已committed，无pending／maintenance gate，双指针吻合。
+
+177复用176已独立构建、测试和测量的五组件精确字节，不新增编译；仅采用172现有四unit字节、补兼容来源metadata，生成新manifest，而非修改176旧包。原已安装工具／unit／Nginx site未替换、不daemon-reload，不迁移或重启数据库。原75个运行服务全部保留；DB PID899938未变。旧配置7文件、既有模式／owner／扩展属性前后核对通过，root0777保持。
+
+Web／匿名API／内部ready、外部health隐藏、3个静态资源原文与gzip摘要及解压、双数据库低权限角色与137项schema hash、PG18.6／80连接／128MB／三项durability on、发布身份结构化日志均独立只读核对通过。保留旧site的一年缓存，不虚构它原来没有的immutable指令。
+
+所有177应用／调用方／用例／工具先齐并各attempt封存3006份源码，再统一检查。原生repair2工具65通过、0skip；观察器定向repair4为10通过，latest coverage57未受影响+10fresh=67，**不是67条整批重跑**。Windows换行／只读open与Python enterContext便携fixture失败、首次postverify缓存指令／inet文本规范差异均保留。产物来源repair2，最终只读观察器来源repair4；修观察器后未重组装或重放激活。
+
+The exact176 file-page, immutable-CSV-byte reuse and scheduler components are now installed through a new177 compatibility manifest. The five component outputs are reused byte-for-byte; no compiler ran. Existing172 units, installed helpers, site, database process and permissions remain unchanged, all75 prior running services are preserved, and independent read-only checks confirm the exact release/configuration, schema, roles, static gzip and readiness. Artifact repair2 and observer repair4 are deliberately separate evidence layers; all failed attempts remain. Anonymous browser capture could not start because of a Windows daemon Job Object restriction, so no new screenshot or visual/business acceptance is claimed.
+
+[最终部署回执](<docs/quality/evidence/batch-round-177/177-final-verification.json>) · [独立目标核验](<docs/quality/evidence/batch-round-177/177-deployment-verification-repair4.json>) · [实现与来源](<docs/development/177-batch-functional-closure.md>) · [运行边界](<docs/operations/15-compatible-http-release177.md>) · [验证记录](<docs/quality/177-batch-functional-verification.md>)。
+
+32partial／2pending（OPT13无调参证据、OPT28未知CF域名），23formalopen／8Skillsdraft；noTLS／HTTPS／CA、noexistingmodechange、noDocker／WSL／VM／emulator。Android新JS/APK、实际慢速HTTP中断、真实公司／云／模型／TG／平台正式验收保持开放。以下176及更早记录保留各自当时边界。
+
 ## 176：按实测基线完成代码减量 / Measured code optimizations — not deployed
 
 完整四任务应用／HTTP／用例／工具批次先实现，initial和repair1各封存2999份源码再统一验证。文件当前页采用一次集合能力投影；CSV只复用已核验不可变字节、每次保当前会话／权限／来源／过期／快照完整性；调度首查询投影org/control，保逐项DB clock、独立事务、去重与worker fence。

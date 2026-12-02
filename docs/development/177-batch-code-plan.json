@@ -1,0 +1,1509 @@
+{
+  "increment": 177,
+  "base_commit": "16d02336a5efdd8030f3208ea4cfaadd5a80ce06",
+  "optimization_source": "docs/development/170-optimization-backlog.json",
+  "schema_before": 137,
+  "schema_target": 137,
+  "code_wave_complete": true,
+  "tests_started": false,
+  "protocol": "176verifiedsource/components+fresh172readonlyfacts->complete177compatibility/planapply/consumerfixturetools->rawseal->unifiedcontracts+assembly+independentinspection->freshplan->exactapply->readonlyverification. Preserveoldartifacts/config/unit/tools/modes; noDBrestartormigration/TLS/parameterchanges.",
+  "packages": [
+    {
+      "id": "GAP-01",
+      "name": "项目完整管理",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-01.md",
+      "implementation_locations": [
+        "app/backend/internal/project",
+        "app/backend/internal/project/task_participants.go",
+        "app/backend/internal/workbench/task_inventory.go",
+        "app/backend/migrations/0124_task_collaboration.sql",
+        "app/mobile/src/pages/home/task-inventory.tsx",
+        "app/mobile/src/pages/project",
+        "app/web/src/ProjectReferenceSelect.tsx",
+        "app/web/src/Projects.tsx",
+        "app/web/src/TaskWorkbench.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/backend/migrations/0131_closeout_subscription_calendar.sql",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "公司项目模板、目录、角色与结项制度配置；真实完整项目旅程验收。166当地日期核查保持。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-01",
+        "OPT-15",
+        "OPT-16",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-02",
+      "name": "合同、采购、报销",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-02.md",
+      "implementation_locations": [
+        "app/backend/internal/contracts",
+        "app/backend/internal/spend",
+        "app/backend/internal/workflow",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx"
+      ],
+      "prior_remaining": "合同、采购、报销审批制度、金额权限及实际样本验收；邀请与上传补齐不等于OA制度已采纳。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-02",
+        "OPT-15",
+        "OPT-16",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-03",
+      "name": "费用、订阅与报表",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-03.md",
+      "implementation_locations": [
+        "app/backend/internal/finance",
+        "app/mobile/src/pages/finance"
+      ],
+      "prior_remaining": "公司币种、汇率、舍入、费用及摊销制度采纳与实际财务旅程验收；保留独立本金/现金单位和期次证据。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-02",
+        "OPT-05",
+        "OPT-10",
+        "OPT-11",
+        "OPT-23",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-04",
+      "name": "文件正文、预览与检索",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-04.md",
+      "implementation_locations": [
+        "app/backend/internal/files",
+        "app/backend/internal/documenttext",
+        "app/backend/internal/agent/file_session.go"
+      ],
+      "prior_remaining": "本轮补全新上传的全文来源身份；复杂Office版式/高级编辑仍未支持，PDF/OCR及Office真实样本效果待验收。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-09",
+        "OPT-19",
+        "OPT-20",
+        "OPT-22"
+      ]
+    },
+    {
+      "id": "GAP-05",
+      "name": "文件生命周期",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-05.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/file_abandonment.go",
+        "app/backend/internal/files",
+        "app/mobile/src/pages/files/history-restores.tsx",
+        "app/mobile/src/pages/scan/index.tsx",
+        "app/mobile/src/pages/uploads/scan-controls.tsx",
+        "app/backend/internal/files/agent_drafts.go",
+        "app/backend/migrations/0129_agent_file_sessions.sql"
+      ],
+      "prior_remaining": "本轮接通已有原件及已完成未提交上传清理服务；未知对象身份、未知孤儿及云上实际清理验收仍开放。",
+      "confirmed_code_tasks": [
+        "C177-02"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-20",
+        "OPT-24"
+      ]
+    },
+    {
+      "id": "GAP-06",
+      "name": "账号生命周期",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-06.md",
+      "implementation_locations": [
+        "app/backend/internal/identity",
+        "app/backend/internal/authz",
+        "app/backend/internal/identity/invitation_reissues.go",
+        "app/mobile/src/pages/settings/members.tsx"
+      ],
+      "prior_remaining": "本轮补齐过期邀请重发、原会话复核与四端成员入口；公司开户/可信交付/MFA恢复制度及正式验收待定。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-07",
+      "name": "统一后台管理",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-07.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/skill_releases.go",
+        "app/backend/internal/telegram",
+        "app/backend/internal/storageconfig",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/web/src/StorageOperations.tsx",
+        "app/packages/contracts/src/fixed-delivery-navigation.ts",
+        "app/backend/migrations/0132_telegram_grant_delivery.sql",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py"
+      ],
+      "prior_remaining": "保留已有组织审计、运行时、TG、存储运维与精确回执；实际服务配置及组织管理员验收仍开放。",
+      "confirmed_code_tasks": [
+        "C177-02",
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-07",
+        "OPT-18",
+        "OPT-28",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-08",
+      "name": "工作台与通知",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-08.md",
+      "implementation_locations": [
+        "app/backend/internal/notification",
+        "app/backend/internal/project/task_participants.go",
+        "app/backend/internal/workbench",
+        "app/backend/internal/workbench/task_inventory.go",
+        "app/backend/migrations/0124_task_collaboration.sql",
+        "app/backend/migrations/0127_agent_fixed_notifications.sql",
+        "app/mobile/src/pages/secretary/fixed-delivery.tsx",
+        "app/packages/contracts/src/fixed-deliveries.ts",
+        "app/web/src/ConversationFixedDelivery.tsx",
+        "app/packages/contracts/src/fixed-delivery-navigation.ts",
+        "app/backend/migrations/0132_telegram_grant_delivery.sql",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "保留工作台、普通站内通知及个人TG同意/未知状态对账；真实群组/接收人和跨渠道收件验收待提供配置。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-01",
+        "OPT-03",
+        "OPT-04",
+        "OPT-11",
+        "OPT-12",
+        "OPT-16",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-09",
+      "name": "真实Codex秘书接入",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-09.md",
+      "implementation_locations": [
+        "app/agent-runtime/src",
+        "app/backend/internal/agentworker",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "真实Codex供应商/模型/服务配置后验证完整会话及工具执行；已有固定SDK/原生broker代码不冒充真实模型通过。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-21",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-10",
+      "name": "AI原生执行隔离",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-10.md",
+      "implementation_locations": [
+        "app/backend/internal/nativeruntime",
+        "app/deploy/native",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py"
+      ],
+      "prior_remaining": "目标Linux的systemd/cgroup/身份/网络隔离与资源限制安装验收；Windows检查不证明目标隔离已部署。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-21",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-11",
+      "name": "AI计划与授权",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-11.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/business_revisions.go",
+        "app/backend/internal/agent/fixed_deliveries.go",
+        "app/backend/internal/agent/mutations.go",
+        "app/backend/internal/agent/telegram_disclosure.go",
+        "app/backend/internal/agent/telegram_handoff.go",
+        "app/backend/internal/agent/telegram_write_grants.go",
+        "app/backend/internal/files/agent_scope_transfer.go",
+        "app/backend/migrations/0125_telegram_write_grants.sql",
+        "app/backend/migrations/0126_agent_fixed_scope_transfers.sql",
+        "app/backend/migrations/0127_agent_fixed_notifications.sql",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/mobile/src/pages/secretary/fixed-delivery.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx",
+        "app/packages/contracts/src/fixed-deliveries.ts",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/web/src/ConversationFixedDelivery.tsx",
+        "app/web/src/TelegramWriteGrant.tsx",
+        "app/backend/internal/agent/file_session.go",
+        "app/packages/contracts/src/fixed-delivery-navigation.ts",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "保留固定人工授权、现有文件范围迁移和原任务回执；真实模型计划/授权/失效旅程待验收。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-23",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-12",
+      "name": "秘书业务工具",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-12.md",
+      "implementation_locations": [
+        "app/backend/internal/agent",
+        "app/backend/internal/agentworker",
+        "app/skills",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "保留当前各固定业务工具及受控参数边界；超出现有工具协议的自由业务处理未开放，真实Codex执行待验收。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-20",
+        "OPT-22",
+        "OPT-23",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-13",
+      "name": "八项Skill正式发布",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-13.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/skill_releases.go",
+        "app/agent-runtime/src/skills.ts",
+        "app/skills",
+        "app/backend/internal/agent/business_revisions.go",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py"
+      ],
+      "prior_remaining": "全部八项Skill仍draft；目标原生环境的精确包安装、真实模型调用及业务验收未完成。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-21",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-15",
+      "name": "股东TG入口",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-15.md",
+      "implementation_locations": [
+        "app/backend/internal/telegram",
+        "app/backend/internal/agent/telegram_handoff.go",
+        "app/deploy/release/telegram_config.py",
+        "app/backend/internal/telegram/config_file.go"
+      ],
+      "prior_remaining": "股东群、Bot及绑定配置后验证真实入站/投递/披露和人工对账；本轮修复独立工具包依赖。",
+      "confirmed_code_tasks": [],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-19",
+        "OPT-21",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-16",
+      "name": "Android构建与发布",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-16.md",
+      "implementation_locations": [
+        "app/mobile/android",
+        "app/mobile/android/app/build.gradle",
+        "app/mobile/src/platform",
+        "app/scripts/android_release.py",
+        "app/scripts/build_android.py",
+        "app/scripts/test_android_release161.py",
+        "app/scripts/build_candidate_164.py",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts"
+      ],
+      "prior_remaining": "Android Java摘要代码与纯JVM用例本轮更新；Android JS/新APK继续按加速指令延期，APK164固定163/129，正式签名资料待提供。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-30",
+        "OPT-33",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-18",
+      "name": "四端业务覆盖",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-18.md",
+      "implementation_locations": [
+        "app/backend/internal/agent/business_revisions.go",
+        "app/backend/internal/httpapi/round161_notification_integration_test.go",
+        "app/backend/internal/httpapi/round161_scope_integration_test.go",
+        "app/backend/internal/httpapi/round161_tasks_integration_test.go",
+        "app/backend/internal/httpapi/round161_telegram_integration_test.go",
+        "app/backend/internal/project/task_participants.go",
+        "app/backend/internal/workbench/task_inventory.go",
+        "app/backend/migrations/0124_task_collaboration.sql",
+        "app/mobile/src",
+        "app/mobile/src/pages/secretary/business-preparation.tsx",
+        "app/mobile/src/platform/batch161.test.ts",
+        "app/packages/contracts/src",
+        "app/scripts/check_batch_round161.mjs",
+        "app/scripts/run_batch_round161.py",
+        "app/scripts/verify_batch_round161.py",
+        "app/web/src",
+        "app/web/src/ConversationBusinessPreparation.tsx",
+        "app/mobile/src/pages/secretary/file-updates.tsx",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md",
+        "app/backend/internal/project/service.go",
+        "app/backend/internal/project/approved_plan_initialization.go",
+        "app/backend/internal/agent/plan_mutations.go",
+        "app/backend/internal/httpapi/agent_project_template_initialization_integration_test.go"
+      ],
+      "prior_remaining": "四端当前源码入口和本轮统一本地验证单列；121完整回归与APK164明确复用，当前业务正式验收仍开放。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-01",
+        "OPT-02",
+        "OPT-03",
+        "OPT-04",
+        "OPT-05",
+        "OPT-09",
+        "OPT-10",
+        "OPT-11",
+        "OPT-14",
+        "OPT-15",
+        "OPT-16",
+        "OPT-17",
+        "OPT-30",
+        "OPT-31",
+        "OPT-33",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-19",
+      "name": "微信／抖音平台接入与发布准备",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-19.md",
+      "implementation_locations": [
+        "app/backend/internal/miniapp",
+        "app/mobile/config",
+        "app/mobile/src/platform",
+        "app/web/src/ProjectInitialization.tsx",
+        "app/web/src/ProjectTemplatesFiles.tsx",
+        "app/web/src/ProjectCloseout.tsx",
+        "app/mobile/src/pages/project/initialization.tsx",
+        "app/mobile/src/pages/project/closeout.tsx",
+        "app/packages/contracts/src/project-initialization.ts",
+        "app/scripts/build_openapi.py",
+        "app/packages/contracts/src/api.d.ts"
+      ],
+      "prior_remaining": "微信/抖音的AppID、服务域名、主体资质及平台审核资料待提供；本轮构建结果不替代平台准入。",
+      "confirmed_code_tasks": [
+        "C177-02"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-21",
+        "OPT-28",
+        "OPT-33",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-20",
+      "name": "实际OSS＋R2",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-20.md",
+      "implementation_locations": [
+        "app/backend/internal/objectstore",
+        "app/backend/internal/files",
+        "app/backend/internal/uploadworker",
+        "app/backend/internal/project/initialization.go",
+        "app/backend/internal/project/initialization_worker.go",
+        "app/backend/internal/project/template_files_schema.go",
+        "app/backend/internal/httpapi/project_initialization.go",
+        "app/backend/internal/httpapi/project_initialization_integration_test.go",
+        "app/backend/internal/files/project_templates.go",
+        "app/backend/cmd/platform/project_template_worker.go",
+        "app/backend/internal/storageconfig/project_templates.go",
+        "app/backend/migrations/0137_project_template_files.sql"
+      ],
+      "prior_remaining": "真实OSS/R2账号、Bucket/CORS/版本及独立身份配置待提供；大文件吞吐/实网120GB专项仍在移出范围。",
+      "confirmed_code_tasks": [
+        "C177-02"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-18",
+        "OPT-20",
+        "OPT-21",
+        "OPT-24",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-23",
+      "name": "服务监控与告警",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-23.md",
+      "implementation_locations": [
+        "app/backend/internal/notification",
+        "app/backend/internal/servicestatus",
+        "app/backend/internal/statusbridge",
+        "app/deploy/monitoring",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py"
+      ],
+      "prior_remaining": "独立监控目标机、应用机及真实外部收件地址/通道配置与验收；166原生方案和上游锁定保持。",
+      "confirmed_code_tasks": [
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-07",
+        "OPT-08",
+        "OPT-12",
+        "OPT-29",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-24",
+      "name": "生产部署与发布工程",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-24.md",
+      "implementation_locations": [
+        ".github/workflows",
+        "app/backend/internal/telegram/config_file.go",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/deploy/native",
+        "app/deploy/release",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/telegram_config.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/deploy/release/test_native_release.py",
+        "app/scripts/build_candidate_164_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "本轮修复受控清理服务和全部四个Python工具依赖；真实Linux/HTTPS/systemd/受控切换验收待服务器资料。",
+      "confirmed_code_tasks": [
+        "C177-01",
+        "C177-02",
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-06",
+        "OPT-07",
+        "OPT-08",
+        "OPT-13",
+        "OPT-17",
+        "OPT-25",
+        "OPT-26",
+        "OPT-27",
+        "OPT-28",
+        "OPT-29",
+        "OPT-30",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-25",
+      "name": "生产数据持久化",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-25.md",
+      "implementation_locations": [
+        "app/backend/internal/platform",
+        "app/backend/migrations",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "生产PostgreSQL普通升级、独立应用/迁移身份与TLS的目标安装验收；开发PG100/API保持原样，历史迁移/容灾不重列门槛。",
+      "confirmed_code_tasks": [
+        "C177-01",
+        "C177-02",
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-06",
+        "OPT-07",
+        "OPT-08",
+        "OPT-09",
+        "OPT-10",
+        "OPT-11",
+        "OPT-12",
+        "OPT-13",
+        "OPT-25",
+        "OPT-26",
+        "OPT-29",
+        "OPT-31",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-26",
+      "name": "依赖安全与产物",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-26.md",
+      "implementation_locations": [
+        "app/package-lock.json",
+        "app/deploy/release",
+        "app/scripts/verify_candidate_164.py",
+        "app/agent-runtime/src/skill-release.ts",
+        "app/agent-runtime/src/skill-release.test.ts",
+        "app/scripts/build_native_runtime_release.py",
+        "app/scripts/build_production_release.py",
+        "app/scripts/skill_release_packaging_test.py",
+        "app/deploy/release/broker_service.py",
+        "app/deploy/release/catalog.py",
+        "app/deploy/release/controller.py",
+        "app/deploy/release/test_deployment_boundary.py",
+        "app/deploy/release/test_native_release.py",
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "本轮打包后隔离运行安装版控制器并校验全部服务；真实目标产物/正式签名验收仍开放，旧依赖审查不冒充本轮重跑。",
+      "confirmed_code_tasks": [
+        "C177-01",
+        "C177-02",
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-06",
+        "OPT-17",
+        "OPT-21",
+        "OPT-25",
+        "OPT-27",
+        "OPT-28",
+        "OPT-30",
+        "OPT-31",
+        "OPT-32",
+        "OPT-33",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "GAP-28",
+      "name": "当前范围完整验收",
+      "acceptance_state": "open",
+      "audit_state": "reviewed",
+      "audit_record": "docs/development/177-audit/GAP-28.md",
+      "implementation_locations": [
+        "app/deploy/bootstrap/local_server.py",
+        "app/deploy/bootstrap/test_local_server.py",
+        "app/scripts/run_batch_round.py",
+        "app/scripts/run_batch_round163.py",
+        "app/scripts/run_gap_closure_batch.py",
+        "app/scripts/test_gap_closure_batch.py",
+        "app/scripts/verify_acceptance_applicability.py",
+        "app/scripts/verify_current_scope.py",
+        "docs/delivery/05-functional-closure-169.md",
+        "docs/development/169-batch-functional-closure.md",
+        "docs/quality/169-batch-functional-verification.md"
+      ],
+      "prior_remaining": "23项正式验收仍开放；本轮完成明确的代码/用例/工具后统一验证，未提供制度/配置及延期项逐项保留。",
+      "confirmed_code_tasks": [
+        "C177-01",
+        "C177-02",
+        "C177-03"
+      ],
+      "current_remaining": "Formalbusiness/company/external/platformacceptanceopen;177controlleddeploymentnotfullacceptance",
+      "optimization_items": [
+        "OPT-06",
+        "OPT-13",
+        "OPT-26",
+        "OPT-27",
+        "OPT-30",
+        "OPT-31",
+        "OPT-32",
+        "OPT-34"
+      ]
+    }
+  ],
+  "code_tasks": [
+    {
+      "id": "C177-01",
+      "optimization_items": [
+        "OPT-26",
+        "OPT-27"
+      ],
+      "description": "Explicit compatible assembly from exact176sealedcomponents and172legacy4unitbytes, newmanifest/receipt nooldarchiveedit/noinstalledtoolreplace",
+      "files": [
+        "app/scripts/compatible_release177.py",
+        "app/scripts/test_compatible_release177.py"
+      ],
+      "state": "implemented"
+    },
+    {
+      "id": "C177-02",
+      "optimization_items": [
+        "OPT-24",
+        "OPT-25",
+        "OPT-27",
+        "OPT-28"
+      ],
+      "description": "Zeroeffectplan and planhash-bound controlledstage/activate177 using exactinstalled172tools, no unit/site/DB/mode changes and onlyapiidentitynewconfig",
+      "files": [
+        "app/scripts/owned_deploy177.py",
+        "app/scripts/test_owned_deploy177.py"
+      ],
+      "state": "implemented"
+    },
+    {
+      "id": "C177-03",
+      "optimization_items": [
+        "OPT-30",
+        "OPT-31"
+      ],
+      "description": "Current177sourcebounddeploymentreceipts/consumerfixtures; retain176test/measurement/artifact identity separately",
+      "files": [
+        "app/scripts/current_state.py",
+        "app/scripts/test_current_state.py",
+        "app/scripts/development_wave.py",
+        "app/scripts/test_development_wave.py",
+        "app/scripts/run_optimization_batch.py",
+        "app/scripts/test_optimization_batch177.py",
+        "app/scripts/verify_owned_deploy177.py",
+        "app/scripts/test_verify_owned_deploy177.py"
+      ],
+      "state": "implemented"
+    }
+  ],
+  "optimization_dispositions": [
+    {
+      "id": "OPT-01",
+      "title": "统一任务清单深链接与Web路由",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-01",
+        "GAP-08",
+        "GAP-18"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "OPT-02",
+      "title": "财务提交中的关闭保护与未知结果续接",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-02",
+        "GAP-03",
+        "GAP-18"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "OPT-03",
+      "title": "移动完整待办到期状态机",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-08",
+        "GAP-18"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "OPT-04",
+      "title": "移动首页只读分区故障隔离",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-08",
+        "GAP-18"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "OPT-05",
+      "title": "财务导出类型创建与列表一致",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-03",
+        "GAP-18"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "OPT-06",
+      "title": "修复原生CI数据库连接参数遗留",
+      "priority": "P0",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "OPT-07",
+      "title": "请求、池等待、事务和业务结果分层观测",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-07",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-06"
+      ]
+    },
+    {
+      "id": "OPT-08",
+      "title": "按服务的数据库连接预算及有界参数化",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-07",
+        "OPT-12"
+      ]
+    },
+    {
+      "id": "OPT-09",
+      "title": "文件页内能力和保留信息集合投影",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-04",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-07"
+      ]
+    },
+    {
+      "id": "OPT-10",
+      "title": "财务导出与分页的重复重建优化",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-03",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-05",
+        "OPT-07"
+      ]
+    },
+    {
+      "id": "OPT-11",
+      "title": "订阅调度公平性与Worker租约契约",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-03",
+        "GAP-08",
+        "GAP-18",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-07",
+        "OPT-12"
+      ]
+    },
+    {
+      "id": "OPT-12",
+      "title": "按启用consumer监测outbox与作业进展",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-08",
+        "GAP-23",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-07"
+      ]
+    },
+    {
+      "id": "OPT-13",
+      "title": "PG参数与正常持久性的证据化调优",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-07",
+        "OPT-08"
+      ]
+    },
+    {
+      "id": "OPT-14",
+      "title": "普通JSON/refresh功能超时与取消",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-18"
+      ],
+      "depends_on": [
+        "OPT-02",
+        "OPT-03"
+      ]
+    },
+    {
+      "id": "OPT-15",
+      "title": "统一导航错误、筛选和返回位置",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-18"
+      ],
+      "depends_on": [
+        "OPT-01",
+        "OPT-14"
+      ]
+    },
+    {
+      "id": "OPT-16",
+      "title": "读状态与领域词汇一致性",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-08",
+        "GAP-18"
+      ],
+      "depends_on": [
+        "OPT-03",
+        "OPT-04",
+        "OPT-14"
+      ]
+    },
+    {
+      "id": "OPT-17",
+      "title": "静态资源压缩与构建体积预算",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-18",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "depends_on": [
+        "OPT-07",
+        "OPT-27"
+      ]
+    },
+    {
+      "id": "OPT-18",
+      "title": "面向管理员的人用能力与启用向导",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-06",
+        "GAP-07",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-13",
+        "GAP-15",
+        "GAP-20"
+      ],
+      "depends_on": [
+        "OPT-31"
+      ]
+    },
+    {
+      "id": "OPT-19",
+      "title": "AI可信结果与未完成动作证据链",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-04",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-15"
+      ],
+      "depends_on": [
+        "OPT-18",
+        "OPT-21"
+      ]
+    },
+    {
+      "id": "OPT-20",
+      "title": "草稿恢复资格与文件流水线阶段解释",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-04",
+        "GAP-05",
+        "GAP-09",
+        "GAP-11",
+        "GAP-12",
+        "GAP-20"
+      ],
+      "depends_on": [
+        "OPT-18",
+        "OPT-19"
+      ]
+    },
+    {
+      "id": "OPT-21",
+      "title": "脱密外部接入与Skill安装一致性清单",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-09",
+        "GAP-10",
+        "GAP-13",
+        "GAP-15",
+        "GAP-19",
+        "GAP-20",
+        "GAP-26"
+      ],
+      "depends_on": [
+        "OPT-18",
+        "OPT-25",
+        "OPT-30"
+      ]
+    },
+    {
+      "id": "OPT-22",
+      "title": "Office按操作能力与真实样本矩阵",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-04",
+        "GAP-12"
+      ],
+      "depends_on": [
+        "OPT-20",
+        "OPT-21"
+      ]
+    },
+    {
+      "id": "OPT-23",
+      "title": "公司字面模板与业务政策采纳",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-11",
+        "GAP-12"
+      ],
+      "depends_on": [
+        "OPT-18",
+        "OPT-31"
+      ]
+    },
+    {
+      "id": "OPT-24",
+      "title": "已知生命周期屏障与释放证据导航",
+      "priority": "P2",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-05",
+        "GAP-20"
+      ],
+      "depends_on": [
+        "OPT-20",
+        "OPT-21",
+        "OPT-23"
+      ]
+    },
+    {
+      "id": "OPT-25",
+      "title": "统一原生PG工具与动态库闭包",
+      "priority": "P1",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-26"
+      ],
+      "depends_on": [
+        "OPT-06"
+      ]
+    },
+    {
+      "id": "OPT-26",
+      "title": "可审阅的owned阶段续接代替一次性脚本",
+      "priority": "P1",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-24",
+        "GAP-25",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-25"
+      ]
+    },
+    {
+      "id": "OPT-27",
+      "title": "组件DAG、build once与可解释复用",
+      "priority": "P1",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-24",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-25",
+        "OPT-30"
+      ]
+    },
+    {
+      "id": "OPT-28",
+      "title": "版本化配置与用户未来CF origin迁移",
+      "priority": "P1",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-07",
+        "GAP-19",
+        "GAP-24",
+        "GAP-26"
+      ],
+      "depends_on": [
+        "OPT-18",
+        "OPT-31"
+      ]
+    },
+    {
+      "id": "OPT-29",
+      "title": "普通服务依赖、停止和诊断闭环",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-23",
+        "GAP-24",
+        "GAP-25"
+      ],
+      "depends_on": [
+        "OPT-12",
+        "OPT-25",
+        "OPT-26"
+      ]
+    },
+    {
+      "id": "OPT-30",
+      "title": "原生CI完整发现、影响集和证据分层",
+      "priority": "P1",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-16",
+        "GAP-18",
+        "GAP-24",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-06"
+      ]
+    },
+    {
+      "id": "OPT-31",
+      "title": "单一当前状态与23GAP分层台账",
+      "priority": "P1",
+      "disposition": "declared_current_wave",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-18",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-30"
+      ]
+    },
+    {
+      "id": "OPT-32",
+      "title": "未来证据内容寻址与历史可发现性",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-26",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-27",
+        "OPT-30",
+        "OPT-31"
+      ]
+    },
+    {
+      "id": "OPT-33",
+      "title": "四端依赖、SDK与产物兼容矩阵",
+      "priority": "P2",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-16",
+        "GAP-18",
+        "GAP-19",
+        "GAP-26"
+      ],
+      "depends_on": [
+        "OPT-27",
+        "OPT-30",
+        "OPT-34"
+      ]
+    },
+    {
+      "id": "OPT-34",
+      "title": "公司决策、真实旅程及正式验收计划",
+      "priority": "P1",
+      "disposition": "retained176_or_external",
+      "reason": "Exactcompatibilitydeploymentonly; nodomainCFguess/nospeculativetuningorformalpromotion",
+      "formal_gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-06",
+        "GAP-07",
+        "GAP-08",
+        "GAP-09",
+        "GAP-10",
+        "GAP-11",
+        "GAP-12",
+        "GAP-13",
+        "GAP-15",
+        "GAP-16",
+        "GAP-18",
+        "GAP-19",
+        "GAP-20",
+        "GAP-23",
+        "GAP-24",
+        "GAP-25",
+        "GAP-26",
+        "GAP-28"
+      ],
+      "depends_on": [
+        "OPT-01",
+        "OPT-02",
+        "OPT-03",
+        "OPT-04",
+        "OPT-05",
+        "OPT-18",
+        "OPT-21",
+        "OPT-23",
+        "OPT-30",
+        "OPT-31"
+      ]
+    }
+  ],
+  "excluded_ids": [
+    "GAP-14",
+    "GAP-17",
+    "GAP-21",
+    "GAP-22",
+    "GAP-27"
+  ],
+  "validation": {
+    "schema": 137,
+    "required_sources": [
+      "app/scripts/compatible_release177.py",
+      "app/scripts/owned_deploy177.py"
+    ],
+    "native_packages": [],
+    "native_selector": "not-applicable-deploy-tools-only",
+    "formal_acceptance": false,
+    "scope": "Puretoolcontracts+exactsealedcomponentreuseassembly+independentnativeinspection+readonlyplanandtargetchecks; no176businessrerun",
+    "android_js_apk_rebuild": "deferred"
+  },
+  "external_facts": {
+    "current": "172 r-d941ed5727b0809c57dffe50 local-server172 exactreadonlyobserved;75runningservices",
+    "compatibility": "retain4legacyunits+installed172tools,176futureunit/toolsremainnotinstalled",
+    "constraints": [
+      "schema137nomigrate",
+      "noPGrestart",
+      "noexistingmodechanges",
+      "noTLSHTTPSCA",
+      "noDockerWSLVMemulator",
+      "poolPGworkerparametersunchanged",
+      "23formalopen8draft",
+      "CFdomainunknownnooriginchange"
+    ]
+  }
+}

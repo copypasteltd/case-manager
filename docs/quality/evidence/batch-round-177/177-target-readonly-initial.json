@@ -1,0 +1,259 @@
+{
+  "increment": 177,
+  "kind": "readonly-predeployment-observation",
+  "status": {
+    "committed_release_id": "r-d941ed5727b0809c57dffe50",
+    "configuration_id": "local-server-172",
+    "maintenance_closed": false,
+    "pointers_match_committed": true,
+    "pending_operation": null,
+    "pending_target_release_id": null,
+    "pending_target_manifest_sha256": null,
+    "pending_target_configuration_id": null,
+    "pending_target_configuration_sha256": null,
+    "forward_repair_count": 0
+  },
+  "configuration": {
+    "configuration_id": "local-server-172",
+    "configuration_sha256": "71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699",
+    "transport": "intranet-http",
+    "units": [
+      "api",
+      "notification",
+      "subscription",
+      "report-export"
+    ]
+  },
+  "units": [
+    {
+      "name": "api",
+      "path": "/etc/systemd/system/copypaste-release-api.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "installed_sha256": "f06c2fefb0e9778e7cc8253f1fd70567bf10e028c000f25950923b257bbcb689",
+      "incoming_sha256": "a2920ceb720808129d1c38fc9f6296d05f670afe20c29cb940d3dad0a3380873",
+      "same": false,
+      "installed_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release api\nAfter=network-online.target\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\n\n[Service]\nType=simple\nUser=copypaste-api\nGroup=copypaste-api\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/api.env\nLoadCredential=telegram-ingress.json:/etc/copypaste/active/telegram-ingress.json\nEnvironment=CP_TELEGRAM_INGRESS_FILE=%d/telegram-ingress.json\nExecStart=/opt/copypaste/current/bin/platform api\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-api\nCacheDirectory=copypaste-api\nReadWritePaths=/var/lib/copypaste-api /var/cache/copypaste-api\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "incoming_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release api\nAfter=network-online.target copypaste-db.service\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\nRequires=copypaste-db.service\n[Service]\nType=simple\nUser=copypaste-api\nGroup=copypaste-api\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/api.env\nLoadCredential=telegram-ingress.json:/etc/copypaste/active/telegram-ingress.json\nEnvironment=CP_TELEGRAM_INGRESS_FILE=%d/telegram-ingress.json\nExecStart=/opt/copypaste/current/bin/platform api\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-api\nCacheDirectory=copypaste-api\nReadWritePaths=/var/lib/copypaste-api /var/cache/copypaste-api\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "loaded_properties": "MainPID=960019\nId=copypaste-release-api.service\nRequires=sysinit.target -.mount system.slice\nAfter=sysinit.target basic.target -.mount system.slice systemd-remount-fs.service systemd-journald.socket network-online.target systemd-tmpfiles-setup.service tmp.mount\nLoadState=loaded\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/copypaste-release-api.service\nDropInPaths=\nUnitFileState=enabled\nNeedDaemonReload=no\n"
+    },
+    {
+      "name": "notification",
+      "path": "/etc/systemd/system/copypaste-release-notification.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "installed_sha256": "171acc94239b51b7a9458e415fe7a386fdd119f50285354bd6852ef0ae302a38",
+      "incoming_sha256": "0ea2557e8edb29921c13de37681d7033ba80e6f4febaf05c90a6fb0fe26afa57",
+      "same": false,
+      "installed_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release notification\nAfter=network-online.target\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\n\n[Service]\nType=simple\nUser=copypaste-notification\nGroup=copypaste-notification\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/notification.env\nExecStart=/opt/copypaste/current/bin/platform worker-notification\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-notification\nCacheDirectory=copypaste-notification\nReadWritePaths=/var/lib/copypaste-notification /var/cache/copypaste-notification\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "incoming_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release notification\nAfter=network-online.target copypaste-db.service\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\nRequires=copypaste-db.service\n[Service]\nType=simple\nUser=copypaste-notification\nGroup=copypaste-notification\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/notification.env\nExecStart=/opt/copypaste/current/bin/platform worker-notification\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-notification\nCacheDirectory=copypaste-notification\nReadWritePaths=/var/lib/copypaste-notification /var/cache/copypaste-notification\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "loaded_properties": "MainPID=960023\nId=copypaste-release-notification.service\nRequires=system.slice sysinit.target -.mount\nAfter=systemd-remount-fs.service basic.target -.mount sysinit.target network-online.target system.slice systemd-journald.socket systemd-tmpfiles-setup.service tmp.mount\nLoadState=loaded\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/copypaste-release-notification.service\nDropInPaths=\nUnitFileState=enabled\nNeedDaemonReload=no\n"
+    },
+    {
+      "name": "subscription",
+      "path": "/etc/systemd/system/copypaste-release-subscription.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "installed_sha256": "d90e7f873a67b71b88811e3eceb6516b2235aecc72d2389f7db33a9b6e69198e",
+      "incoming_sha256": "3e30d1b179005f3000b524b6f33c1d8d295d8f8bd298ee575a895a04c8a0c0cd",
+      "same": false,
+      "installed_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release subscription\nAfter=network-online.target\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\n\n[Service]\nType=simple\nUser=copypaste-subscription\nGroup=copypaste-subscription\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/subscription.env\nExecStart=/opt/copypaste/current/bin/platform worker-subscription\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-subscription\nCacheDirectory=copypaste-subscription\nReadWritePaths=/var/lib/copypaste-subscription /var/cache/copypaste-subscription\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "incoming_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release subscription\nAfter=network-online.target copypaste-db.service\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\nRequires=copypaste-db.service\n[Service]\nType=simple\nUser=copypaste-subscription\nGroup=copypaste-subscription\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/subscription.env\nExecStart=/opt/copypaste/current/bin/platform worker-subscription\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-subscription\nCacheDirectory=copypaste-subscription\nReadWritePaths=/var/lib/copypaste-subscription /var/cache/copypaste-subscription\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "loaded_properties": "MainPID=960025\nId=copypaste-release-subscription.service\nRequires=-.mount system.slice sysinit.target\nAfter=systemd-journald.socket network-online.target tmp.mount basic.target -.mount sysinit.target systemd-remount-fs.service system.slice systemd-tmpfiles-setup.service\nLoadState=loaded\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/copypaste-release-subscription.service\nDropInPaths=\nUnitFileState=enabled\nNeedDaemonReload=no\n"
+    },
+    {
+      "name": "report-export",
+      "path": "/etc/systemd/system/copypaste-release-report-export.service",
+      "uid": 0,
+      "gid": 0,
+      "mode": "0o644",
+      "installed_sha256": "835ae3e2fc2c18efea169184110a8be9454538a6d473ec07ef32271e5e9390fe",
+      "incoming_sha256": "8ba47834ac62a9f58091e4db80864e5ae72b4cfb2f3b70f81900c1293e357a7e",
+      "same": false,
+      "installed_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release report-export\nAfter=network-online.target\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\n\n[Service]\nType=simple\nUser=copypaste-report\nGroup=copypaste-report\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/report-export.env\nExecStart=/opt/copypaste/current/bin/platform worker-report-export\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-report-export\nCacheDirectory=copypaste-report-export\nReadWritePaths=/var/lib/copypaste-report-export /var/cache/copypaste-report-export\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "incoming_text": "# Generated from the fixed release catalog; install only after operator review.\n[Unit]\nDescription=CopyPaste release report-export\nAfter=network-online.target copypaste-db.service\nWants=network-online.target\nRequiresMountsFor=/opt/copypaste /etc/copypaste\nRequires=copypaste-db.service\n[Service]\nType=simple\nUser=copypaste-report\nGroup=copypaste-report\nWorkingDirectory=/opt/copypaste/current/runtime/app\nEnvironmentFile=/etc/copypaste/active/report-export.env\nExecStart=/opt/copypaste/current/bin/platform worker-report-export\nRestart=on-failure\nRestartSec=10\nTimeoutStopSec=45\nKillMode=control-group\nNoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nProtectKernelTunables=true\nProtectKernelModules=true\nProtectKernelLogs=true\nProtectControlGroups=true\nRestrictAddressFamilies=AF_UNIX AF_INET AF_INET6\nLockPersonality=true\nStateDirectory=copypaste-report-export\nCacheDirectory=copypaste-report-export\nReadWritePaths=/var/lib/copypaste-report-export /var/cache/copypaste-report-export\nLimitCORE=0\nUMask=0077\n[Install]\nWantedBy=multi-user.target\n",
+      "loaded_properties": "MainPID=960027\nId=copypaste-release-report-export.service\nRequires=sysinit.target system.slice -.mount\nAfter=systemd-tmpfiles-setup.service basic.target systemd-remount-fs.service network-online.target sysinit.target systemd-journald.socket tmp.mount -.mount system.slice\nLoadState=loaded\nActiveState=active\nSubState=running\nFragmentPath=/etc/systemd/system/copypaste-release-report-export.service\nDropInPaths=\nUnitFileState=enabled\nNeedDaemonReload=no\n"
+    }
+  ],
+  "path_modes": [
+    {
+      "path": "/",
+      "mode": "0o777",
+      "uid": 0,
+      "gid": 0,
+      "symlink": false,
+      "sha256": null
+    },
+    {
+      "path": "/opt/copypaste",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "symlink": false,
+      "sha256": null
+    },
+    {
+      "path": "/etc/copypaste",
+      "mode": "0o700",
+      "uid": 0,
+      "gid": 0,
+      "symlink": false,
+      "sha256": null
+    },
+    {
+      "path": "/usr/local/lib/copypaste-release",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "symlink": false,
+      "sha256": null
+    },
+    {
+      "path": "/etc/nginx/conf.d/copypaste-release.conf",
+      "mode": "0o644",
+      "uid": 0,
+      "gid": 0,
+      "symlink": false,
+      "sha256": "ecd5aa0c4acabd9d19cfd56df3cb60a6c409c677decdb51c099c7b489a3237eb"
+    },
+    {
+      "path": "/opt/copypaste/tools/pgsql18.6-http2/bin/psql",
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0,
+      "symlink": false,
+      "sha256": "08898c3ceea321e6d3511b7077e414dc362a25cd0b54616264af1a9b5bcd6a7e"
+    }
+  ],
+  "installed_tools": [
+    {
+      "name": "broker_service.py",
+      "sha256": "6e5af06f40a8ccd4703a37ef244ea17de81c77579ed20aa2225c396a4751deb7",
+      "mode": "0o644"
+    },
+    {
+      "name": "bundle.py",
+      "sha256": "1906490d33e41b753588c6bca95e9a4f994d2473db51eacae7bd869fd92923ad",
+      "mode": "0o644"
+    },
+    {
+      "name": "catalog.py",
+      "sha256": "ca86a70dd92441a4cc600e94c3851d1f0aaa8855e54ceb06f61fdac671dd5232",
+      "mode": "0o644"
+    },
+    {
+      "name": "controller.py",
+      "sha256": "503ae008ac66222e46d205ad8574dc7fe5b931f51667995e917236d0a037b049",
+      "mode": "0o644"
+    },
+    {
+      "name": "pg_native.py",
+      "sha256": "4b91b11190b9b5300531c3443992f4f46b330c38e71e2ce4a0367dd4c463f831",
+      "mode": "0o644"
+    },
+    {
+      "name": "telegram_config.py",
+      "sha256": "e1518667dbdeba2a1105a6a7b4d059dab450594e84ff0ef417be20d3ca1303a2",
+      "mode": "0o644"
+    }
+  ],
+  "running_service_names": [
+    "agg-kling-web-01.service",
+    "ai-aggregator-jm-01.service",
+    "ai-aggregator-portal.service",
+    "containerd.service",
+    "copypaste-db.service",
+    "copypaste-payment-callback-dispatch.service",
+    "copypaste-payment-developer-center.service",
+    "copypaste-payment-ffio-sync.service",
+    "copypaste-payment-hosted-checkout.service",
+    "copypaste-payment-main-site.service",
+    "copypaste-payment-merchant-api.service",
+    "copypaste-payment-merchant-console.service",
+    "copypaste-payment-newapi-gateway.service",
+    "copypaste-payment-operations-admin.service",
+    "copypaste-payment-operations-monitor.service",
+    "copypaste-payment-reconciliation-scheduler.service",
+    "copypaste-payment-reconciliation.service",
+    "copypaste-payment-risk.service",
+    "copypaste-payment-settlement.service",
+    "copypaste-release-api.service",
+    "copypaste-release-notification.service",
+    "copypaste-release-report-export.service",
+    "copypaste-release-subscription.service",
+    "cron.service",
+    "dbus.service",
+    "docker.service",
+    "getty@tty1.service",
+    "irqbalance.service",
+    "lingban-api.service",
+    "lingban-run-worker.service",
+    "local-sub2api-egress.service",
+    "local-sub2api-postgres.service",
+    "local-sub2api-redis.service",
+    "local-sub2api.service",
+    "mcsm-daemon.service",
+    "mcsm-web.service",
+    "ModemManager.service",
+    "multipathd.service",
+    "networkd-dispatcher.service",
+    "nginx.service",
+    "one-tap-assets-agent-broker.service",
+    "one-tap-assets-api.service",
+    "one-tap-assets-db.service",
+    "one-tap-assets-media-maintenance.service",
+    "one-tap-assets-reaper.service",
+    "one-tap-assets-worker.service",
+    "open-vm-tools.service",
+    "packagekit.service",
+    "policy-harness-db.service",
+    "policy-harness.service",
+    "polkit.service",
+    "postgresql@14-main.service",
+    "postgresql@14-tablepurifier.service",
+    "redis-server.service",
+    "rsyslog.service",
+    "snapd.service",
+    "ssh.service",
+    "systemd-journald.service",
+    "systemd-logind.service",
+    "systemd-networkd.service",
+    "systemd-resolved.service",
+    "systemd-timesyncd.service",
+    "systemd-udevd.service",
+    "table-purifier-api.service",
+    "table-purifier-isolation.service",
+    "table-purifier-worker.service",
+    "udisks2.service",
+    "unattended-upgrades.service",
+    "upower.service",
+    "user@1000.service",
+    "vgauth.service",
+    "workmate-api.service",
+    "workmate-db.service",
+    "workmate-lan-proxy.service",
+    "zerotier-one.service"
+  ],
+  "running_service_count": 75,
+  "readiness": [
+    {
+      "url": "http://127.0.0.1:18440/readyz",
+      "failure_class": "HTTPError"
+    },
+    {
+      "url": "http://192.168.196.204:18480/",
+      "status": 200,
+      "body_sha256": "381591c68d366610ffa9eb79c6ef4172248126e1d9e3976f9d94d8f9aefd74cd",
+      "json": null
+    }
+  ],
+  "incoming_release_id": "r-1ea6be6aa50d571ed50df482",
+  "incoming_archive_sha256": "c60721852bb96924c53e21486c2ae37b8a56e5b6cb3a0c33689def907ac63f38",
+  "writes": false,
+  "services_restarted": false,
+  "existing_modes_changed": false,
+  "secrets_printed": false
+}

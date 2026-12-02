@@ -1,0 +1,37 @@
+{
+  "writes": false,
+  "database_readonly_projections": [
+    {
+      "version": 180006,
+      "role": "copypaste_app",
+      "database": "copypaste",
+      "port": 18432,
+      "address": "127.0.0.1/32",
+      "ssl": false,
+      "elevated": false,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "synchronous_commit": "on",
+      "max_connections": "80",
+      "shared_buffers": "128MB",
+      "transaction_read_only": "on",
+      "schema_entries": 137
+    },
+    {
+      "version": 180006,
+      "role": "copypaste_migrator",
+      "database": "copypaste",
+      "port": 18432,
+      "address": "127.0.0.1/32",
+      "ssl": false,
+      "elevated": false,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "synchronous_commit": "on",
+      "max_connections": "80",
+      "shared_buffers": "128MB",
+      "transaction_read_only": "on",
+      "schema_entries": 137
+    }
+  ]
+}
