@@ -1,5 +1,7 @@
 # 172：六任务只读解释波验证记录（本地已验证，未部署）
 
+> **当前172已准确部署并完成后验核对。** 172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。 [最终回执](<../quality/evidence/batch-round-172/172-final-verification.json>)。下文local-only/vault锁定说明保留其原时点，不代表当前状态。
+
 > **最终状态：172 LOCAL VERIFIED / NOT DEPLOYED。** 六任务／六模块最终2961source按initial／repair1／mapping-amendment封存，本地检查、构建及独立验包通过；vault读取在SSH前锁定，172无上传／activation，线上仍171r-c1d3e58479d3c1880690524a／local-server-171。[本地最终回执](<evidence/batch-round-172/172-local-final-verification.json>)为准确结果来源；[predeployment](<evidence/batch-round-172/172-predeployment-verification.json>)／[独立验包](<evidence/batch-round-172/172-independent-inspection.json>)为本地产物证明。**下文1—8节为保留的source-only初稿时序，所有“未开始／待补”仅指初稿时点，最终口径见末节，不代表当前状态。** 没有把后来的结果回写为初稿时已经通过。
 
 ## 1. 依据、范围与证据口径

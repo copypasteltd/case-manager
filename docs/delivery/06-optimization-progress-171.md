@@ -132,6 +132,7 @@ excluded（不是通过）: GAP-14, GAP-17, GAP-21, GAP-22, GAP-27.
 | [172-batch-code-plan.json](<../development/172-batch-code-plan.json>) | snapshot | 2830dbd87e3b138d5b6a59f795e32e3f1c7b6a32094825501b46e0d274b5d344 | verified |
 | [freeze-code-mapping-amendment.json](<../quality/evidence/batch-round-172/freeze-code-mapping-amendment.json>) | immutable | 51da79190998eca867982b329cb8e2d1533aa209c5bfcfa0be9cec2019fe77d7 | verified |
 | [172-local-final-verification.json](<../quality/evidence/batch-round-172/172-local-final-verification.json>) | immutable | fa6aaee0a9236b8a36739364e22dfe0845c171cdeaf7be1aee3d6ab3883b902b | verified |
+| [172-final-verification.json](<../quality/evidence/batch-round-172/172-final-verification.json>) | immutable | 03f6f46dad804fd022f654bdac0a60cafbf2ccb4738793841890ea3c56a02bbf | verified |
 
 可变当前计划只保留as-of hash；漂移显示warning并要求显式刷新，不阻断独立结果引用。future文件不存在或未pin时保持pending，不猜测未来receipt schema。
 

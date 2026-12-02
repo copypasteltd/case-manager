@@ -1,0 +1,1203 @@
+{
+  "increment": 172,
+  "passed": true,
+  "deployed": true,
+  "source_sha256": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c",
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-172/freeze-code-mapping-amendment.json",
+    "sha256": "51da79190998eca867982b329cb8e2d1533aa209c5bfcfa0be9cec2019fe77d7",
+    "files": 2961
+  },
+  "latest_checks": {
+    "typecheck": {
+      "step": "typecheck",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 38.437,
+      "private_log": "app/.local/batch-round-172/clients-repair1/typecheck.log",
+      "log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2"
+    },
+    "web-tests": {
+      "step": "web-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 18.562,
+      "private_log": "app/.local/batch-round-172/clients-repair1/web-tests.log",
+      "log_sha256": "c33c92f87ac1c10f7b5778f31b3fbb25c286c6681b86ba8c062bec8a614e1ce9",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2",
+      "test_records": 701
+    },
+    "mobile-tests": {
+      "step": "mobile-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 16.906,
+      "private_log": "app/.local/batch-round-172/clients-initial/mobile-tests.log",
+      "log_sha256": "b659ae9a1a8dc6a630d45eef04c5d692cc6a1b7acd7ba2bd1360e5cd12482554",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-initial.json",
+      "source_sha256": "f030001a93ffd68869b2c2950ca52751af7ec0484b9350c93ab66a59aac1fec4",
+      "test_records": 554
+    },
+    "mobile-optimization-tests": {
+      "step": "mobile-optimization-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 4.25,
+      "private_log": "app/.local/batch-round-172/clients-repair1/mobile-optimization-tests.log",
+      "log_sha256": "713b4814af2772be1912fcceac48cba458fcf3d51d0a6d9e4464cfb94b470dff",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2",
+      "test_records": 92
+    },
+    "mobile-home-tests": {
+      "step": "mobile-home-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.375,
+      "private_log": "app/.local/batch-round-172/clients-initial/mobile-home-tests.log",
+      "log_sha256": "f9f34ea2f7d4a2880e10f0704962e61449b19c04b16ed54d81834e65bf3ede64",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-initial.json",
+      "source_sha256": "f030001a93ffd68869b2c2950ca52751af7ec0484b9350c93ab66a59aac1fec4",
+      "test_records": 53
+    },
+    "mobile-initialization-tests": {
+      "step": "mobile-initialization-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.922,
+      "private_log": "app/.local/batch-round-172/clients-initial/mobile-initialization-tests.log",
+      "log_sha256": "1038180211d43dc6b74ce1e7e6a7249c2705262346c72a4503da58bf7d4ed79d",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-initial.json",
+      "source_sha256": "f030001a93ffd68869b2c2950ca52751af7ec0484b9350c93ab66a59aac1fec4",
+      "test_records": 14
+    },
+    "web-build": {
+      "step": "web-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 110.609,
+      "private_log": "app/.local/batch-round-172/clients-repair1/web-build.log",
+      "log_sha256": "200b4a0e9dcbe6a09fa434a468a245c1611f92afcd9ac7be997d87016487d2c2",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2"
+    },
+    "weapp-build": {
+      "step": "weapp-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 38.218,
+      "private_log": "app/.local/batch-round-172/clients-repair1/weapp-build.log",
+      "log_sha256": "cf3d259919975e56d55b4278ba202096a1620224c89bd98604c1a9580c5c0245",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2"
+    },
+    "douyin-build": {
+      "step": "douyin-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 34.859,
+      "private_log": "app/.local/batch-round-172/clients-repair1/douyin-build.log",
+      "log_sha256": "555050a5512e4e22bd3508feee9ffcbfe63e16334575887a76061ae43c86f874",
+      "source_receipt": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2"
+    },
+    "optimization-tool-tests": {
+      "step": "optimization-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.5,
+      "private_log": "app/.local/batch-round-172/release-mapping-amendment/optimization-tool-tests.log",
+      "log_sha256": "824974d1b589dc6b320fc104bd27b4d43d7c9c6481b900026f11841db0f99703",
+      "discovered_tests": 9,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-172/release-mapping-amendment.json",
+      "source_sha256": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c"
+    },
+    "current-state-tests": {
+      "step": "current-state-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 6.484,
+      "private_log": "app/.local/batch-round-172/release-mapping-amendment/current-state-tests.log",
+      "log_sha256": "82ee53e4e38f7e2c1c0aa8c19ab44800d691d7a81259548d73ab38acf7e14044",
+      "discovered_tests": 20,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-172/release-mapping-amendment.json",
+      "source_sha256": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c"
+    },
+    "wave-tool-tests": {
+      "step": "wave-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.625,
+      "private_log": "app/.local/batch-round-172/release-mapping-amendment/wave-tool-tests.log",
+      "log_sha256": "04721a50a876c415816a2f2755b9cab3177df3d308cf7c1bbbeb9ffba173ff79",
+      "discovered_tests": 6,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "source_receipt": "docs/quality/evidence/batch-round-172/release-mapping-amendment.json",
+      "source_sha256": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c"
+    }
+  },
+  "source_receipts": [
+    {
+      "path": "docs/quality/evidence/batch-round-172/clients-initial.json",
+      "sha256": "07d67876506e7c0ded7b74fcbc929e91b6f646de547141b1cec0ddf928ce6db9",
+      "passed": false,
+      "source_sha256": "f030001a93ffd68869b2c2950ca52751af7ec0484b9350c93ab66a59aac1fec4"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-172/release-initial.json",
+      "sha256": "c29f5e8ea9c217600e10c891ebaca266855ad4a0d14287ea7e8d5887b024d7cd",
+      "passed": true,
+      "source_sha256": "f030001a93ffd68869b2c2950ca52751af7ec0484b9350c93ab66a59aac1fec4"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-172/clients-repair1.json",
+      "sha256": "8654616eacb766dce2f59b210aac78707c85ccd50a71b16d325d1ff8581d2eea",
+      "passed": true,
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-172/release-repair1.json",
+      "sha256": "499bb0e648530e356b8aada4db215ad4ed4e09ea3544c0fdf56ce0ab5c6976ca",
+      "passed": true,
+      "source_sha256": "841fcd9caa34bb2a5d11a7a0b4b0531e3eb97e3cc8e7d841b87e9a1f75c21ae2"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-172/release-mapping-amendment.json",
+      "sha256": "65b1da28b2cdec1743a2a352504a92dea6bbcd3506a74ea54f85d6c220a4fb72",
+      "passed": true,
+      "source_sha256": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c"
+    }
+  ],
+  "artifact": {
+    "release_id": "r-d941ed5727b0809c57dffe50",
+    "manifest_sha256": "d941ed5727b0809c57dffe500f1d670efaec13338ce8fa513a13cddf9ed5aa00",
+    "archive": "app/.local/batch-round-172/server-package-mapping-amendment/copypaste-linux-amd64.tar.gz",
+    "archive_sha256": "4ecf6b6945f6cc91c2a4ac87f37164d1a13480f73a958b18450269d36fb4d02b",
+    "files": 887,
+    "bytes": 72474273,
+    "migrations": 137,
+    "static_assets": {
+      "budget": {
+        "limits": {
+          "largest_js_gzip_bytes": 196608,
+          "largest_js_original_bytes": 524288,
+          "total_gzip_bytes": 8388608,
+          "total_original_bytes": 16777216
+        },
+        "measured": {
+          "largest_js_gzip_bytes": 92206,
+          "largest_js_original_bytes": 292303,
+          "total_gzip_bytes": 544408,
+          "total_original_bytes": 1825466
+        },
+        "measurement": "artifact-bytes-only-not-wire-or-UI-performance",
+        "passed": true
+      },
+      "files": [
+        {
+          "bytes": 10103,
+          "gzip_bytes": 3122,
+          "gzip_path": "assets/AccountSecurity-C3KZQD-e.js.gz",
+          "gzip_sha256": "0f23bffea6a605c100dfd28817d50c334d53549af8e8039290b6c3b3abad77c9",
+          "path": "assets/AccountSecurity-C3KZQD-e.js",
+          "sha256": "7345d6976c17a0bb8d07c08f6dba455cf67a24f96188dabb4875f6b86d2d0767"
+        },
+        {
+          "bytes": 17194,
+          "gzip_bytes": 5235,
+          "gzip_path": "assets/Administration-CHeitSQm.js.gz",
+          "gzip_sha256": "32a9eb311b1a7314b96e8a364d1ddfb306fe5bebba540e0ca50c49ae3bd4cea0",
+          "path": "assets/Administration-CHeitSQm.js",
+          "sha256": "21282501d4f9999ed9c441021b88277757b939f1a524fdb5e4f93859fd85ba21"
+        },
+        {
+          "bytes": 4958,
+          "gzip_bytes": 2049,
+          "gzip_path": "assets/AgentBudget-DgeOsnsl.js.gz",
+          "gzip_sha256": "0cd7aac41f031fb958d0630b5df25c39ba7c7c22e67c9b0348e12be61edbf36a",
+          "path": "assets/AgentBudget-DgeOsnsl.js",
+          "sha256": "ab2087bd03ba44204e16316672c6da2c82dec6ccbc78d1476f0933d11d629455"
+        },
+        {
+          "bytes": 12285,
+          "gzip_bytes": 4099,
+          "gzip_path": "assets/AgentRuntime-BuLDaFzM.js.gz",
+          "gzip_sha256": "f744506b88570e05a39ec9433d11605e086b62edba77d389b2a0e1745961ec71",
+          "path": "assets/AgentRuntime-BuLDaFzM.js",
+          "sha256": "d520903cef20177b1f23da87512ac719192c138aeab8986d9f679fbd8b11cefa"
+        },
+        {
+          "bytes": 16285,
+          "gzip_bytes": 5918,
+          "gzip_path": "assets/AuditConsole-QOEwR4Kw.js.gz",
+          "gzip_sha256": "de8a14c700d88bf6306fde1eeb2734a5148fdc5e95991c5731cc663a3233c88e",
+          "path": "assets/AuditConsole-QOEwR4Kw.js",
+          "sha256": "585b5a4c88a2424c51efee1246dca91c601793bbc979f695874dcae7df76545a"
+        },
+        {
+          "bytes": 1123,
+          "gzip_bytes": 713,
+          "gzip_path": "assets/BusinessCostEntry-BeGKGGwC.js.gz",
+          "gzip_sha256": "1dd835e12315f457b1caa3b684a2e1c110d3e792b90a03b14e86896ac30981db",
+          "path": "assets/BusinessCostEntry-BeGKGGwC.js",
+          "sha256": "28d9fd5c39477d87f686a4526e65834c4bae6e679140ee951d7e713d67a52bb0"
+        },
+        {
+          "bytes": 1711,
+          "gzip_bytes": 989,
+          "gzip_path": "assets/BusinessScope-C0DRccQh.js.gz",
+          "gzip_sha256": "4faaa8a2fe03f67a0c1bfe8384b3a332b699486dc84141c398c48fbcc32896cf",
+          "path": "assets/BusinessScope-C0DRccQh.js",
+          "sha256": "6c43e49668f432b9b678f427eb13f40015301fe010ab6612b2eff6c8f3cfc328"
+        },
+        {
+          "bytes": 6762,
+          "gzip_bytes": 2502,
+          "gzip_path": "assets/BusinessSelectors-DSFk0W42.js.gz",
+          "gzip_sha256": "9fb0801b12d4dfe08df75cf0050c1d305ca3542c8e8172443dad6f342cc1d825",
+          "path": "assets/BusinessSelectors-DSFk0W42.js",
+          "sha256": "e5059d3173617a55e5166153a9480eedd38dbf161a00e1f9f78dfe800eec45c4"
+        },
+        {
+          "bytes": 186,
+          "gzip_bytes": 171,
+          "gzip_path": "assets/CashReport-C5eDad13.js.gz",
+          "gzip_sha256": "e7bf55b60945b06f305b47095938ba24289429c7ec33e5f3c17d650a1465b695",
+          "path": "assets/CashReport-C5eDad13.js",
+          "sha256": "fd8efd71d3e6cfb438dfc53d269688681f6ceda501e91eddfaefae0e7b87294f"
+        },
+        {
+          "bytes": 7578,
+          "gzip_bytes": 2963,
+          "gzip_path": "assets/ClassificationPolicies-DebRL5P7.js.gz",
+          "gzip_sha256": "19bf1497dab1908e9f550a57996a8bc5f916bd5cb53bfe0a4679eb6e84c7adff",
+          "path": "assets/ClassificationPolicies-DebRL5P7.js",
+          "sha256": "bf7cce86523046046e6a9934e9a4adc76f74deffb2e93e226aaa081d09704e73"
+        },
+        {
+          "bytes": 18222,
+          "gzip_bytes": 6189,
+          "gzip_path": "assets/ContractDisplay-8DIqqTZi.js.gz",
+          "gzip_sha256": "573271537768a9ed8497d2a76a6e2b9514effc157c64d0810ae6fb8143cced1b",
+          "path": "assets/ContractDisplay-8DIqqTZi.js",
+          "sha256": "f7aabdf3c373df197bca95f6b01f0e818ab3bf46a4b98e069e09b2c0091e29f7"
+        },
+        {
+          "bytes": 59546,
+          "gzip_bytes": 15176,
+          "gzip_path": "assets/Contracts-Dg7YKvUF.js.gz",
+          "gzip_sha256": "ec52a09d4025855bfed46375568cdd48dff313832db11f6557ad0edc6cd4e68d",
+          "path": "assets/Contracts-Dg7YKvUF.js",
+          "sha256": "c3dfc807d128eb2b5dbc95a4012051f3a080aa9f4605a12f5d3fb46a7a5c9dd4"
+        },
+        {
+          "bytes": 262108,
+          "gzip_bytes": 67093,
+          "gzip_path": "assets/Conversations-DeGw9e11.js.gz",
+          "gzip_sha256": "73de713b976a0311d173a0b1c0307e4e01dc2c2b6999f50ad12baa25adeed6f0",
+          "path": "assets/Conversations-DeGw9e11.js",
+          "sha256": "d4f253b93417eefee357cadb0c97d61c9dd1c6a9822480cc1e29dcbeb3951bcd"
+        },
+        {
+          "bytes": 26465,
+          "gzip_bytes": 9024,
+          "gzip_path": "assets/CostEditor-DXUSSJqf.js.gz",
+          "gzip_sha256": "777d393b0040f1b7f8fc9229531d10c534e1deca5594dc0f1d3b387aa9173cc5",
+          "path": "assets/CostEditor-DXUSSJqf.js",
+          "sha256": "464c1adb434a2605ecb76b726ca62b285a019ce126f6958f3d614679a9247cc4"
+        },
+        {
+          "bytes": 190,
+          "gzip_bytes": 173,
+          "gzip_path": "assets/CostReport-Cx7Kg9Sp.js.gz",
+          "gzip_sha256": "3e4149256e2c15b526efc7ea4ef4c78ff6b25e068a6bf91e75c32136210e9aa2",
+          "path": "assets/CostReport-Cx7Kg9Sp.js",
+          "sha256": "cd8a56cd47ad3a22bee2786780c5a7088e1c3bec3b8ed55339a9c7aecd062bae"
+        },
+        {
+          "bytes": 44729,
+          "gzip_bytes": 13992,
+          "gzip_path": "assets/Costs-CluIbeqe.js.gz",
+          "gzip_sha256": "bb253b811532095e0569dfc59a2b9504497c88edc4636581985d79148e3d2935",
+          "path": "assets/Costs-CluIbeqe.js",
+          "sha256": "2ee28a9911db3447a084492e464cc639c49b86175c7760c9b40a0052abdab7d4"
+        },
+        {
+          "bytes": 8766,
+          "gzip_bytes": 4013,
+          "gzip_path": "assets/DownloadDialog-Dg0xNS-N.js.gz",
+          "gzip_sha256": "cc872f626fecdc6678b483c298d0c385435474cdd6c815f25b9238dee1c23718",
+          "path": "assets/DownloadDialog-Dg0xNS-N.js",
+          "sha256": "35359b9f5ae8c99962ecbbf2952989bf5bd7d3b5c3efb6d1c5cb79822f59912c"
+        },
+        {
+          "bytes": 370,
+          "gzip_bytes": 220,
+          "gzip_path": "assets/Files-B9-Uwp77.css.gz",
+          "gzip_sha256": "56d049648e6e8bb95d33ae6a6025e824ccedf22c56278dc7265f9acbbb676d3c",
+          "path": "assets/Files-B9-Uwp77.css",
+          "sha256": "e85da7f2279bc3264612944e0953363d723796fdd70a9698d33bee97ec45dac5"
+        },
+        {
+          "bytes": 155835,
+          "gzip_bytes": 43388,
+          "gzip_path": "assets/Files-DcU9ZdXe.js.gz",
+          "gzip_sha256": "5839117be15a2e2e4425f8cf2042f2bec2902d43b41996af66423c207066cb55",
+          "path": "assets/Files-DcU9ZdXe.js",
+          "sha256": "9961cd02e11638842538e548cbe4141ddfe280849fb9f53af69cc865e91b7619"
+        },
+        {
+          "bytes": 26297,
+          "gzip_bytes": 8560,
+          "gzip_path": "assets/FinancialReports-BCgBVfRL.js.gz",
+          "gzip_sha256": "bca1f9292e096292d64dc1642753bb1d91cbeeec5b8477b7e4ac383b266b9f95",
+          "path": "assets/FinancialReports-BCgBVfRL.js",
+          "sha256": "871eee990b71733fa354e24b3576a7462810ae85608f653ced566676de43ab9c"
+        },
+        {
+          "bytes": 190,
+          "gzip_bytes": 173,
+          "gzip_path": "assets/ForecastReport-mkMT2yWf.js.gz",
+          "gzip_sha256": "85bc04f5a794db33cacbec4d5abbd40b2b6b295604a1f5429c3ae14d9b610aad",
+          "path": "assets/ForecastReport-mkMT2yWf.js",
+          "sha256": "d137cb17bef565a25337e01836c064e6721d992929dc0e9f7294081eb98e8cd1"
+        },
+        {
+          "bytes": 20110,
+          "gzip_bytes": 6386,
+          "gzip_path": "assets/Knowledge-Df5muS5g.js.gz",
+          "gzip_sha256": "4fc9c30a3857ad4f999a77a84826333c8fbc284a5da5f8b0e42673e9dde9a964",
+          "path": "assets/Knowledge-Df5muS5g.js",
+          "sha256": "d149f6bbd8bf4d9d0c58f1dcb8bffc39b85095b908ce76ee6211f9851d472834"
+        },
+        {
+          "bytes": 1846,
+          "gzip_bytes": 1103,
+          "gzip_path": "assets/MFAConfirmation-nGAxWNwp.js.gz",
+          "gzip_sha256": "ebe2598ce72f9ace939a22661602e027697674047547af4294355a95dbd3bd73",
+          "path": "assets/MFAConfirmation-nGAxWNwp.js",
+          "sha256": "6a843b9242cf148ba6e86abff9ef161e1f99b9c6af6526c7d7240d665fa378cd"
+        },
+        {
+          "bytes": 1931,
+          "gzip_bytes": 891,
+          "gzip_path": "assets/Markdown-BL-_EnFI.js.gz",
+          "gzip_sha256": "dc009bbc81082c579e7778a57d85c072fdbf8ea89c56b8fe39718954bc375806",
+          "path": "assets/Markdown-BL-_EnFI.js",
+          "sha256": "d886323cd83cd42a6b2f7297d59851704ec5e469148f851383fd6763f24fe24f"
+        },
+        {
+          "bytes": 31090,
+          "gzip_bytes": 8759,
+          "gzip_path": "assets/Notifications-CB1z0Fs_.js.gz",
+          "gzip_sha256": "ba935990697ed535ce6889c0612a2e02c31237b3ca031bb85d203baf90e1ba4a",
+          "path": "assets/Notifications-CB1z0Fs_.js",
+          "sha256": "0c18ed851f6f25b8d8a86b4c70febadeb4326eadc8bc38cc21fa640b0dd686cb"
+        },
+        {
+          "bytes": 13228,
+          "gzip_bytes": 4557,
+          "gzip_path": "assets/Parties-BTGUa6p2.js.gz",
+          "gzip_sha256": "691e6074c604659dd3083f9f7ba30d988b6c5e06d901338aaf900617348f4eb6",
+          "path": "assets/Parties-BTGUa6p2.js",
+          "sha256": "55831dc97207b001d1d605d8e053b586a99bd1311156f430dfb76c45d5858edf"
+        },
+        {
+          "bytes": 8850,
+          "gzip_bytes": 2943,
+          "gzip_path": "assets/PaymentDisplay-CsiEqZHV.js.gz",
+          "gzip_sha256": "3fd4d9b300d43c9ce10781208ad20302edca49956b007cc95bae681f720d4a27",
+          "path": "assets/PaymentDisplay-CsiEqZHV.js",
+          "sha256": "9fa4fa4fc583f139ebc16e8daecdb301c5e9073b64e4fd0604b288492583ad7b"
+        },
+        {
+          "bytes": 10828,
+          "gzip_bytes": 4011,
+          "gzip_path": "assets/PaymentEditor-BRjPOiU-.js.gz",
+          "gzip_sha256": "fa2128ece743c6a869ba28f7fe636c671735e725a3b79fc519cc3d5c96e90aff",
+          "path": "assets/PaymentEditor-BRjPOiU-.js",
+          "sha256": "fa6e11962e587202094b05ffdd542c7bb97509ffd3b55cb8a465b3e59aad9f53"
+        },
+        {
+          "bytes": 50319,
+          "gzip_bytes": 13652,
+          "gzip_path": "assets/Payments-D8TLZrIf.js.gz",
+          "gzip_sha256": "b21667c563294fc2d2306ffea0640d8c2b8ad28e4f7379678944413d563e822a",
+          "path": "assets/Payments-D8TLZrIf.js",
+          "sha256": "41a2a6a32d0a0418918a2146f8decb0ffb806132e0f82a153974ca7b82ac6cfc"
+        },
+        {
+          "bytes": 2733,
+          "gzip_bytes": 1438,
+          "gzip_path": "assets/ProjectBusinessScope-CNUrQ1Up.js.gz",
+          "gzip_sha256": "cbcbd230c4a4fc0a01ec994008e6890c493ad5e0dc1d565a58de9fe16ca22b2c",
+          "path": "assets/ProjectBusinessScope-CNUrQ1Up.js",
+          "sha256": "f8d1cd69f46af9742887c217461e2656c9b64761202789465006dad60525d419"
+        },
+        {
+          "bytes": 1272,
+          "gzip_bytes": 496,
+          "gzip_path": "assets/ProjectChangeFacts-B9aqwAxQ.css.gz",
+          "gzip_sha256": "fcc4c27a920f791ce58fc5ec40bb626f630f603559844d5f9103ee643ebbdd03",
+          "path": "assets/ProjectChangeFacts-B9aqwAxQ.css",
+          "sha256": "eda282aa4c4cf5f4e4baeb908cd7694c557fdf7e93f86e0524f8f5462da9cbcd"
+        },
+        {
+          "bytes": 4565,
+          "gzip_bytes": 1545,
+          "gzip_path": "assets/ProjectChangeFacts-BqvD1lfw.js.gz",
+          "gzip_sha256": "0e0d2f37ed226659fc267c61c9749502460bde8d955ac989c67380fe4cc2810b",
+          "path": "assets/ProjectChangeFacts-BqvD1lfw.js",
+          "sha256": "b009dacc7b08ac1dd61075789215e817543eed2190985f5cd4c29dc9546d1784"
+        },
+        {
+          "bytes": 1960,
+          "gzip_bytes": 624,
+          "gzip_path": "assets/ProjectChanges-C3trnqJz.css.gz",
+          "gzip_sha256": "8326d389c2981773bcbec4ffd3a00e7b8a1c36d14fa6747b9457bb9e942205f2",
+          "path": "assets/ProjectChanges-C3trnqJz.css",
+          "sha256": "35f7fdec9812c25e65f75bb80a6bf791832137518070e8a1650e72f01627228f"
+        },
+        {
+          "bytes": 39100,
+          "gzip_bytes": 11512,
+          "gzip_path": "assets/ProjectChanges-IVj6oMUP.js.gz",
+          "gzip_sha256": "6b245db0b09356439bf962322342f9fe7df8c89b0f6d62910c62d2c92a66c8ba",
+          "path": "assets/ProjectChanges-IVj6oMUP.js",
+          "sha256": "0a9705fcbb9ac0c37224137ebf61e1296393f75c3dffd031bb7a2b8363424d03"
+        },
+        {
+          "bytes": 1620,
+          "gzip_bytes": 995,
+          "gzip_path": "assets/ProjectReferenceSelect-DM2SmWHY.js.gz",
+          "gzip_sha256": "2f61cbd96be184a2da346f667d95eb095512134446f4ed2f8d951a32107ff22d",
+          "path": "assets/ProjectReferenceSelect-DM2SmWHY.js",
+          "sha256": "a3518a355fd8b6bf7dad044de80cb6ebe76a0795aa7355295dc58f3d449d17c2"
+        },
+        {
+          "bytes": 785,
+          "gzip_bytes": 357,
+          "gzip_path": "assets/ProjectTemplates-BJkD6Bpn.css.gz",
+          "gzip_sha256": "1a0a6efe1c73896ede7321c4f8adb309a05186cc5905c917009d0de22fc4caf4",
+          "path": "assets/ProjectTemplates-BJkD6Bpn.css",
+          "sha256": "9b3bd47b6ff1a837fa56f1bd86b02568a95ad06e7cf6c9fe29fd48edc1c5e0ec"
+        },
+        {
+          "bytes": 40914,
+          "gzip_bytes": 12969,
+          "gzip_path": "assets/ProjectTemplates-DK-tYXxW.js.gz",
+          "gzip_sha256": "ea7941a2a5a205aefd0f8c3610cf327f66e157932026357589f73d7744d05440",
+          "path": "assets/ProjectTemplates-DK-tYXxW.js",
+          "sha256": "fbe62b3221918cad3a5dad5dc2ff56bba3728ba60e7c773d6f384e74730a3b5e"
+        },
+        {
+          "bytes": 111589,
+          "gzip_bytes": 29079,
+          "gzip_path": "assets/Projects-Ba9cPD1A.js.gz",
+          "gzip_sha256": "ae836e5e41e55ce98c015c4727810af4802f2064afed82a543d05bcbb67e299f",
+          "path": "assets/Projects-Ba9cPD1A.js",
+          "sha256": "eca3f8ab71bf7601f71fff16dc434698c65163988ab1ea0eab4e9881962f80a4"
+        },
+        {
+          "bytes": 5365,
+          "gzip_bytes": 1421,
+          "gzip_path": "assets/Projects-yua64_QY.css.gz",
+          "gzip_sha256": "f57fceab55a47cbae18f8ec050022c169a89cc14f7a5bb8d7b1e123153e2a809",
+          "path": "assets/Projects-yua64_QY.css",
+          "sha256": "d6a2400a4f065974d1109d57ecccf0cb0c262c5c1cce32d609921e0672df7e94"
+        },
+        {
+          "bytes": 10560,
+          "gzip_bytes": 3572,
+          "gzip_path": "assets/PurchaseVariances-Be0GjX90.js.gz",
+          "gzip_sha256": "b8ecff90f32110f3b0f94007e1dfcd58f75b5ecdd0af58970052461bfd2c6287",
+          "path": "assets/PurchaseVariances-Be0GjX90.js",
+          "sha256": "e14bf6585dac4142729e019d771ddd157517115bd27bfdcd14996a4cb787eb90"
+        },
+        {
+          "bytes": 31046,
+          "gzip_bytes": 8194,
+          "gzip_path": "assets/Requests-BdxH-HQp.js.gz",
+          "gzip_sha256": "12fcbdeaa2f4fa6c74fe5f6cf08a45fecc2a420f7df6d93ae96afc269842d81c",
+          "path": "assets/Requests-BdxH-HQp.js",
+          "sha256": "4b3890eed44665ddfb018e4fcac95f7bc62c3cf0d1bc96c04aaeef49d894a71e"
+        },
+        {
+          "bytes": 26496,
+          "gzip_bytes": 8582,
+          "gzip_path": "assets/Retention-BLISwyo8.js.gz",
+          "gzip_sha256": "c265675e2a74d143a3471294b6d280c38c4722bfd9251b650218bf61c2111b9b",
+          "path": "assets/Retention-BLISwyo8.js",
+          "sha256": "db02dc1333ac8742cc7a532f9f062de21839abb06c1736b1a38dad491fc9af14"
+        },
+        {
+          "bytes": 16374,
+          "gzip_bytes": 5345,
+          "gzip_path": "assets/ScanWaivers-DFCQdo3N.js.gz",
+          "gzip_sha256": "9b93498fddc2cdd9a3cf8ae4e637e1cbf3545cf118b01f0d0158ad02d99c1851",
+          "path": "assets/ScanWaivers-DFCQdo3N.js",
+          "sha256": "46bc493b4237a43bae99fee9efbec8dde7ac03dd47265347747c73f8b9dbacbf"
+        },
+        {
+          "bytes": 6443,
+          "gzip_bytes": 2631,
+          "gzip_path": "assets/Search-BrsYQdZt.js.gz",
+          "gzip_sha256": "11509b184278b7cbe21d61db0c9c48f1c6e2ad403f29d10823a2eb7340aa86d1",
+          "path": "assets/Search-BrsYQdZt.js",
+          "sha256": "ce61af9c8065de88ca4f413afebadb711860a784ef0969c96954ba078acb2ebc"
+        },
+        {
+          "bytes": 43766,
+          "gzip_bytes": 11993,
+          "gzip_path": "assets/Services-CYAj4IAD.js.gz",
+          "gzip_sha256": "9b0f0e04006f6c853fe1052da356e739873dcfcaab7b99aeb71931e55d9f9e8d",
+          "path": "assets/Services-CYAj4IAD.js",
+          "sha256": "d1b12f5ed16d4507b1752702248b2f7586395293a40a579cc6411c18b328918d"
+        },
+        {
+          "bytes": 13540,
+          "gzip_bytes": 4604,
+          "gzip_path": "assets/SpendEditor-WvuGmImk.js.gz",
+          "gzip_sha256": "2d6013280382453fc821186d0cee5d5165201d88367fd67763a257b05836cf19",
+          "path": "assets/SpendEditor-WvuGmImk.js",
+          "sha256": "2d37019af5fe246cde9ef549e07341f80204c380459d80ddc30276b72490bcc6"
+        },
+        {
+          "bytes": 53602,
+          "gzip_bytes": 12750,
+          "gzip_path": "assets/Spends-D2xDYh6v.js.gz",
+          "gzip_sha256": "4291991cfa7f61eaaaa5bd974dfeddb0a431229b249bb22e6e4f556438c77743",
+          "path": "assets/Spends-D2xDYh6v.js",
+          "sha256": "c1c9d846ea9967514c39a6b417ed3893633cc59886c76690db872dc505ca8fc6"
+        },
+        {
+          "bytes": 16727,
+          "gzip_bytes": 5454,
+          "gzip_path": "assets/StatusIncidents-DNUZ00bY.js.gz",
+          "gzip_sha256": "36bce49dbb8b3bcbaf549623092f837d34f1bb9e05cf4b401229e8e9ae3c5dc5",
+          "path": "assets/StatusIncidents-DNUZ00bY.js",
+          "sha256": "e98e7b4bef36f45f994cc9f94891f1206b8230a5a9bc18addd1b64f36589bfc1"
+        },
+        {
+          "bytes": 3171,
+          "gzip_bytes": 1851,
+          "gzip_path": "assets/StatusShared-DXMEOg-E.js.gz",
+          "gzip_sha256": "79b976d18acd9735ac36fc0a702fbf26801b19da27cdd68ceb99c90c26cec4ef",
+          "path": "assets/StatusShared-DXMEOg-E.js",
+          "sha256": "d0e6fd672948e6564df5868380b2c6df3088eb3e4a154f1647f39263997c7f5d"
+        },
+        {
+          "bytes": 12661,
+          "gzip_bytes": 4578,
+          "gzip_path": "assets/StorageOperations-BKkDExne.js.gz",
+          "gzip_sha256": "c6c162954384ee3116fc6527336cc8a581cce6e13795c6e7aa3001aea204dea4",
+          "path": "assets/StorageOperations-BKkDExne.js",
+          "sha256": "e30c5961c63a58f8263eb4339c400fb60dd82911f877850d6c650a40215103d3"
+        },
+        {
+          "bytes": 5970,
+          "gzip_bytes": 2387,
+          "gzip_path": "assets/SubscriptionDisplay-Cd6yl79y.js.gz",
+          "gzip_sha256": "ea4fc2fa1f63257d9d6d13e0dcbad5abe400ed8cf824ef21e34ddae2174a6e08",
+          "path": "assets/SubscriptionDisplay-Cd6yl79y.js",
+          "sha256": "37137012a6eda27c4a80ab6ddee0fddc3175a87a53578ab5ab8ccf3d629607ce"
+        },
+        {
+          "bytes": 10185,
+          "gzip_bytes": 3769,
+          "gzip_path": "assets/SubscriptionEditor-B0Gi_Not.js.gz",
+          "gzip_sha256": "597674a442febefa2752dc86ac8839795ff4a02c06e61d41e4e9018560f6e6b8",
+          "path": "assets/SubscriptionEditor-B0Gi_Not.js",
+          "sha256": "27a685a7992a8e9790d6c782991b60144eadcac6e366b69f8958eadc5bb6e881"
+        },
+        {
+          "bytes": 15278,
+          "gzip_bytes": 4887,
+          "gzip_path": "assets/SubscriptionPeriods-DSSKBC20.js.gz",
+          "gzip_sha256": "b3afdf04514b04e70ec21cd882c9c815edb4096f4fdc86c760e5a75eb16a47d4",
+          "path": "assets/SubscriptionPeriods-DSSKBC20.js",
+          "sha256": "66492fcac17abeae8c56f4799452964b2c8e592482cb141f43df5cc76a406253"
+        },
+        {
+          "bytes": 23543,
+          "gzip_bytes": 7139,
+          "gzip_path": "assets/Subscriptions-CGf7PjSt.js.gz",
+          "gzip_sha256": "298322a61f582a86e66d88526a666260d01c580dcb15596d4087e5de0078a8e2",
+          "path": "assets/Subscriptions-CGf7PjSt.js",
+          "sha256": "d89527342c7614386ab02b25bad2302ef3991eff222f99dcd44b74c8205a3ed3"
+        },
+        {
+          "bytes": 50536,
+          "gzip_bytes": 12623,
+          "gzip_path": "assets/Telegram-D-xuQIss.js.gz",
+          "gzip_sha256": "f7fe212ecce6cb39ef977d58b7093615d0ca950c1cf241bb756fae38d907dc5b",
+          "path": "assets/Telegram-D-xuQIss.js",
+          "sha256": "81d079eabf90187a1f0353a0e900fdb762ec50d3fef545020ace9c9adbe1ece9"
+        },
+        {
+          "bytes": 15181,
+          "gzip_bytes": 5257,
+          "gzip_path": "assets/Workflows-DK5nhnOp.js.gz",
+          "gzip_sha256": "232c5d97aacafb230701b17aeaa89f16c40c70c32f57629ebd014f19ea4d6760",
+          "path": "assets/Workflows-DK5nhnOp.js",
+          "sha256": "f85be0a964dc9f18aa8773024864459f9e7bae532d4dbe63b15125299f8115cd"
+        },
+        {
+          "bytes": 4324,
+          "gzip_bytes": 2127,
+          "gzip_path": "assets/agent-runtime-shi9_nEi.js.gz",
+          "gzip_sha256": "0dd91729bd15b0eb71afa4ce163ed1e5a3282f8df9291c7f193dea25ff13c2d4",
+          "path": "assets/agent-runtime-shi9_nEi.js",
+          "sha256": "e76b083573fe29720b948a6919e3b2ee32aeb1ba6c6a09b010178846a782569e"
+        },
+        {
+          "bytes": 41574,
+          "gzip_bytes": 15090,
+          "gzip_path": "assets/components-CIh-J_Mg.js.gz",
+          "gzip_sha256": "19e67a10254731786281fb5bc4f3bc35eab66d7b6637f58719705a3968a2f718",
+          "path": "assets/components-CIh-J_Mg.js",
+          "sha256": "bdceea668fc657c7238d8abe2ffcaac7f4c42c6ae90811d242495d01038c54ce"
+        },
+        {
+          "bytes": 5772,
+          "gzip_bytes": 2404,
+          "gzip_path": "assets/contract-body-Cp47IyGv.js.gz",
+          "gzip_sha256": "e0a5994a3132721b920c52a934b28c5b5cd500585d521a0f525890c47d4e29b9",
+          "path": "assets/contract-body-Cp47IyGv.js",
+          "sha256": "e5b996f7867c4a3f942e5f0ee6a0f645b5738d0185a3774067d4d0b7efa5c5e4"
+        },
+        {
+          "bytes": 419,
+          "gzip_bytes": 271,
+          "gzip_path": "assets/file-text-O9kz-9AQ.js.gz",
+          "gzip_sha256": "6e3f4321239ef0f7a232cc6e596ed178f83e561656ae3c3eb1a581622f44bb66",
+          "path": "assets/file-text-O9kz-9AQ.js",
+          "sha256": "ab4b051f8c998332768475a9ff52c8e40bff2306de151b6aa2e87893d1f505cd"
+        },
+        {
+          "bytes": 12231,
+          "gzip_bytes": 5009,
+          "gzip_path": "assets/financial-reports-BXMqrTD1.js.gz",
+          "gzip_sha256": "d8da0132177ccf6710cad393647c895f62c5c337346af720b8843502f546f080",
+          "path": "assets/financial-reports-BXMqrTD1.js",
+          "sha256": "166d14123b2dde8490dca28d690e74c0d2c4c221149e5883bce04fece00702ae"
+        },
+        {
+          "bytes": 3987,
+          "gzip_bytes": 1142,
+          "gzip_path": "assets/financial-reports-YPJuWbCC.css.gz",
+          "gzip_sha256": "9eb71cadaf0c8de4b17ed0ffebba0e038eeefd92fa584e5c1ed23306ad183214",
+          "path": "assets/financial-reports-YPJuWbCC.css",
+          "sha256": "e6ce2e3d7ff74ba2e4ba6a2d8a359000a3c7e620a1b72ea2f789846b2bcb1f29"
+        },
+        {
+          "bytes": 292303,
+          "gzip_bytes": 92206,
+          "gzip_path": "assets/index-C_3x4F2x.js.gz",
+          "gzip_sha256": "72dfdd9d83f608ae6e7dbbcb0d73cff3a3bd2fa7edd9a2b166bfb5a2696a9e04",
+          "path": "assets/index-C_3x4F2x.js",
+          "sha256": "ea78b1a2485e033679e4bd9888f0fc9952bf8a2c4a8e6f704298e0fd535978f4"
+        },
+        {
+          "bytes": 56302,
+          "gzip_bytes": 10828,
+          "gzip_path": "assets/index-DTxesG2S.css.gz",
+          "gzip_sha256": "17969bb85a9cd5a62815d4e7d5e762f78d9a82be1c69b02d59dfd81f60029932",
+          "path": "assets/index-DTxesG2S.css",
+          "sha256": "7d3bc631e647011db3e5afb266f3d332c5f58262bde6ede67939ef3878a33868"
+        },
+        {
+          "bytes": 4502,
+          "gzip_bytes": 1887,
+          "gzip_path": "assets/payment-fees-B0122-sB.js.gz",
+          "gzip_sha256": "5ffbd29b7fbdaf014d7150640b519658d52d4861b44760bf50f69aec80fa97be",
+          "path": "assets/payment-fees-B0122-sB.js",
+          "sha256": "7bc6e64342b7103aa6bdea9c5704ccf37408ddaa66e7d7a0c0d84ed5ab10dc6c"
+        },
+        {
+          "bytes": 8193,
+          "gzip_bytes": 3003,
+          "gzip_path": "assets/payment-fx-CbS2QiZs.js.gz",
+          "gzip_sha256": "c81b2e27573426da13bf3d84cabe20bd1975c86328a8c4572cd428ee8eef3329",
+          "path": "assets/payment-fx-CbS2QiZs.js",
+          "sha256": "eb6ae37ac4e68ee722b11cfc441b8a1d2a0e11df84e9eccd7b9b0d76cce155d9"
+        },
+        {
+          "bytes": 310,
+          "gzip_bytes": 247,
+          "gzip_path": "assets/pencil-DLyZZMKx.js.gz",
+          "gzip_sha256": "96e57f1dfcc2565628fe291ded60be084f7c81cf118340388bdd8ec59452df6c",
+          "path": "assets/pencil-DLyZZMKx.js",
+          "sha256": "eed357d87a191bab1d1051bb6c3c8ce4a13faecb30b43875aa0798c98780712d"
+        },
+        {
+          "bytes": 187,
+          "gzip_bytes": 172,
+          "gzip_path": "assets/plus-CFARoK8q.js.gz",
+          "gzip_sha256": "27b5efe848832af4f7f4f42af1076382c45e52ec190fe52353da0356ad0f4fb7",
+          "path": "assets/plus-CFARoK8q.js",
+          "sha256": "123bcdce787b618bfcfedacf039a932ed8d4fbff945cbea0c0143f365308d625"
+        },
+        {
+          "bytes": 2630,
+          "gzip_bytes": 1165,
+          "gzip_path": "assets/project-business-4xDM3QoP.js.gz",
+          "gzip_sha256": "152446b99fdfca68f5c5df041b7ffce3da3a9708e3a39c2df743f2f89bbeeafd",
+          "path": "assets/project-business-4xDM3QoP.js",
+          "sha256": "16e0161c536cc668ad283d433b8a4463cc513356bd54950bf49e31e4bf45cb0b"
+        },
+        {
+          "bytes": 355,
+          "gzip_bytes": 246,
+          "gzip_path": "assets/refresh-cw-BzeOQbG_.js.gz",
+          "gzip_sha256": "fcff6d5ff55934047a4c09257485f39b9802e0561c36a523beae5747c102bed2",
+          "path": "assets/refresh-cw-BzeOQbG_.js",
+          "sha256": "311b5ad81b614ebaf5693890794ed38bd6f1b1d8dbf3f59d025db11faac05be0"
+        },
+        {
+          "bytes": 234,
+          "gzip_bytes": 202,
+          "gzip_path": "assets/rotate-ccw-C5yjC7sd.js.gz",
+          "gzip_sha256": "872db6d15bfa8c992f0dc2694b0a42e11270e6d627cd1e4f99af728f7ff28cf1",
+          "path": "assets/rotate-ccw-C5yjC7sd.js",
+          "sha256": "f9eeb619339df26f1aad0a6c5e072e1ad8dab5dfecac054429569cf927753050"
+        },
+        {
+          "bytes": 300,
+          "gzip_bytes": 240,
+          "gzip_path": "assets/rotate-ccw-clock-DfJWm_nh.js.gz",
+          "gzip_sha256": "8ff409e7b926ac0ca2d6529deb8ce0b30c89e40b55c2b6e223dc80bd18ba7140",
+          "path": "assets/rotate-ccw-clock-DfJWm_nh.js",
+          "sha256": "eb34618ad4d77f3b6faf6cdff685b056597c72b850309bb0f8b82bb4de19024b"
+        },
+        {
+          "bytes": 4125,
+          "gzip_bytes": 2036,
+          "gzip_path": "assets/search-CWJiv5vS.js.gz",
+          "gzip_sha256": "191fc6a4ad8812c3c0dd21969f4754c65fbfbba9da03844f3fea6f97f1be789d",
+          "path": "assets/search-CWJiv5vS.js",
+          "sha256": "e747e3acf19da50dcca3b30be17f7ee42c70f3c81a1ca2846cdebf7df090b3e7"
+        },
+        {
+          "bytes": 208,
+          "gzip_bytes": 189,
+          "gzip_path": "assets/search-Dt3NHk2S.js.gz",
+          "gzip_sha256": "51a1c040c610e7b80d71a79558721f3101153e7b618b8aa37dadde1958bc8b28",
+          "path": "assets/search-Dt3NHk2S.js",
+          "sha256": "bd103a9fdd46646f837fb50db9bf629beb58b70e98e583161201dd02876654d5"
+        },
+        {
+          "bytes": 458,
+          "gzip_bytes": 261,
+          "gzip_path": "assets/sliders-horizontal-BkjnR1wU.js.gz",
+          "gzip_sha256": "096469f1b2d9f951c76a484541957ba00ee925f55d85b527e97fb618efd5220c",
+          "path": "assets/sliders-horizontal-BkjnR1wU.js",
+          "sha256": "531ae98776d0254417f94dcf51a49577d4875eb189e7c636d085ce13798d950e"
+        },
+        {
+          "bytes": 2241,
+          "gzip_bytes": 1064,
+          "gzip_path": "assets/telegram-grants-DveCgkzM.js.gz",
+          "gzip_sha256": "afef262eb9fbfdf3340a85703ce8a68dbbd65c1eca6ff77731dd5acb82bd212d",
+          "path": "assets/telegram-grants-DveCgkzM.js",
+          "sha256": "8101af471b1d8f25e19d4f401975f3f585801d6324f5fd8d612073693127e6f8"
+        },
+        {
+          "bytes": 380,
+          "gzip_bytes": 249,
+          "gzip_path": "assets/trash-DQA_ecqj.js.gz",
+          "gzip_sha256": "7bfab51ccfe9a049ab2a228d78234bd508de29ab684355daa05cd2c488404924",
+          "path": "assets/trash-DQA_ecqj.js",
+          "sha256": "bfcc8cef5369fb9bdc64f6efe2e97fe93bb4291b0e7cc54e43f0925ec695220a"
+        },
+        {
+          "bytes": 344,
+          "gzip_bytes": 254,
+          "gzip_path": "assets/user-plus-B9W3wV01.js.gz",
+          "gzip_sha256": "d66037af4ab64b0b485c5f577b0e392696b3fa5872e91d5ea5ee578d45343567",
+          "path": "assets/user-plus-B9W3wV01.js",
+          "sha256": "9f281d3d119a1f26ade46949826d3d88b134e9a02b17adc08cddf3899fe9f950"
+        }
+      ],
+      "format": 1,
+      "gzip": {
+        "filename": "",
+        "level": 9,
+        "mtime": 0
+      },
+      "profile": "linux-amd64"
+    },
+    "component_receipt_sha256": "f2640797dd58af51cfe8868552fd8e9eb99e3f8847d54d164fe2af18d56b951d"
+  },
+  "build_receipt": {
+    "path": "app/.local/batch-round-172/server-package-mapping-amendment/build.json",
+    "sha256": "65b69a96de1d18f8ed690fcba91ce9ae013b4d35b7fc67411c1da9c28e3716cc"
+  },
+  "reused171": {
+    "receipt": "docs/quality/evidence/batch-round-171/171-final-verification.json",
+    "sha256": "990c20228858c0725a68e7b11052a3d0a024041c17791b18734eed51ca6f32a9",
+    "backend_runtime_sources_exact": true,
+    "files_compared": 954,
+    "native164_not_rerun": true,
+    "runtime77_not_rerun": true,
+    "not_current172fresh_tests": true
+  },
+  "formal_acceptance": false,
+  "production_ready": false,
+  "all34_complete": false,
+  "external_model_cloud_telegram_executed": false,
+  "android_js_apk_built": false,
+  "activation": {
+    "increment": 172,
+    "activation": {
+      "state": "committed",
+      "operation_id": "128ef452b2154df5854608b329e819b4",
+      "release_id": "r-d941ed5727b0809c57dffe50"
+    },
+    "configuration_id": "local-server-172",
+    "configuration_sha256": "71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699",
+    "release_tools_unchanged": true,
+    "site_units_unchanged": true,
+    "prior_config_unchanged": true,
+    "existing_path_permissions_changed": false,
+    "tls_configured": false,
+    "schema": 137,
+    "production_ready": false
+  },
+  "target_checks": {
+    "increment": 172,
+    "deployed": true,
+    "verified": true,
+    "transport": "intranet-http",
+    "origin": "http://192.168.196.204:18480",
+    "release_id": "r-d941ed5727b0809c57dffe50",
+    "manifest_sha256": "d941ed5727b0809c57dffe500f1d670efaec13338ce8fa513a13cddf9ed5aa00",
+    "configuration_id": "local-server-172",
+    "configuration_sha256": "71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699",
+    "status": {
+      "committed_release_id": "r-d941ed5727b0809c57dffe50",
+      "configuration_id": "local-server-172",
+      "maintenance_closed": false,
+      "pointers_match_committed": true,
+      "pending_operation": null,
+      "pending_target_release_id": null,
+      "pending_target_manifest_sha256": null,
+      "pending_target_configuration_id": null,
+      "pending_target_configuration_sha256": null,
+      "forward_repair_count": 0
+    },
+    "units_active_enabled": [
+      "copypaste-db.service",
+      "copypaste-release-api.service",
+      "copypaste-release-notification.service",
+      "copypaste-release-subscription.service",
+      "copypaste-release-report-export.service"
+    ],
+    "schema": 137,
+    "database_checks": [
+      {
+        "role": "copypaste_app",
+        "schema_entries": 137,
+        "exact_schema_hashes": true,
+        "non_elevated": true,
+        "loopback_port": 18432,
+        "ssl": false
+      },
+      {
+        "role": "copypaste_migrator",
+        "schema_entries": 137,
+        "exact_schema_hashes": true,
+        "non_elevated": true,
+        "loopback_port": 18432,
+        "ssl": false
+      }
+    ],
+    "web": true,
+    "anonymous_api": true,
+    "internal_ready": true,
+    "external_health_hidden": true,
+    "static_gzip_checks": [
+      {
+        "path": "/assets/AccountSecurity-C3KZQD-e.js",
+        "original_bytes": 10103,
+        "gzip_bytes": 3122,
+        "same_exact_content": true,
+        "gzip_manifest_hash_verified": true,
+        "vary_accept_encoding": true
+      },
+      {
+        "path": "/assets/Administration-CHeitSQm.js",
+        "original_bytes": 17194,
+        "gzip_bytes": 5235,
+        "same_exact_content": true,
+        "gzip_manifest_hash_verified": true,
+        "vary_accept_encoding": true
+      },
+      {
+        "path": "/assets/AgentBudget-DgeOsnsl.js",
+        "original_bytes": 4958,
+        "gzip_bytes": 2049,
+        "same_exact_content": true,
+        "gzip_manifest_hash_verified": true,
+        "vary_accept_encoding": true
+      }
+    ],
+    "hash_asset_cache_preserved": true,
+    "html_api_no_store_preserved": true,
+    "request_log_samples": [
+      {
+        "method": "GET",
+        "route": "GET /health/ready",
+        "status": 200,
+        "error_code": "",
+        "release": "r-d941ed5727b0809c57dffe50",
+        "configuration": "local-server-172",
+        "database_observation_enabled": false
+      },
+      {
+        "method": "GET",
+        "route": "GET /health/ready",
+        "status": 200,
+        "error_code": "",
+        "release": "r-d941ed5727b0809c57dffe50",
+        "configuration": "local-server-172",
+        "database_observation_enabled": false
+      },
+      {
+        "method": "GET",
+        "route": "GET /v1/auth/miniapps",
+        "status": 200,
+        "error_code": "",
+        "release": "r-d941ed5727b0809c57dffe50",
+        "configuration": "local-server-172",
+        "database_observation_enabled": false
+      }
+    ],
+    "database_observation_enabled": false,
+    "pool_defaults_changed": false,
+    "tls_https_ca_configured": false,
+    "ca_path_exists": false,
+    "filesystem_root_mode": "0o777",
+    "preexisting_mode_checks": {
+      "/etc/nginx/conf.d/copypaste-release.conf": "0o644",
+      "/usr/local/lib/copypaste-release/bundle.py": "0o644",
+      "/usr/local/lib/copypaste-release/catalog.py": "0o644",
+      "/usr/local/lib/copypaste-release/controller.py": "0o644",
+      "/usr/local/lib/copypaste-release/telegram_config.py": "0o644",
+      "/usr/local/lib/copypaste-release/broker_service.py": "0o644"
+    },
+    "running_service_names": [
+      "agg-kling-web-01.service",
+      "ai-aggregator-jm-01.service",
+      "ai-aggregator-portal.service",
+      "containerd.service",
+      "copypaste-db.service",
+      "copypaste-payment-callback-dispatch.service",
+      "copypaste-payment-developer-center.service",
+      "copypaste-payment-ffio-sync.service",
+      "copypaste-payment-hosted-checkout.service",
+      "copypaste-payment-main-site.service",
+      "copypaste-payment-merchant-api.service",
+      "copypaste-payment-merchant-console.service",
+      "copypaste-payment-newapi-gateway.service",
+      "copypaste-payment-operations-admin.service",
+      "copypaste-payment-operations-monitor.service",
+      "copypaste-payment-reconciliation-scheduler.service",
+      "copypaste-payment-reconciliation.service",
+      "copypaste-payment-risk.service",
+      "copypaste-payment-settlement.service",
+      "copypaste-release-api.service",
+      "copypaste-release-notification.service",
+      "copypaste-release-report-export.service",
+      "copypaste-release-subscription.service",
+      "cron.service",
+      "dbus.service",
+      "docker.service",
+      "getty@tty1.service",
+      "irqbalance.service",
+      "lingban-api.service",
+      "lingban-run-worker.service",
+      "local-sub2api-egress.service",
+      "local-sub2api-postgres.service",
+      "local-sub2api-redis.service",
+      "local-sub2api.service",
+      "mcsm-daemon.service",
+      "mcsm-web.service",
+      "ModemManager.service",
+      "multipathd.service",
+      "networkd-dispatcher.service",
+      "nginx.service",
+      "one-tap-assets-agent-broker.service",
+      "one-tap-assets-api.service",
+      "one-tap-assets-db.service",
+      "one-tap-assets-media-maintenance.service",
+      "one-tap-assets-reaper.service",
+      "one-tap-assets-worker.service",
+      "open-vm-tools.service",
+      "packagekit.service",
+      "policy-harness-db.service",
+      "policy-harness.service",
+      "polkit.service",
+      "postgresql@14-main.service",
+      "postgresql@14-tablepurifier.service",
+      "redis-server.service",
+      "rsyslog.service",
+      "snapd.service",
+      "ssh.service",
+      "systemd-journald.service",
+      "systemd-logind.service",
+      "systemd-networkd.service",
+      "systemd-resolved.service",
+      "systemd-timesyncd.service",
+      "systemd-udevd.service",
+      "table-purifier-api.service",
+      "table-purifier-isolation.service",
+      "table-purifier-worker.service",
+      "udisks2.service",
+      "unattended-upgrades.service",
+      "upower.service",
+      "user@1000.service",
+      "vgauth.service",
+      "workmate-api.service",
+      "workmate-db.service",
+      "workmate-lan-proxy.service",
+      "zerotier-one.service"
+    ],
+    "business_ui_acceptance": false,
+    "new_admin_or_mfa_enrollment_performed": false,
+    "all34_optimizations_complete": false,
+    "production_ready": false
+  },
+  "preexisting_services_missing": [],
+  "optimization_scopes": {
+    "OPT-16": {
+      "scope": "Safe runtime/result wording in both clients; not a global navigation/error rewrite",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-18": {
+      "scope": "Current RuntimeOptions explanation and safe reasons; no installed/provider/broker inference",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-19": {
+      "scope": "Run states, declared outcomes and typed operation evidence separated; no whole business completion",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-20": {
+      "scope": "Exact draft stage and existing-helper recovery selection reasons; new run always rechecks authority",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-21": {
+      "scope": "Current capability source/observed/unknown layers only; no full connection or installation discovery",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "formal_complete": false
+    },
+    "OPT-22": {
+      "scope": "Operation-specific Office facts and exact read-only workspace; true sample acceptance remains open",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-23": {
+      "scope": "Selected literal template revision/hash coverage only; no company policy adoption",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-24": {
+      "scope": "Exact known plan/item/generation GET receipt binding; no guessed release/space credit",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": true,
+      "formal_complete": false
+    },
+    "OPT-30": {
+      "scope": "Complete affected client manifest and transitive receipt-validator dependency contract",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "formal_complete": false
+    },
+    "OPT-31": {
+      "scope": "Explicit171/172 state/plan/fresh-evidence increment binding; no automatic fact promotion",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "formal_complete": false
+    },
+    "OPT-33": {
+      "scope": "Source-only shared client compatibility and current tested Web/mini builds; no new Android JS/APK",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "formal_complete": false
+    },
+    "OPT-34": {
+      "scope": "Accurate per-item scope and user actions documentation; no signer/business acceptance",
+      "limits": "Software read explanation subset only; current authority/unknown states stay explicit. No provider installation, business signing, actual delivery, guessed deletion or space credit. Shared mobile source/build does not mean platform publication or new Android APK.",
+      "implemented": true,
+      "tested": false,
+      "deployed": false,
+      "formal_complete": false
+    }
+  },
+  "browser": {
+    "executed": true,
+    "scope": "actual171 anonymous login and isolated172synthetic source components, not production business journeys",
+    "prior_jobobject_failure_retained": true,
+    "documented_foreground_daemon_recovery": true,
+    "synthetic_failure_toggle_verified": true,
+    "click_restore_error_effect_observed_not_replayed": true,
+    "owned_sessions_closed": true,
+    "synthetic_server_stopped": true,
+    "screenshots": 4,
+    "recordings_gifs": false,
+    "ssr_not_interactive_acceptance": true
+  },
+  "notes": {
+    "read_projections_only": true,
+    "no_endpoint_or_schema_added": true,
+    "schema": 137,
+    "source_skills_draft": 8,
+    "formal_packages_open": 23,
+    "no_tls_https_ca": true,
+    "existing_path_permissions_unchanged": true,
+    "runtime_backend_evidence_reused171_not_rerun": true,
+    "android_js_apk_deferred": true,
+    "real_model_cloud_telegram_not_executed": true
+  }
+}

@@ -1,5 +1,7 @@
 # 172：人用能力、准确结果与草稿阶段解释（本地验证，未部署）
 
+> **当前172已准确部署并完成后验核对。** 172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。 [最终回执](<../quality/evidence/batch-round-172/172-final-verification.json>)。下文local-only/vault锁定说明保留其原时点，不代表当前状态。
+
 本批按[完整代码计划](<172-batch-code-plan.json>)盘点全部34OPT、23有效GAP，以171已部署源码fe8004f为基线，完成六任务／六共享模块的source、consumer、fixture与tool，按initial／repair1／mapping-amendment封存后统一检查。最终2961source已本地验证并构建、独立验包，**172未上传／activation，线上仍171release/config**；schema137、八源Skilldraft、23正式包open。准确结果见[172本地最终回执](<../quality/evidence/batch-round-172/172-local-final-verification.json>)，原source-only初稿的验证计划保留时序，不替代最终结果。
 
 ## 六个任务及范围

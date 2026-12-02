@@ -1,5 +1,15 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 172部署续接已完成／Exact172deployment verified (partial)
+
+172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。
+
+The exact172artifact is now committed and verified on the approved intranet HTTP origin. All75previously running services remain, with unchanged137schema digests, dedicated non-elevated roles, gzip/cache behavior and existing modes. No TLS/CA, unit/site/tool replacement or parameter increase. The earlier vault-lock/local-only receipts remain immutable historical facts, not a current deployment blocker.
+
+[准确部署回执](<docs/quality/evidence/batch-round-172/172-http-deployment.json>) · [后验核对](<docs/quality/evidence/batch-round-172/172-http-verification.json>) · [当前最终回执](<docs/quality/evidence/batch-round-172/172-final-verification.json>)。25partial/9pending、23formalopen/eightdraft以及真实业务/model/platform/companypolicy验收继续开放。
+
+### 以下本地交付及171/169说明保留其当时时点，当前目标以本节为准
+
 ## 当前线上171：首批优化已部署／Current target171: first optimization wave deployed (partial)
 
 [内网入口](<http://192.168.196.204:18480>)：当前r-c1d3e58479d3c1880690524a，schema137／887文件，配置local-server-171。首批10任务在完整盘点34OPT／23有效GAP后整批封存2924source，统一检查、集中修复并仅复测受影响输入；全部原失败保留。六项确定性修复、Web20s／refresh10s功能deadline、默认关闭DB观察、默认不变的连接池、只读consumer lag、六原生发布工具、确定性gzip、实际依赖绑定组件组装与证据台账已按限定范围交付。**不是34项全完成或23项正式验收关闭。**

@@ -1,5 +1,7 @@
 # 172：人用能力、准确结果与文件阶段的只读说明
 
+> **当前172已准确部署并完成后验核对。** 172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。 [最终回执](<../quality/evidence/batch-round-172/172-final-verification.json>)。下文local-only/vault锁定说明保留其原时点，不代表当前状态。
+
 > **172 LOCAL VERIFIED / NOT DEPLOYED：本地交付已验证，未部署。** 六任务最终封存2961source；Web701／mobile554＋新六模块92＋home53＋initialization14，类型与Web／微信／抖音构建及工具9／state20／wave6通过。准确[本地最终回执](<../quality/evidence/batch-round-172/172-local-final-verification.json>)与[独立验包](<../quality/evidence/batch-round-172/172-independent-inspection.json>)证明r-d941ed5727b0809c57dffe50／schema137／887files本地产物，不证明目标启用。vault读取在SSH前锁定，无172上传／activation；线上仍171r-c1d3e58479d3c1880690524a／local-server-171。下文使用契约不是生产业务旅程或正式验收；source-only初稿时tests未开始，后来准确结果不回写成此前已通过。
 
 ## 1. 先看哪一层证据

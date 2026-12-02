@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 172部署续接 / Exact HTTP activation
+
+172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。
+
+[部署](<quality/evidence/batch-round-172/172-http-deployment.json>) · [核对](<quality/evidence/batch-round-172/172-http-verification.json>)。原local-only回执保留；后续173不由本次启用。
+
 ## 172 — Locally verified, not deployed / 六任务只读解释波本地准确收口
 
 - Complete six tasks/six shared projections and consumers/fixtures/tools; retain initial/repair1/mapping-amendment seals, final2961sources. Fresh results: Web701, mobile554+new-six-module92+home53+initialization14, types and Web/WeChat/Douyin builds; manifest tools9/state20/wave6 pass.
