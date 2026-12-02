@@ -1,0 +1,37 @@
+{
+  "increment": 182,
+  "initial_Windows_incomplete": "182-server-build-windows-interrupted.json",
+  "first_native_directory_refusal": "182-native-package-repair1-result.json",
+  "nonfinal_native_package": {
+    "receipt": "server-package-repair1.json",
+    "release_id": "r-31827838a10eb29e7a4a632a",
+    "rejected_for_final_source_admission": true,
+    "reason": "Reconstructed source index included generated miniapp .swc cache; actual app source hashes equal, but cache is not authored source",
+    "independent_inspection": "182-independent-inspection-repair1.json",
+    "preserved": true
+  },
+  "central_source_index_correction": {
+    "application_source_changed": false,
+    "production_checkout_or_service_changed": false,
+    "existing_permissions_changed": false,
+    "generated_cache_excluded_from_isolated_index": true,
+    "previous_reconstructed_commit": "a14b8996cf567a451c0853c075dc3dd36ec6caee",
+    "corrected_reconstructed_commit": "9b8d5fa990b73f170b0f9d42ea4d75d76b8aa3b3",
+    "not_upstream_git_history": true
+  },
+  "final_native_package": {
+    "receipt": "server-package-repair1-clean.json",
+    "release_id": "r-eb69ecaec1d10b951a50dbc0",
+    "manifest_sha256": "eb69ecaec1d10b951a50dbc0b9b114d203cea0ffbaf5357883d2f1ef5f5ccde3",
+    "archive_sha256": "1b1b33cce656cbd29769bdda73a5d9e51edb0240e0a7abe0f89c080493f7ccf3",
+    "independent_inspection": "182-independent-inspection-repair1-clean.json",
+    "all_package_application_inputs_match_repair1_source_seal": true,
+    "additional_source": {
+      "path": ".github/workflows/native-release.yml",
+      "sha256": "0f8b3d0659bd9da56767b21efadd23679d65ecf1d1cd2fd79c9c034604f6ca02"
+    },
+    "deployed": false
+  },
+  "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+  "formal_acceptance": false
+}

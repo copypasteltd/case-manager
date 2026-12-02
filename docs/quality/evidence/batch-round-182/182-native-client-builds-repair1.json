@@ -1,0 +1,837 @@
+{
+  "increment": 182,
+  "source_attempt": "repair1",
+  "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+  "source_unchanged": true,
+  "native_linux": true,
+  "uid": 1000,
+  "node_version": "v22.23.4",
+  "passed": true,
+  "steps": [
+    {
+      "step": "weapp-build",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 20.902,
+      "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+      "source_unchanged": true,
+      "raw_log_sha256": "7b33f594283f382ad5e4c62b75e04c56f5c1c0b08ab201f45b9641d2e36678a9",
+      "raw_log": "\n> copypaste-internal-platform@0.1.0 build:weapp\n> npm run build:weapp --workspace @copypaste/mobile\n\n\n> @copypaste/mobile@0.1.0 build:weapp\n> taro build --type weapp\n\n👽 Taro v4.3.1\n\nTips:\n1. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。\n\n\n\n● Webpack █████████████████████████  (0%)  \n \n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (10%) 0/25 entries 25/25 dependen\ncies 0/25 modules 1 active \n babel-loader › src/app.config.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (10%) 0/25 entries 25/25 dependen\ncies 0/25 modules 1 active \n babel-loader › src/app.config.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (10%) 0/25 entries 25/25 dependen\ncies 1/25 modules 24 active \n ...oader › ../node_modules/@tarojs/webpack5-runner/dist/template/custom-wrapp\ner.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 392/476 depend\nencies 1/124 modules 47 active \n ....js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 437/476 depend\nencies 1/154 modules 97 active \n ...s/182-source-repair1/app/node_modules/@babel/runtime/helpers/esm/regenerat\nor.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 449/500 depend\nencies 1/166 modules 107 active \n babel-loader › src/pages/status/history.tsx\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 609/913 depend\nencies 2/195 modules 106 active \n babel-loader › src/pages/status/history.tsx\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 994/1039 depen\ndencies 4/262 modules 105 active \n babel-loader › src/pages/status/live.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1030/1039 depe\nndencies 5/278 modules 176 active \n babel-loader › src/pages/reports/finance-fx.tsx\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1032/1040 depe\nndencies 5/280 modules 195 active \n babel-loader › ../packages/contracts/src/project-initialization.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1034/1100 depe\nndencies 5/282 modules 196 active \n babel-loader › ../packages/contracts/src/task-comment.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1079/1200 depe\nndencies 5/285 modules 196 active \n babel-loader › ../packages/contracts/src/task-comment.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1816/1873 depe\nndencies 28/313 modules 174 active \n babel-loader › ../packages/contracts/src/file-replica.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1859/1874 depe\nndencies 30/332 modules 255 active \n babel-loader › src/platform/status-proof.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 1926/2100 depe\nndencies 51/343 modules 234 active \n babel-loader › src/platform/status-proof.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 2249/2267 depe\nndencies 82/366 modules 265 active \n babel-loader › ../node_modules/@tarojs/runtime/dist/dom-external/element.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 2249/2268 depe\nndencies 82/366 modules 281 active \n css-loader › postcss-loader › src/app.css\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 2268/2300 depe\nndencies 99/371 modules 269 active \n babel-loader › ../packages/contracts/src/budget-comparison.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 2527/2623 depe\nndencies 203/389 modules 166 active \n .../182-source-repair1/app/node_modules/@babel/runtime/helpers/esm/superPropG\net.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/25 entries 2628/2682 depe\nndencies 239/406 modules 165 active \n babel-loader › ../packages/contracts/src/mutation-validation.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (13%) 1/25 entries 2705/2716 depe\nndencies 302/411 modules 107 active \n babel-loader › src/platform/uploads.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (13%) 1/25 entries 2725/2728 depe\nndencies 313/420 modules 107 active \n ...182-source-repair1/app/node_modules/@babel/runtime/helpers/esm/superPropBa\nse.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (14%) 1/25 entries 2768/2772 depe\nndencies 368/421 modules 53 active \n ...anager-checks/182-source-repair1/app/node_modules/@noble/curves/abstract/f\nft.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (60%) 23/25 entries 2793/2794 dep\nendencies 408/424 modules 16 active \n ../node_modules/scheduler/index.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (62%) 24/25 entries 2800/2800 dep\nendencies 418/427 modules 8 active \n ../node_modules/css-loader/dist/runtime/noSourceMaps.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (70%)  \n plugins\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (71%)  \n dependencies optimization\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (76%)  \n after chunk optimization\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (78%)  \n chunk modules optimization\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (87%)  \n code generation\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (88%)  \n runtime requirements\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (92%) asset processing \n CssMinimizerPlugin\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (92%) asset processing \n RealContentHashPlugin\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n✔ Webpack\n  Compiled successfully in 17.99s\n\n⚠️ Warnings: \n\nModuleDependencyWarning: export 'ScanEvidence' (imported as 'ScanEvidence') was not found in '../scan' (possible exports: default)\n\nAssetsOverSizeLimitWarning: asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).\nThis can impact web performance.\nAssets: \n  pages/secretary/index.js (326 KiB)\n  common.js (473 KiB)\n    at Generator.next (<anonymous>)\n\nNoAsyncChunksWarning: webpack performance recommendations: \nYou can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.\nFor more info visit https://webpack.js.org/guides/code-splitting/\n    at Generator.next (<anonymous>)\n\n",
+      "local_build_profile": "loopback-local",
+      "production_touched": false,
+      "files": [
+        {
+          "path": "app.js",
+          "bytes": 96947,
+          "sha256": "70e3e9de4ca37143a25d16cfefb60742147b8215cdc5e6c938abb97e9dea6d92"
+        },
+        {
+          "path": "app.js.LICENSE.txt",
+          "bytes": 749,
+          "sha256": "08604636b38ae83699d7a95fc32255f871cbee504511ee89fdef4f98cdfcc356"
+        },
+        {
+          "path": "app.json",
+          "bytes": 649,
+          "sha256": "9dd3365f6fe03b8c5a4a5ac65284508742fb3763ee55ba5bb05e7e37fe948132"
+        },
+        {
+          "path": "app.wxss",
+          "bytes": 11579,
+          "sha256": "459bbfcb2d2c14757d56d702c21d532db7bce81cc578c599b7ad74d6093087db"
+        },
+        {
+          "path": "assets/logo-dark.png",
+          "bytes": 27918,
+          "sha256": "e39a67400375a2dc6b5b041b234268ce31c9fb82d7b1fa865826d1670fa6ccc1"
+        },
+        {
+          "path": "assets/logo-light.png",
+          "bytes": 28897,
+          "sha256": "3a3aa3354a7a0cb3af8d6737aa91b659a84f768c7bd174a3e0a796c74e6007c7"
+        },
+        {
+          "path": "base.wxml",
+          "bytes": 64120,
+          "sha256": "86cf7bf16f0afe18f0a7454bd275d7d0a944de5c6d0a267b0316610404a7c638"
+        },
+        {
+          "path": "common.js",
+          "bytes": 484759,
+          "sha256": "d7cdb79d6fc7c501c8b11706430a00ab3764f61f65904fe2ab5900feea94fe29"
+        },
+        {
+          "path": "comp.js",
+          "bytes": 171,
+          "sha256": "ebc90d3920855ba0590ea8b6296d1d83e32f041756ca282e0311bebd581a2703"
+        },
+        {
+          "path": "comp.json",
+          "bytes": 86,
+          "sha256": "0ffa23661c3005b00e0167f3eb2b2cac516bd754223e8b0fa4d51e68e66d7dc0"
+        },
+        {
+          "path": "comp.wxml",
+          "bytes": 140,
+          "sha256": "904495b6e07f81d74f23d713c7f42a7450189f56879e329e5353e18d08201165"
+        },
+        {
+          "path": "pages/budget/index.js",
+          "bytes": 7058,
+          "sha256": "4b7782ada8932d5121005b1aa7f02dd6fa2416559e9427f3d5223deccbd468fd"
+        },
+        {
+          "path": "pages/budget/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/budget/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/business/index.js",
+          "bytes": 76042,
+          "sha256": "5fa8f07b741c6ceba98fdb027e041388ff4122d3b127f294fa7dfd4b021e2461"
+        },
+        {
+          "path": "pages/business/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/business/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/content/index.js",
+          "bytes": 7626,
+          "sha256": "d6105d362f029a9b5a56b946663521fe706e0512becb52b2244bea7ec6a80022"
+        },
+        {
+          "path": "pages/content/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/content/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/deliverable/index.js",
+          "bytes": 18625,
+          "sha256": "5c26bc66fc94901c8a23dde5357c539705c9ae456856ea5c56466f6a65b8e136"
+        },
+        {
+          "path": "pages/deliverable/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/deliverable/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/detail/index.js",
+          "bytes": 38483,
+          "sha256": "850a04558464f2b45ffc606fa57c6f956d388b9fab70f46c0b1a107ecdcbed50"
+        },
+        {
+          "path": "pages/detail/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/detail/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/files/index.js",
+          "bytes": 182296,
+          "sha256": "d8418e0bcc5cfa0d24bae60d90251accfc3a8dd2926c9f649fbb0d78325f6be7"
+        },
+        {
+          "path": "pages/files/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/files/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/finance/index.js",
+          "bytes": 132856,
+          "sha256": "49552c81c4cbf5592bd0ce8cc3dde9b2156cf33b6f1bf2f8ea6ae2b05adaf84a"
+        },
+        {
+          "path": "pages/finance/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/finance/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/home/index.js",
+          "bytes": 46232,
+          "sha256": "7d131613ea2471e830cbb322aac21efe66738577ddf5fe1b88a3d2ebca4b79f0"
+        },
+        {
+          "path": "pages/home/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/home/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/list/index.js",
+          "bytes": 12185,
+          "sha256": "157f06a7cc50fd3893e527545ba065a72cf683a321b0e3e8584c511aba2f547e"
+        },
+        {
+          "path": "pages/list/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/list/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/login/index.js",
+          "bytes": 11642,
+          "sha256": "c4b243a3bef6b648bd8560f0baabeda45fc324a98ff6f89c8152f8878da9e200"
+        },
+        {
+          "path": "pages/login/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/login/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/notifications/index.js",
+          "bytes": 37281,
+          "sha256": "9736b474489aa3c8a5193f8100987e69db746f9919f0cbf2d4929e5d6d266fc7"
+        },
+        {
+          "path": "pages/notifications/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/notifications/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/project/index.js",
+          "bytes": 84134,
+          "sha256": "1b020dbd6c68db29d27a43aaf05f9c61210ea844a2d8362bceb14f57cc198b05"
+        },
+        {
+          "path": "pages/project/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/project/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/reports/index.js",
+          "bytes": 31778,
+          "sha256": "adafca926a8d468c290b466b99eea9c1f66e8df6f7c4892f8b6a884587dfd540"
+        },
+        {
+          "path": "pages/reports/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/reports/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/scan/index.js",
+          "bytes": 174,
+          "sha256": "5a8394e5cd21e14e72436b613452571eeded26a49a63c14355c3c2ee4b36c9ee"
+        },
+        {
+          "path": "pages/scan/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/scan/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/search/index.js",
+          "bytes": 7042,
+          "sha256": "52af57a37d01b4799e5bb00a9d02620a23d854a913b2a15a2481c9484022ab85"
+        },
+        {
+          "path": "pages/search/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/search/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/secretary/index.js",
+          "bytes": 334218,
+          "sha256": "931615e8cb3d0a6d39d784c12759af99a4f1208a59ab5d731ae4f628d6c12026"
+        },
+        {
+          "path": "pages/secretary/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/secretary/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/settings/index.js",
+          "bytes": 65166,
+          "sha256": "ec2030043927f19d9c04c5532a4848ba0a113c7bd3c44115db59351e7814f003"
+        },
+        {
+          "path": "pages/settings/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/settings/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/status/index.js",
+          "bytes": 89263,
+          "sha256": "b920297b5c4c33582b727edc8d82053160ec68119bdcc08d60d37c9ceb0180d7"
+        },
+        {
+          "path": "pages/status/index.js.LICENSE.txt",
+          "bytes": 71,
+          "sha256": "1f780480f6f453cfd342755fdfec433714f3ac0e628de07fa2a9860b305a0265"
+        },
+        {
+          "path": "pages/status/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/status/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/subscription-period/index.js",
+          "bytes": 12092,
+          "sha256": "940a1d0697478f93940840270860750763f9a637e295fc3b570938588c3cd713"
+        },
+        {
+          "path": "pages/subscription-period/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/subscription-period/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/telegram/index.js",
+          "bytes": 68251,
+          "sha256": "c8daa27a1e0781cc5a49cbf92017c71cf5e6283dc062b68e200d1c7b281b99c3"
+        },
+        {
+          "path": "pages/telegram/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/telegram/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "pages/uploads/index.js",
+          "bytes": 38450,
+          "sha256": "c0f5ee3cdf969d33a4440e1b9c07b9ee7b6107992be77062c895594156f92182"
+        },
+        {
+          "path": "pages/uploads/index.json",
+          "bytes": 41,
+          "sha256": "9989a3ee5e867ca0e691668b4447fa5212f4cb766aa22f009b1ac55b23aa4229"
+        },
+        {
+          "path": "pages/uploads/index.wxml",
+          "bytes": 80,
+          "sha256": "38b0088b8c33e0f5dd9b2a934df461c91ad48cc818bb5dce849a336fae6e7ff6"
+        },
+        {
+          "path": "runtime.js",
+          "bytes": 2233,
+          "sha256": "b91863aa3c4aec154b2f20c5923132651fd22687ee3ffa00463e78e65c29b776"
+        },
+        {
+          "path": "taro.js",
+          "bytes": 134965,
+          "sha256": "ef77880afd624e137217ca01ac4a134ad28577f4d8a92e9d72f5ee8cbd269ced"
+        },
+        {
+          "path": "utils.wxs",
+          "bytes": 997,
+          "sha256": "e4ebe8c13a8ed5d58ae32d378f1f1947d51d796a620987d43bfc438631372728"
+        },
+        {
+          "path": "vendors.js",
+          "bytes": 32424,
+          "sha256": "0a38bffb0aed94ab5c6686ac86734ca49c70fed9323a27d9febff3cac07f8887"
+        },
+        {
+          "path": "vendors.js.LICENSE.txt",
+          "bytes": 651,
+          "sha256": "784f801887c62e7fca78a248e53a4d12adaa07e92a30941269d1f6408e95584f"
+        }
+      ],
+      "archive": "/home/carzygod/case-manager-checks/182-source-repair1/182-native-client-builds-repair1/weapp-182-repair1.zip",
+      "archive_sha256": "9d20d1e3d6f7fb44567623c30f6199fb5d0c69a261877a2259d71e69074e8329",
+      "archive_bytes": 619101
+    },
+    {
+      "step": "douyin-build",
+      "passed": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 18.544,
+      "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+      "source_unchanged": true,
+      "raw_log_sha256": "2822eb81f6e3f5c6ef7fe118a681e8709623d968c580225160f7bb8728d487a9",
+      "raw_log": "\n> copypaste-internal-platform@0.1.0 build:tt\n> npm run build:tt --workspace @copypaste/mobile\n\n\n> @copypaste/mobile@0.1.0 build:tt\n> taro build --type tt\n\n👽 Taro v4.3.1\n\nTips:\n1. 建议开启持久化缓存功能，能有效提升二次编译速度，详情请参考: https://docs.taro.zone/docs/config-detail#cache。\n\n\n\n● Webpack █████████████████████████  (0%)  \n \n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ setup (9%) compilation \n ExportsInfoApiPlugin\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (10%) 0/24 entries 24/24 dependen\ncies 0/24 modules 1 active \n babel-loader › src/app.config.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (10%) 0/24 entries 24/24 dependen\ncies 1/24 modules 23 active \n ...oader › ../node_modules/@tarojs/webpack5-runner/dist/template/custom-wrapp\ner.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 377/474 depend\nencies 1/125 modules 46 active \n babel-loader › ../node_modules/@tarojs/plugin-platform-tt/dist/runtime.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 431/474 depend\nencies 1/149 modules 100 active \n babel-loader › ../packages/contracts/src/file-recovery.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 434/500 depend\nencies 1/152 modules 102 active \n babel-loader › ../packages/contracts/src/file-update.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 700/939 depend\nencies 3/195 modules 100 active \n babel-loader › ../packages/contracts/src/file-update.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 974/986 depend\nencies 3/261 modules 186 active \n babel-loader › src/pages/home/followups.tsx\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 981/986 depend\nencies 3/267 modules 193 active \n babel-loader › ../packages/contracts/src/task-comment.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 981/1000 depen\ndencies 3/267 modules 195 active \n babel-loader › ../packages/contracts/src/project-initialization.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 1815/1861 depe\nndencies 26/312 modules 173 active \n babel-loader › ../packages/contracts/src/storage-operations.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 1846/1861 depe\nndencies 30/330 modules 253 active \n babel-loader › src/pages/status/resource-health-history.tsx\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2207/2268 depe\nndencies 81/362 modules 203 active \n babel-loader › ../packages/contracts/src/notification-telegram.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2254/2281 depe\nndencies 96/374 modules 256 active \n ...repair1/app/node_modules/@babel/runtime/helpers/esm/isNativeReflectConstru\nct.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2254/2282 depe\nndencies 96/374 modules 266 active \n css-loader › postcss-loader › src/app.css\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2262/2300 depe\nndencies 96/378 modules 271 active \n babel-loader › ../node_modules/@tarojs/shared/dist/event-channel.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2585/2626 depe\nndencies 170/391 modules 198 active \n babel-loader › ../node_modules/@tarojs/shared/dist/is.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2616/2676 depe\nndencies 223/401 modules 175 active \n ...182-source-repair1/app/node_modules/@babel/runtime/helpers/esm/readOnlyErr\nor.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (12%) 1/24 entries 2674/2698 depe\nndencies 261/407 modules 141 active \n babel-loader › src/platform/uploads.ts\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (13%) 1/24 entries 2730/2733 depe\nndencies 289/419 modules 129 active \n ...182-source-repair1/app/node_modules/@babel/runtime/helpers/esm/superPropBa\nse.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (13%) 1/24 entries 2760/2765 depe\nndencies 295/420 modules 125 active \n ...anager-checks/182-source-repair1/app/node_modules/@noble/curves/abstract/f\nft.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (62%) 23/24 entries 2790/2791 dep\nendencies 412/423 modules 11 active \n ../node_modules/scheduler/index.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ building (62%) 23/24 entries 2797/2797 dep\nendencies 417/426 modules 8 active \n ../node_modules/css-loader/dist/runtime/noSourceMaps.js\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (70%)  \n plugins\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (73%)  \n after chunk graph\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (78%)  \n chunk modules optimization\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (87%)  \n code generation\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (88%)  \n runtime requirements\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (92%) asset processing \n CssMinimizerPlugin\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n● Webpack █████████████████████████ sealing (92%) asset processing \n RealContentHashPlugin\n\n\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[1A\u001b[2K\u001b[G\n✔ Webpack\n  Compiled successfully in 15.79s\n\n⚠️ Warnings: \n\nModuleDependencyWarning: export 'ScanEvidence' (imported as 'ScanEvidence') was not found in '../scan' (possible exports: default)\n\nAssetsOverSizeLimitWarning: asset size limit: The following asset(s) exceed the recommended size limit (244 KiB).\nThis can impact web performance.\nAssets: \n  pages/secretary/index.js (326 KiB)\n  common.js (473 KiB)\n    at Generator.next (<anonymous>)\n\nNoAsyncChunksWarning: webpack performance recommendations: \nYou can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.\nFor more info visit https://webpack.js.org/guides/code-splitting/\n    at Generator.next (<anonymous>)\n\n",
+      "local_build_profile": "loopback-local",
+      "production_touched": false,
+      "files": [
+        {
+          "path": "app.js",
+          "bytes": 97003,
+          "sha256": "7d146525274ecd9473b89131c72d259675c27eb6d0f5894defa52ef69fd2bc50"
+        },
+        {
+          "path": "app.js.LICENSE.txt",
+          "bytes": 749,
+          "sha256": "08604636b38ae83699d7a95fc32255f871cbee504511ee89fdef4f98cdfcc356"
+        },
+        {
+          "path": "app.json",
+          "bytes": 649,
+          "sha256": "9dd3365f6fe03b8c5a4a5ac65284508742fb3763ee55ba5bb05e7e37fe948132"
+        },
+        {
+          "path": "app.ttss",
+          "bytes": 11579,
+          "sha256": "459bbfcb2d2c14757d56d702c21d532db7bce81cc578c599b7ad74d6093087db"
+        },
+        {
+          "path": "assets/logo-dark.png",
+          "bytes": 27918,
+          "sha256": "e39a67400375a2dc6b5b041b234268ce31c9fb82d7b1fa865826d1670fa6ccc1"
+        },
+        {
+          "path": "assets/logo-light.png",
+          "bytes": 28897,
+          "sha256": "3a3aa3354a7a0cb3af8d6737aa91b659a84f768c7bd174a3e0a796c74e6007c7"
+        },
+        {
+          "path": "base.ttml",
+          "bytes": 10971,
+          "sha256": "911d4af92eac9391af03ac8b1fe1ad433abd399ee78b40f9b637d68ce9ca9b9b"
+        },
+        {
+          "path": "common.js",
+          "bytes": 484726,
+          "sha256": "a2e491eb2c031beb1b6ea6b8bb6c8204defa7a6adf9cea95730c9ded2f75338e"
+        },
+        {
+          "path": "pages/budget/index.js",
+          "bytes": 7058,
+          "sha256": "c0f229e12c27a1d4ea00f54be9baaea3f82bb474fa11f81d9c678c1aee23d0e1"
+        },
+        {
+          "path": "pages/budget/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/budget/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/business/index.js",
+          "bytes": 76042,
+          "sha256": "ae400543d31207e904ed39048f545fa6b9536ecea37fc3959e211cf0127ee676"
+        },
+        {
+          "path": "pages/business/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/business/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/content/index.js",
+          "bytes": 7626,
+          "sha256": "9050b2c62053f2813fcd9022e384f1c2868ffdb2510ca26dd46e3db2352d5c70"
+        },
+        {
+          "path": "pages/content/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/content/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/deliverable/index.js",
+          "bytes": 18625,
+          "sha256": "2249df568fa8c06a994b416268e6ca1ed2f00121f47904b7ff3141b272c6e30c"
+        },
+        {
+          "path": "pages/deliverable/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/deliverable/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/detail/index.js",
+          "bytes": 38483,
+          "sha256": "bf45ef5454ba952f75d6bc4ad95aebe47152819ca6049f1a0d4613097d4ae323"
+        },
+        {
+          "path": "pages/detail/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/detail/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/files/index.js",
+          "bytes": 182296,
+          "sha256": "7dacfb3444457cdec2fe51b766e892d8512c2d29d5a02066c74715865e715d3d"
+        },
+        {
+          "path": "pages/files/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/files/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/finance/index.js",
+          "bytes": 132856,
+          "sha256": "998c99187351d48dda33b4bd916033b7ef40d173bb3e1981c89d0c7c7b11c1ac"
+        },
+        {
+          "path": "pages/finance/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/finance/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/home/index.js",
+          "bytes": 46232,
+          "sha256": "51f05347076564804ce8e12951646f5f8c077561acd1222aeaca02138bd47cba"
+        },
+        {
+          "path": "pages/home/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/home/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/list/index.js",
+          "bytes": 12185,
+          "sha256": "17bb56ef10dd2da6978cdfbc55650a79836ceac23ee1d57d219d6586698317a2"
+        },
+        {
+          "path": "pages/list/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/list/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/login/index.js",
+          "bytes": 11642,
+          "sha256": "c30de6ee32f19033e8cd90640f01f92cfd2339361aed8cf4c9113603c65753b6"
+        },
+        {
+          "path": "pages/login/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/login/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/notifications/index.js",
+          "bytes": 37281,
+          "sha256": "468f37bb504776af50c83b75e4c713e9d353ba47000c21d408a31a8cb5a0b7b9"
+        },
+        {
+          "path": "pages/notifications/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/notifications/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/project/index.js",
+          "bytes": 84134,
+          "sha256": "6ecd5e37b2d5f70b44850269b7d82503c26e31bc75e9b32de996c0bed6e1872a"
+        },
+        {
+          "path": "pages/project/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/project/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/reports/index.js",
+          "bytes": 31778,
+          "sha256": "34ee8d41f5daada2930e76ba4ee755dbac52f11c95a1ecd280f1537f35abe678"
+        },
+        {
+          "path": "pages/reports/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/reports/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/scan/index.js",
+          "bytes": 174,
+          "sha256": "81da50cba45b34849b55b8e8ba814e0f1562ea0a350d460b910271a7f609cde7"
+        },
+        {
+          "path": "pages/scan/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/scan/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/search/index.js",
+          "bytes": 7042,
+          "sha256": "fa4e4ea9e43963462738d704b83078d1fbf59b2d8dedc29b19efbc2e2e382365"
+        },
+        {
+          "path": "pages/search/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/search/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/secretary/index.js",
+          "bytes": 334218,
+          "sha256": "c865df1624c9c761b56665ef2be52cb2a531a040e373dedb37b84f37b1572fb7"
+        },
+        {
+          "path": "pages/secretary/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/secretary/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/settings/index.js",
+          "bytes": 65166,
+          "sha256": "e9c2905f4769ba101d14530397b94a7c0c2c4f12ee8eeb5f8d477bda3b4d10bc"
+        },
+        {
+          "path": "pages/settings/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/settings/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/status/index.js",
+          "bytes": 89263,
+          "sha256": "ebcb60bf316de310bab831d24808d6c5e41f5781c0506986bfbdf850dfe4b011"
+        },
+        {
+          "path": "pages/status/index.js.LICENSE.txt",
+          "bytes": 71,
+          "sha256": "1f780480f6f453cfd342755fdfec433714f3ac0e628de07fa2a9860b305a0265"
+        },
+        {
+          "path": "pages/status/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/status/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/subscription-period/index.js",
+          "bytes": 12092,
+          "sha256": "bec8280560f724089fd2177883c79389cc476d5bce18d0a49bff8a3fd645f5dd"
+        },
+        {
+          "path": "pages/subscription-period/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/subscription-period/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/telegram/index.js",
+          "bytes": 68251,
+          "sha256": "542222dd0e8a10e6fdbe24699d08a6e262568e1034aa7441bd06dec67b48975e"
+        },
+        {
+          "path": "pages/telegram/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/telegram/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "pages/uploads/index.js",
+          "bytes": 38450,
+          "sha256": "7132bc04ece922ab54d469ebfd66164bf328fdc84d48eff3f16235f125223546"
+        },
+        {
+          "path": "pages/uploads/index.json",
+          "bytes": 22,
+          "sha256": "37d7cfe6b3bb4a51e3a730a96b791a62d3178bedc4112629d397b14f764a8973"
+        },
+        {
+          "path": "pages/uploads/index.ttml",
+          "bytes": 80,
+          "sha256": "b134f6db2b337b7018d584b1f0253722368b1be77b045cfefecc5cfc4c24b24a"
+        },
+        {
+          "path": "runtime.js",
+          "bytes": 2233,
+          "sha256": "c8f0e49d216f8c9b249b191ea42ef5a14b9545e1bccd3cd1196899b5b600b2e6"
+        },
+        {
+          "path": "taro.js",
+          "bytes": 129070,
+          "sha256": "f1fd75bdcb08ee84a1ee9cfb0688f20d2d61edd5db972616cf3300e5d600c98e"
+        },
+        {
+          "path": "utils.sjs",
+          "bytes": 391,
+          "sha256": "eceadd23ee3adbfce85e755dd0d18b1120ec236ea70b479f4f209a894bba1537"
+        },
+        {
+          "path": "vendors.js",
+          "bytes": 32424,
+          "sha256": "60ee1ee93a453c67d9fc5e56d6f6e0ff0216474f0465a37df2f58232ebe0d6bc"
+        },
+        {
+          "path": "vendors.js.LICENSE.txt",
+          "bytes": 651,
+          "sha256": "784f801887c62e7fca78a248e53a4d12adaa07e92a30941269d1f6408e95584f"
+        }
+      ],
+      "archive": "/home/carzygod/case-manager-checks/182-source-repair1/182-native-client-builds-repair1/tt-182-repair1.zip",
+      "archive_sha256": "97d52edf5adef7e8b8a60f961f8d6b47b15fb04d0958810c8a744bc67fe20809",
+      "archive_bytes": 614221
+    }
+  ],
+  "production_touched": false,
+  "existing_permissions_changed": false,
+  "AndroidJS_APK_rebuilt": false,
+  "real_platform_acceptance": false
+}

@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 182 — Current-read feedback and closed export explanations
+
+- Complete4-task source/caller/fixture/tool wave sealed3039sources. Preserve existing7Chineseexportlabels, add immutable state-only explanations/tones/unknownsafe fallback; succeeded≠businessaccepted. SpecificWebreadphase/currentlistedcountstatus, fetching/error hide oldtitles/counts/links. MobileBusy/NoticeH5miniRNfeedback bridge, native status→politelive only/alertvalidrole; exactreportpath-parent-revisionidentity gate beforeeffect, currentcaps/freshdownloadguards unchanged.
+- Initial Web773/mobile558/optimization92/navigation30/nativeadapter8/home53/init14 pass, Windows21tools(release4Linux-onlyskip)/native42contracts; retain initial type/Webbuildfailures andminiinterruption. Centralrepair1onlyrequiredDTOtestfields+ES2020ownkeylookup; affectedtype/Web773/mobile558/Webbuild pass. Initial/fresh/source/UIevidence remain distinct; actualsyntheticbrowser0businesswrites,allownedresourcesclosed,notrealTalkBack/platform/businessacceptance.
+- Current181/schema137/observationoffunchanged. Same-source nativeLinuxWeChat80/Douyin77filelocalprofilebuildspass;Windows600stimeoutsretained. Fivefreshcomponentr-eb69ecaec1d10b951a50dbc0/887files/schema137independentlyinspectedNOTdeployed;isolatedreconstructedGitidentityexplicit/notupstreamhistory. Cache-contaminatedfirstnativeinputreceiptpreservedandnotfinaldelivery;cleanrebuildafterisolatedindexexclusionchangesnoapplicationbytes. [Final](<quality/evidence/batch-round-182/182-final-verification.json>)。 [Implementation](<development/182-batch-functional-closure.md>) · [Verification](<quality/182-batch-functional-verification.md>) · [Use/delivery](<operations/17-read-feedback-release182.md>)。32partial2pending/23formalopen/eightdraft,noTLS/existingpermissions/PGpoolworkerchange/noDockerWSLVMemulator,AndroidJSAPK/CF/realexternal/companyacceptanceopen.
+
 ## 181 — Exact compatible delivery of180 components, observation remains off
 
 - Complete3task assembly/planapply/independentobserver source/caller/fixture/toolwave sealed3033sources before unifiedchecks.21Windowstoolgroupspass(release4Linux-onlyskips),80nativePythonpass0fail/skip. Fiveexact180componentsreused/0compilercommands,current177fourunitbytes/new181compatibilitymetadata,888files/schema137 independentlyinspectednativeLinux.

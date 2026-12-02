@@ -1,0 +1,73 @@
+{
+  "increment": 182,
+  "initial_results_collected": true,
+  "tests": {
+    "web": {
+      "pass": 773,
+      "fail": 0
+    },
+    "mobile": {
+      "pass": 558,
+      "fail": 0
+    },
+    "mobile_optimization": {
+      "pass": 92,
+      "fail": 0
+    },
+    "navigation": {
+      "pass": 30,
+      "fail": 0
+    },
+    "native_adapter": {
+      "pass": 8,
+      "fail": 0
+    },
+    "home": {
+      "pass": 53,
+      "fail": 0
+    },
+    "initialization": {
+      "pass": 14,
+      "fail": 0
+    }
+  },
+  "tools_passed": true,
+  "initial_failures": [
+    {
+      "id": "F182-01",
+      "class": "web-test-DTO-required-fields",
+      "paths": [
+        "app/web/src/report-status182.test.tsx"
+      ],
+      "cause": "Synthetic ReportExport fixture omitted required attempt and as_of; runtime SSR passed but composite TypeScript rejected optional patch shape",
+      "repair": "Add exact required synthetic values; no production DTO/API changes"
+    },
+    {
+      "id": "F182-02",
+      "class": "mobile-ES2020-compatibility",
+      "paths": [
+        "app/packages/contracts/src/report-export-presentation.ts"
+      ],
+      "cause": "Object.hasOwn is not in the existing mobile ES2020 lib/runtime contract",
+      "repair": "Use Object.prototype.hasOwnProperty.call with exact typeof string guard; retain no coercion/unknown fallback"
+    },
+    {
+      "id": "F182-03",
+      "class": "initial-mini-build-interrupted",
+      "cause": "WeChat build stayed at startup/Taro cache hint without completing under bounded collection; Douyin was not started by interrupted sequential batch",
+      "effects": "Initial typecheck and Web build failed; WeChat partial/deferred and Douyin not executed, not passed"
+    }
+  ],
+  "repair_paths": [
+    "app/web/src/report-status182.test.tsx",
+    "app/packages/contracts/src/report-export-presentation.ts"
+  ],
+  "synthetic_browser_initial": {
+    "ready_recheck_error_empty_observed": true,
+    "production_connected": false,
+    "business_writes": 0,
+    "session_closed": true
+  },
+  "initial_failures_preserved": true,
+  "current_target_181_unchanged": true
+}

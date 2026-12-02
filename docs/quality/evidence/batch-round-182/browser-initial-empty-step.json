@@ -1,0 +1,60 @@
+{
+  "action": {
+    "result": {
+      "tab_id": 1304011831,
+      "used_ref": "e4",
+      "x": 781.609375,
+      "y": 134
+    }
+  },
+  "action_replayed": false,
+  "ok": true,
+  "phase": "observed",
+  "post": {
+    "activity": [],
+    "baseline_reason": "token_budget_changed",
+    "context_id": "d9633063-b8a2-47b4-b1b5-287a00c7705a",
+    "control_policy": "target",
+    "history_complete": true,
+    "kind": "baseline",
+    "observation": {
+      "observation_id": "e0f3d5e7-72f8-40e9-8e9c-14492cabff63",
+      "ref_count": 18,
+      "tab_id": 1304011831,
+      "text": "@vom 1\n@view 1334x749\n@layers 1 focus=L1\nL1 page\n  RootWebArea \"182 合成读状态核验\"\n    main \"182 本机合成界面 / SYNTHETIC ONLY 当前生产181未改；所有记录、读取错误及权限反馈均为本机合成，不是业务／平台／读屏签署。 合成读取场景： empty 完整待办 · 实际行组件 本机请求事实接入实际行组件，不是生产完整旅程。 当前已列 0 项待办 · 当前没有符合条件的事项 · 截至 01/12/2026 当前没有符合条件的事项 请按当前权限在各业务模块继续查阅。 A FIXED SNAPSHOT / 24 HOURS 我的报表导出 按已应用条件排队，后\"\n      strong \"182 本机合成界面 / SYNTHETIC ONLY\"\n      paragraph \"当前生产181未改；所有记录、读取错误及权限反馈均为本机合成，不是业务／平台／读屏签署。\"\n      @e1 button \"开始重新核对\"\n      @e2 button \"返回合成资料\"\n      @e3 button \"模拟当前无权\"\n      @e4 button \"模拟当前空列表\"\n      status \"合成读取场景： empty\"\n        StaticText \"合成读取场景：\"\n        StaticText \"empty\"\n      heading \"完整待办 · 实际行组件\"\n      paragraph \"本机请求事实接入实际行组件，不是生产完整旅程。\"\n      status \"当前已列 0 项待办 · 当前没有符合条件的事项 · 截至 01/12/2026\"\n      heading \"当前没有符合条件的事项\"\n      paragraph \"请按当前权限在各业务模块继续查阅。\"\n      StaticText \"A FIXED SNAPSHOT / 24 HOURS\"\n      heading \"我的报表导出\"\n      paragraph \"按已应用条件排队，后台执行时固定快照。最多50,000条、16 MiB，24小时后过期；权限变化后需要重新生成。CSV 保留原币与精确金额，请按文本导入金额列。\"\n      form \"导出用途\"\n        @e6 button \"导出用途\"\n        @e7 textbox \"导出用途\" [empty] placeholder=\"例如：核对本月项目支出\"\n        @e8 button \"按当前条件生成 CSV\" [disabled]\n      LabelText \"导出类型\"\n      @e9 combobox \"导出类型\" [options: \"\"=\"全部类型\"* | incurred=\"发生支出\" | cash=\"现金支出\" | forecast=\"订阅预测\" | amortization=\"费用摊销\"]\n      LabelText \"导出状态\"\n      @e10 combobox \"导出状态\" [options: \"\"=\"全部状态\"* | queued=\"等待生成\" | running=\"正在生成\" | retry_wait=\"等待重试\" | succeeded=\"已生成\" | dead=\"生成失败\" | cancelled=\"已取消\" | expired=\"已过期\"]\n      @e11 button \"刷新我的任务\"\n      status \"当前没有符合条件、仍在授权范围内的导出任务 · 当前已列 0 项。\"\n      @e16 button \"上一页任务\" [disabled]\n      @e17 button \"下一页任务\" [disabled]\n      StaticText \"发生支出\"\n      StaticText \"·\"\n      StaticText \"2026-12-01\"\n      StaticText \"至\"\n      StaticText \"2027-01-01\"\n      StaticText \"前 ·\"\n      StaticText \"全部可见记录\"\n      paragraph \"核验只读状态和元数据；不进行真实下载／创建／取消。当前合成业务写计数： 0\"\n        status \"0\"\n        StaticText \"核验只读状态和元数据；不进行真实下载／创建／取消。当前合成业务写计数：\"\n    @e18 button\n    @e19 button \"图片翻译\"\n    @e20 button \"语音翻译\"\n    @e21 button \"添加到收藏夹\" [disabled]\n    @e22 button \"快捷设置\" [has-submenu]\n    @e23 button \"关闭(Esc)\"\n    paragraph \"请输入需要翻译的文本。\"",
+      "truncated": false
+    },
+    "observation_id": "f639d673-7891-4cd5-8471-ca821fc53750",
+    "observation_origin": {
+      "capture_context_id": "d9633063-b8a2-47b4-b1b5-287a00c7705a",
+      "kind": "capture",
+      "payload_sha256": "d26d8388c51287ef4aab2bcd543a29c1d13572c4cd152aa7a45959073ae0b698",
+      "session_id": "ebns"
+    },
+    "settle": {
+      "outcome": "synchronized",
+      "sync_attempts": 1
+    },
+    "state": {
+      "editing": false,
+      "mode": "ready",
+      "revision": 44,
+      "target": {
+        "expires": 1796243559253,
+        "x": 781.609375,
+        "y": 134
+      }
+    },
+    "tab_id": 1304011831
+  },
+  "readiness": {
+    "requested": false
+  },
+  "rpc_calls": 2,
+  "timing_ms": {
+    "action": 521,
+    "readiness": 0,
+    "sync": 434,
+    "total": 955
+  }
+}

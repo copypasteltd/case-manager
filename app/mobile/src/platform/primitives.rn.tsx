@@ -7,9 +7,10 @@ import { useAppearance } from './theme';
 import { nativeClassStyle, textStyle } from './native-styles';
 import { NativeScrollContext } from './native-scroll';
 import { boundedScroll } from './list-return';
+import { nativeStatusSemantics } from './status-semantics';
 
 export const NativeTextContext = createContext<TextStyle>({});
-type NativeProps<P> = P & { cpClass?: string; accessibilityRole?: AccessibilityRole; accessibilityLiveRegion?: 'none' | 'polite' | 'assertive' };
+type NativeProps<P> = P & { cpClass?: string; ariaRole?: string; accessibilityRole?: AccessibilityRole; accessibilityLiveRegion?: 'none' | 'polite' | 'assertive' };
 function useStyle(className?: string, explicit?: unknown) {
   const { theme } = useAppearance();
   const inherited = useContext(NativeTextContext);
@@ -18,7 +19,7 @@ function useStyle(className?: string, explicit?: unknown) {
 }
 export function Text({ className, cpClass, style, children, onClick, selectable, ...rest }: NativeProps<ComponentProps<typeof TaroComponents.Text>>) {
   const value = useStyle(cpClass ?? className, style);
-  return <RNText accessibilityLabel={rest.ariaLabel} accessibilityRole={rest.accessibilityRole} accessibilityLiveRegion={rest.accessibilityLiveRegion} selectable={selectable} style={[value.text, value.own]} onPress={onClick ? event => onClick(event as never) : undefined}><NativeTextContext.Provider value={value.text}>{children}</NativeTextContext.Provider></RNText>;
+  return <RNText accessibilityLabel={rest.ariaLabel} {...nativeStatusSemantics(rest)} selectable={selectable} style={[value.text, value.own]} onPress={onClick ? event => onClick(event as never) : undefined}><NativeTextContext.Provider value={value.text}>{children}</NativeTextContext.Provider></RNText>;
 }
 function NativePageScroll({ children, contentStyle, background }: { children: React.ReactNode; contentStyle: ReturnType<typeof nativeClassStyle>; background: string }) {
   const source = useContext(NativeScrollContext), latest = useRef(source); latest.current = source;
@@ -37,8 +38,8 @@ export function View({ className, cpClass, style, children, onClick, ...rest }: 
   const value = useStyle(className, style);
   const content = <NativeTextContext.Provider value={value.text}>{Children.map(children, child => typeof child === 'string' || typeof child === 'number' ? <Text>{child}</Text> : child)}</NativeTextContext.Provider>;
   if ((cpClass ?? className)?.split(/\s+/).includes('cp-page')) return <NativePageScroll contentStyle={value.own} background={tokens.themes[value.theme]['bg.canvas']}>{content}</NativePageScroll>;
-  if (onClick) return <Pressable testID={rest.id} accessibilityLabel={rest.ariaLabel} accessibilityRole={rest.accessibilityRole} accessibilityLiveRegion={rest.accessibilityLiveRegion} onPress={event => onClick(event as never)} style={value.own}>{content}</Pressable>;
-  return <RNView testID={rest.id} accessibilityLabel={rest.ariaLabel} accessibilityRole={rest.accessibilityRole} accessibilityLiveRegion={rest.accessibilityLiveRegion} style={value.own}>{content}</RNView>;
+  if (onClick) return <Pressable testID={rest.id} accessibilityLabel={rest.ariaLabel} {...nativeStatusSemantics(rest)} onPress={event => onClick(event as never)} style={value.own}>{content}</Pressable>;
+  return <RNView testID={rest.id} accessibilityLabel={rest.ariaLabel} {...nativeStatusSemantics(rest)} style={value.own}>{content}</RNView>;
 }
 export function Image({ className, cpClass, style, src, mode, ariaHidden, ariaLabel, onError }: NativeProps<ComponentProps<typeof TaroComponents.Image>>) {
   const value = useStyle(cpClass ?? className, style);

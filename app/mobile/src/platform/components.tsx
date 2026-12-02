@@ -1,10 +1,17 @@
 import { Button as NativeButton, Checkbox as NativeCheckbox, Input as NativeInput, Picker as NativePicker, Textarea as NativeTextarea } from '@tarojs/components';
 import type { ComponentProps } from 'react';
+import { statusSemantics, type StatusKind } from './status-semantics';
 
 // Mini-program accessibility names use camel-case props. Taro's H5 React
 // primitives forward arbitrary props, so use actual HTML accessibility attrs
 // for that local review target and preserve native props on shipping targets.
 export function semantic(role: string) { return process.env.TARO_ENV === 'h5' ? { role } : { ariaRole: role }; }
+export function statusFeedback(kind: StatusKind) {
+  if (process.env.TARO_ENV === 'h5') return statusSemantics('h5', kind);
+  if (process.env.TARO_ENV === 'rn') return statusSemantics('rn', kind);
+  if (process.env.TARO_ENV === 'weapp' || process.env.TARO_ENV === 'tt') return statusSemantics('mini', kind);
+  return {};
+}
 function labelled(label?: string) { return process.env.TARO_ENV === 'h5' ? { 'aria-label': label } : { ariaLabel: label }; }
 // Taro's JSX compiler can normalise ariaLabel even on our own components.
 // Accept either spelling before adapting the actual platform primitive.

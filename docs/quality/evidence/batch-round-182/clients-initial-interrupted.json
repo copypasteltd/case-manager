@@ -1,0 +1,161 @@
+{
+  "increment": 182,
+  "attempt": "initial-interrupted",
+  "passed": false,
+  "source_sha256": "63f318a27c55bdfad74298fbe1725628d2f59c31e996e93f049a05621cba3c9d",
+  "freeze_sha256": "089614233e3dc6057fe43450219ae4c0da3770c99ba27bfac36066d4e769e616",
+  "initial_source_unchanged_until_interruption": true,
+  "steps": [
+    {
+      "step": "typecheck",
+      "private_log": "app/.local/batch-round-182/clients-initial/typecheck.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "ec592261cdef6e6756776a43f79f455cb27d2c0a5ca75d914cd6fda92e3a3ff0",
+      "bytes": 2045,
+      "passed": false,
+      "status": "type_failure"
+    },
+    {
+      "step": "web-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/web-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "bbeb7f6fc9da089741f806c6557cfbcf6681f309fb938d1f24dd706783621d67",
+      "bytes": 132462,
+      "passed": true,
+      "discovered_tests": 773,
+      "status": "pass"
+    },
+    {
+      "step": "mobile-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/mobile-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "51db1477e8ed89615b7bdcda49bdc4575583905f6f01e40aeacf15391de50235",
+      "bytes": 130296,
+      "passed": true,
+      "discovered_tests": 558,
+      "test_run_groups": [
+        244,
+        314
+      ],
+      "failures": 0,
+      "skips": 0,
+      "status": "pass"
+    },
+    {
+      "step": "mobile-optimization-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/mobile-optimization-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "891b3d80a5cd92f132c3dcaab65ec52e27e7f6b0037909cf0e49a36dd432826d",
+      "bytes": 24328,
+      "passed": true,
+      "discovered_tests": 92,
+      "test_run_groups": [
+        92
+      ],
+      "failures": 0,
+      "skips": 0,
+      "status": "pass"
+    },
+    {
+      "step": "mobile-navigation-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/mobile-navigation-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "87652ccf196dfe91051385439f36c2b8a72c8aaf277146c8d0f3d4811d52eb7a",
+      "bytes": 8034,
+      "passed": true,
+      "discovered_tests": 30,
+      "test_run_groups": [
+        30
+      ],
+      "failures": 0,
+      "skips": 0,
+      "status": "pass"
+    },
+    {
+      "step": "mobile-native-js-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/mobile-native-js-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "7c1375d1d83774b6665a1160bc648c7840ccd3c1d6c4d6d26dabd9577eff1f67",
+      "bytes": 2458,
+      "passed": true,
+      "discovered_tests": 8,
+      "test_run_groups": [
+        8
+      ],
+      "failures": 0,
+      "skips": 0,
+      "status": "pass"
+    },
+    {
+      "step": "mobile-home-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/mobile-home-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "1be2b78d1547fdf8ed6e389d774c776f4fb5568089a1946480e970d5aaa9ce2e",
+      "bytes": 13384,
+      "passed": true,
+      "discovered_tests": 53,
+      "test_run_groups": [
+        53
+      ],
+      "failures": 0,
+      "skips": 0,
+      "status": "pass"
+    },
+    {
+      "step": "mobile-initialization-tests",
+      "private_log": "app/.local/batch-round-182/clients-initial/mobile-initialization-tests.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "c31639d9e9bcd11d357b5109c6110719021ecd17abf3e8ff3cd68928392ba577",
+      "bytes": 4339,
+      "passed": true,
+      "discovered_tests": 14,
+      "test_run_groups": [
+        14
+      ],
+      "failures": 0,
+      "skips": 0,
+      "status": "pass"
+    },
+    {
+      "step": "web-build",
+      "private_log": "app/.local/batch-round-182/clients-initial/web-build.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "2dc8ac39f75eedcbf3eccdf1b34b4ab0d4fe1c732da0f1d600a1214809615824",
+      "bytes": 1301,
+      "passed": false,
+      "status": "type_failure"
+    },
+    {
+      "step": "weapp-build",
+      "private_log": "app/.local/batch-round-182/clients-initial/weapp-build.log",
+      "exists": true,
+      "source_attempt": "initial",
+      "raw_log_sha256": "593b1f7759afa4ac3af073dc8f71d4046855ef1f8c47dcf8f53ae319c8db2b0b",
+      "bytes": 337,
+      "passed": false,
+      "status": "interrupted_build_not_completed"
+    },
+    {
+      "step": "douyin-build",
+      "private_log": "app/.local/batch-round-182/clients-initial/douyin-build.log",
+      "exists": false,
+      "source_attempt": "initial",
+      "passed": false,
+      "status": "not_executed"
+    }
+  ],
+  "interrupted_owned_job": "bash-d0b0d08afaaa4f65",
+  "reason": "WeChatmini builddidnotfinishwithinboundedinitialcollection,allcompletedtest/typefailurelogsretained;Douyinnotstarted",
+  "initial_failures_preserved": true,
+  "production_touched": false,
+  "real_device_or_platform_acceptance": false
+}

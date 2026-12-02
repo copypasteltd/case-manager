@@ -1,5 +1,17 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 182：当前读取反馈与导出说明 / Current-read feedback and export explanations
+
+完整待办明确初载、后续页、重新核对和当前已列数量；报表导出保留既有七种中文标签，新增闭集状态说明，**已生成不等于业务审核通过**。读取中或当前失权继续隐藏旧资料，下载／取消仍按服务端当前能力与fresh detail／hash核验，不从说明授予权限。移动Busy／Notice补齐H5／mini／RN语义，RN status只转live-region，移动报表来源变更前effect即隐藏旧观察。
+
+3039源码整批封存后统一验证，集中repair1保留首轮类型／Web构建失败与小程序中止。repair1类型、Web773／mobile558与Web构建通过；原native适配8、优化92、导航30、home53、初始化14及21工具组准确保留，原生工具42条通过0skip。本机实际组件合成ready／recheck／error／empty核验0业务写入，自有页面／服务／daemon均关闭；不冒四端读屏／业务验收。Windows微信／抖音构建超时原样保留；相同repair1源码在隔离原生Linux构建微信80文件／抖音77文件通过，loopback-local profile不是正式平台发布。五组件fresh服务包 **r-eb69ecaec1d10b951a50dbc0／887文件／schema137** 独立原生验包通过，未部署。[182最终回执](<docs/quality/evidence/batch-round-182/182-final-verification.json>)记录准确来源。
+
+**当前部署仍为181**：[内网HTTP](<http://192.168.196.204:18480>) `r-bb05ec0a483ec096175bf0ec`／`local-server-181`／schema137，观测off。182没有修改backend／API／schema／下载协议、数据库或权限；新包不是新部署。
+
+The existing seven export labels are retained. New state-only explanations and precise read feedback never grant actions or business acceptance. Web and shared-mobile reads suppress stale observations while rechecking or after an authority error; the mobile resource also hides an old basis before effects run. Native feedback mapping is source/adapter verified, not Android TalkBack or mini-program platform signoff. Initial failures, retained tests and fresh affected rechecks are recorded separately. The current181 HTTP deployment and observation-off configuration are unchanged.
+
+[182实现及来源](<docs/development/182-batch-functional-closure.md>) · [验证边界](<docs/quality/182-batch-functional-verification.md>) · [使用与交付](<docs/operations/17-read-feedback-release182.md>)。32partial／2pending、23formalopen／8draft保持；noTLS／既有权限／PGpoolworker变更，无Docker／WSL／VM／emulator；Android新JS／APK及真实外部／公司验收仍开放。
+
 ## 181：180优化组件已兼容部署 / Exact compatible delivery completed
 
 当前[内网HTTP](<http://192.168.196.204:18480>)运行 **r-bb05ec0a483ec096175bf0ec / local-server-181 / 888文件 / schema137**。操作bb4daf7aac674206ab0bb67a3eaf7a3b已committed，独立只读后验及随后复观测均通过，无pending／maintenance gate，双指针一致。

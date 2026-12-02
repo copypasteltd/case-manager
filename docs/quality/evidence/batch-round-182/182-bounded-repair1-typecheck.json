@@ -1,0 +1,25 @@
+{
+  "increment": 182,
+  "attempt": "repair1",
+  "step": "typecheck",
+  "source_attempt": "repair1",
+  "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+  "source_freeze_sha256": "b471788a33e43abc31c11c41de4e7ab15d45717b9e12143edf60cc7c56772680",
+  "source_unchanged": true,
+  "passed": false,
+  "exit_code": 1,
+  "timed_out": true,
+  "timeout_seconds": 360,
+  "elapsed_seconds": 535.812,
+  "private_log": "app/.local/batch-round-182/bounded-repair1-typecheck/output.log",
+  "raw_log_sha256": "a6d881e3c739b65134a36ad621ad53366ee5a1419b09f985d58ffa5e4544bbcd",
+  "owned_process_termination": {
+    "exit_code": 0,
+    "process_tree_requested": true,
+    "output_sha256": "4c6692260d542b1ae06f40a06407513007c25536870a57aeb63934e4c0427cc1"
+  },
+  "production_touched": false,
+  "virtualization_used": false,
+  "AndroidJS_APK_rebuilt": false,
+  "formal_acceptance": false
+}

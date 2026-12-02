@@ -1,0 +1,28 @@
+{
+  "activity": [],
+  "baseline_reason": "token_budget_changed",
+  "context_id": "d9633063-b8a2-47b4-b1b5-287a00c7705a",
+  "control_policy": "target",
+  "history_complete": true,
+  "kind": "baseline",
+  "observation": {
+    "observation_id": "de101e1d-5bee-4827-8ab9-746808857ca0",
+    "ref_count": 13,
+    "tab_id": 1304011831,
+    "text": "@vom 1\n@view 1334x749\n@layers 1 focus=L1\nL1 page\n  RootWebArea \"182 合成读状态核验\"\n    main \"182 本机合成界面 / SYNTHETIC ONLY 当前生产181未改；所有记录、读取错误及权限反馈均为本机合成，不是业务／平台／读屏签署。 合成读取场景： ready 完整待办 · 实际行组件 本机请求事实接入实际行组件，不是生产完整旅程。 当前已列 1 项待办 · 截至 01/12/2026 A FIXED SNAPSHOT / 24 HOURS 我的报表导出 按已应用条件排队，后台执行时固定快照。最多50,000条、16 MiB，24小时后过期；权限变化后需要重新生\"\n      strong \"182 本机合成界面 / SYNTHETIC ONLY\"\n      paragraph \"当前生产181未改；所有记录、读取错误及权限反馈均为本机合成，不是业务／平台／读屏签署。\"\n      @e1 button \"开始重新核对\"\n      @e2 button \"返回合成资料\"\n      @e3 button \"模拟当前无权\"\n      @e4 button \"模拟当前空列表\"\n      status \"合成读取场景： ready\"\n        StaticText \"合成读取场景：\"\n        StaticText \"ready\"\n      heading \"完整待办 · 实际行组件\"\n      paragraph \"本机请求事实接入实际行组件，不是生产完整旅程。\"\n      status \"当前已列 1 项待办 · 截至 01/12/2026\"\n      @e5 link \"182合成当前任务 进行中 · 2026-12-04\"\n      StaticText \"A FIXED SNAPSHOT / 24 HOURS\"\n      heading \"我的报表导出\"\n      paragraph \"按已应用条件排队，后台执行时固定快照。最多50,000条、16 MiB，24小时后过期；权限变化后需要重新生成。CSV 保留原币与精确金额，请按文本导入金额列。\"\n      form \"导出用途\"\n        @e6 button \"导出用途\"\n        @e7 textbox \"导出用途\" [empty] placeholder=\"例如：核对本月项目支出\"\n        @e8 button \"按当前条件生成 CSV\" [disabled]\n      LabelText \"导出类型\"\n      @e9 combobox \"导出类型\" [options: \"\"=\"全部类型\"* | incurred=\"发生支出\" | cash=\"现金支出\" | forecast=\"订阅预测\" | amortization=\"费用摊销\"]\n      LabelText \"导出状态\"\n      @e10 combobox \"导出状态\" [options: \"\"=\"全部状态\"* | queued=\"等待生成\" | running=\"正在生成\" | retry_wait=\"等待重试\" | succeeded=\"已生成\" | dead=\"生成失败\" | cancelled=\"已取消\" | expired=\"已过期\"]\n      @e11 button \"刷新我的任务\"\n      status \"当前已列 7 项报表导出任务\"\n      article \"发生支出 · 等待生成 导出任务等待生成，尚未生成文件。 2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列 创建 01/12/2026 · 到期 02/12/2026\"\n        strong \"发生支出 · 等待生成\"\n          StaticText \"发生支出\"\n          StaticText \"·\"\n          StaticText \"等待生成\"\n        paragraph \"导出任务等待生成，尚未生成文件。\"\n        paragraph \"2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列\"\n          StaticText \"2026-12-01\"\n          StaticText \"→\"\n          StaticText \"2027-01-01\"\n          StaticText \"前 ·\"\n          StaticText \"全部可见记录\"\n          StaticText \"·\"\n          StaticText \"原币分列\"\n        StaticText \"创建\"\n        StaticText \"01/12/2026\"\n        StaticText \"· 到期\"\n        StaticText \"02/12/2026\"\n        @e12 button \"取消任务\" [ctx: 发生支出 · 等待生成 导出任务等待生成，尚未生成文件。 2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列 创建 01/12/2026 · 到期 02/12/2026]\n      article \"发生支出 · 正在生成 正在生成导出文件，请等待当前任务结果。 2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列 创建 01/12/2026 · 到期 02/12/2026\"\n        strong \"发生支出 · 正在生成\"\n          StaticText \"发生支出\"\n          StaticText \"·\"\n          StaticText \"正在生成\"\n        paragraph \"正在生成导出文件，请等待当前任务结果。\"\n        paragraph \"2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列\"\n          StaticText \"2026-12-01\"\n          StaticText \"→\"\n          StaticText \"2027-01-01\"\n          StaticText \"前 ·\"\n          StaticText \"全部可见记录\"\n          StaticText \"·\"\n          StaticText \"原币分列\"\n        StaticText \"创建\"\n        StaticText \"01/12/2026\"\n        StaticText \"· 到期\"\n        StaticText \"02/12/2026\"\n        @e13 button \"取消任务\" [ctx: 发生支出 · 正在生成 正在生成导出文件，请等待当前任务结果。 2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列 创建 01/12/2026 · 到期 02/12/2026]\n      article \"发生支出 · 等待重试 导出任务等待后台重试，尚未生成文件。 2026-12-01 → 2027-01-01 前 · 全部可见记录 · 原币分列 创建 01/12/2026 · 到期 02/12/2026\"\n        strong \"发生支出 · 等待重试\"\n          StaticText \"发生支出\"",
+    "truncated": true
+  },
+  "observation_id": "ea56495c-c2e2-49e2-b81e-a5f6c0f3f4b9",
+  "observation_origin": {
+    "capture_context_id": "d9633063-b8a2-47b4-b1b5-287a00c7705a",
+    "kind": "capture",
+    "payload_sha256": "c672eaa4251c4c3d620e527920aa32fa721ce719cfc1910af2bdb1c48dcebcb6",
+    "session_id": "ebns"
+  },
+  "state": {
+    "editing": false,
+    "mode": "ready",
+    "revision": 10
+  },
+  "tab_id": 1304011831
+}

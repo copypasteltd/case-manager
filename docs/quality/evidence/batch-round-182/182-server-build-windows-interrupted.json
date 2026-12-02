@@ -1,0 +1,15 @@
+{
+  "increment": 182,
+  "attempt": "repair1-Windows-package",
+  "passed": false,
+  "completed": false,
+  "source_attempt": "repair1",
+  "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+  "owned_job": "bash-404911bd46ef46d8",
+  "source_archive": "app/.local/batch-round-182/server-package-repair1/source-before.zip",
+  "private_log": "app/.local/batch-round-182/server-package-repair1/private-logs/platform.log",
+  "reason": "First native Windows Go compile did not finish during bounded collection; owned job stopped, incomplete outputs retained; new explicit native Linux package attempt uses exact source and separately attested tooling",
+  "production_touched": false,
+  "stale_artifact_adopted": false,
+  "formal_acceptance": false
+}

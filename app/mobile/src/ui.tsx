@@ -1,5 +1,5 @@
 import { CheckboxGroup, Image, Label, Text, View } from '@tarojs/components';
-import { Button, Checkbox, semantic } from './platform/components';
+import { Button, Checkbox, semantic, statusFeedback } from './platform/components';
 import Taro, { useDidHide, useDidShow } from '@tarojs/taro';
 import { useEffect, useRef, useSyncExternalStore, type PropsWithChildren, type ReactNode } from 'react';
 import tokens from '@copypaste/design/tokens.json';
@@ -21,8 +21,8 @@ export function Page({ children, title, eyebrow = 'COPYPASTE / WORKSPACE', home 
   }, [theme]);
   return <NativeScrollContext.Provider value={scroll}><View className={'cp-page cp-theme-' + theme}><View className='cp-brand'><Image className='cp-logo' ariaHidden src={theme === 'dark' ? dark : light} mode='aspectFit' /><Text className='cp-brand-name'>copypaste<Text className='cp-accent'>.</Text></Text>{home && <SettingsEntry />}</View><View className='cp-heading'><Text className='cp-eyebrow'>{eyebrow}</Text><Text className='cp-title' {...semantic('heading')}>{title}<Text className='cp-accent'>.</Text></Text></View>{children}<Text className='cp-footer'>COPYPASTE / 一起创造，更好的下一步。</Text></View></NativeScrollContext.Provider>;
 }
-export function Notice({ error }: { error: unknown }) { return error ? <View className='cp-notice cp-danger'><Text>{error instanceof MobileError ? error.message : '暂时无法读取，请稍后重试。'}</Text>{error instanceof MobileError && error.requestID && <Text className='cp-muted cp-small'>查询编号 {error.requestID}</Text>}</View> : null; }
-export function Busy() { return <View className='cp-empty'><Text>正在读取资料…</Text></View>; }
+export function Notice({ error }: { error: unknown }) { return error ? <View className='cp-notice cp-danger' {...statusFeedback('alert')}><Text>{error instanceof MobileError ? error.message : '暂时无法读取，请稍后重试。'}</Text>{error instanceof MobileError && error.requestID && <Text className='cp-muted cp-small'>查询编号 {error.requestID}</Text>}</View> : null; }
+export function Busy({ label = '正在读取资料…' }: { label?: string }) { return <View className='cp-empty' {...statusFeedback('status')}><Text>{label}</Text></View>; }
 export function Empty({ children }: PropsWithChildren) { return <View className='cp-empty'><Text>{children}</Text></View>; }
 export function Check({ children, checked, disabled = false, onChange }: PropsWithChildren<{ checked: boolean; disabled?: boolean; onChange(value: boolean): void }>) {
   const { theme } = useAppearance();

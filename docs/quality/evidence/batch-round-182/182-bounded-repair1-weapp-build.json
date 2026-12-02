@@ -1,0 +1,25 @@
+{
+  "increment": 182,
+  "attempt": "repair1",
+  "step": "weapp-build",
+  "source_attempt": "repair1",
+  "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+  "source_freeze_sha256": "b471788a33e43abc31c11c41de4e7ab15d45717b9e12143edf60cc7c56772680",
+  "source_unchanged": true,
+  "passed": false,
+  "exit_code": 1,
+  "timed_out": true,
+  "timeout_seconds": 600,
+  "elapsed_seconds": 600.593,
+  "private_log": "app/.local/batch-round-182/bounded-repair1-weapp-build/output.log",
+  "raw_log_sha256": "593b1f7759afa4ac3af073dc8f71d4046855ef1f8c47dcf8f53ae319c8db2b0b",
+  "owned_process_termination": {
+    "exit_code": 0,
+    "process_tree_requested": true,
+    "output_sha256": "665c69fb963f2e2b4372bc49992d18e41c3a0f2448e0e188ae38cdd9c0e2158c"
+  },
+  "production_touched": false,
+  "virtualization_used": false,
+  "AndroidJS_APK_rebuilt": false,
+  "formal_acceptance": false
+}

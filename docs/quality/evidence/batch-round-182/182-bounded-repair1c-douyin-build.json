@@ -1,0 +1,25 @@
+{
+  "increment": 182,
+  "attempt": "repair1c",
+  "step": "douyin-build",
+  "source_attempt": "repair1",
+  "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+  "source_freeze_sha256": "b471788a33e43abc31c11c41de4e7ab15d45717b9e12143edf60cc7c56772680",
+  "source_unchanged": true,
+  "passed": false,
+  "exit_code": 1,
+  "timed_out": true,
+  "timeout_seconds": 600,
+  "elapsed_seconds": 600.625,
+  "private_log": "app/.local/batch-round-182/bounded-repair1c-douyin-build/output.log",
+  "raw_log_sha256": "c1cf1526bebf1f1b55805288b787c9f15eccefca079ea172dae2c61481dfc0ab",
+  "owned_process_termination": {
+    "exit_code": 0,
+    "process_tree_requested": true,
+    "output_sha256": "2566cb926d3903a315e9091f8f946819782dc21f597dcde476eaaa9687fbbf6f"
+  },
+  "production_touched": false,
+  "virtualization_used": false,
+  "AndroidJS_APK_rebuilt": false,
+  "formal_acceptance": false
+}

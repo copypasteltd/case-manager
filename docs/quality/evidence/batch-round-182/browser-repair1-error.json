@@ -1,0 +1,33 @@
+{
+  "activity": [],
+  "baseline_reason": "token_budget_changed",
+  "context_id": "3d2afe7f-fb6d-468a-b1c4-3e5b04a6c288",
+  "control_policy": "target",
+  "history_complete": true,
+  "kind": "baseline",
+  "observation": {
+    "observation_id": "5aaf6e49-d180-40b3-ac0f-321effb383e8",
+    "ref_count": 12,
+    "tab_id": 1304011843,
+    "text": "@vom 1\n@view 1334x749\n@layers 1 focus=L1\nL1 page\n  RootWebArea \"182 合成读状态核验\"\n    main \"182 本机合成界面 / SYNTHETIC ONLY 当前生产181未改；所有记录、读取错误及权限反馈均为本机合成，不是业务／平台／读屏签署。 合成读取场景： error 完整待办 · 实际行组件 本机请求事实接入实际行组件，不是生产完整旅程。 当前合成资料无权读取 请求编号 synthetic182 请关闭后重新打开此分组，以当前权限和业务依据从首页读取。 A FIXED SNAPSHOT / 24 HOURS 我的报表导出 按已应用条件排队，后台执行时固定快照。最多50\"\n      strong \"182 本机合成界面 / SYNTHETIC ONLY\"\n      paragraph \"当前生产181未改；所有记录、读取错误及权限反馈均为本机合成，不是业务／平台／读屏签署。\"\n      @e1 button \"开始重新核对\"\n      @e2 button \"返回合成资料\"\n      @e3 button \"模拟当前无权\"\n      @e4 button \"模拟当前空列表\"\n      status \"合成读取场景： error\"\n        StaticText \"合成读取场景：\"\n        StaticText \"error\"\n      heading \"完整待办 · 实际行组件\"\n      paragraph \"本机请求事实接入实际行组件，不是生产完整旅程。\"\n      alert \"当前合成资料无权读取 请求编号 synthetic182\"\n        strong \"当前合成资料无权读取\"\n        StaticText \"请求编号\"\n        StaticText \"synthetic182\"\n      status\n      StaticText \"请关闭后重新打开此分组，以当前权限和业务依据从首页读取。\"\n      StaticText \"A FIXED SNAPSHOT / 24 HOURS\"\n      heading \"我的报表导出\"\n      paragraph \"按已应用条件排队，后台执行时固定快照。最多50,000条、16 MiB，24小时后过期；权限变化后需要重新生成。CSV 保留原币与精确金额，请按文本导入金额列。\"\n      form \"导出用途\"\n        @e6 button \"导出用途\"\n        @e7 textbox \"导出用途\" [empty] placeholder=\"例如：核对本月项目支出\"\n        @e8 button \"按当前条件生成 CSV\" [disabled]\n      LabelText \"导出类型\"\n      @e9 combobox \"导出类型\" [options: \"\"=\"全部类型\"* | incurred=\"发生支出\" | cash=\"现金支出\" | forecast=\"订阅预测\" | amortization=\"费用摊销\"]\n      LabelText \"导出状态\"\n      @e10 combobox \"导出状态\" [options: \"\"=\"全部状态\"* | queued=\"等待生成\" | running=\"正在生成\" | retry_wait=\"等待重试\" | succeeded=\"已生成\" | dead=\"生成失败\" | cancelled=\"已取消\" | expired=\"已过期\"]\n      @e11 button \"刷新我的任务\"\n      alert \"当前合成资料无权读取 请求编号 synthetic182\"\n        strong \"当前合成资料无权读取\"\n        StaticText \"请求编号\"\n        StaticText \"synthetic182\"\n      status\n      @e16 button \"上一页任务\" [disabled]\n      @e17 button \"下一页任务\" [disabled]\n      StaticText \"发生支出\"\n      StaticText \"·\"\n      StaticText \"2026-12-01\"",
+    "truncated": true
+  },
+  "observation_id": "b593257a-ffdf-431e-b39a-8a6a14a11400",
+  "observation_origin": {
+    "capture_context_id": "3d2afe7f-fb6d-468a-b1c4-3e5b04a6c288",
+    "kind": "capture",
+    "payload_sha256": "c984e8fe4f74ef6546e5e57bd075bc1eae1aefb5d629d94a54d6832062b0eee1",
+    "session_id": "tqvu"
+  },
+  "state": {
+    "editing": false,
+    "mode": "ready",
+    "revision": 30,
+    "target": {
+      "expires": 1796245434040,
+      "x": 1043.484375,
+      "y": 82
+    }
+  },
+  "tab_id": 1304011843
+}

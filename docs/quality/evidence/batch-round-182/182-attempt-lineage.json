@@ -1,0 +1,53 @@
+{
+  "increment": 182,
+  "initial": {
+    "source_files": 3039,
+    "source_sha256": "63f318a27c55bdfad74298fbe1725628d2f59c31e996e93f049a05621cba3c9d",
+    "full_client_batch": "clients-initial-interrupted.json",
+    "tool_batch": "release-initial.json",
+    "failures_preserved": "182-initial-findings.json",
+    "stalled_mini_job_stopped": "bash-d0b0d08afaaa4f65"
+  },
+  "repair1": {
+    "source_files": 3039,
+    "source_sha256": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+    "source_changes": [
+      "app/packages/contracts/src/report-export-presentation.ts",
+      "app/web/src/report-status182.test.tsx"
+    ],
+    "precondition_refusal": {
+      "job": "bash-97a39594693640bd",
+      "exit_code": 1,
+      "reason": "freeze-code-repair1.json was not yet written by the still-running source seal",
+      "tests_executed": false,
+      "side_effects": false,
+      "seal_replayed": false
+    },
+    "bounded_failures": [
+      "182-bounded-repair1-typecheck.json",
+      "182-bounded-repair1-weapp-build.json"
+    ],
+    "separate_successful_rechecks": [
+      "182-bounded-repair1b-typecheck.json",
+      "182-bounded-repair1b-web-tests.json",
+      "182-bounded-repair1c-mobile-tests.json",
+      "182-bounded-repair1c-web-build.json"
+    ]
+  },
+  "browser": {
+    "initial_auto_start_refusal": "Windows independent daemon remained in outer Job Object before session creation",
+    "recovery": "Managed bsk daemon start --foreground; original browser backend only",
+    "initial_session": "ebns stopped",
+    "repair_blank_session": "ujjm idle-stopped without page actions",
+    "repair_final_session": "tqvu stopped",
+    "all_owned_browser_servers_and_daemons_closed": true,
+    "production_touched": false
+  },
+  "native_readonly_inventory": {
+    "first_optional_candidate_probe": "PermissionError in preserved legacy PG tools directory; no permission modification or widening",
+    "corrected_probe": "Record unreadable candidate and continue only readable exact Node22.23.4 path",
+    "not_application_failure": true
+  },
+  "source_or_test_history_rewritten": false,
+  "formal_acceptance": false
+}
