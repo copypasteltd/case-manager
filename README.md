@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 179：实际consumer观测、导出列表基线与准确构建 / Consumer snapshots and measured list baseline
+
+新增默认关闭的通知consumer观测：仅真实notification descriptor，每分钟最多一次、reader≤1秒、固定聚合字段、unknown/error分开，无SQL／payload／用户组织标识；不把snapshot当heartbeat或送达保证。默认off时0查询／0日志，**当前177未安装或启用179观测**。
+
+原生当前覆盖为**10条未受影响保留+1条list定向fresh=11**（非整批重跑），15条测量；最终原生Python契约43条通过。101个普通API/正常worker合法导出形成完整20／100页，客户端SQL实测25／105次（含BEGIN／COMMIT），100next尾1条6次；14字段seed/detail、cursor与完整101项核对通过。列表生产代码未改，下一批优化必须据此基线，不冒CPU/p95收益。
+
+五组件fresh准确构建 **r-7110186176c91f944d48ef20／887文件／schema137**，独立原生Linux验包通过，**未部署**。本机初始迁移超时、repair1 seed表名失败及传输拒绝均保留；修复与复验来源分开，所有自有PG已停止，不改旧回执或历史迁移。
+
+The new opt-in observer reports a bounded snapshot for the actual notification consumer only. It is not a heartbeat, delivery SLO or public metrics API, and remains off by default. Source-pinned evidence covers10 retained consumer/caller outcomes plus1 fresh list recheck, not a full11-case rerun. The unchanged export list now has a measured N+5 client-SQL baseline with independent metadata oracles. All five components were freshly built and independently inspected; the new artifact is not installed.
+
+[179最终回执](<docs/quality/evidence/batch-round-179/179-final-verification.json>) · [基线测量](<docs/quality/evidence/batch-round-179/native-repair2.json>) · [实现及边界](<docs/development/179-batch-functional-closure.md>) · [验证来源](<docs/quality/179-batch-functional-verification.md>)。
+
+当前[内网HTTP](<http://192.168.196.204:18480>)仍为177 r-cd0058a1f2acbd84cfb6e0ca/configlocal-server177；32partial／2pending、23formalopen／8draft和真实外部／公司／Android／CF／PG收益调优保持开放。无TLS／既有权限／PGpoolworker参数变更，无Docker／WSL／VM／emulator。
+
 ## 178：补齐HTTP／连接池验证并纠正当前证据投影 / Guard validation, no new deployment
 
 在未改生产handler/cache/schema的前提下，新增隔离原生验证：**16条测试通过、14条测量**。真实173115字节HTTP导出，来源／会话失权在原2秒周期校验处中断，客户端仅收到准确65536字节前缀并报unexpected EOF；正向完整SHA、取消后gate释放和独立新合法请求通过。两个真实独立数据库同export ID、不同内容的私有Service无混用，**组织ID未碰撞，不冒full-key碰撞**。

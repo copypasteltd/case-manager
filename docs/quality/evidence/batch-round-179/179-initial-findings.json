@@ -1,0 +1,33 @@
+{
+  "increment": 179,
+  "initial_results_collected": true,
+  "release": {
+    "passed": true,
+    "all_steps_passed": true,
+    "source_files": 3019
+  },
+  "native": {
+    "attempt": "initial",
+    "passed": false,
+    "tests_started": true,
+    "reason": "Owned PostgreSQL migration replay exceeded bounded fixture execution: existing full ConsumerLag fixture timed out at migration 0078_miniapp_identity.sql; new observer fixture then timed out at migration 0057_agent_post_writes.sql. No selected179 measurements were accepted.",
+    "partial_log": "app/.local/batch-round-179/native-initial/native-tests.log",
+    "owned_process_verified_stopped": true,
+    "stale_pid_marker_removed_after_pg_ctl_status_no_server_and_loopback_connection_refused": true
+  },
+  "failures": [
+    {
+      "id": "F179-01",
+      "class": "full-migration-fixture-timeout",
+      "source_paths": [
+        "app/backend/internal/jobqueue/consumer_lag_integration_test.go",
+        "app/backend/internal/jobqueue/consumer_observer_integration_test.go"
+      ],
+      "effect": "No 179 native measurement accepted; initial source and log preserved",
+      "repair": "Replace observer integration fixture with a minimal owned database containing only the four tables read by ConsumerLag; narrow selector to new179 tests, leaving old ConsumerLag historical tests untouched."
+    }
+  ],
+  "initial_failures_preserved": true,
+  "production_target_177_unchanged": true,
+  "production_connections": false
+}

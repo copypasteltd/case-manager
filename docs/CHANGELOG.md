@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 179 — Actual notification consumer snapshots and unchanged export-list baseline
+
+- Complete4task source/caller/fixture/toolwave sealed3019initial/3020repair sources before checks. Defaultoffactualnotificationobserver,1attempt/minute/≤1sreader,privacyallowlist/unknown-error/readonlyqueue verified; noheartbeat/provider/deliveryguarantee. Current177observationoff/notinstalled.
+- Native latest10retainedconsumer/cmd+1freshlist=11coverage,notfullrerun;15metrics/43nativePythoncontracts. ReportExports101legalexports/normaljobs/snapshots,20/100fullpages25/105clientSQLincludingTX,tail1=6;14fieldseed/detail/currentauthority/cursor/completeinventoryoracle. Baselineonly,noproductionlistoptimization.
+- Windowsinitialfullmigrationfixturetimeoutevidence andrepair1wrongseedtablepreserved;minimal4tableobserverfixtureisnotfullschemaacceptance. Correctseedactual_cost_entries andexplicitstrictreport-listselection,affectedonlyrecheck. AllownedPGstopped,11byteprobeonly,noPGpoolworkerincrease.
+- Accurate5freshcomponentpackage r-7110186176c91f944d48ef20/887files/schema137 independentlyinspectedLinux,NOTdeployed. [Finalreceipt](<quality/evidence/batch-round-179/179-final-verification.json>) · [Inspection](<quality/evidence/batch-round-179/179-independent-inspection-repair2.json>)。Current177unchanged;32partial2pending/23formalopen/eightdraft,noTLS/existingpermissions/PGpoolworkerchange,AndroidJSAPK/CFdomain/realacceptanceopen.
+
 ## 178 — Real HTTP interruption, default-pool boundaries and exact current-target projection
 
 - Complete4-task test/runner/currentprojection wave sealed3011sourcebeforechecks; native16pass0fail/skip,14metrics:173115byte real loopbackHTTP fullcontrol/source+session revocation next2scheck→65536prefix+unexpectedEOF, cancellation gate release, twoDBsameexportID/currentowner/privatebuffer guards. OrgIDnotcolliding/fullcachetokencollisionnotclaimed.

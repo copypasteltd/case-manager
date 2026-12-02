@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 179):
+        for bad in (True, 172.0, "172", 180):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -400,6 +400,20 @@ class CurrentStateBoundary(unittest.TestCase):
                 self.validate()
             self.state["current_target"][key] = original
         source["source_links"] = source["source_links"][:1]
+        with self.assertRaises(current.StateError):
+            self.validate()
+
+    def test_observation179_support_does_not_enable_or_redeploy_retained_target(self):
+        self.target178_fixture()
+        self.state["increment"] = 179
+        self.sources[2]["increment"] = 179
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":179,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        report = self.validate()
+        text = current.render_markdown(self.state, report)
+        self.assertIn("# 179", text)
+        self.assertIn("synthetic-current", text)
+        self.assertEqual(self.state["current_target"]["evidence"], "reused")
+        self.state["current_target"]["evidence"] = "fresh"
         with self.assertRaises(current.StateError):
             self.validate()
 

@@ -1,0 +1,761 @@
+{
+  "increment": 179,
+  "passed": true,
+  "source_sha256": "71beb045ad81bf7b6a37f0aa55b3697decee33cd9de9096b3e9ab826269a52c7",
+  "consumer_execution_source_sha256": "6cfd3c1491204b26b5af6ca75195b133796d847a201817c65fcf5a6c32accf74",
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-179/freeze-code-repair2.json",
+    "sha256": "64d2cab8343784f03576a00d7f082300e56e5bb8f872027e1a64ace97dd1e0d2"
+  },
+  "consumer_source_freeze": {
+    "path": "docs/quality/evidence/batch-round-179/freeze-code-repair1.json",
+    "sha256": "ecd27e20d3675d0543943e16a2f72169c2040178a45306a729948c391b8899f1"
+  },
+  "source_files": 3020,
+  "application_optimized_this_increment": false,
+  "observation_support_implemented": true,
+  "deployed_this_increment": false,
+  "new_server_package_built": true,
+  "artifact": {
+    "release_id": "r-7110186176c91f944d48ef20",
+    "manifest_sha256": "7110186176c91f944d48ef20afa1f9b18dcbfebaf0920136295ca0044535bc93",
+    "archive_sha256": "c699b957628335114e9291372770cf96638470ab52fe2a8ecf903899a757f679",
+    "archive": "app/.local/batch-round-179/server-package-repair2/copypaste-linux-amd64.tar.gz",
+    "files": 887,
+    "migrations": 137,
+    "five_component_fresh": true,
+    "compiler_commands": 5,
+    "deployed": false
+  },
+  "build": {
+    "path": "docs/quality/evidence/batch-round-179/server-package-repair2.json",
+    "sha256": "c450e6b4df8db0a3cc658a25f2acc23fb13ab0a9d31de15a5c4b3eef1ae66fa0"
+  },
+  "independent_inspection": {
+    "path": "docs/quality/evidence/batch-round-179/179-independent-inspection-repair2.json",
+    "sha256": "bf93d90c8d0fa44a347d97406386f43b169330bf405ea2655c1d39c9a34c6a91"
+  },
+  "native": {
+    "retained_consumer": {
+      "path": "docs/quality/evidence/batch-round-179/native-repair1.json",
+      "sha256": "d5f23db6fe5cd3b2a94013fb1d7acf160b0095e4ab7093791c065466675cac75"
+    },
+    "fresh_affected_list": {
+      "path": "docs/quality/evidence/batch-round-179/native-repair2.json",
+      "sha256": "28fc6456782ee67cd79ec470c491615b8afe1b3ef648c7155967ce7e0c2a4239"
+    },
+    "latest_coverage": {
+      "retained_pass": 10,
+      "fresh_pass": 1,
+      "total_pass": 11,
+      "not_full_rerun": true
+    },
+    "measurements": 15,
+    "consumer_records": [
+      {
+        "case": "C179-01",
+        "kind": "consumer_observation",
+        "log_count": 1,
+        "read_count": 1,
+        "readonly": true,
+        "scenario": "linked_states",
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "consumer_observer_integration_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/jobqueue",
+          "producer_increment": 179,
+          "test": "TestOptimization179ConsumerObservation"
+        }
+      },
+      {
+        "case": "C179-01",
+        "kind": "consumer_observation",
+        "log_count": 1,
+        "read_count": 1,
+        "readonly": true,
+        "scenario": "no_history",
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "consumer_observer_integration_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/jobqueue",
+          "producer_increment": 179,
+          "test": "TestOptimization179ConsumerObservation"
+        }
+      },
+      {
+        "case": "C179-01",
+        "kind": "consumer_observation",
+        "log_count": 0,
+        "read_count": 0,
+        "readonly": true,
+        "scenario": "disabled",
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "consumer_observer_integration_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/jobqueue",
+          "producer_increment": 179,
+          "test": "TestOptimization179ConsumerObservation"
+        }
+      }
+    ],
+    "report_list_records": [
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "first",
+        "page_size": 20,
+        "repeat": 1,
+        "rows": 20,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 25,
+        "wall_ns": 38209100
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "next",
+        "page_size": 20,
+        "repeat": 1,
+        "rows": 20,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 25,
+        "wall_ns": 28136017
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "first",
+        "page_size": 20,
+        "repeat": 2,
+        "rows": 20,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 25,
+        "wall_ns": 32342549
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "next",
+        "page_size": 20,
+        "repeat": 2,
+        "rows": 20,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 25,
+        "wall_ns": 26999193
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "first",
+        "page_size": 20,
+        "repeat": 3,
+        "rows": 20,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 25,
+        "wall_ns": 32290203
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "next",
+        "page_size": 20,
+        "repeat": 3,
+        "rows": 20,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 25,
+        "wall_ns": 25982593
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "first",
+        "page_size": 100,
+        "repeat": 1,
+        "rows": 100,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 105,
+        "wall_ns": 44408657
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": false,
+        "kind": "report_export_list",
+        "page": "next",
+        "page_size": 100,
+        "repeat": 1,
+        "rows": 1,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 6,
+        "wall_ns": 1391225
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "first",
+        "page_size": 100,
+        "repeat": 2,
+        "rows": 100,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 105,
+        "wall_ns": 45151139
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": false,
+        "kind": "report_export_list",
+        "page": "next",
+        "page_size": 100,
+        "repeat": 2,
+        "rows": 1,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 6,
+        "wall_ns": 3357032
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": true,
+        "kind": "report_export_list",
+        "page": "first",
+        "page_size": 100,
+        "repeat": 3,
+        "rows": 100,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 105,
+        "wall_ns": 49793987
+      },
+      {
+        "complete_inventory_equal": true,
+        "detail_oracle_equal": true,
+        "has_next": false,
+        "kind": "report_export_list",
+        "page": "next",
+        "page_size": 100,
+        "repeat": 3,
+        "rows": 1,
+        "scenario": "ready",
+        "seed_exports": 101,
+        "seed_jobs": 101,
+        "seed_oracle_equal": true,
+        "seed_snapshot_references": 101,
+        "seed_snapshots": 101,
+        "seed_source_records": 1,
+        "source_producer": {
+          "execution_increment": 179,
+          "filename": "optimization179_export_list_test.go",
+          "measurement_prefix": "MEASUREMENT179",
+          "package": "internal/httpapi",
+          "producer_increment": 179,
+          "test": "TestOptimization179ReportExportListBaseline"
+        },
+        "sql_client_observed": 6,
+        "wall_ns": 1336488
+      }
+    ],
+    "all_owned_clusters_stopped": true,
+    "normal_restart_sentinels": {
+      "consumer_execution": {
+        "before_after_equal": true,
+        "normal_commit_byte_persistence": true,
+        "payload_bytes": 11,
+        "payload_sha256": "155cff50d9b441bf1e75fd986606ad91be446669ba8938fd371ae0790af4ea24",
+        "rolled_back_absent": true,
+        "row_count": 1
+      },
+      "list_execution": {
+        "before_after_equal": true,
+        "normal_commit_byte_persistence": true,
+        "payload_bytes": 11,
+        "payload_sha256": "155cff50d9b441bf1e75fd986606ad91be446669ba8938fd371ae0790af4ea24",
+        "rolled_back_absent": true,
+        "row_count": 1
+      },
+      "not_business_recovery_or_crashproof": true
+    }
+  },
+  "python_contracts": {
+    "windows_latest_steps": [
+      {
+        "step": "release-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 96.407,
+        "private_log": "app/.local/batch-round-179/release-initial/release-tests.log",
+        "log_sha256": "406216ae7509831ee16444b940b3d0ff1c7cae745efdec237be4da1acfeccabd",
+        "discovered_tests": 108,
+        "skipped_tests": 4,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "bootstrap-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 25.86,
+        "private_log": "app/.local/batch-round-179/release-initial/bootstrap-tests.log",
+        "log_sha256": "f461339dd478f2f4a08c435315e58ec05dc39e40ef1fcab52184ba355ebbe2db",
+        "discovered_tests": 55,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "optimization-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.938,
+        "private_log": "app/.local/batch-round-179/release-initial/optimization-tool-tests.log",
+        "log_sha256": "d93eac890cc8d2adbcd464b2660802f18900108c5e343a526176ec11ce885599",
+        "discovered_tests": 28,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "future-attempt-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 71.719,
+        "private_log": "app/.local/batch-round-179/release-initial/future-attempt-tests.log",
+        "log_sha256": "d179f987e3474ef5b087e62f03c3963245bf051692a9db15c4270b8e6411fe6c",
+        "discovered_tests": 20,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "evidence-history-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.656,
+        "private_log": "app/.local/batch-round-179/release-initial/evidence-history-tests.log",
+        "log_sha256": "b131c88f14e87f9a32a406f6d0b1f520de119d377c0174ccab9a25acd794630e",
+        "discovered_tests": 17,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "performance-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.468,
+        "private_log": "app/.local/batch-round-179/release-initial/performance-tool-tests.log",
+        "log_sha256": "ecc9b3c383b274a9a3becefd3a691082b088a22362d8577f89ee582a3221f3a4",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "optimization-measurement-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 2.234,
+        "private_log": "app/.local/batch-round-179/release-initial/optimization-measurement-tool-tests.log",
+        "log_sha256": "11e0095962767dc1e343adc34b7efd001ad638d32837e264e3a364caf6e4dd60",
+        "discovered_tests": 29,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "compatible-assembly-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 8.938,
+        "private_log": "app/.local/batch-round-179/release-initial/compatible-assembly-tests.log",
+        "log_sha256": "02106c82e7dea67cbcd8deab3a7e2cbff4243e62509ad31199643e4b5899540d",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "owned-deploy-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 3.843,
+        "private_log": "app/.local/batch-round-179/release-initial/owned-deploy-tests.log",
+        "log_sha256": "f1c579136a293d113bedd304a4b067d3e6b53c081f4f1d7c57c30ca2b6792567",
+        "discovered_tests": 11,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "owned-deploy-verification-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 2.453,
+        "private_log": "app/.local/batch-round-179/release-initial/owned-deploy-verification-tests.log",
+        "log_sha256": "ff88bb283d88067e1d1611ccc8deb6cdabe67913d7866778847dcf96bea31dc9",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "validation178-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.5,
+        "private_log": "app/.local/batch-round-179/release-initial/validation178-tool-tests.log",
+        "log_sha256": "bc207ad7af7ac85ccc09f90acb15419f83ec01c251a4552e9cdbe256d459fd22",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "validation179-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.625,
+        "private_log": "app/.local/batch-round-179/release-repair2/validation179-tool-tests.log",
+        "log_sha256": "b6e7b92ed6eb89697694edfd3ab0dad5dff2fb209df7202af5274f99bfa9b5c1",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair2"
+      },
+      {
+        "step": "pg-ci-contract-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 10.391,
+        "private_log": "app/.local/batch-round-179/release-initial/pg-ci-contract-tests.log",
+        "log_sha256": "ae5225e03f1cce5e4ba634e19d9ec1c313c15070e553f1b56dbce293775cb1e2",
+        "discovered_tests": 20,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "current-state-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 2.203,
+        "private_log": "app/.local/batch-round-179/release-repair1/current-state-tests.log",
+        "log_sha256": "4f2ce53bb6125a397df1a85de36ca0bb5c688b873fbbfb4c60c926bf746c50dc",
+        "discovered_tests": 30,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair1"
+      },
+      {
+        "step": "static-asset-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.86,
+        "private_log": "app/.local/batch-round-179/release-initial/static-asset-tests.log",
+        "log_sha256": "d3c56692831d9fe520c08766d9e134665c409bc06ffa83e0e4b7b6d6fcaeb740",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "component-receipt-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 3.485,
+        "private_log": "app/.local/batch-round-179/release-initial/component-receipt-tests.log",
+        "log_sha256": "1edd9d7f8afc1c7a763aa0a7789466ef10f096c95966867107d96c51f7442c0b",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "wave-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 6.141,
+        "private_log": "app/.local/batch-round-179/release-initial/wave-tool-tests.log",
+        "log_sha256": "27b5ce6c63a1e445c5d13ffb26a4e4769c9dd7157eea4b170e2a9db8ee54a87f",
+        "discovered_tests": 7,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      }
+    ],
+    "native": {
+      "path": "docs/quality/evidence/batch-round-179/native-toolcontracts-repair2.json",
+      "sha256": "df00a45d63197afbd54f5a88a6352cc626233b4ec521745fde0e89dc9b3ec22a"
+    },
+    "native_tests": 43,
+    "native_skips": 0
+  },
+  "failures_preserved": [
+    {
+      "path": "docs/quality/evidence/batch-round-179/179-initial-findings.json",
+      "sha256": "978b46a04fcf420ea567b3e80182df9a5abcc3739d5bac05557d8587870d47ac"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-179/179-repair1-findings.json",
+      "sha256": "a734663e1b801aa78d8536bb6b665cea1f64acf354130d0b010ddc1831bfdfef"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-179/native-windows-initial-interrupted.log",
+      "sha256": "3e25e76512e964e5a23d874724af489efd83c474d53a82582808499aa442351a"
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-179/179-windows-initial-termination.json",
+      "sha256": "d2f05b89a4a80589c11440d03db3737832f564be83a243333a7bf7599fb05676"
+    }
+  ],
+  "affected_recheck_source_changes": [
+    "app/backend/internal/httpapi/optimization179_export_list_test.go",
+    "app/scripts/test_validation179.py",
+    "app/scripts/validation179.py"
+  ],
+  "optimization_scopes": {
+    "OPT-07": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Opt-infixedaggregateoperationalconsumerlogsfromactualnotificationdescriptor,defaultoff/oneattemptperminute/1sreaderbudget/privacyunknownerrorseparate"
+    },
+    "OPT-12": {
+      "implemented": true,
+      "tested": true,
+      "scope": "ConnectreadonlyConsumerLagtoactualnotificationworkerloop; no inventedsubscription/reportconsumer,heartbeat,SLOorendtoenddelivery"
+    },
+    "OPT-10": {
+      "implemented": false,
+      "tested": true,
+      "scope": "UnchangedReportExportsreal101legaljobexportssnapshots;20/100firstnextx3measuredN+5clientSQL,14fieldseed/detail/cursor/currentauthorityoracle"
+    },
+    "OPT-30": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Sourcepinned3package179nativevalidationandstrictsinglepackageaffectedreport-listrecheck;retained10+fresh1notfullrerun"
+    },
+    "OPT-31": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Explicit179source/result/provenanceandsafecurrent177retention;noautomaticdeploymentorformalpromotion"
+    }
+  },
+  "measurements": {
+    "report_export_list": {
+      "recorded": true,
+      "baseline_not_optimization": true,
+      "full20_client_sql": 25,
+      "full100_client_sql": 105,
+      "next100_tail_rows": 1,
+      "next100_tail_sql": 6,
+      "sql_includes_begin_commit": true,
+      "server_permission_functions_not_extra_client_queries": true
+    },
+    "consumer_observation": {
+      "recorded": true,
+      "default_off_inert": true,
+      "linked_states_readonly": true,
+      "no_history_unknown": true,
+      "sample_cadence_seconds": 60,
+      "reader_budget_ms": 1000,
+      "degraded_after_seconds": 300,
+      "not_heartbeat_or_deliveryguarantee": true
+    }
+  },
+  "current_target": {
+    "unchanged": true,
+    "release_id": "r-cd0058a1f2acbd84cfb6e0ca",
+    "configuration_id": "local-server-177",
+    "configuration_sha256": "bd4e8e94d5186625c73ec3d26478eb335cecf1abc30c27537773d3b58eeeb675",
+    "source_receipt": {
+      "path": "docs/quality/evidence/batch-round-177/177-final-verification.json",
+      "sha256": "0570e172316ec4f30d88561821d1476eae337af97b9c2338827426ce464dbc81"
+    },
+    "observation_not_enabled_or_installed_by179": true
+  },
+  "production_connections_or_data_used": false,
+  "schema_or_business_money_rules_changed": false,
+  "PG_pool_worker_parameter_changes": false,
+  "TLS_HTTPS_CA_or_existing_permissions_changed": false,
+  "formal_open": 23,
+  "skills_draft": 8,
+  "partial": 32,
+  "pending": [
+    "OPT-13",
+    "OPT-28"
+  ],
+  "AndroidJS_APK_rebuilt": false,
+  "production_ready": false
+}

@@ -1,0 +1,33 @@
+{
+  "increment": 179,
+  "attempt": "repair1",
+  "native_result": "native-repair1.json",
+  "passed": false,
+  "tests": {
+    "pass": 10,
+    "fail": 1,
+    "skip": 0
+  },
+  "measurements": {
+    "consumer_observation": 3,
+    "report_export_list": 0
+  },
+  "cleanup_pid_absent": true,
+  "sentinel_probe": true,
+  "findings": [
+    {
+      "id": "F179-02",
+      "class": "fixture-seed-table-name",
+      "location": "app/backend/internal/httpapi/optimization179_export_list_test.go:142",
+      "cause": "Seed statistic queried costs, which does not exist; ordinary costs live in actual_cost_entries. All101 normal export/job/snapshots completed before this seed query failed.",
+      "repair": "Correct seed table only. Preserve originalReportExports production implementation and authority checks."
+    },
+    {
+      "id": "F179-03",
+      "class": "affected-only-validation-contract",
+      "repair": "Add explicit report-list selection with strict singlepackage/test/producer/schema/outcome contracts; retain10passingconsumer/cmd outcomes and3metrics fromrepair1 without replay."
+    }
+  ],
+  "production_target_177_unchanged": true,
+  "initial_and_repair1_evidence_preserved": true
+}

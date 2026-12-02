@@ -42,6 +42,15 @@ func notificationRetry(attempt int) time.Duration {
 	_, _ = rand.Read(noise[:])
 	return time.Duration((1<<uint(attempt-1))*15+int(noise[0])%11) * time.Second
 }
+
+// Sampling is an operational snapshot, not a heartbeat or delivery guarantee.
+// The threshold is explicit and independent from the one-minute sample cadence.
+const notificationObservationDegradedAfter = 5 * time.Minute
+
+func notificationObservation(enabled bool, consumer jobqueue.Consumer, reader jobqueue.ConsumerLagReader, logger *slog.Logger) (*jobqueue.ConsumerObserver, error) {
+	return jobqueue.NewConsumerObserver(jobqueue.ConsumerLagOptions{Enabled: enabled, Consumer: consumer, DegradedAfter: notificationObservationDegradedAfter}, reader, logger)
+}
+
 func runNotificationWorker(ctx context.Context, logger *slog.Logger) error {
 	config, err := platform.LoadWorkerConfig()
 	if err != nil {
@@ -63,12 +72,18 @@ func runNotificationWorker(ctx context.Context, logger *slog.Logger) error {
 	queue := jobqueue.Queue{DB: db}
 	owner := "notification." + core.NewID()
 	consumer := notification.Consumer()
+	observationEnabled := platform.ReadDatabaseObservation(db).Enabled
+	observer, err := notificationObservation(observationEnabled, consumer, queue.ConsumerLag, logger)
+	if err != nil {
+		return &startupError{"invalid notification consumer observation configuration"}
+	}
 	var nextSchedule time.Time
 	var nextPolicyOrg string
 	var nextResourceSchedule time.Time
 	var nextResourceSource string
-	logger.Info("notification worker started", "owner", owner, "contract_reminders_enabled", len(rule.DaysBefore) > 0)
+	logger.Info("notification worker started", "owner", owner, "contract_reminders_enabled", len(rule.DaysBefore) > 0, "consumer_observation_enabled", observationEnabled)
 	for ctx.Err() == nil {
+		observer.Sample(ctx) // Due check is no-op by default; no independent heartbeat loop.
 		if time.Now().After(nextResourceSchedule) {
 			if next, _, e := service.ScheduleResources(ctx, nextResourceSource); e != nil && ctx.Err() == nil {
 				logger.Warn("resource reminder scheduling failed", "code", core.PublicError(e).Code)
