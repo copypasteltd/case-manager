@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 183):
+        for bad in (True, 172.0, "172", 184):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -447,6 +447,17 @@ class CurrentStateBoundary(unittest.TestCase):
         self.assertTrue(self.validate()["valid"])
         self.assertIn("# 182", current.render_markdown(self.state, self.validate()))
         self.state["current_target"]["formal_acceptance"] = True
+        with self.assertRaises(current.StateError):
+            self.validate()
+
+    def test_component183_local_builds_do_not_promote_current_deployment(self):
+        self.target178_fixture()
+        self.state["increment"] = 183
+        self.sources[2]["increment"] = 183
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":183,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        self.assertTrue(self.validate()["valid"])
+        self.assertIn("# 183", current.render_markdown(self.state, self.validate()))
+        self.state["current_target"]["verified_ref"]["equals"] = False
         with self.assertRaises(current.StateError):
             self.validate()
 

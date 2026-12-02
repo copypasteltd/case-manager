@@ -1,0 +1,27 @@
+{
+  "increment": 183,
+  "kind": "bounded-read-only-source-review",
+  "coverage": [
+    "component_receipts.py new183selfadmission/plan/copy",
+    "build_production_release.py readonlyplan/matching"
+  ],
+  "certain_finding": {
+    "id": "F183-02",
+    "source_attempt": "initial-and-repair1",
+    "issue": "Pre-import bytecode guard only recognized exact standalone plan flag; argparse also accepts equals and abbreviation spellings",
+    "effect": "Possible local import .pyc creation contradicts readonly plan",
+    "method": "Source inspection only; no execution by reviewer"
+  },
+  "central_repair": {
+    "source_attempt": "repair2",
+    "paths": [
+      "app/scripts/build_production_release.py",
+      "app/scripts/test_component_builder183.py"
+    ],
+    "method": "Every standalone builder CLI disables local-import bytecode before local imports; parameter spelling cannot bypass; AST fixture covers exact/equal/abbreviated/help/fresh forms",
+    "component_key_scopes_not_relaxed": true
+  },
+  "other_certain_findings": [],
+  "not_security_certification": true,
+  "production_touched": false
+}

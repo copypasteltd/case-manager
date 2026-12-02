@@ -1,0 +1,36 @@
+{
+  "increment": 183,
+  "source_attempt": "repair2",
+  "native_contracts": {
+    "passed": true,
+    "tests": 116,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "plan_from182": {
+    "passed": true,
+    "compiler_count": 5,
+    "all_fresh": true,
+    "equals_spelling_without_B_no_bytecode": true,
+    "created_no_output_directory": true
+  },
+  "actual_runner_failure": {
+    "stage": "isolatedPythonentry",
+    "record": "183-native-experiment-execution-repair2-resume.json",
+    "reason": "Python -I removes script directory; experiment runner imported build_production_release without explicit local path binding",
+    "compiler_commands": 0,
+    "source_unchanged": true
+  },
+  "central_repair": {
+    "attempt": "repair3",
+    "paths": [
+      "app/scripts/run_component_experiment183.py",
+      "app/scripts/test_run_component_experiment183.py"
+    ],
+    "method": "Explicit reviewed script directory inserted before local tool imports, preserves isolated mode; AST ordering regression",
+    "COMMON_component_key_inputs_changed": false
+  },
+  "production_touched": false,
+  "initial_and_repair_failures_preserved": true
+}

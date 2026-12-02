@@ -18,14 +18,19 @@ import time
 import zipfile
 import zlib
 
+# A readonly CLI plan must not create local-import bytecode before planning.
+if __name__ == '__main__':
+    sys.dont_write_bytecode = True
+
 APP = Path(__file__).resolve().parents[1]
 ROOT = APP.parent
 sys.path.insert(0, str(APP / 'deploy/release'))
 sys.path.insert(0, str(APP / 'scripts'))
 from bundle import canonical, digest, file_sha, inventory, read_json, require, safe_name, write_archive
 from catalog import RELEASE_TOOLS, SERVICES, nginx_site, render, unit
-from component_receipts import (COMPONENTS, FLAGS, RECEIPT, checked_sources, copy_reusable,
-                                current_bindings, load_reusable, no_links, runtime_dependency_inputs, seal_components, sealed_receipt)
+from component_receipts import (COMPONENTS, FLAGS, RECEIPT, checked_sources, copy_matching, copy_reusable,
+                                current_bindings, load_prior_components, load_reusable, no_links, plan_components,
+                                runtime_dependency_inputs, seal_components, sealed_receipt)
 from static_assets import copy_web, verify_static_manifest
 
 PROFILE = 'linux-amd64'
@@ -34,7 +39,7 @@ INPUT_SCOPES = ['app/backend', 'app/web', 'app/mobile', 'app/agent-runtime', 'ap
                 'app/scripts/build_production_release.py', 'app/scripts/build_native_runtime_release.py',
                 'app/scripts/static_assets.py', 'app/scripts/component_receipts.py',
                 'app/scripts/test_static_assets.py', 'app/scripts/test_component_receipts.py',
-                'app/scripts/native_ci_release.py', '.github/workflows/native-release.yml']
+                'app/scripts/native_ci_release.py', 'app/scripts/npm-plan-empty183', '.github/workflows/native-release.yml']
 
 
 def inputs():
@@ -185,10 +190,45 @@ def check_binaries(package):
         require(raw[:5] == b'\x7fELF\x02' and raw[18:20] == b'\x3e\x00', 'Unexpected native server architecture.')
 
 
-def build(output, skill_releases=(), trust_policy=None, trust_sha256=None,
-          reuse_components=None, reuse_components_sha256=None, profile=PROFILE):
+def plan_userconfig():
+    # npm rejects the same config path for user/global; use sealed empty source.
+    path = no_links(APP / 'scripts/npm-plan-empty183')
+    require(path.is_file() and stat.S_ISREG(path.lstat().st_mode) and path.stat().st_size == 0,
+            'Readonly planning requires the controlled empty npm configuration source.')
+    return path
+
+
+def plan_reuse(prior, pin, profile=PROFILE):
+    """Read current inputs and one pinned prior; never stage or compile a release."""
     require(profile == PROFILE, 'Unsupported release profile.')
-    require((reuse_components is None) == (reuse_components_sha256 is None), 'Reuse requires an exact prior directory and receipt SHA-256.')
+    reject_build_overrides()
+    source = inputs()
+    go, npm = native_tool('go'), native_tool('npm')
+    versions = tool_versions(go, npm, plan_userconfig())
+    bytecode = sys.dont_write_bytecode
+    try:
+        sys.dont_write_bytecode = True
+        packager = runtime_packager()
+    finally:
+        sys.dont_write_bytecode = bytecode
+    runtime_inputs = runtime_dependency_inputs(APP, packager)
+    skills = {'approved': [], 'trust_policy_sha256': None}
+    bindings = current_bindings(source, versions, profile, skills, runtime_inputs)
+    plan = plan_components(prior, pin, bindings, source=source, tools=versions)
+    require(inputs() == source, 'Build inputs changed during planning.')
+    require(tool_versions(go, npm, plan_userconfig()) == versions, 'Build tools changed during planning.')
+    require(runtime_dependency_inputs(APP, packager) == runtime_inputs, 'Installed runtime dependencies changed during planning.')
+    return plan
+
+
+def build(output, skill_releases=(), trust_policy=None, trust_sha256=None,
+          reuse_components=None, reuse_components_sha256=None, profile=PROFILE, *, reuse_matching_components=None):
+    require(profile == PROFILE, 'Unsupported release profile.')
+    require(reuse_components is None or reuse_matching_components is None, 'Choose strict or matching component reuse, not both.')
+    prior = reuse_components if reuse_components is not None else reuse_matching_components
+    require((prior is None) == (reuse_components_sha256 is None), 'Reuse requires an exact prior directory and receipt SHA-256.')
+    if prior is not None:
+        require(not skill_releases and trust_policy is None and trust_sha256 is None, 'Published Skill overlays require a fresh verified build.')
     output = Path(output).absolute()
     require(not output.exists() and not output.is_symlink() and (APP / '.local').resolve() in output.resolve().parents, 'Use a new output directory within app/.local.')
     no_links(output)
@@ -213,13 +253,13 @@ def build(output, skill_releases=(), trust_policy=None, trust_sha256=None,
     runtime_inputs = runtime_dependency_inputs(APP, packager)
     # Reuse of published overlays would also need the current trusted compiled
     # verifier. This minimal source-bound assembly deliberately refuses that mode.
-    if reuse_components is not None:
-        require(not skill_releases and trust_policy is None and trust_sha256 is None, 'Published Skill overlays require a fresh verified build.')
+    if prior is not None:
         skill_inputs = {'approved': [], 'trust_policy_sha256': None}
     else:
         skill_inputs = None
     bindings = current_bindings(source, versions, profile, skill_inputs, runtime_inputs)
-    prior_receipt = None
+    prior_receipt, matching_plan = None, None
+    reused_components = set()
     if reuse_components is not None:
         prior_receipt = load_reusable(reuse_components, reuse_components_sha256, bindings)
         require(runtime_dependency_inputs(APP, packager) == runtime_inputs, 'Installed runtime dependencies drifted before reuse.')
@@ -227,6 +267,55 @@ def build(output, skill_releases=(), trust_policy=None, trust_sha256=None,
         runtime = read_json((package / 'metadata/runtime.json').read_bytes())
         static = read_json((package / 'metadata/static-assets.json').read_bytes())
         verify_static_manifest(package / 'web', static, profile)
+        reused_components = set(COMPONENTS)
+    elif reuse_matching_components is not None:
+        matching_plan = plan_components(prior, reuse_components_sha256, bindings, source=source, tools=versions)
+        prior_receipt = load_prior_components(prior, reuse_components_sha256)
+        # The displayed plan is never authority. Refresh every bound input, then
+        # recompute independently against the whole pinned prior before any copy.
+        reject_build_overrides()
+        refreshed_source = inputs()
+        refreshed_versions = tool_versions(go, npm, logs / 'npm-userconfig')
+        refreshed_runtime = runtime_dependency_inputs(APP, packager)
+        refreshed_bindings = current_bindings(refreshed_source, refreshed_versions, profile, skill_inputs, refreshed_runtime)
+        require(refreshed_source == source and refreshed_versions == versions and refreshed_runtime == runtime_inputs,
+                'Current inputs, tools or runtime dependencies drifted before matching reuse.')
+        require(plan_components(prior, reuse_components_sha256, refreshed_bindings,
+                                source=refreshed_source, tools=refreshed_versions) == matching_plan,
+                'Matching component plan drifted before assembly.')
+        selected = [row['component'] for row in matching_plan['components'] if row['disposition'] == 'reuse']
+        copy_matching(prior, package, prior_receipt, selected)
+        reused_components = set(selected)
+        fresh_components = set(COMPONENTS) - reused_components
+        (package / 'bin').mkdir(exist_ok=True)
+        (package / 'metadata').mkdir(exist_ok=True)
+        for name in COMPONENTS[:3]:
+            if name in fresh_components:
+                commands.append(command([go, 'build', '-trimpath', '-buildvcs=false', '-mod=readonly', '-o', str(package / 'bin' / name), './cmd/' + name],
+                                        APP / 'backend', logs / (name + '.log'), FLAGS[name]['env']))
+        if 'web' in fresh_components:
+            for relative in FLAGS['web']['clean']:
+                clean_compiled(relative)
+            commands.append(command([npm, 'run', 'build:web'], APP, logs / 'web.log'))
+            static = copy_web(APP / 'web/dist', package / 'web', profile)
+            (package / 'metadata/static-assets.json').write_bytes(canonical(static))
+        else:
+            static = read_json((package / 'metadata/static-assets.json').read_bytes())
+            verify_static_manifest(package / 'web', static, profile)
+        if 'runtime' in fresh_components:
+            for relative in FLAGS['runtime']['clean']:
+                clean_compiled(relative)
+            commands.append(command([npm, 'run', 'build:runtime'], APP, logs / 'runtime.log'))
+            selected_skills = skill_binding(packager, skill_releases, trust_policy, trust_sha256)
+            require(selected_skills == skill_inputs, 'Matching reuse requires the original empty approved Skill set.')
+            require(current_bindings(source, versions, profile, selected_skills, runtime_inputs) == bindings,
+                    'Current component bindings changed after Skill selection.')
+            runtime = packager.create_release(output / 'runtime-input', skill_releases=skill_releases,
+                                              trust_policy=trust_policy, trust_sha256=trust_sha256)
+            copy_public_tree(output / 'runtime-input', package / 'runtime')
+            (package / 'metadata/runtime.json').write_bytes(canonical({key: value for key, value in runtime.items() if key != 'created_at'}))
+        else:
+            runtime = read_json((package / 'metadata/runtime.json').read_bytes())
     else:
         (package / 'bin').mkdir()
         for name in COMPONENTS[:3]:
@@ -276,7 +365,6 @@ def build(output, skill_releases=(), trust_policy=None, trust_sha256=None,
     receipt = write_archive(package, archive)
     component_receipt = sealed_receipt(package, source, bindings, receipt['manifest_sha256'])
     (output / RECEIPT).write_bytes(canonical(component_receipt))
-    disposition = 'reused' if prior_receipt is not None else 'fresh'
     report = {'passed': True, 'created_at': datetime.now(timezone.utc).isoformat(), **receipt,
               'archive': archive.relative_to(ROOT).as_posix(), 'source': manifest['source'], 'source_files': source,
               'files': len(manifest['files']), 'bytes': sum(row['bytes'] for row in manifest['files']), 'migrations': len(schema),
@@ -284,34 +372,52 @@ def build(output, skill_releases=(), trust_policy=None, trust_sha256=None,
               'tool_versions': versions, 'profile': profile, 'static_assets': static,
               'component_receipt': (output / RECEIPT).relative_to(ROOT).as_posix(),
               'component_receipt_sha256': file_sha(output / RECEIPT),
-              'component_builds': [{'component': row['component'], 'key': row['key'], 'status': disposition,
-                                    'compiled_this_attempt': prior_receipt is None} for row in bindings],
+              'component_builds': [{'component': row['component'], 'key': row['key'], 'status': 'reused' if row['component'] in reused_components else 'fresh',
+                                    'compiled_this_attempt': row['component'] not in reused_components} for row in bindings],
               'reuse': None if prior_receipt is None else {'receipt_sha256': reuse_components_sha256,
                         'package_manifest_sha256': prior_receipt['package_manifest_sha256'], 'checksums_verified': True},
               'private_source_archive': (output / 'source-before.zip').relative_to(ROOT).as_posix(),
               'source_archive_sha256': file_sha(output / 'source-before.zip'),
               'linux_executed': False, 'systemd_executed': False, 'deployed': False, 'production_ready': False}
+    if matching_plan is not None:
+        report['matching_plan'] = matching_plan
     (output / 'build.json').write_bytes(canonical(report))
     (output / 'manifest.sha256').write_text(receipt['manifest_sha256'] + '\n', encoding='ascii')
     return report
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--profile', choices=(PROFILE,), default=PROFILE)
-    parser.add_argument('--reuse-components', type=Path, help='Prior build directory; all five current component keys must match.')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--reuse-components', type=Path, help='Prior build directory; all five current component keys must match.')
+    modes.add_argument('--reuse-matching-components', type=Path, help='Copy exact matching components and compile only changed leaves.')
+    modes.add_argument('--plan-components', type=Path, help='Read-only matching plan for one pinned prior build; no output directory.')
     parser.add_argument('--reuse-components-sha256', help='Independently retained SHA-256 of the prior components.json receipt.')
     parser.add_argument('--skill-release', type=Path, action='append', default=[])
     parser.add_argument('--skill-release-sha256', action='append', default=[])
     parser.add_argument('--skill-trust-policy', type=Path)
     parser.add_argument('--skill-trust-sha256')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     require(len(args.skill_release) == len(args.skill_release_sha256), 'Each explicit Skill artifact requires its independently supplied release digest.')
+    prior = next((value for value in (args.reuse_components, args.reuse_matching_components, args.plan_components) if value is not None), None)
+    require((prior is None) == (args.reuse_components_sha256 is None), 'Reuse requires an exact prior directory and receipt SHA-256.')
+    if prior is not None:
+        require(not args.skill_release and args.skill_trust_policy is None and args.skill_trust_sha256 is None,
+                'Published Skill overlays require a fresh verified build.')
+    if args.plan_components is not None:
+        require(args.output is None, 'Read-only component planning forbids an output directory.')
+        plan = plan_reuse(args.plan_components, args.reuse_components_sha256, args.profile)
+        print(json.dumps(plan))
+        return plan
+    require(args.output is not None, 'An output directory is required for a build.')
+    matching = {} if args.reuse_matching_components is None else {'reuse_matching_components': args.reuse_matching_components}
     report = build(args.output, list(zip(args.skill_release, args.skill_release_sha256)),
                    args.skill_trust_policy, args.skill_trust_sha256,
-                   args.reuse_components, args.reuse_components_sha256, args.profile)
+                   args.reuse_components, args.reuse_components_sha256, args.profile, **matching)
     print(json.dumps({key: report[key] for key in ('passed', 'release_id', 'manifest_sha256', 'files', 'migrations', 'production_ready')}))
+    return report
 
 
 if __name__ == '__main__':

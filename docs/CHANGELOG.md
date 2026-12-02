@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 183 — Exact readonly component plans and explicit matching compilation
+
+- Complete4task source/caller/fixture/toolwave sealed3046initial/3047final; independentwholeprioradmission/selfkeys/sourceclosures/tree/output checks beforematchingdecisions; oldstrict5reuseunchanged, COMMON/SCOPES/keyformat/FLAGS/toolruntimefingerprintsnotrelaxed. Newreadonlyplannooutput/copy/clean/compile; matchingrevalidatescurrentfacts/prior before selectedcopy andfresh-onlycommands.
+- Nativeactualbaseline5/unchanged0/Webcommentfixture1with4reusevsfresh5commands, identicalcandidatearchive/manifest/all5outputs. Candidateisnotdelivery; sourceexactlyrestored. Canonicalfresh183r-34016da32f7cb910afa7cac8/887files/schema137 independentlyinspectednotdeployed. One-runcommandwallmixed18.112s/fresh21.051snotendtoendCPU/p95;Webcommanditselfmixedslower18.112vs17.397s disclosed.
+- Finalnative117pass0skip;Windowslatest26groups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepairsnotfullrerun. Preserveactualnpmdualemptyconfigrefusal,readonlyCLIargspellingreview/repair,isolatedentryandinvocationwrapperfailures. ReconstructednativeGitidentityseparatefromupstream;all182applicationinputs/current181/obsOFFunchanged,nobusinessUIrerunclaimed. [Final](<quality/evidence/batch-round-183/183-final-verification.json>) · [Use](<operations/18-matching-component-build183.md>) · [Verification](<quality/183-batch-functional-verification.md>)。32partial2pending/23formalopen8draft/noTLS/existingpermissions/PGpoolworkerchanges/noDockerWSLVMemulator,AndroidJSAPK/CF/realacceptanceopen.
+
 ## 182 — Current-read feedback and closed export explanations
 
 - Complete4-task source/caller/fixture/tool wave sealed3039sources. Preserve existing7Chineseexportlabels, add immutable state-only explanations/tones/unknownsafe fallback; succeeded≠businessaccepted. SpecificWebreadphase/currentlistedcountstatus, fetching/error hide oldtitles/counts/links. MobileBusy/NoticeH5miniRNfeedback bridge, native status→politelive only/alertvalidrole; exactreportpath-parent-revisionidentity gate beforeeffect, currentcaps/freshdownloadguards unchanged.

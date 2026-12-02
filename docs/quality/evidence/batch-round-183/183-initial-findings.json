@@ -1,0 +1,30 @@
+{
+  "increment": 183,
+  "initial_source_sha256": "42815b4a0b67ca8ec74be3e2e0fdc8876392cedfc0962bff4d83be15e062a767",
+  "initial_Windows_26groups_passed": true,
+  "native_contracts": {
+    "tests": 114,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "actual_native_failure": {
+    "stage": "plan-from182",
+    "record": "183-native-experiment-execution-initial.json",
+    "reason": "npm rejects user and global config both pointing to os.devnull; actual --version refused before component plan or build",
+    "compiler_commands": 0,
+    "production_touched": false
+  },
+  "central_repair": {
+    "paths": [
+      "app/scripts/build_production_release.py",
+      "app/scripts/test_component_builder183.py",
+      "app/scripts/npm-plan-empty183",
+      "docs/development/183-batch-code-plan.json"
+    ],
+    "method": "Source-bound zero-byte user config distinct from global empty device, read-only admission and recheck, no existing config/permissions changed",
+    "component_key_format_COMMON_scopes_not_relaxed": true
+  },
+  "first_failures_preserved": true,
+  "formal_acceptance": false
+}

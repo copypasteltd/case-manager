@@ -112,6 +112,9 @@ class CompleteWaveBoundary(unittest.TestCase):
         self.assertIn("app/scripts/future_attempt.py", consumers)
         self.assertIn("app/scripts/evidence_history.py", consumers)
         self.assertNotIn("app/mobile/src/page.tsx", consumers)
+        extra = ["app/scripts/component_receipts.py", "app/scripts/test_component_plan183.py", "app/scripts/test_component_builder183.py", "app/scripts/component_validation183.py", "app/scripts/test_component_validation183.py", "app/scripts/run_component_experiment183.py", "app/scripts/test_run_component_experiment183.py", "app/scripts/skill_release_packaging_test.py"]
+        with patch.object(wave.Wave, "sources", return_value=extra):
+            self.assertEqual(self.wave.consumers("release", "component-plan183-tests"), extra)
 
     def test_local_batch_cannot_turn_formal_acceptance_into_pass(self):
         self.plan["packages"][0]["acceptance_state"] = "closed"

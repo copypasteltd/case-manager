@@ -94,7 +94,12 @@ class Wave:
                      "app/scripts/validation180.py", "app/scripts/test_validation180.py",
                      "app/scripts/compatible_release181.py", "app/scripts/test_compatible_release181.py",
                      "app/scripts/owned_deploy181.py", "app/scripts/test_owned_deploy181.py",
-                     "app/scripts/verify_owned_deploy181.py", "app/scripts/test_verify_owned_deploy181.py"}
+                     "app/scripts/verify_owned_deploy181.py", "app/scripts/test_verify_owned_deploy181.py",
+                     "app/scripts/component_receipts.py", "app/scripts/test_component_receipts.py",
+                     "app/scripts/test_component_plan183.py", "app/scripts/test_component_builder183.py",
+                     "app/scripts/component_validation183.py", "app/scripts/test_component_validation183.py",
+                     "app/scripts/run_component_experiment183.py", "app/scripts/test_run_component_experiment183.py",
+                     "app/scripts/skill_release_packaging_test.py"}
         else:
             raise ValueError("Unknown consumer phase")
         return [name for name in names if name.startswith(prefixes) or name in exact]

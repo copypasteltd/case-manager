@@ -1,5 +1,17 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 183：准确组件计划与按需编译 / Exact matching-component builds
+
+新增只读组件计划和显式matching构建，先完整校验独立pin的旧包／source／ownkey／manifest／输出，再准确复用匹配叶子、编译变化叶子。旧strict五组件全匹配契约不变，COMMON recipe／scope／工具／依赖键不放宽，损坏旧包整体拒绝，不以fresh兜底。183改变构建recipe，实测对182旧包五组件必须全部fresh。
+
+实际原生对照：准确183fresh5命令；未变matching0命令同包；隔离Web单文件注释候选 **1次编译＋4组件复用**，与同候选fresh5命令的manifest／archive／全部组件输出完全一致。候选仅实验，恢复后源码匹配封存；正式交付为 **r-34016da32f7cb910afa7cac8／887文件／schema137**，独立原生验包通过，**未部署**。单次命令wall不是CPU／p95或端到端性能，Web单命令并未更快，不夸大收益。
+
+initial3046／final3047源码整批封存；原生最终117条0fail/skip，Windowslatest26组533发现＝529pass＋4Linux-onlyskip，准确initial＋affected复验而非全量重跑。npm双空配置、CLI参数形式和isolated runner入口失败及修复全部保留。应用182业务源码／API／后端不变，旧业务与界面证据保留，不冒183新回归。
+
+The explicit matching mode validates the entire pinned prior before deciding reuse per component; corruption is fatal, never a silent fresh-build fallback. A real native experiment records5/0/1/5 compiler commands and exact same-candidate artifact equality. The canonical fresh183 baseline—not the synthetic Web candidate—is the delivered package. Source/tool/dependency closures and legacy strict reuse remain conservative. This is compile avoidance evidence, not production latency or full business acceptance.
+
+[183最终回执](<docs/quality/evidence/batch-round-183/183-final-verification.json>) · [原生实际对照](<docs/quality/evidence/batch-round-183/183-native-component-experiment-repair3.json>) · [操作指南](<docs/operations/18-matching-component-build183.md>) · [实现范围](<docs/development/183-batch-functional-closure.md>) · [验证来源](<docs/quality/183-batch-functional-verification.md>)。当前[HTTP部署](<http://192.168.196.204:18480>)仍181／local-server-181／观测off；32partial／2pending、23formalopen／8draft保持，noTLS／既有权限／PGpoolworker变更，无Docker／WSL／VM／emulator。
+
 ## 182：当前读取反馈与导出说明 / Current-read feedback and export explanations
 
 完整待办明确初载、后续页、重新核对和当前已列数量；报表导出保留既有七种中文标签，新增闭集状态说明，**已生成不等于业务审核通过**。读取中或当前失权继续隐藏旧资料，下载／取消仍按服务端当前能力与fresh detail／hash核验，不从说明授予权限。移动Busy／Notice补齐H5／mini／RN语义，RN status只转live-region，移动报表来源变更前effect即隐藏旧观察。

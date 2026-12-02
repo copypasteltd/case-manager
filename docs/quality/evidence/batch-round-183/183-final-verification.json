@@ -1,0 +1,564 @@
+{
+  "increment": 183,
+  "passed": true,
+  "tooling_optimized_this_increment": true,
+  "deployed_this_increment": false,
+  "source_sha256": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+  "source_files": 3047,
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-183/freeze-code-repair3.json",
+    "sha256": "477946c24dba1f97f90cd9f483c804a663982f46a6cb83ee69112a9a66ff9981"
+  },
+  "initial_source_freeze": {
+    "path": "docs/quality/evidence/batch-round-183/freeze-code-initial.json",
+    "sha256": "5079b53b7e451f62566fda45c9beb290a0a06617cf12816c1caa6cdd6da34cf5"
+  },
+  "source_repair_paths": [
+    "app/scripts/build_production_release.py",
+    "app/scripts/npm-plan-empty183",
+    "app/scripts/run_component_experiment183.py",
+    "app/scripts/test_component_builder183.py",
+    "app/scripts/test_run_component_experiment183.py",
+    "docs/development/183-batch-code-plan.json"
+  ],
+  "initial_failures_preserved": {
+    "path": "docs/quality/evidence/batch-round-183/183-initial-findings.json",
+    "sha256": "293a969b7c1ccf278a671d5b142402b7c0aeca0597a5c3436c57965589dd5e14"
+  },
+  "additional_review": {
+    "path": "docs/quality/evidence/batch-round-183/183-readonly-cli-review.json",
+    "sha256": "6420530abb041f01133c7c9fc942806f6725ff413d40577996630064567b06f9"
+  },
+  "native_entry_failure": {
+    "path": "docs/quality/evidence/batch-round-183/183-repair2-native-entry-finding.json",
+    "sha256": "0cae4c3b6e2b98d32494a2f88075d25a0b04b55d478f4fb624e80f716ab728e1"
+  },
+  "Windows_contracts": {
+    "initial": {
+      "path": "docs/quality/evidence/batch-round-183/release-initial.json",
+      "sha256": "13646a0bfe6d075e72cc5e8cbc6d2a58f1996c862d696c2e835f3dbf80f17af9"
+    },
+    "repair1": {
+      "path": "docs/quality/evidence/batch-round-183/release-repair1.json",
+      "sha256": "02f8535f3fd7a56dcc695f4b0f576c39198fde57effa4a9f0113eacd57960284"
+    },
+    "repair2": {
+      "path": "docs/quality/evidence/batch-round-183/release-repair2.json",
+      "sha256": "913f0c0be00964346c5aba3ea55b8d786b288c7045156ef1bdf0e042bf94c831"
+    },
+    "repair3": {
+      "path": "docs/quality/evidence/batch-round-183/release-repair3.json",
+      "sha256": "ac5caa2009e7cc92f2d05e287ce48c786f64c7e190fc8644d5fd60b3a01bc92e"
+    },
+    "latest_groups": 26,
+    "latest_discovered": 533,
+    "latest_pass": 529,
+    "latest_skip": 4,
+    "not_full_rerun": true,
+    "latest_steps": [
+      {
+        "step": "release-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 87.844,
+        "private_log": "app/.local/batch-round-183/release-initial/release-tests.log",
+        "log_sha256": "e32b6eaf570142fe0d97ed0376837eef7ec89b75bdb13f3bedbd9565cf2ccae5",
+        "discovered_tests": 108,
+        "skipped_tests": 4,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "bootstrap-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 22.312,
+        "private_log": "app/.local/batch-round-183/release-initial/bootstrap-tests.log",
+        "log_sha256": "8f564443c0b8f3822636b60bb35dd45ac372833bc8ed10ab131a877a24e88fce",
+        "discovered_tests": 55,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "optimization-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.063,
+        "private_log": "app/.local/batch-round-183/release-initial/optimization-tool-tests.log",
+        "log_sha256": "13a41574a327f79370b354c8d6077360d87873f84e91f62c6b52a9bec3336f2b",
+        "discovered_tests": 37,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "future-attempt-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 76.203,
+        "private_log": "app/.local/batch-round-183/release-initial/future-attempt-tests.log",
+        "log_sha256": "3f3a91450be6932d25a1d192f9568344ac3d249b80b3b85033841cbadb5ff65b",
+        "discovered_tests": 20,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "evidence-history-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 4.657,
+        "private_log": "app/.local/batch-round-183/release-initial/evidence-history-tests.log",
+        "log_sha256": "d6542f8f9c18db7bf986ea49d8b92f69429d16deb30e5572921a9b219d37c22c",
+        "discovered_tests": 17,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "performance-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 14.734,
+        "private_log": "app/.local/batch-round-183/release-initial/performance-tool-tests.log",
+        "log_sha256": "b885b1c0795efc72ec01b2aab965d2f50af22eaae63c5c1c5e82f29b11aa5272",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "optimization-measurement-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.281,
+        "private_log": "app/.local/batch-round-183/release-initial/optimization-measurement-tool-tests.log",
+        "log_sha256": "63e611b4bc1431631563573617dc3a00e08123b3d51024845c56c8cc1123d1e9",
+        "discovered_tests": 29,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "compatible-assembly-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 10.625,
+        "private_log": "app/.local/batch-round-183/release-initial/compatible-assembly-tests.log",
+        "log_sha256": "1a3a09d7ad4d24c7c0c5525aeacdc0361c07b075070b8c649cebf4f280069507",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "owned-deploy-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.969,
+        "private_log": "app/.local/batch-round-183/release-initial/owned-deploy-tests.log",
+        "log_sha256": "27e48fb37fe400d9d3ef82897b412feff68460d2442b10230e4334ee61f537d7",
+        "discovered_tests": 11,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "owned-deploy-verification-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.687,
+        "private_log": "app/.local/batch-round-183/release-initial/owned-deploy-verification-tests.log",
+        "log_sha256": "384d41712fd815830add415338319d5b289bba943168a49e15b33e9d298e18a1",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "validation178-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.641,
+        "private_log": "app/.local/batch-round-183/release-initial/validation178-tool-tests.log",
+        "log_sha256": "c9d5a705eab08eab873f6d5960f7aa61be78d7d63a43eccea074047790314342",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "validation179-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.016,
+        "private_log": "app/.local/batch-round-183/release-initial/validation179-tool-tests.log",
+        "log_sha256": "3b5604cc90f2422d67b00bce795dfee9fcc53610f55a8aad4f5d299e0a384956",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "validation180-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.688,
+        "private_log": "app/.local/batch-round-183/release-initial/validation180-tool-tests.log",
+        "log_sha256": "d61a46957919f68dddc420e08ba8636eaf3a118efd84efca1f5aa6ede57216c2",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "compatible-assembly181-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 8.468,
+        "private_log": "app/.local/batch-round-183/release-initial/compatible-assembly181-tests.log",
+        "log_sha256": "9eec946882b9c09b2dc4a6ba4f347c3aedddee19dffa3d4cf5d525587c0a1c1d",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "owned-deploy181-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 3.609,
+        "private_log": "app/.local/batch-round-183/release-initial/owned-deploy181-tests.log",
+        "log_sha256": "5e0406fb897aeadc69a33647d84f5287e95248c84e7469da2f9eb3486c1b89ac",
+        "discovered_tests": 12,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "owned-deploy181-verification-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.407,
+        "private_log": "app/.local/batch-round-183/release-initial/owned-deploy181-verification-tests.log",
+        "log_sha256": "58bd0a3d73d6c386ea0b03ade9c1caf05b4bb8136cf40e72ac53aa9d9dc0dfd5",
+        "discovered_tests": 15,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "component-plan183-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 7.187,
+        "private_log": "app/.local/batch-round-183/release-repair2/component-plan183-tests.log",
+        "log_sha256": "fdc57cb82a108ddf8295b7de39ac0baf1934fec928dc7f361f8823eecc7e8efd",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair2"
+      },
+      {
+        "step": "component-builder183-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 12.609,
+        "private_log": "app/.local/batch-round-183/release-repair2/component-builder183-tests.log",
+        "log_sha256": "18e435771e1d6af0fec449522c398005ed722ae80193b53817928ae72e70cb3a",
+        "discovered_tests": 14,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair2"
+      },
+      {
+        "step": "component-validation183-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.156,
+        "private_log": "app/.local/batch-round-183/release-repair2/component-validation183-tests.log",
+        "log_sha256": "36a927df397e759a52eb136d31ae9e744e2d6c817d307256360b76e4ac0043ac",
+        "discovered_tests": 22,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair2"
+      },
+      {
+        "step": "component-experiment183-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.375,
+        "private_log": "app/.local/batch-round-183/release-repair3/component-experiment183-tests.log",
+        "log_sha256": "9b934d63dcad8e4fd67d546c2eea8e8f1716d0ada1af93dfba3b3e1b9934f975",
+        "discovered_tests": 7,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair3"
+      },
+      {
+        "step": "skill-packaging-contract-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.391,
+        "private_log": "app/.local/batch-round-183/release-repair2/skill-packaging-contract-tests.log",
+        "log_sha256": "efd29d1acae7dc3339f115909377a68724d829bd5dc19e45c0d18511b0944cf2",
+        "discovered_tests": 8,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair2"
+      },
+      {
+        "step": "pg-ci-contract-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.891,
+        "private_log": "app/.local/batch-round-183/release-initial/pg-ci-contract-tests.log",
+        "log_sha256": "33fa3ae0ef13ba3307b6aba7acb8c3a079286f65ff0c5d5202220ad688a681c5",
+        "discovered_tests": 20,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "current-state-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 2.421,
+        "private_log": "app/.local/batch-round-183/release-initial/current-state-tests.log",
+        "log_sha256": "a7d2a4eb0f1f69e0deba97f83c2dc3916709e35569d01ef3d422391ae1f1cc84",
+        "discovered_tests": 34,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "static-asset-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.156,
+        "private_log": "app/.local/batch-round-183/release-initial/static-asset-tests.log",
+        "log_sha256": "217f6d386fe68be9f8431e1e52aab983576ed3e51ddcf687a09213d43da97a3a",
+        "discovered_tests": 10,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      },
+      {
+        "step": "component-receipt-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 1.906,
+        "private_log": "app/.local/batch-round-183/release-repair2/component-receipt-tests.log",
+        "log_sha256": "5c41d88e34d9bb668ec6f14051e41b28a9fdf254de28082319a1a32d59f310a9",
+        "discovered_tests": 13,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "repair2"
+      },
+      {
+        "step": "wave-tool-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 0.422,
+        "private_log": "app/.local/batch-round-183/release-initial/wave-tool-tests.log",
+        "log_sha256": "34127de578207b84a7b1f93aa08cac2a964e2b46895f391e9b7cd468708e4bd3",
+        "discovered_tests": 7,
+        "skipped_tests": 0,
+        "native_linux_capability_proven": false,
+        "execution_attempt": "initial"
+      }
+    ]
+  },
+  "native_contracts": {
+    "source": {
+      "path": "docs/quality/evidence/batch-round-183/native-contracts-repair3.json",
+      "sha256": "230c8478a5d5a8d236a6ef96546b7546284dff1ab14f048da044aa4d78e91cae"
+    },
+    "tests": 117,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0
+  },
+  "experiment": {
+    "source": {
+      "path": "docs/quality/evidence/batch-round-183/183-native-component-experiment-repair3.json",
+      "sha256": "88806df008a8f96a38f3a4925c34d90ba7862e0166b8a3dc86af90f218d3805b"
+    },
+    "execution": {
+      "path": "docs/quality/evidence/batch-round-183/183-native-experiment-execution-repair3.json",
+      "sha256": "e8bae05fd3504e23667e94d8b1276a5fd2dfeda423fdbb3afe1c2c296b238c04"
+    },
+    "recorded": true,
+    "candidate_is_fixture_only": true,
+    "summary": {
+      "format": 1,
+      "kind": "component-experiment183",
+      "recorded": true,
+      "baseline_compiler_commands": 5,
+      "unchanged_compiler_commands": 0,
+      "candidate_compiler_commands": 1,
+      "fresh_candidate_compiler_commands": 5,
+      "candidate_reused_components": [
+        "platform",
+        "agent-native",
+        "status-bridge",
+        "runtime"
+      ],
+      "fresh_components": [
+        "web"
+      ],
+      "exact_candidate_manifest_equal": true,
+      "exact_candidate_archive_equal": true,
+      "all_five_component_outputs_equal": true,
+      "same_recipe_and_tools": true,
+      "whole_application_source_unchanged": false,
+      "candidate_is_fixture_only": true,
+      "latency_CPU_p95_claim": false,
+      "production_touched": false,
+      "changed_fixture_sources": [
+        "app/web/src/App.tsx"
+      ],
+      "builds": {
+        "baseline": {
+          "release_id": "r-34016da32f7cb910afa7cac8",
+          "manifest_sha256": "34016da32f7cb910afa7cac8b5b22903e4ca1c203de8683d6ad784f0e2e62add",
+          "archive": "app/.local/component-experiment183-repair3/baseline-fresh/copypaste-linux-amd64.tar.gz",
+          "archive_sha256": "ff58ed240ac98db791ddcad934e06052a0a7a01d8182f0b05c7b06a7d25cfe88",
+          "component_receipt": "app/.local/component-experiment183-repair3/baseline-fresh/components.json",
+          "component_receipt_sha256": "7ee65c270e0c5bedbfb7d4db039f96606e585c653954a9b3b8e65cb90b8ea952",
+          "source_archive_sha256": "296b5324842e69a118aaa5ac59ddb159009ec1308fdf04d8bed0e3dd4e07fcf8"
+        },
+        "unchanged": {
+          "release_id": "r-34016da32f7cb910afa7cac8",
+          "manifest_sha256": "34016da32f7cb910afa7cac8b5b22903e4ca1c203de8683d6ad784f0e2e62add",
+          "archive": "app/.local/component-experiment183-repair3/unchanged-matching/copypaste-linux-amd64.tar.gz",
+          "archive_sha256": "ff58ed240ac98db791ddcad934e06052a0a7a01d8182f0b05c7b06a7d25cfe88",
+          "component_receipt": "app/.local/component-experiment183-repair3/unchanged-matching/components.json",
+          "component_receipt_sha256": "7ee65c270e0c5bedbfb7d4db039f96606e585c653954a9b3b8e65cb90b8ea952",
+          "source_archive_sha256": "296b5324842e69a118aaa5ac59ddb159009ec1308fdf04d8bed0e3dd4e07fcf8"
+        },
+        "candidate_mixed": {
+          "release_id": "r-07aa9ef9fd12614b124a33bd",
+          "manifest_sha256": "07aa9ef9fd12614b124a33bda8010e928f57e7b8ca0594929ba8262997f62075",
+          "archive": "app/.local/component-experiment183-repair3/candidate-matching/copypaste-linux-amd64.tar.gz",
+          "archive_sha256": "2c6d370a5b770fe12e8e10d788639457cf72c3f40b5b31a605feb015f0bb45b2",
+          "component_receipt": "app/.local/component-experiment183-repair3/candidate-matching/components.json",
+          "component_receipt_sha256": "3d9dedaab846703fe0edd24d57b7f2ea75ce3ee022f9a56830d8edbd989dc6b3",
+          "source_archive_sha256": "a31d48e66721320f00dfce94db15608291358b6aae7a15cccf99fad5492622e0"
+        },
+        "candidate_fresh": {
+          "release_id": "r-07aa9ef9fd12614b124a33bd",
+          "manifest_sha256": "07aa9ef9fd12614b124a33bda8010e928f57e7b8ca0594929ba8262997f62075",
+          "archive": "app/.local/component-experiment183-repair3/candidate-fresh/copypaste-linux-amd64.tar.gz",
+          "archive_sha256": "2c6d370a5b770fe12e8e10d788639457cf72c3f40b5b31a605feb015f0bb45b2",
+          "component_receipt": "app/.local/component-experiment183-repair3/candidate-fresh/components.json",
+          "component_receipt_sha256": "3d9dedaab846703fe0edd24d57b7f2ea75ce3ee022f9a56830d8edbd989dc6b3",
+          "source_archive_sha256": "a31d48e66721320f00dfce94db15608291358b6aae7a15cccf99fad5492622e0"
+        }
+      },
+      "plan_unchanged_sha256": "902f8e55fc23f5d39f9d5673836f2bef87aaf0ff76847bb032ca7d20b1bf6642",
+      "plan_candidate_sha256": "265b23b36562cfb9585b92dd8b1c915365de728e6a6c4623c6cd8ee31751a987"
+    },
+    "durations": {
+      "baseline": {
+        "compiler_commands": 5,
+        "sum_recorded_command_wall_seconds": 21.577
+      },
+      "candidate_fresh": {
+        "compiler_commands": 5,
+        "sum_recorded_command_wall_seconds": 21.051
+      },
+      "candidate_mixed": {
+        "compiler_commands": 1,
+        "sum_recorded_command_wall_seconds": 18.112
+      },
+      "unchanged": {
+        "compiler_commands": 0,
+        "sum_recorded_command_wall_seconds": 0
+      }
+    },
+    "sum_command_wall_not_end_to_end_CPU_p95": true,
+    "no_bytecode_from_equals_plan_without_B": true,
+    "plan_created_no_output_directory": true,
+    "prior182_recipe_forces_all5fresh": true
+  },
+  "artifact": {
+    "release_id": "r-34016da32f7cb910afa7cac8",
+    "manifest_sha256": "34016da32f7cb910afa7cac8b5b22903e4ca1c203de8683d6ad784f0e2e62add",
+    "archive_sha256": "ff58ed240ac98db791ddcad934e06052a0a7a01d8182f0b05c7b06a7d25cfe88",
+    "archive": "app/.local/component-experiment183-repair3/baseline-fresh/copypaste-linux-amd64.tar.gz",
+    "files": 887,
+    "migrations": 137,
+    "five_component_fresh": true,
+    "compiler_commands": 5,
+    "deployed": false,
+    "candidate_is_fixture": false,
+    "isolated_reconstructed_commit": "4d81a78ca5f4f615f21e410a6d597acb16bf30fd",
+    "upstream_base_commit": "f57f0d9f5d089be08c06b770254b63d86ff84002",
+    "reconstructed_commit_is_not_upstream": true
+  },
+  "build": {
+    "path": "docs/quality/evidence/batch-round-183/server-package-repair3.json",
+    "sha256": "d542a68b2d0eb01179b81b9f2ffa0efd3141d0659b10acc44335f6149fe9f159"
+  },
+  "independent_inspection": {
+    "path": "docs/quality/evidence/batch-round-183/183-independent-inspection-repair3.json",
+    "sha256": "afd0ea5af0570133bbbe84cb898c1111988c1c8e000bd8e85cc662894a81eb1b"
+  },
+  "optimization_scopes": {
+    "OPT-27": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Explicitmatchingcomponentsplan/buildafterwholepinnedpriorselfadmission;legacystrictall5unchanged,COMMON/scopes/keyformattoolpinsnotrelaxed;actualbaseline5/unchanged0/Webfixture1reuse4vsfresh5identicalarchive"
+    },
+    "OPT-30": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Explicit26toolgroupsandnewcomponent/caller/experiment/SkillCLIclosure,finiteexhaustive32subsets,exactnative117contracts;initialvsrepair1/2/3source/executionseparate"
+    },
+    "OPT-31": {
+      "implemented": true,
+      "tested": true,
+      "scope": "183baselineartifactvsfixedWebfixture/current181/reconstructedGit/sourceexecutionlayeredreceipts;noformalpromotion"
+    },
+    "OPT-32": {
+      "implemented": false,
+      "tested": true,
+      "scope": "Existingimmutableattempt/historytoolsretained;183doesnotimplementanewcontentaddressedstorageformat"
+    }
+  },
+  "application_inputs_unchanged": {
+    "count": 1752,
+    "source": {
+      "path": "docs/quality/evidence/batch-round-182/freeze-code-repair1.json",
+      "sha256": "b471788a33e43abc31c11c41de4e7ab15d45717b9e12143edf60cc7c56772680"
+    },
+    "API_schema_business_authority_unchanged": true,
+    "application_business_tests_reexecuted": false
+  },
+  "legacy_component_contract_prefix_byte_exact": true,
+  "current_target": {
+    "unchanged": true,
+    "release_id": "r-bb05ec0a483ec096175bf0ec",
+    "configuration_id": "local-server-181",
+    "configuration_sha256": "05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1",
+    "source_receipt": {
+      "path": "docs/quality/evidence/batch-round-181/181-final-verification.json",
+      "sha256": "39ac40890f72ab0d6bf14bc72accd29c993c7e7bad1606900fb78013bb8f0018"
+    },
+    "observation_enabled": false
+  },
+  "production_touched": false,
+  "PG_pool_worker_changes": false,
+  "TLS_HTTPS_CA_existing_permissions_changed": false,
+  "AndroidJS_APK_rebuilt": false,
+  "formal_open": 23,
+  "skills_draft": 8,
+  "partial": 32,
+  "pending": [
+    "OPT-13",
+    "OPT-28"
+  ],
+  "production_ready": false
+}

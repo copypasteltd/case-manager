@@ -118,7 +118,7 @@ class ProductionSkillOverlayCLITests(unittest.TestCase):
                 patch.object(production, 'build', return_value=self.report) as build, \
                 patch.object(sys, 'stdout', io.StringIO()):
             production.main()
-        build.assert_called_once_with(Path('synthetic-output'), [], None, None)
+        build.assert_called_once_with(Path('synthetic-output'), [], None, None, None, None, production.PROFILE)
 
     def test_overlay_cli_forwards_explicit_candidate_and_independent_policy(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -134,7 +134,7 @@ class ProductionSkillOverlayCLITests(unittest.TestCase):
                     patch.object(production, 'build', return_value=self.report) as build, \
                     patch.object(sys, 'stdout', io.StringIO()):
                 production.main()
-            build.assert_called_once_with(output, [(candidate, 'a' * 64)], trust, 'b' * 64)
+            build.assert_called_once_with(output, [(candidate, 'a' * 64)], trust, 'b' * 64, None, None, production.PROFILE)
             self.assertEqual(source.read_bytes(), original)
 
     def test_overlay_cli_rejects_unpaired_candidate_digest_before_build(self):

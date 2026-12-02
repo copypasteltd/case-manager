@@ -1,0 +1,32 @@
+{
+  "increment": 183,
+  "phase": "release",
+  "attempt": "repair3",
+  "steps": [
+    {
+      "step": "component-experiment183-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.375,
+      "private_log": "app/.local/batch-round-183/release-repair3/component-experiment183-tests.log",
+      "log_sha256": "9b934d63dcad8e4fd67d546c2eea8e8f1716d0ada1af93dfba3b3e1b9934f975",
+      "discovered_tests": 7,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+  "freeze_record_sha256": "477946c24dba1f97f90cd9f483c804a663982f46a6cb83ee69112a9a66ff9981",
+  "runner_sha256": "fe4207460b74fd0ccd9eef6ffdef910776fc05739e79ab62245510f5c6b8a6a6",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": true,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}
