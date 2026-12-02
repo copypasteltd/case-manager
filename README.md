@@ -1,5 +1,28 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 176：按实测基线完成代码减量 / Measured code optimizations — not deployed
+
+完整四任务应用／HTTP／用例／工具批次先实现，initial和repair1各封存2999份源码再统一验证。文件当前页采用一次集合能力投影；CSV只复用已核验不可变字节、每次保当前会话／权限／来源／过期／快照完整性；调度首查询投影org/control，保逐项DB clock、独立事务、去重与worker fence。
+
+| 隔离合成场景 | 175基线 | 176实测 |
+| --- | ---: | ---: |
+| 公司100条文件页 | 561次SQL／中位78.60ms | 2次SQL／中位18.15ms |
+| 项目100条文件页 | 661次SQL／中位94.20ms | 2次SQL／中位22.18ms |
+| 1000订阅首次调度 | 5001次SQL／833.73ms | 4001次SQL／666.95ms |
+| 16MiB CSV按64KiB分块完整下载 | 256次render／56.42s／20632.38MiB累计分配 | cold1次／35.30s／10325.86MiB；warm0次／35.70s／10309.46MiB |
+
+3次文件页wall中位和1次CSV基准不是线上p95、CPU时间或峰值RSS。CSV完整cold本次216.11ms，比原196.48ms略慢；warm157.50ms，不能宣所有路径更快。每段仍完整raw hash/decode，不是O(chunk)。有限singleton三时区不是多组织或持续新到达公平性证明。
+
+首轮170pass/2fail/0skip，170条测量和18组benchmark保存；失败为新fixture误用未安装的digest函数及父测试helper归属。集中repair1只修该用例，10条定向通过；latest coverage为164条未受影响首轮结果+10条fresh复验=174，**不是174条整批重跑**，原失败不改。
+
+最终五组件fresh构建并在non-root原生Linux独立验包：release r-1ea6be6aa50d571ed50df482，887文件／schema137；归档SHA c60721852bb96924c53e21486c2ae37b8a56e5b6cb3a0c33689def907ac63f38。全部自建测量PG已停止、目录保留；PG80／128MB、pool10/1/15s及三项durability保持，无TLS／HTTPS／CA、既有权限或worker参数变化。
+
+The complete source/consumer/fixture/tool wave is implemented and measured against exact175 baseline. File-page client SQL is now bounded at2 for a non-empty page; scheduler removes one query per candidate. Immutable CSV bytes are reused, never authorization: every request still checks current identity, source readability, expiry and full raw-snapshot integrity. Initial failures remain; only the affected export fixture was rerun. Final coverage is164 retained unaffected outcomes plus10 fresh outcomes, not a full174-case rerun. Cold full-export wall time was slightly worse; report gains and limitations together. Five fresh component builds and independent native archive inspection pass, **but176 is not deployed**.
+
+[最终回执](<docs/quality/evidence/batch-round-176/176-final-verification.json>) · [实测比较](<docs/quality/evidence/batch-round-176/176-measurement-comparison-final-covered.json>) · [实现说明](<docs/development/176-batch-functional-closure.md>) · [运行边界](<docs/operations/14-bounded-performance176.md>) · [验证及初失败](<docs/quality/176-batch-functional-verification.md>)。
+
+32partial／2pending（OPT13／28），23formalopen／8Skillsdraft。当前目标仍172，173–176工具／unit未安装；实际慢速HTTP中断及真实跨DB碰撞ID未单独执行。Android新JS/APK、公司／云／模型／TG／平台正式验收保持开放。以下175及更早说明保留当时边界。
+
 ## 175原样性能基线已测／Measured baseline only — no production tuning
 
 五任务测量source／fixture／native lifecycle／parser工具先封存2987份源码再统一执行。选定原生测试81条通过、0失败／skip；原始日志70条测量、24组CSV基准，首次collector漏Go文件行号前缀而整体failed记录不改，集中repair1仅修collector＋错误no-PID工具fixture。修后13工具契约通过，对同SHA原始日志离线重解析通过，数据库场景未重跑。

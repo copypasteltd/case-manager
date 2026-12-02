@@ -5,13 +5,16 @@ import (
 	"copypaste.hk/platform/internal/fileref"
 	"copypaste.hk/platform/internal/platform"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"sync"
 	"time"
 )
 
 type Service struct {
-	DB       *pgxpool.Pool
-	Commands platform.Commands
-	Pager    platform.Pager
+	DB              *pgxpool.Pool
+	Commands        platform.Commands
+	Pager           platform.Pager
+	reportCacheOnce sync.Once
+	reportCache     *reportContentCache
 }
 type PartyRef struct {
 	PartyID    string `json:"party_id"`

@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 176):
+        for bad in (True, 172.0, "172", 177):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -300,6 +300,17 @@ class CurrentStateBoundary(unittest.TestCase):
         self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":175,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
         self.assertTrue(self.validate()["valid"])
         self.assertIn("# 175", current.render_markdown(self.state, self.validate()))
+        self.state["optimizations"][0]["status"] = "partial"
+        self.state["optimizations"][0]["layers"]["local-test"] = self.layer("partial", "fresh", [self.ref("freeze", "/code_wave_complete", True)], self.binding)
+        with self.assertRaisesRegex(current.StateError, "Historical evidence"):
+            self.validate()
+
+    def test_optimization_increment_requires_exact_new_source_not_baseline_measurement(self):
+        self.state["increment"] = 176
+        self.sources[2]["increment"] = 176
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":176,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        self.assertTrue(self.validate()["valid"])
+        self.assertIn("# 176", current.render_markdown(self.state, self.validate()))
         self.state["optimizations"][0]["status"] = "partial"
         self.state["optimizations"][0]["layers"]["local-test"] = self.layer("partial", "fresh", [self.ref("freeze", "/code_wave_complete", True)], self.binding)
         with self.assertRaisesRegex(current.StateError, "Historical evidence"):

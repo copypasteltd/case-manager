@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: copypaste.hk/platform/internal/finance
+cpu: 12th Gen Intel(R) Core(TM) i5-12400
+BenchmarkOptimization176CSV/1MiB/Cold/Full-8         	       1	  12672273 ns/op	         0 chunks/op	   4922290 fullprocessedbytes/op	         1.000 rendercalls/op	 4123888 B/op	   11605 allocs/op
+BenchmarkOptimization176CSV/1MiB/Cold/Chunk64KiB-8   	       1	 153060807 ns/op	        16.00 chunks/op	  48347936 fullprocessedbytes/op	         1.000 rendercalls/op	33718424 B/op	  167927 allocs/op
+BenchmarkOptimization176CSV/1MiB/Cold/Chunk512KiB-8  	       1	  24477660 ns/op	         2.000 chunks/op	   8796004 fullprocessedbytes/op	         1.000 rendercalls/op	 6085352 B/op	   21991 allocs/op
+BenchmarkOptimization176CSV/1MiB/Warm/Full-8         	       1	   8111866 ns/op	         0 chunks/op	   2825138 fullprocessedbytes/op	         0 rendercalls/op	 3021224 B/op	   10415 allocs/op
+BenchmarkOptimization176CSV/1MiB/Warm/Chunk64KiB-8   	       1	 130077108 ns/op	        16.00 chunks/op	  46250784 fullprocessedbytes/op	         0 rendercalls/op	32621080 B/op	  166744 allocs/op
+BenchmarkOptimization176CSV/1MiB/Warm/Chunk512KiB-8  	       1	  21832193 ns/op	         2.000 chunks/op	   6698852 fullprocessedbytes/op	         0 rendercalls/op	 4995560 B/op	   20842 allocs/op
+BenchmarkOptimization176CSV/8MiB/Cold/Full-8         	       1	 107061614 ns/op	         0 chunks/op	  39386034 fullprocessedbytes/op	         1.000 rendercalls/op	36682000 B/op	   91552 allocs/op
+BenchmarkOptimization176CSV/8MiB/Cold/Chunk64KiB-8   	       1	8808903342 ns/op	       128.0 chunks/op	2919094528 fullprocessedbytes/op	         1.000 rendercalls/op	2536808040 B/op	10660562 allocs/op
+BenchmarkOptimization176CSV/8MiB/Cold/Chunk512KiB-8  	       1	1186637801 ns/op	        16.00 chunks/op	 386906912 fullprocessedbytes/op	         1.000 rendercalls/op	331966912 B/op	 1339850 allocs/op
+BenchmarkOptimization176CSV/8MiB/Warm/Full-8         	       1	  80732710 ns/op	         0 chunks/op	  22608818 fullprocessedbytes/op	         0 rendercalls/op	28074648 B/op	   83213 allocs/op
+BenchmarkOptimization176CSV/8MiB/Warm/Chunk64KiB-8   	       1	8769921194 ns/op	       128.0 chunks/op	2902317312 fullprocessedbytes/op	         0 rendercalls/op	2528183824 B/op	10652198 allocs/op
+BenchmarkOptimization176CSV/8MiB/Warm/Chunk512KiB-8  	       1	1104496397 ns/op	        16.00 chunks/op	 370129696 fullprocessedbytes/op	         0 rendercalls/op	323359576 B/op	 1331515 allocs/op
+BenchmarkOptimization176CSV/16MiB/Cold/Full-8        	       1	 216111712 ns/op	         0 chunks/op	  78773168 fullprocessedbytes/op	         1.000 rendercalls/op	76126352 B/op	  182906 allocs/op
+BenchmarkOptimization176CSV/16MiB/Cold/Chunk64KiB-8  	       1	35302253850 ns/op	       256.0 chunks/op	11626328064 fullprocessedbytes/op	         1.000 rendercalls/op	10827453288 B/op	42613838 allocs/op
+BenchmarkOptimization176CSV/16MiB/Cold/Chunk512KiB-8 	       1	4612567228 ns/op	        32.00 chunks/op	1497331200 fullprocessedbytes/op	         1.000 rendercalls/op	1383163904 B/op	 5341210 allocs/op
+BenchmarkOptimization176CSV/16MiB/Warm/Full-8        	       1	 157503734 ns/op	         0 chunks/op	  45218736 fullprocessedbytes/op	         0 rendercalls/op	58944472 B/op	  166401 allocs/op
+BenchmarkOptimization176CSV/16MiB/Warm/Chunk64KiB-8  	       1	35702685196 ns/op	       256.0 chunks/op	11592773632 fullprocessedbytes/op	         0 rendercalls/op	10810256944 B/op	42597308 allocs/op
+BenchmarkOptimization176CSV/16MiB/Warm/Chunk512KiB-8 	       1	4462999262 ns/op	        32.00 chunks/op	1463776768 fullprocessedbytes/op	         0 rendercalls/op	1365970928 B/op	 5324680 allocs/op
+PASS
+ok  	copypaste.hk/platform/internal/finance	106.996s

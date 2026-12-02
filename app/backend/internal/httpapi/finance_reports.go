@@ -119,14 +119,11 @@ func (s *Server) financeReportRoutes(mux *http.ServeMux) {
 			return nil, core.Fail(429, "EXPORT_DOWNLOAD_BUSY", "本账号已有下载，请等待结束")
 		}
 		defer gate.release(a)
-		content, err := service.DownloadReportExport(ctx, a, r.PathValue("id"))
+		content, err := service.DownloadReportExportRange(ctx, a, r.PathValue("id"), offset, length)
 		if err != nil {
 			return nil, err
 		}
-		if offset >= len(content.Content) {
-			return nil, core.Fail(416, "EXPORT_RANGE_INVALID", "字节起点超出报表")
-		}
-		data := content.Content[offset:min(offset+length, len(content.Content))]
+		data := content.Content
 		return chunk{ReportDownload: content, Offset: strconv.Itoa(offset), Length: strconv.Itoa(len(data)), ChunkSHA256: core.Digest(data), Data: data}, nil
 	}))
 	mux.HandleFunc("GET /v1/finance/report-exports/{id}/download", func(w http.ResponseWriter, r *http.Request) {
@@ -159,8 +156,12 @@ func (s *Server) financeReportRoutes(mux *http.ServeMux) {
 		checked := time.Now()
 		for offset := 0; offset < len(content.Content); offset += 64 << 10 {
 			if time.Since(checked) > 2*time.Second {
-				if _, err = service.DownloadReportExport(r.Context(), a, r.PathValue("id")); err != nil {
+				current, authErr := s.actor(r, false)
+				if authErr != nil {
 					return // Content-Length makes an interrupted download fail closed.
+				}
+				if err = service.ValidateReportExport(r.Context(), current, r.PathValue("id"), content); err != nil {
+					return
 				}
 				checked = time.Now()
 			}

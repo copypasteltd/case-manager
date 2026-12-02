@@ -10,6 +10,7 @@ import (
 	"unicode"
 
 	"copypaste.hk/platform/internal/core"
+	"copypaste.hk/platform/internal/identity"
 	"github.com/jackc/pgx/v5"
 )
 
@@ -26,8 +27,31 @@ func csvText(value string) string {
 
 func reportCSV(snapshot reportSnapshot) ([]byte, error) {
 	var output bytes.Buffer
+	return reportCSVOutput(snapshot, &output)
+}
+
+func reportCSVWithLimit(snapshot reportSnapshot, limit int) ([]byte, error) {
+	return reportCSVWithContext(context.Background(), snapshot, limit)
+}
+
+func reportCSVWithContext(ctx context.Context, snapshot reportSnapshot, limit int) ([]byte, error) {
+	if limit < 1 || limit > reportCacheEntryBytes {
+		return nil, reportContentIntegrity()
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	output := reportCSVBuffer{content: make([]byte, 0, limit), limit: limit, ctx: ctx}
+	return reportCSVOutput(snapshot, &output)
+}
+
+func reportCSVOutput(snapshot reportSnapshot, output interface {
+	Write([]byte) (int, error)
+	WriteString(string) (int, error)
+	Bytes() []byte
+}) ([]byte, error) {
 	output.WriteString("\xef\xbb\xbf")
-	w := csv.NewWriter(&output)
+	w := csv.NewWriter(output)
 	w.UseCRLF = true
 	header := []string{"section", "report_kind", "source_type", "source_id", "resource_id", "revision_id", "version", "period_start", "period_end", "title", "state", "entry_kind", "currency", "original_amount", "contribution_amount", "category", "supplier_id", "owner_id", "project_id", "created_at", "metadata_key", "metadata_value", "timezone"}
 	if snapshot.Report.Valuation != nil {
@@ -105,23 +129,38 @@ const reportSnapshotReadable = ` NOT EXISTS(SELECT 1 FROM jsonb_array_elements(f
         AND can_read_subscription(s.org_id,$2,s.id,$3,false) AND can_access(s.org_id,$2,'report.read','subscription',s.id,s.project_id,s.creator_id,s.classification,$3,false))
     ELSE false END,false)) `
 
+// Keep the original loader contract for metadata callers.
 func loadReportSnapshot(ctx context.Context, tx pgx.Tx, a core.Actor, id string) (reportSnapshot, string, int64, error) {
-	var snapshot reportSnapshot
-	var raw []byte
-	var snapshotSHA, csvSHA string
-	var length int64
-	err := tx.QueryRow(ctx, `SELECT fs.payload::text,fs.snapshot_sha256,fs.csv_sha256,fs.csv_bytes FROM finance_report_snapshots fs JOIN finance_report_exports e ON e.org_id=fs.org_id AND e.id=fs.export_id
-        WHERE fs.org_id=$1 AND e.requester_id=$2 AND e.id=$4 AND e.expires_at>clock_timestamp() AND `+reportSnapshotReadable, a.OrgID, a.UserID, a.Channel, id).Scan(&raw, &snapshotSHA, &csvSHA, &length)
-	if err == pgx.ErrNoRows {
-		return snapshot, "", 0, core.Missing()
-	}
+	snapshot, token, err := loadReportSnapshotToken(ctx, tx, a, id)
 	if err != nil {
 		return snapshot, "", 0, err
 	}
+	return snapshot, token.csvSHA, token.length, nil
+}
+
+func decodeReportSnapshot(raw []byte, snapshotSHA string) (reportSnapshot, error) {
+	var snapshot reportSnapshot
 	if core.Digest(raw) != snapshotSHA || json.Unmarshal(raw, &snapshot) != nil || snapshot.Protocol != 1 || snapshot.Report.Scope != "authorized_records_only" {
-		return snapshot, "", 0, core.Fail(500, "EXPORT_INTEGRITY_FAILED", "报表快照校验失败，请重新生成")
+		return snapshot, core.Fail(500, "EXPORT_INTEGRITY_FAILED", "报表快照校验失败，请重新生成")
 	}
-	return snapshot, csvSHA, length, nil
+	return snapshot, nil
+}
+
+func loadReportSnapshotToken(ctx context.Context, tx pgx.Tx, a core.Actor, id string) (reportSnapshot, reportContentToken, error) {
+	var snapshot reportSnapshot
+	var raw []byte
+	token := reportContentToken{orgID: a.OrgID, exportID: id}
+	err := tx.QueryRow(ctx, `SELECT fs.payload::text,fs.snapshot_sha256,fs.csv_sha256,fs.csv_bytes,e.expires_at FROM finance_report_snapshots fs JOIN finance_report_exports e ON e.org_id=fs.org_id AND e.id=fs.export_id
+        WHERE fs.org_id=$1 AND e.requester_id=$2 AND e.id=$4 AND e.expires_at>clock_timestamp() AND `+reportSnapshotReadable, a.OrgID, a.UserID, a.Channel, id).Scan(&raw, &token.snapshotSHA, &token.csvSHA, &token.length, &token.expires)
+	if err == pgx.ErrNoRows {
+		return snapshot, token, core.Missing()
+	}
+	if err != nil {
+		return snapshot, token, err
+	}
+	token.expires = token.expires.UTC()
+	snapshot, err = decodeReportSnapshot(raw, token.snapshotSHA)
+	return snapshot, token, err
 }
 
 type ReportDownload struct {
@@ -130,30 +169,95 @@ type ReportDownload struct {
 	SHA256   string `json:"sha256"`
 	Bytes    string `json:"total_size_bytes"`
 	Content  []byte `json:"-"`
+	token    reportContentToken
+}
+
+func currentReportExport(ctx context.Context, tx pgx.Tx, a core.Actor, id string) (ReportQuery, reportSnapshot, reportContentToken, error) {
+	f, err := reportExportOwner(ctx, tx, a, id)
+	if err != nil {
+		return f, reportSnapshot{}, reportContentToken{}, err
+	}
+	// reportAuthority locks and validates user/org versions, but did not check
+	// the original session. Direct Service callers need this guard as well.
+	if err = identity.RequireInteractiveSession(ctx, tx, a, false); err != nil {
+		return f, reportSnapshot{}, reportContentToken{}, err
+	}
+	snapshot, token, err := loadReportSnapshotToken(ctx, tx, a, id)
+	return f, snapshot, token, err
 }
 
 func (s *Service) DownloadReportExport(ctx context.Context, a core.Actor, id string) (ReportDownload, error) {
+	return s.downloadReportExport(ctx, a, id, 0, 0, true)
+}
+
+// DownloadReportExportRange copies only the requested bounded range. Its
+// metadata describes the complete immutable export, matching the HTTP shape.
+func (s *Service) DownloadReportExportRange(ctx context.Context, a core.Actor, id string, offset, length int) (ReportDownload, error) {
+	if offset < 0 || length < 1 || length > 512<<10 {
+		return ReportDownload{}, core.Invalid("range", "每段最多512KiB")
+	}
+	return s.downloadReportExport(ctx, a, id, offset, length, false)
+}
+
+func (s *Service) downloadReportExport(ctx context.Context, a core.Actor, id string, offset, length int, full bool) (ReportDownload, error) {
 	var out ReportDownload
 	tx, err := s.DB.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
 	if err != nil {
 		return out, err
 	}
 	defer tx.Rollback(ctx)
-	f, err := reportExportOwner(ctx, tx, a, id)
+	f, snapshot, token, err := currentReportExport(ctx, tx, a, id)
+	if err != nil {
+		if core.PublicError(err).Code == "EXPORT_INTEGRITY_FAILED" {
+			s.reportContents().evictExport(a.OrgID, id)
+		}
+		return out, err
+	}
+	content, err := s.reportContents().copyContent(ctx, token, func() ([]byte, error) { return reportCSVWithContext(ctx, snapshot, int(token.length)) }, offset, length, full)
 	if err != nil {
 		return out, err
 	}
-	snapshot, hash, length, err := loadReportSnapshot(ctx, tx, a, id)
-	if err != nil {
+	// Waiters hold their own authorization/session locks. Recheck the DB clock
+	// after a bounded wait/render so crossing session/export expiry is denied.
+	if err = identity.RequireInteractiveSession(ctx, tx, a, false); err != nil {
 		return out, err
 	}
-	content, err := reportCSV(snapshot)
-	if err != nil {
+	var live bool
+	if err = tx.QueryRow(ctx, `SELECT expires_at>clock_timestamp() FROM finance_report_exports WHERE org_id=$1 AND id=$2 AND requester_id=$3`, a.OrgID, id, a.UserID).Scan(&live); err != nil {
 		return out, err
 	}
-	if int64(len(content)) != length || core.Digest(content) != hash || len(content) > ReportExportMaxBytes {
-		return out, core.Fail(500, "EXPORT_INTEGRITY_FAILED", "报表内容校验失败，请重新生成")
+	if !live {
+		s.reportContents().evict(token)
+		return out, core.Missing()
 	}
-	out = ReportDownload{ID: id, Filename: reportExportName(f.Kind, id), SHA256: hash, Bytes: strconv.Itoa(len(content)), Content: content}
-	return out, tx.Commit(ctx)
+	if err = tx.Commit(ctx); err != nil {
+		return out, err
+	}
+	out = ReportDownload{ID: id, Filename: reportExportName(f.Kind, id), SHA256: token.csvSHA, Bytes: strconv.FormatInt(token.length, 10), Content: content, token: token}
+	return out, nil
+}
+
+// ValidateReportExport always repeats the current guards and raw hash/decode;
+// it skips CSV rendering only, and never replaces the initial download token.
+func (s *Service) ValidateReportExport(ctx context.Context, a core.Actor, id string, initial ReportDownload) error {
+	tx, err := s.DB.BeginTx(ctx, pgx.TxOptions{IsoLevel: pgx.RepeatableRead})
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback(ctx)
+	_, _, token, err := currentReportExport(ctx, tx, a, id)
+	if err != nil {
+		if core.PublicError(err).Code == "EXPORT_INTEGRITY_FAILED" {
+			s.reportContents().evictExport(a.OrgID, id)
+		}
+		return err
+	}
+	if token != initial.token {
+		s.reportContents().evict(initial.token)
+		return reportContentIntegrity()
+	}
+	if err = s.reportContents().observe(token); err != nil {
+		return err
+	}
+	return tx.Commit(ctx)
 }

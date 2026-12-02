@@ -138,11 +138,9 @@ func (s *Service) Files(ctx context.Context, a core.Actor, f Filter) (core.Page[
 		c := s.Pager.Encode(platform.Cursor{ID: v.ID, UpdatedAt: v.UpdatedAt, Binding: binding})
 		out.NextCursor = &c
 	}
-	for i := range out.Items {
-		out.Items[i], err = presentFile(ctx, s.DB, a, out.Items[i])
-		if err != nil {
-			return out, err
-		}
+	out.Items, err = projectFilePage(ctx, s.DB, a, out.Items)
+	if err != nil {
+		return core.Page[File]{Items: []File{}}, err
 	}
 	return out, nil
 }

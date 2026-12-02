@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 176 — Measured bounded file, CSV and scheduler optimizations
+
+- Complete4-task production/consumer/fixture/tool wave sealed2999 source files before unified checks. Actual non-empty file page client SQL=2 (company100:561→2; project100:661→2), original detail/seed capability oracle preserved. Scheduler1000:5001→4001 SQL, per-item DB clock/job transactions/dedup/fence unchanged; earlier control observation explicitly disclosed.
+- Immutable CSV byte cache retains all current session/permission/source/expiry/raw hash/decode checks; resident64MiB + two16MiB producer reservations, bounded wait/cancellation, owned response copies. 16MiB64KiB download renders256→cold1/warm0,56.42s→35.30/35.70s and20632.38MiB→10325.86/10309.46MiB allocation. Cold full wall216.11ms is worse than196.48ms baseline; not all paths improve, not CPU/p95/RSS or production latency.
+- Initial170pass/2fail retained; centralized fixture-only repair and10 fresh passing outcomes yield164 unaffected+10fresh latest coverage, not full174 rerun;170 measurement records/18 benchmarks retained source-exact. Owned clusters stopped.
+- Fresh5component final r-1ea6be6aa50d571ed50df482/887files/schema137 passes independent nativeLinux inspection. [最终回执](<quality/evidence/batch-round-176/176-final-verification.json>) · [准确比较](<quality/evidence/batch-round-176/176-measurement-comparison-final-covered.json>)。32partial2pending/23formalopen/eightdraft; target172 unchanged,176 not installed. NoTLS/existingmode/PGpoolworker changes; AndroidJS/APK and real acceptance remain open.
+
 ## 175 — Measured original performance baseline / 无生产优化或参数调大
 
 - Complete5taskmeasurement/fixture/lifecycle/parserwave sealed2987sourcebeforeunifiedchecks. Native81pass0fail0skip,70measurementrecords/24benchmarks; originalcollectorfailedandWindowsfixturefailurepreserved,centralrepair1tool13passandSHA-pinnedoriginal-outputreparse,noDBrerun.

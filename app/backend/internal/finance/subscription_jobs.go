@@ -66,11 +66,36 @@ func enqueueForecastReminders(ctx context.Context, tx pgx.Tx, org string, sub Su
 	return err
 }
 
+// Only the scheduler projects organization and control alongside the shared
+// subscription columns. Keep scanSubscription and its other callers unchanged.
+type subscriptionSchedulerCandidate struct {
+	Subscription
+	OrgID          string
+	ControlVersion int64
+}
+
+type subscriptionSchedulerRow struct {
+	pgx.Row
+	orgID          *string
+	controlVersion *int64
+}
+
+func (r subscriptionSchedulerRow) Scan(dest ...any) error {
+	return r.Row.Scan(append(dest, r.orgID, r.controlVersion)...)
+}
+
+func scanSubscriptionSchedulerCandidate(row pgx.Row) (subscriptionSchedulerCandidate, error) {
+	var candidate subscriptionSchedulerCandidate
+	var err error
+	candidate.Subscription, err = scanSubscription(subscriptionSchedulerRow{Row: row, orgID: &candidate.OrgID, controlVersion: &candidate.ControlVersion})
+	return candidate, err
+}
+
 // Each business date has fixed forward and catch-up windows. Long gaps remain
 // visible as coverage gaps and can be backfilled by bounded manual generation.
 func (s *Service) ScheduleSubscriptions(ctx context.Context) (SubscriptionScheduleResult, error) {
 	result := SubscriptionScheduleResult{}
-	rows, err := s.DB.Query(ctx, "SELECT "+subscriptionColumns+subscriptionJoin+`
+	rows, err := s.DB.Query(ctx, "SELECT "+subscriptionColumns+",s.org_id,control.control_version"+subscriptionJoin+`
         CROSS JOIN LATERAL(SELECT (clock_timestamp() AT TIME ZONE COALESCE(NULLIF(r.payload->>'timezone',''),'Asia/Hong_Kong'))::date today) d
         CROSS JOIN LATERAL(SELECT max(subscription_version) control_version FROM subscription_events e WHERE e.org_id=s.org_id AND e.subscription_id=s.id AND e.kind IN ('activated','resumed','restored')) control
         WHERE s.state IN ('active','cancelled') AND control.control_version IS NOT NULL AND (r.payload->>'first_charge_date')::date<d.today+366 AND (s.cancel_effective_on IS NULL OR s.cancel_effective_on>d.today-366)
@@ -79,39 +104,31 @@ func (s *Service) ScheduleSubscriptions(ctx context.Context) (SubscriptionSchedu
 	if err != nil {
 		return result, err
 	}
-	subs := []Subscription{}
-	orgs := []string{}
-	controls := []int64{}
-	// subscriptionColumns intentionally contains no organization; obtain it in
-	// a separate projection rather than assume one company in the process.
+	candidates := []subscriptionSchedulerCandidate{}
+	// Control is observed by this first projection. A concurrent resume/restore
+	// can supersede it before enqueue: the worker rejects that old control and
+	// a later scheduler call discovers the new one. Queue rows need not match
+	// the former per-item lookup under concurrent changes.
 	for rows.Next() {
-		v, e := scanSubscription(rows)
+		v, e := scanSubscriptionSchedulerCandidate(rows)
 		if e != nil {
 			rows.Close()
 			return result, e
 		}
-		subs = append(subs, v)
+		candidates = append(candidates, v)
 	}
 	err = rows.Err()
 	rows.Close()
 	if err != nil {
 		return result, err
 	}
-	if len(subs) > 1000 {
+	if len(candidates) > 1000 {
 		result.LimitReached = true
-		subs = subs[:1000]
-	}
-	for _, sub := range subs {
-		var org string
-		var control int64
-		if err = s.DB.QueryRow(ctx, "SELECT org_id,(SELECT max(subscription_version) FROM subscription_events e WHERE e.org_id=s.org_id AND e.subscription_id=s.id AND e.kind IN ('activated','resumed','restored')) FROM subscriptions s WHERE id=$1", sub.ID).Scan(&org, &control); err != nil {
-			return result, err
-		}
-		orgs = append(orgs, org)
-		controls = append(controls, control)
+		candidates = candidates[:1000]
 	}
 	queue := jobqueue.Queue{DB: s.DB}
-	for i, sub := range subs {
+	for _, candidate := range candidates {
+		sub := candidate.Subscription
 		today, e := subscriptionDate(ctx, s.DB, sub.Timezone)
 		if e != nil {
 			return result, e
@@ -131,13 +148,13 @@ func (s *Service) ScheduleSubscriptions(ctx context.Context) (SubscriptionSchedu
 			if !to.After(from) {
 				continue
 			}
-			input := SubscriptionGenerationJob{SubscriptionID: sub.ID, ConfigurationRevisionID: sub.CurrentRevisionID, ConfigurationHash: sub.ContentHash, ControlVersion: controls[i], BusinessDate: today, Window: window, From: from.Format(time.DateOnly), To: to.Format(time.DateOnly)}
+			input := SubscriptionGenerationJob{SubscriptionID: sub.ID, ConfigurationRevisionID: sub.CurrentRevisionID, ConfigurationHash: sub.ContentHash, ControlVersion: candidate.ControlVersion, BusinessDate: today, Window: window, From: from.Format(time.DateOnly), To: to.Format(time.DateOnly)}
 			payload, _ := json.Marshal(input)
 			tx, e := s.DB.Begin(ctx)
 			if e != nil {
 				return result, e
 			}
-			_, inserted, e := queue.Enqueue(ctx, tx, jobqueue.Input{OrgID: orgs[i], Kind: "subscription.generate.v1", Lane: "finance", DedupKey: fmt.Sprintf("subscription/%s/%s/%d/%s/%s", sub.ID, sub.CurrentRevisionID, controls[i], today, window), PayloadVersion: 1, Payload: payload, MaxAttempts: 8})
+			_, inserted, e := queue.Enqueue(ctx, tx, jobqueue.Input{OrgID: candidate.OrgID, Kind: "subscription.generate.v1", Lane: "finance", DedupKey: fmt.Sprintf("subscription/%s/%s/%d/%s/%s", sub.ID, sub.CurrentRevisionID, candidate.ControlVersion, today, window), PayloadVersion: 1, Payload: payload, MaxAttempts: 8})
 			if e == nil {
 				e = tx.Commit(ctx)
 			} else {

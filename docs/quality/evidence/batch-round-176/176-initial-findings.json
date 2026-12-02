@@ -1,0 +1,35 @@
+{
+  "increment": 176,
+  "all_initial_outcomes_collected": true,
+  "source_sha256": "b96f157c9a2e9e0b174a8f6daeb99eaada2933127cc6ef450c46d4539a9f9afe",
+  "native_initial": {
+    "passed": false,
+    "pass": 170,
+    "fail": 2,
+    "skip": 0,
+    "measurement_records": 170,
+    "benchmarks": 18,
+    "cleanup_pid_absent": true
+  },
+  "tool_initial_passed": true,
+  "build_initial_passed": true,
+  "independent_inspection_initial_passed": true,
+  "findings": [
+    {
+      "id": "F176-01",
+      "type": "isolated-test-fixture",
+      "description": "Unknown-scope corruption fixture calls unavailable pgcrypto digest(bytea,unknown); PostgreSQL native sha256(bytea) is already used by schema137 guards",
+      "repair": "Replace fixture expression with native sha256; do not install extension or modify application/schema"
+    },
+    {
+      "id": "F176-02",
+      "type": "fixture-failure-attribution",
+      "description": "Reusable fixture closures refer to parent testing.T, causing parent Goexit after nested setup failure",
+      "repair": "Bind helpers to current subtest while preserving actual expected assertions"
+    }
+  ],
+  "repair_production_code_changed": false,
+  "initial_failures_retained": true,
+  "application_performance_results_not_repeated": true,
+  "formal_acceptance": false
+}

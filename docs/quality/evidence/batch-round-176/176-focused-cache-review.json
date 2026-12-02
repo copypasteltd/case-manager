@@ -1,0 +1,24 @@
+{
+  "increment": 176,
+  "kind": "read-only-focused-source-review",
+  "scope": [
+    "app/backend/internal/finance/report_csv.go",
+    "app/backend/internal/finance/report_content_cache.go",
+    "app/backend/internal/finance/models.go",
+    "app/backend/internal/httpapi/finance_reports.go"
+  ],
+  "confirmed_correctness_findings": [],
+  "observations": [
+    "Current owner/session/user-org versions/report/source/DBexpiry/rawhash/decode precede byte reuse",
+    "Full periodic validation compares new token with initial; Content-Length retained for interrupted output",
+    "Service-private cache, copied result bytes, render outside lock, bounded waiters and generators"
+  ],
+  "limitations": [
+    "Source review is not an executed test",
+    "Actual slow HTTP transfer interrupted midstream not demonstrated",
+    "Two live database pools with colliding export IDs not exercised; service-private architecture only inspected"
+  ],
+  "writes_during_review": false,
+  "tests_or_builds_executed_by_reviewer": false,
+  "formal_acceptance": false
+}
