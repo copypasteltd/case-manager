@@ -1,5 +1,21 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 181：180优化组件已兼容部署 / Exact compatible delivery completed
+
+当前[内网HTTP](<http://192.168.196.204:18480>)运行 **r-bb05ec0a483ec096175bf0ec / local-server-181 / 888文件 / schema137**。操作bb4daf7aac674206ab0bb67a3eaf7a3b已committed，独立只读后验及随后复观测均通过，无pending／maintenance gate，双指针一致。
+
+181准确复用180五组件输出，**零编译**；四unit采用current177准确字节，追加兼容metadata生成新manifest，不改旧包、不替换installed172工具／unit／site、不daemon-reload。旧7配置只有新克隆API两条发布identity变化，75个原running service全部保留，DB PID899938未变；旧mode／owner／xattr及root0777保持，无数据库重启或迁移。
+
+Web／匿名API no-store、internal /health/ready、externalhealth404、三静态原文／gzip SHA及解压／旧一年缓存、PG18.6／双非提升角色／137项schema hash／80conn128MB／durability三项on和新发布identity日志均通过。**179观测支持已安装但consumer及DB开关仍关闭**，不把snapshot当heartbeat或送达保证。
+
+3033源码先齐后封存，21组Windows工具检查通过（release4项Linux-only skip保留），原生Python80条通过0skip。180的387selected native结果／13测量和列表SQL25／105→6是准确保留证据，**不是181重新执行业务测试或在线p95承诺**。实际故障rollback、真实公司／云／模型／TG／平台验收未因此签署。
+
+The exact180 application components are now delivered through a new181 compatibility manifest. Existing units, installed helpers, site, old configuration metadata and database process remain unchanged. One plan-bound activation committed and independent read-only checks confirm the deployed identity and preservation facts. Observation support is installed but disabled; retained180 measurements remain distinct from this wave’s fresh delivery/tool evidence.
+
+[181最终回执](<docs/quality/evidence/batch-round-181/181-final-verification.json>) · [独立目标核验](<docs/quality/evidence/batch-round-181/181-deployment-verification-initial.json>) · [实现及来源](<docs/development/181-batch-functional-closure.md>) · [运行记录](<docs/operations/16-compatible-http-release181.md>) · [验证说明](<docs/quality/181-batch-functional-verification.md>)。
+
+32partial／2pending（OPT13无调参收益、OPT28未知CF域名）、23formalopen／8draft保持；noTLS／HTTPS／CA／既有权限／PGpoolworker参数变更，无Docker／WSL／VM／emulator。Android新JS／APK和真实外部／公司验收继续开放。以下180及更早段落保留各自当时状态，不覆盖当前181目标。
+
 ## 180：导出元数据有界批量读取 / Measured bounded export metadata projection
 
 依据179实测，只把授权ID页后的N次metadata读取改为最多100条一次ordinal投影；原授权筛选／reportIdentity／repeatable-read／cursor不变，不缓存权限。完整20／100条页客户端SQL **25／105→6**（减少76%／约94.3%，含BEGIN／COMMIT）；尾页1条仍6次。原14字段seed/detail、完整101合法导出、当前权限／分页和新增合法expiry例外通过。

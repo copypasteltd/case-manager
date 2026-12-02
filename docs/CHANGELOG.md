@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 181 — Exact compatible delivery of180 components, observation remains off
+
+- Complete3task assembly/planapply/independentobserver source/caller/fixture/toolwave sealed3033sources before unifiedchecks.21Windowstoolgroupspass(release4Linux-onlyskips),80nativePythonpass0fail/skip. Fiveexact180componentsreused/0compilercommands,current177fourunitbytes/new181compatibilitymetadata,888files/schema137 independentlyinspectednativeLinux.
+- Release r-bb05ec0a483ec096175bf0ec/configlocal-server-181/SHA05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1 committed once underplan6dc9d215f109480263b18d2966e1eff0353ee7cc2cee685965510223e82ffb43,operationbb4daf7aac674206ab0bb67a3eaf7a3b. Independentreadonlypostverify+reobservationpass,no pending/gate/pointersmatch;75priorrunningservices/DBPID899938/oldconfig7files/unit/site/tools/modeownerxattrpreserved. NoDBrestart/migrate/daemonreload/unit-site-installedtoolreplacement.
+- Web/API/ready/staticSHA+gzip/schema137/PG18.6nonElevatedroles/80conn128MBdurability3on/currentrequestlogidentitypass. ConsumerandDBobservationoffmaintained. Retain180387native/13metricsnotrerun;notactualfailure-rollback/fullbusiness/visual/model/platformacceptance. [Final](<quality/evidence/batch-round-181/181-final-verification.json>) · [Postverify](<quality/evidence/batch-round-181/181-deployment-verification-initial.json>)。32partial2pending/23formalopen/eightdraft,noTLS/existingpermissions/PGpoolworkerincrease,AndroidJSAPK/CFdomain/PGmeasuredtuning/realacceptanceopen.
+
 ## 180 — Measured bounded export-page metadata projection
 
 - Complete3-task application/caller/fixture/toolwave sealed3026sourcesbeforeunifiedchecks. ReplaceonlyNmetadataqueriesafterunchangedauthorizedIDpagewithsingleordinalmax100projection; originalreportIdentity/RR/limit/cursor/detail/DBclockexpiry/caps preserved, noauthcache/partialfailurepublish.

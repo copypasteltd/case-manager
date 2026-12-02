@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 181):
+        for bad in (True, 172.0, "172", 182):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -425,6 +425,17 @@ class CurrentStateBoundary(unittest.TestCase):
         self.assertTrue(self.validate()["valid"])
         self.assertIn("# 180", current.render_markdown(self.state, self.validate()))
         self.state["current_target"]["source"] = "plan"
+        with self.assertRaises(current.StateError):
+            self.validate()
+
+    def test_compatible181_requires_exact_actual_target_receipt_and_separate_sources(self):
+        self.target178_fixture()
+        self.state["increment"] = 181
+        self.sources[2]["increment"] = 181
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":181,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        self.assertTrue(self.validate()["valid"])
+        self.assertIn("# 181", current.render_markdown(self.state, self.validate()))
+        self.state["current_target"]["deployed_ref"]["equals"] = False
         with self.assertRaises(current.StateError):
             self.validate()
 

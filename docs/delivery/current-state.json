@@ -1,8 +1,8 @@
 {
   "as_of": {
     "baseline_increment": 169,
-    "basis": "180metadata-onlybounded100projectionoriginalauthorizedIDquerybyte-exact;387selectednativepasses13metrics/43Pythoncontracts;179full20/100clientSQL25/105to6withsame14fieldoracleandDBexpiryexceptions;fresh5componentartifactindependentlyinspectedNOTdeployed/current177unchanged/formal23open",
-    "current_increment": 180,
+    "basis": "181exact1805componentreuse0compiler888/schema137/current177unitcompatdelivered;oneplanboundoperationcommittedandindependentreadonlypreservationproof;75priorservices/DBPIDunchanged/observeroff;180387native13metricretainednotreexecuted;23formalopen",
+    "current_increment": 181,
     "plan_snapshot": "Explicit as-of hash; mutable declarations must not become execution evidence"
   },
   "backlog_source": "backlog-170",
@@ -221,168 +221,155 @@
     },
     "code": {
       "evidence": "fresh",
-      "note": "180boundedexportmetadataoptimizationandfresh5component887/schema137package;notcurrent177deployment,original179observeroffnotactivated",
+      "note": "181compatibilityassembly/planapply/readonlyobservertoolwave;application/sourceexact180retained,notnewbusinessimplementation",
       "refs": [
         {
           "equals": true,
-          "pointer": "/application_optimized_this_increment",
-          "source": "final-180"
+          "pointer": "/passed",
+          "source": "final-181"
         }
       ],
       "source_hash_ref": {
-        "equals": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+        "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
         "pointer": "/source_sha256",
-        "source": "freeze-180"
+        "source": "freeze-181"
       },
       "state": "partial"
     },
     "config": {
-      "evidence": "reused",
-      "note": "Currentlocal-server177onlyapiidentitychanges; old172configfiles/tools/site/4legacyunits/modes+xattrsunchanged; unknownCFnotconfigured,cloud/model/TG/brokerremainoff.; exactprior177factretainednot178execution",
-      "refs": [
-        {
-          "equals": "local-server-177",
-          "pointer": "/target/configuration_id",
-          "source": "final-177"
-        },
-        {
-          "equals": "bd4e8e94d5186625c73ec3d26478eb335cecf1abc30c27537773d3b58eeeb675",
-          "pointer": "/target/configuration_sha256",
-          "source": "final-177"
-        },
-        {
-          "equals": true,
-          "pointer": "/target/baseline_metadata_preserved",
-          "source": "final-177"
-        }
-      ],
-      "source_hash_ref": {
-        "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
-        "pointer": "/source_sha256",
-        "source": "freeze-177-artifact"
-      },
-      "state": "partial"
-    },
-    "deployed": {
-      "evidence": "reused",
-      "note": "Current177888file/schema137compatibletargetcommitted,independentreadonlypostverifyusingobserverrepair4; 75previousrunningservicespreserved/DBPID899938unchanged, noDBrestart/migrate; baseline_factsbelowremainoriginal169historicalnotcurrentidentity.; exactprior177factretainednot178execution",
+      "evidence": "fresh",
+      "note": "Current181release/configcommittedonce/independentreadonlyverified75servicesDBPIDoldmetadataunchanged;noDBrestartmigrateunittoolsitetlsmodechange;observationOff/notformalacceptance",
       "refs": [
         {
           "equals": true,
           "pointer": "/deployed",
-          "source": "final-177"
-        },
-        {
-          "equals": "r-cd0058a1f2acbd84cfb6e0ca",
-          "pointer": "/target/release_id",
-          "source": "final-177"
-        },
-        {
-          "equals": null,
-          "pointer": "/target/status/pending_operation",
-          "source": "final-177"
+          "source": "final-181"
         },
         {
           "equals": true,
-          "pointer": "/target/database_pid_unchanged",
-          "source": "final-177"
+          "pointer": "/target/verified",
+          "source": "final-181"
         }
       ],
       "source_hash_ref": {
-        "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+        "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
         "pointer": "/source_sha256",
-        "source": "freeze-177-artifact"
+        "source": "freeze-181"
       },
-      "state": "recorded"
+      "state": "partial"
+    },
+    "deployed": {
+      "evidence": "fresh",
+      "note": "Current181release/configcommittedonce/independentreadonlyverified75servicesDBPIDoldmetadataunchanged;noDBrestartmigrateunittoolsitetlsmodechange;observationOff/notformalacceptance",
+      "refs": [
+        {
+          "equals": true,
+          "pointer": "/deployed",
+          "source": "final-181"
+        },
+        {
+          "equals": true,
+          "pointer": "/target/verified",
+          "source": "final-181"
+        }
+      ],
+      "source_hash_ref": {
+        "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
+        "pointer": "/source_sha256",
+        "source": "freeze-181"
+      },
+      "state": "partial"
     },
     "local-test": {
       "evidence": "fresh",
-      "note": "387selectedoutcomes0fail/skip,13metrics/43nativePythoncontracts,original179fixturecurrent180execution; nofullfourclientbusinessregression/AndroidJSAPK/realacceptance",
+      "note": "80nativePythonsource/toolcontracts0skip+21Windowsgroups/independentarchiveinspection;180387native13metricsretainednot181execution",
       "refs": [
         {
-          "equals": 387,
-          "pointer": "/native/test_counts/pass",
-          "source": "final-180"
+          "equals": 80,
+          "pointer": "/tool_contracts/native_tests",
+          "source": "final-181"
         }
       ],
       "source_hash_ref": {
-        "equals": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+        "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
         "pointer": "/source_sha256",
-        "source": "freeze-180"
+        "source": "freeze-181"
       },
       "state": "partial"
     }
   },
   "current_artifact": {
-    "archive": "app/.local/batch-round-180/server-package-initial/copypaste-linux-amd64.tar.gz",
-    "archive_sha256": "2e6cf0b386de0909ab2dc61625cb194d0003eb99412b2d09e3fc27d85c38921b",
-    "compiler_commands": 5,
-    "deployed": false,
-    "files": 887,
-    "five_component_fresh": true,
+    "archive": "app/.local/batch-round-181/server-package-initial/copypaste-linux-amd64.tar.gz",
+    "archive_sha256": "028fbe73b9413477c3dd33750a9adebd12ee285c91e3cea0f46668f8907f1e5a",
+    "compiler_commands": 0,
+    "deployed": true,
+    "files": 888,
+    "five_components_reused": true,
     "independent_inspection_ref": {
-      "equals": "89c7804f8a5bda3a56b71b35d334e79f26376b27803a9f16e7313458adca8a97",
+      "equals": "f71e8f46e051690037f20215312596963e9973a49762856aba9425f221e62950",
       "pointer": "/independent_inspection/sha256",
-      "source": "final-180"
+      "source": "final-181"
     },
-    "manifest_sha256": "4160aff2d7c48168c64d0cc3c429755feb23d41580ff10b8fbc3abd2a02af3a5",
+    "manifest_sha256": "bb05ec0a483ec096175bf0ecdfc9ae5516ffb44d763a79e7c8771f01969926f2",
     "migrations": 137,
-    "not_current_target": true,
-    "release_id": "r-4160aff2d7c48168c64d0cc3",
-    "source": "final-180",
-    "source_sha256": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798"
+    "not_current_target": false,
+    "release_id": "r-bb05ec0a483ec096175bf0ec",
+    "source": "final-181",
+    "source_sha256": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08"
   },
   "current_target": {
-    "artifact_source_sha256": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
-    "configuration_id": "local-server-177",
-    "configuration_sha256": "bd4e8e94d5186625c73ec3d26478eb335cecf1abc30c27537773d3b58eeeb675",
+    "artifact_source_sha256": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
+    "component_application_source_sha256": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+    "configuration_id": "local-server-181",
+    "configuration_sha256": "05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1",
     "deployed_ref": {
       "equals": true,
       "pointer": "/deployed",
-      "source": "final-177"
+      "source": "final-181"
     },
     "evidence": "reused",
     "formal_acceptance": false,
-    "manifest_sha256": "cd0058a1f2acbd84cfb6e0ca03da98f88ec6e7b229299fbd452380e80e27a8aa",
-    "observer_source_sha256": "e93d2e21b2a78a83ded78126372f7367235b9d9b393996dd1d79b4631a438aa1",
+    "manifest_sha256": "bb05ec0a483ec096175bf0ecdfc9ae5516ffb44d763a79e7c8771f01969926f2",
+    "observation_enabled": false,
+    "observer_source_sha256": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
     "refs": {
       "artifact_source_sha256": {
-        "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+        "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
         "pointer": "/artifact_source_sha256",
-        "source": "final-177"
+        "source": "final-181"
       },
       "configuration_id": {
-        "equals": "local-server-177",
+        "equals": "local-server-181",
         "pointer": "/target/configuration_id",
-        "source": "final-177"
+        "source": "final-181"
       },
       "configuration_sha256": {
-        "equals": "bd4e8e94d5186625c73ec3d26478eb335cecf1abc30c27537773d3b58eeeb675",
+        "equals": "05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1",
         "pointer": "/target/configuration_sha256",
-        "source": "final-177"
+        "source": "final-181"
       },
       "manifest_sha256": {
-        "equals": "cd0058a1f2acbd84cfb6e0ca03da98f88ec6e7b229299fbd452380e80e27a8aa",
+        "equals": "bb05ec0a483ec096175bf0ecdfc9ae5516ffb44d763a79e7c8771f01969926f2",
         "pointer": "/artifact/manifest_sha256",
-        "source": "final-177"
+        "source": "final-181"
       },
       "observer_source_sha256": {
-        "equals": "e93d2e21b2a78a83ded78126372f7367235b9d9b393996dd1d79b4631a438aa1",
+        "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
         "pointer": "/source_sha256",
-        "source": "final-177"
+        "source": "final-181"
       },
       "release_id": {
-        "equals": "r-cd0058a1f2acbd84cfb6e0ca",
+        "equals": "r-bb05ec0a483ec096175bf0ec",
         "pointer": "/artifact/release_id",
-        "source": "final-177"
+        "source": "final-181"
       }
     },
-    "release_id": "r-cd0058a1f2acbd84cfb6e0ca",
-    "source": "final-177",
+    "release_id": "r-bb05ec0a483ec096175bf0ec",
+    "source": "final-181",
     "verified_ref": {
       "equals": true,
       "pointer": "/target/verified",
-      "source": "final-177"
+      "source": "final-181"
     }
   },
   "delivery_phase": "verified_partial",
@@ -398,7 +385,7 @@
       "docs/quality/evidence/batch-round-169/"
     ]
   },
-  "increment": 180,
+  "increment": 181,
   "optimizations": [
     {
       "company_inputs": [
@@ -1147,24 +1134,24 @@
           "state": "pending"
         },
         "deployed": {
-          "evidence": "reused",
-          "note": "Exact176applicationcomponentsnowinstalledby177compatibletarget; selectedfunctional/performanceproofsare176retainednot177businessjourneys; currentDBroles/schema/static/anonymousreadinessonlyfresh.; exactprior177factretainednot178execution",
+          "evidence": "fresh",
+          "note": "Installs179observer-sourceinexact180binary,buteffectiveDBandconsumertogglesremainOff;notliveconsumerobservationacceptance; accuratebinarydeliveryindependentlyverified,observeroff/realcompanyexternalformalopen",
           "refs": [
             {
               "equals": true,
-              "pointer": "/deployed_functional_scopes/OPT-07",
-              "source": "final-177"
+              "pointer": "/optimization_scopes/OPT-07/deployed",
+              "source": "final-181"
             },
             {
               "equals": true,
               "pointer": "/target/verified",
-              "source": "final-177"
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
@@ -1209,7 +1196,7 @@
         "required_check": "同一请求可定位HTTP/池/SQL/锁瓶颈；错误率分母与统计窗口清楚；无秘密、无权限泄漏。",
         "status": "recorded"
       },
-      "next_work": "已实现默认关闭的实际通知consumer每分钟≤1次/reader≤1秒只读聚合日志；当前177未安装/启用。真实负载/独立告警与队列持续进度需另行取证，不把snapshot当heartbeat。",
+      "next_work": "181已安装exact180内含的179通知consumer观测支持，但DB与consumer开关保持off；未取得现场启用/持续进度/独立告警或实际送达验收，不将snapshot当heartbeat。",
       "owner": "后端＋运维",
       "plan_disposition": "declared_current_wave",
       "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
@@ -1239,7 +1226,7 @@
           "C179-01",
           "C179-02"
         ],
-        "scope_limit": "Default-off actualnotificationconsumer aggregate output only,not installedon177/noheartbeatorpublicmetrics/noSQL/user/org/job/eventlabels/nonewprovider"
+        "scope_limit": "Supportnowinstalledin181butdisabled;noactualheartbeat/livequeueSLO/independentalertorformalacceptanceclaim;originalsource/localtestsretained"
       },
       "title": "请求、池等待、事务和业务结果分层观测"
     },
@@ -1532,8 +1519,8 @@
           "state": "open"
         },
         "code": {
-          "evidence": "fresh",
-          "note": "SingleboundedordinalmetadataqueryafterunchangedauthorizedIDs;max100,same14fields/DBclockexpiry/caps/RR/cursor;actualfull20SQL25to6/full100105to6withoriginal179seed/detailoracleandlegalexpiry/sourceexception; originalauthorizedselection/detailsourceunchanged,noauthcache,notcurrent177deployment",
+          "evidence": "reused",
+          "note": "SingleboundedordinalmetadataqueryafterunchangedauthorizedIDs;max100,same14fields/DBclockexpiry/caps/RR/cursor;actualfull20SQL25to6/full100105to6withoriginal179seed/detailoracleandlegalexpiry/sourceexception; originalauthorizedselection/detailsourceunchanged,noauthcache,notcurrent177deployment; exactprior180executionretainednot181rerun",
           "refs": [
             {
               "equals": true,
@@ -1555,30 +1542,30 @@
           "state": "pending"
         },
         "deployed": {
-          "evidence": "reused",
-          "note": "Exact176applicationcomponentsnowinstalledby177compatibletarget; selectedfunctional/performanceproofsare176retainednot177businessjourneys; currentDBroles/schema/static/anonymousreadinessonlyfresh.; exactprior177factretainednot178execution",
+          "evidence": "fresh",
+          "note": "Installsexact180measuredmetadataoptimizationwithretained387selectednativeoutcomes/13metricsnot181businesstestexecution; accuratebinarydeliveryindependentlyverified,observeroff/realcompanyexternalformalopen",
           "refs": [
             {
               "equals": true,
-              "pointer": "/deployed_functional_scopes/OPT-10",
-              "source": "final-177"
+              "pointer": "/optimization_scopes/OPT-10/deployed",
+              "source": "final-181"
             },
             {
               "equals": true,
               "pointer": "/target/verified",
-              "source": "final-177"
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
         "local-test": {
-          "evidence": "fresh",
-          "note": "387selectednativeoutcomes(6topgroupswithboundedsubtests)/13measurementsand43Pythoncontracts;original179producerreexecutedin180,notwholebusinessregression",
+          "evidence": "reused",
+          "note": "387selectednativeoutcomes(6topgroupswithboundedsubtests)/13measurementsand43Pythoncontracts;original179producerreexecutedin180,notwholebusinessregression; exactprior180executionretainednot181rerun",
           "refs": [
             {
               "equals": true,
@@ -1641,7 +1628,7 @@
         "required_check": "1/8/16MiB合成快照不同chunk数CPU/alloc/SQL曲线改善；相同CSVhash、过期/撤权/来源失效中途仍中断。",
         "status": "recorded"
       },
-      "next_work": "180本地元数据投影20/100页25/105→6客户端SQL，14字段seed/detail/当前权限/合法expiry例外通过；新包未部署。后续部署需明确legacyunit兼容新manifest，不直接套旧177pins；CSV每次rawhash/decode当前guard保持，不作授权缓存。",
+      "next_work": "181已部署exact180列表投影，保留本地20/100页25/105→6客户端SQL/14字段seed-detail/DBexpiry例外证据，未以生产业务行重测；后续只依据新实测追踪剩余rawhash/decode成本，不缓存授权。",
       "owner": "后端＋财务",
       "plan_disposition": "measurement_gate",
       "plan_reason": "Retain baseline pool/PG/workers; require fixed synthetic benchmark and current facts before query/lease/PG tuning. Not silently deferred as acceptance.",
@@ -1860,10 +1847,26 @@
           "state": "pending"
         },
         "deployed": {
-          "evidence": "deferred",
-          "note": "171初始pending：尚无此优化精确实际结果/目标启用回执；计划名不是实现。",
-          "refs": [],
-          "state": "pending"
+          "evidence": "fresh",
+          "note": "Actualnotificationconsumerobserversupportinstalledbutdisabled;noheartbeat/liveprogressorindependentdeliveryclaim; accuratebinarydeliveryindependentlyverified,observeroff/realcompanyexternalformalopen",
+          "refs": [
+            {
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-12/deployed",
+              "source": "final-181"
+            },
+            {
+              "equals": true,
+              "pointer": "/target/verified",
+              "source": "final-181"
+            }
+          ],
+          "source_hash_ref": {
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
+            "pointer": "/source_sha256",
+            "source": "freeze-181"
+          },
+          "state": "partial"
         },
         "local-test": {
           "evidence": "reused",
@@ -1898,7 +1901,7 @@
         "required_check": "active但不消费显示degraded；未启用consumer不假告警；每consumer去重及事务语义不变；独立告警通道仍待真实配置。",
         "status": "recorded"
       },
-      "next_work": "已接actualnotification ConsumerLag固定字段日志，unknown/error和只读队列oracle通过；未虚构subscription/report outboxconsumer。实际部署启用、独立告警/真实接收和持续进度仍开放。",
+      "next_work": "181已安装exact180内含的179通知consumer观测支持，但DB与consumer开关保持off；未取得现场启用/持续进度/独立告警或实际送达验收，不将snapshot当heartbeat。",
       "owner": "后端＋运维",
       "plan_disposition": "declared_current_wave",
       "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
@@ -1928,7 +1931,7 @@
           "C179-01",
           "C179-02"
         ],
-        "scope_limit": "Connectedonlyactualnotificationdescriptor whenexplicitlyenabledinnewcode; nofakeotherconsumers/UI/independentalerts/deliverySLO,notcurrent177installation"
+        "scope_limit": "Supportnowinstalledin181butdisabled;noactualheartbeat/livequeueSLO/independentalertorformalacceptanceclaim;originalsource/localtestsretained"
       },
       "title": "按启用consumer监测outbox与作业进展"
     },
@@ -3539,24 +3542,19 @@
           "state": "open"
         },
         "code": {
-          "evidence": "reused",
-          "note": "Actual1775componentreuse+targetdelivery,notnew178execution; restoredoriginalOPT27meaning. GenericdeploymentplanisnotcomponentDAGimplementation.",
+          "evidence": "fresh",
+          "note": "Exact180fivecomponentoutputreuse/current177fourunitbytes/new181compatmetadata/0compilercommands;actualdeploymentthroughpreservedinstalled172coordinator; source/tool/deliveryonly,notnewbusinessorformalacceptance",
           "refs": [
             {
-              "equals": [],
-              "pointer": "/assembly/commands",
-              "source": "final-177"
-            },
-            {
               "equals": true,
-              "pointer": "/deployed",
-              "source": "final-177"
+              "pointer": "/optimization_scopes/OPT-27/implemented",
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
@@ -3567,46 +3565,41 @@
           "state": "pending"
         },
         "deployed": {
-          "evidence": "reused",
-          "note": "Actual1775componentreuse+targetdelivery,notnew178execution; restoredoriginalOPT27meaning. GenericdeploymentplanisnotcomponentDAGimplementation.",
+          "evidence": "fresh",
+          "note": "Exact180fivecomponentoutputreuse/current177fourunitbytes/new181compatmetadata/0compilercommands;actualdeploymentthroughpreservedinstalled172coordinator; accuratebinarydeliveryindependentlyverified,observeroff/realcompanyexternalformalopen",
           "refs": [
             {
-              "equals": [],
-              "pointer": "/assembly/commands",
-              "source": "final-177"
+              "equals": true,
+              "pointer": "/optimization_scopes/OPT-27/deployed",
+              "source": "final-181"
             },
             {
               "equals": true,
-              "pointer": "/deployed",
-              "source": "final-177"
+              "pointer": "/target/verified",
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
         "local-test": {
-          "evidence": "reused",
-          "note": "Actual1775componentreuse+targetdelivery,notnew178execution; restoredoriginalOPT27meaning. GenericdeploymentplanisnotcomponentDAGimplementation.",
+          "evidence": "fresh",
+          "note": "18121Windowstoolgroups/nativePython80pass0skip/exactcomponentreuse/independentarchiveinspection;180business387/13metricsretainedNOTrerun",
           "refs": [
             {
-              "equals": [],
-              "pointer": "/assembly/commands",
-              "source": "final-177"
-            },
-            {
               "equals": true,
-              "pointer": "/deployed",
-              "source": "final-177"
+              "pointer": "/optimization_scopes/OPT-27/tested",
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         }
@@ -3617,7 +3610,7 @@
         "required_check": "同键二次组装零编译且digest一致；源码/工具/profile任一变化必须失效；不重标cached为fresh。",
         "status": "not_measured"
       },
-      "next_work": "已验证176fresh和177五组件准确复用0编译；通用DAG/更小影响集仍待独立校准，不将复用写成新编译或新业务测试。",
+      "next_work": "181已独立验证fiveexact180componentreuse/0编译+current177四unit兼容发布；通用DAG/更细影响集另测，不把复用当新编译。",
       "owner": "构建工程",
       "plan_disposition": "declared_current_wave",
       "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
@@ -3639,17 +3632,23 @@
             "equals": false,
             "pointer": "/assembly/compiled_this_attempt",
             "source": "final-177"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-27/implemented",
+            "source": "final-181"
           }
         ],
         "implemented_scope": [
           "Five-component exact prior sealed output assembly with source/tool/flags/profile/runtime-installed-dependency binding",
-          "Exact177compatibleassemblyfiveverified176componentsreusedwithcommands[]; original170OPT27meaning, nofreshcompilerclaim"
+          "Exact177compatibleassemblyfiveverified176componentsreusedwithcommands[]; original170OPT27meaning, nofreshcompilerclaim",
+          "Exact180fivecomponentoutputreuse/current177fourunitbytes/new181compatmetadata/0compilercommands;actualdeploymentthroughpreservedinstalled172coordinator"
         ],
         "planned_scope": [
-          "Retain177actualcomponentreuseundercorrect170OPT27semanticownership"
+          "Exact180fivecomponentoutputreuse/current177fourunitbytes/new181compatmetadata/0compilercommands;actualdeploymentthroughpreservedinstalled172coordinator"
         ],
         "planned_task_ids": [
-          "C171-08"
+          "C181-01"
         ],
         "scope_limit": "Not a generic cache or complete dependency-DAG scheduler; real fresh/reuse build pending; 178current-onlysemanticcorrection: original170numberingrestored,177historicalmisattributionretainedbutnotusedasthisOPTimplementation"
       },
@@ -3860,18 +3859,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "Exact180two-package/producer179-execution180fixturedistinctionandstrictprojection/stateparser;387selectedresults0skip plus43Pythoncontracts; originalauthorizedselection/detailsourceunchanged,noauthcache,notcurrent177deployment",
+          "note": "Exact181assembly/zerowriteplan/singleapply/independentreadonlyverifier/sourceconsumerfixtures;21Windowstoolgroups+80nativePythonpasses; source/tool/deliveryonly,notnewbusinessorformalacceptance",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/implemented",
-              "source": "final-180"
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-180"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
@@ -3882,36 +3881,41 @@
           "state": "pending"
         },
         "deployed": {
-          "evidence": "reused",
-          "note": "Complete177assembly/plan/apply/readonlyobservertoolcontracts and layeredfailureaffectedprovenance; exact177artifact/observerlayers,norelabel176businesschecks,notformalacceptance; exactprior177factretainednot178execution",
+          "evidence": "fresh",
+          "note": "Exact181assembly/zerowriteplan/singleapply/independentreadonlyverifier/sourceconsumerfixtures;21Windowstoolgroups+80nativePythonpasses; accuratebinarydeliveryindependentlyverified,observeroff/realcompanyexternalformalopen",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/deployed",
-              "source": "final-177"
+              "source": "final-181"
+            },
+            {
+              "equals": true,
+              "pointer": "/target/verified",
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "387selectednativeoutcomes(6topgroupswithboundedsubtests)/13measurementsand43Pythoncontracts;original179producerreexecutedin180,notwholebusinessregression",
+          "note": "18121Windowstoolgroups/nativePython80pass0skip/exactcomponentreuse/independentarchiveinspection;180business387/13metricsretainedNOTrerun",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/tested",
-              "source": "final-180"
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-180"
+            "source": "freeze-181"
           },
           "state": "partial"
         }
@@ -3979,6 +3983,11 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-30/implemented",
             "source": "final-180"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-30/implemented",
+            "source": "final-181"
           }
         ],
         "implemented_scope": [
@@ -3991,13 +4000,15 @@
           "Complete177assembly/plan/apply/readonlyobservertoolcontracts and layeredfailureaffectedprovenance",
           "Sourcepinned178two-packageexactproducer/metric/outcomenativeownedPGvalidationrunner",
           "Sourcepinned3package179nativevalidationandstrictsinglepackageaffectedreport-listrecheck;retained10+fresh1notfullrerun",
-          "Exact180two-package/producer179-execution180fixturedistinctionandstrictprojection/stateparser;387selectedresults0skip plus43Pythoncontracts"
+          "Exact180two-package/producer179-execution180fixturedistinctionandstrictprojection/stateparser;387selectedresults0skip plus43Pythoncontracts",
+          "Exact181assembly/zerowriteplan/singleapply/independentreadonlyverifier/sourceconsumerfixtures;21Windowstoolgroups+80nativePythonpasses"
         ],
         "planned_scope": [
-          "Exact180two-package/producer179-execution180fixturedistinctionandstrictprojection/stateparser;387selectedresults0skip plus43Pythoncontracts"
+          "Exact181assembly/zerowriteplan/singleapply/independentreadonlyverifier/sourceconsumerfixtures;21Windowstoolgroups+80nativePythonpasses"
         ],
         "planned_task_ids": [
-          "C180-03"
+          "C181-02",
+          "C181-03"
         ],
         "scope_limit": "No actual full CI/systemd broker proof or general affected-graph calibration"
       },
@@ -4046,18 +4057,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "Explicit180optimization-baseline/artifact/source/resultadoptionseparatefromunchangedcurrent177deploymentandformalacceptance; originalauthorizedselection/detailsourceunchanged,noauthcache,notcurrent177deployment",
+          "note": "Receiptboundsingleoperation/deploy/postverify/source/artifact/current181projection;actualdeliverynotformalacceptance; source/tool/deliveryonly,notnewbusinessorformalacceptance",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/implemented",
-              "source": "final-180"
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-180"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
@@ -4068,36 +4079,41 @@
           "state": "pending"
         },
         "deployed": {
-          "evidence": "reused",
-          "note": "Artifactrepair2/observerrepair4exactsourcebindings; independenttargetverificationnotformalacceptance; exact177artifact/observerlayers,norelabel176businesschecks,notformalacceptance; exactprior177factretainednot178execution",
+          "evidence": "fresh",
+          "note": "Receiptboundsingleoperation/deploy/postverify/source/artifact/current181projection;actualdeliverynotformalacceptance; accuratebinarydeliveryindependentlyverified,observeroff/realcompanyexternalformalopen",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/deployed",
-              "source": "final-177"
+              "source": "final-181"
+            },
+            {
+              "equals": true,
+              "pointer": "/target/verified",
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "01d656b263ee6daf0886f394c1b688de808bb1f5a655623d60a06e26a7f617dc",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-177-artifact"
+            "source": "freeze-181"
           },
           "state": "partial"
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "387selectednativeoutcomes(6topgroupswithboundedsubtests)/13measurementsand43Pythoncontracts;original179producerreexecutedin180,notwholebusinessregression",
+          "note": "18121Windowstoolgroups/nativePython80pass0skip/exactcomponentreuse/independentarchiveinspection;180business387/13metricsretainedNOTrerun",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/tested",
-              "source": "final-180"
+              "source": "final-181"
             }
           ],
           "source_hash_ref": {
-            "equals": "b9a27a73dc4efcce47ebf732167de8dcdfae41f99e8c30667b2870611dbdf798",
+            "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
             "pointer": "/source_sha256",
-            "source": "freeze-180"
+            "source": "freeze-181"
           },
           "state": "partial"
         }
@@ -4165,6 +4181,11 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-31/implemented",
             "source": "final-180"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-31/implemented",
+            "source": "final-181"
           }
         ],
         "implemented_scope": [
@@ -4177,13 +4198,14 @@
           "Artifactrepair2/observerrepair4exactsourcebindings; independenttargetverificationnotformalacceptance",
           "Receipt-boundcurrenttargetidentities/deployedverifiedandseparatecurrentvshistoricalprojection;currentsemanticcorrections",
           "Explicit179source/result/provenanceandsafecurrent177retention;noautomaticdeploymentorformalpromotion",
-          "Explicit180optimization-baseline/artifact/source/resultadoptionseparatefromunchangedcurrent177deploymentandformalacceptance"
+          "Explicit180optimization-baseline/artifact/source/resultadoptionseparatefromunchangedcurrent177deploymentandformalacceptance",
+          "Receiptboundsingleoperation/deploy/postverify/source/artifact/current181projection;actualdeliverynotformalacceptance"
         ],
         "planned_scope": [
-          "Explicit180optimization-baseline/artifact/source/resultadoptionseparatefromunchangedcurrent177deploymentandformalacceptance"
+          "Receiptboundsingleoperation/deploy/postverify/source/artifact/current181projection;actualdeliverynotformalacceptance"
         ],
         "planned_task_ids": [
-          "C180-03"
+          "C181-03"
         ],
         "scope_limit": "Default future outcomes remain pending until explicitly adopted; historical documents are not deleted"
       },
@@ -6408,7 +6430,7 @@
       "remaining": "23正式包及适用30AC/72TC继续开放；本机源码/选定通过/HTTP部署均不替代完整真实制度、配置与业务签署。"
     }
   ],
-  "plan_source": "plan-180",
+  "plan_source": "plan-181",
   "projection": {
     "cli": "validate / plan / render; render default is dry plan; explicit apply needs the exact plan SHA-256",
     "future_adoption": "Review actual result schema, pin sha256, configure expected_projections source/pointer/equals, bind source hash to an independently pinned source inventory; edit only affected layer/subscope. Never infer all34 complete from code_wave_complete or a passing aggregate.",
@@ -7404,6 +7426,82 @@
       "source_links": [
         {
           "pointer": "/source_sha256",
+          "source": "freeze-180",
+          "source_pointer": "/source_sha256"
+        }
+      ]
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": 181,
+          "pointer": "/increment"
+        }
+      ],
+      "id": "plan-181",
+      "increment": 181,
+      "path": "docs/development/181-batch-code-plan.json",
+      "retention": "snapshot",
+      "role": "plan",
+      "sha256": "bb88e52873946a795fe8fa930f2434bc8b64fe6cd853b42e3ead44b4f59ea5ec"
+    },
+    {
+      "digest_binding": {
+        "algorithm": "path-nul-sha256-nul",
+        "digest_pointer": "/source_sha256",
+        "files_pointer": "/source_file_sha256"
+      },
+      "expected_projections": [
+        {
+          "equals": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
+          "pointer": "/source_sha256"
+        }
+      ],
+      "id": "freeze-181",
+      "increment": 181,
+      "path": "docs/quality/evidence/batch-round-181/freeze-code-initial.json",
+      "retention": "immutable",
+      "role": "source-freeze",
+      "sha256": "df5985a765043b795c70f76de71047f8a0d24e9454f24c240cace0eba27b7fdb"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/passed"
+        },
+        {
+          "equals": true,
+          "pointer": "/deployed"
+        },
+        {
+          "equals": true,
+          "pointer": "/target/verified"
+        },
+        {
+          "equals": false,
+          "pointer": "/consumer_observation_enabled"
+        }
+      ],
+      "id": "final-181",
+      "increment": 181,
+      "path": "docs/quality/evidence/batch-round-181/181-final-verification.json",
+      "retention": "immutable",
+      "role": "future-result",
+      "sha256": "39ac40890f72ab0d6bf14bc72accd29c993c7e7bad1606900fb78013bb8f0018",
+      "source_links": [
+        {
+          "pointer": "/source_sha256",
+          "source": "freeze-181",
+          "source_pointer": "/source_sha256"
+        },
+        {
+          "pointer": "/artifact_source_sha256",
+          "source": "freeze-181",
+          "source_pointer": "/source_sha256"
+        },
+        {
+          "pointer": "/component_application_source/source_sha256",
           "source": "freeze-180",
           "source_pointer": "/source_sha256"
         }

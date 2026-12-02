@@ -1,0 +1,247 @@
+{
+  "anonymous_api": true,
+  "baseline_metadata_preserved": true,
+  "baseline_sha256": "f4cfbe0e78452c3d47e014e398d1d8aa2e6f47e0c82b795d5d8777a02a6ee884",
+  "business_ui_acceptance": false,
+  "compatibility_sources": [
+    "app/scripts/compatible_release181.py",
+    "app/scripts/owned_deploy181.py",
+    "app/scripts/test_compatible_release181.py",
+    "app/scripts/test_owned_deploy181.py",
+    "app/scripts/test_verify_owned_deploy181.py",
+    "app/scripts/verify_owned_deploy181.py",
+    "docs/development/181-batch-code-plan.json"
+  ],
+  "configuration_id": "local-server-181",
+  "configuration_identity": {
+    "after_sha256": "05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1",
+    "before_sha256": "bd4e8e94d5186625c73ec3d26478eb335cecf1abc30c27537773d3b58eeeb675",
+    "identity_only_sha256": "987b547dfe4e755baab904c706549b9a5112fc48def5c7d1a4d8f6de349a0e70"
+  },
+  "configuration_sha256": "05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1",
+  "consumer_observation_enabled": false,
+  "database_checks": [
+    {
+      "exact_schema_hashes": true,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "loopback_port": 18432,
+      "max_connections": 80,
+      "non_elevated": true,
+      "read_only": true,
+      "role": "copypaste_app",
+      "schema_entries": 137,
+      "shared_buffers": "128MB",
+      "ssl": false,
+      "synchronous_commit": "on",
+      "version": 180006
+    },
+    {
+      "exact_schema_hashes": true,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "loopback_port": 18432,
+      "max_connections": 80,
+      "non_elevated": true,
+      "read_only": true,
+      "role": "copypaste_migrator",
+      "schema_entries": 137,
+      "shared_buffers": "128MB",
+      "ssl": false,
+      "synchronous_commit": "on",
+      "version": 180006
+    }
+  ],
+  "database_observation_enabled": false,
+  "database_pid_unchanged": true,
+  "deployed": true,
+  "external_health_hidden": true,
+  "files": 888,
+  "increment": 181,
+  "internal_ready": true,
+  "manifest_sha256": "bb05ec0a483ec096175bf0ecdfc9ae5516ffb44d763a79e7c8771f01969926f2",
+  "model_acceptance": false,
+  "observation_configuration": {
+    "checked_environment_files": [
+      "api.env",
+      "migration.env",
+      "notification.env",
+      "report-export.env",
+      "subscription.env"
+    ],
+    "configuration_bound": true,
+    "consumer_observation_enabled": false
+  },
+  "origin": "http://192.168.196.204:18480",
+  "pool_defaults_changed": false,
+  "private_configuration_hashes_after": {
+    "api.env": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "224617af5b50d5723daa135d9a2410fec61319865c838fe202f81960757ce563",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "deployment.json": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "b76e93d6bd8854d32b803a6fd61c6f77a693d9b033af9fbd3c54c1535678c148",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "migration.env": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "019317edd1795ea64ad939dde4f316d103f1145d9796c79071032ada730794fe",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "notification.env": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "43923755e805a3a2bfdddadc7825247cb8eb898ba5c0f47dd7fccc58728ade4a",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "report-export.env": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "43923755e805a3a2bfdddadc7825247cb8eb898ba5c0f47dd7fccc58728ade4a",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "subscription.env": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "43923755e805a3a2bfdddadc7825247cb8eb898ba5c0f47dd7fccc58728ade4a",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "telegram-ingress.json": {
+      "gid": 0,
+      "mode": "0o600",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "symlink": false,
+      "uid": 0,
+      "xattr_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    }
+  },
+  "production_ready": false,
+  "release_id": "r-bb05ec0a483ec096175bf0ec",
+  "request_log_samples": [
+    {
+      "configuration": "local-server-181",
+      "database_observation_enabled": false,
+      "method": "GET",
+      "release": "r-bb05ec0a483ec096175bf0ec",
+      "route": "GET /health/ready",
+      "status": 200
+    },
+    {
+      "configuration": "local-server-181",
+      "database_observation_enabled": false,
+      "method": "GET",
+      "release": "r-bb05ec0a483ec096175bf0ec",
+      "route": "GET /health/ready",
+      "status": 200
+    },
+    {
+      "configuration": "local-server-181",
+      "database_observation_enabled": false,
+      "method": "GET",
+      "release": "r-bb05ec0a483ec096175bf0ec",
+      "route": "GET /v1/auth/miniapps",
+      "status": 200
+    }
+  ],
+  "running_services": {
+    "baseline_count": 75,
+    "baseline_subset_preserved": true,
+    "current_count": 75
+  },
+  "schema": 137,
+  "services": [
+    {
+      "legacy_dependencies_preserved": true,
+      "loaded_active_enabled": true,
+      "name": "copypaste-db.service",
+      "need_daemon_reload": false,
+      "pid": 899938,
+      "pid_unchanged": true
+    },
+    {
+      "legacy_dependencies_preserved": true,
+      "loaded_active_enabled": true,
+      "name": "copypaste-release-api.service",
+      "need_daemon_reload": false
+    },
+    {
+      "legacy_dependencies_preserved": true,
+      "loaded_active_enabled": true,
+      "name": "copypaste-release-notification.service",
+      "need_daemon_reload": false
+    },
+    {
+      "legacy_dependencies_preserved": true,
+      "loaded_active_enabled": true,
+      "name": "copypaste-release-subscription.service",
+      "need_daemon_reload": false
+    },
+    {
+      "legacy_dependencies_preserved": true,
+      "loaded_active_enabled": true,
+      "name": "copypaste-release-report-export.service",
+      "need_daemon_reload": false
+    }
+  ],
+  "static_gzip_checks": [
+    {
+      "exact_decompressed_content": true,
+      "gzip_bytes": 3120,
+      "gzip_sha256": "7eec3ca6cedf11fdc325d0a446d73bfc255a69589f2ab5bd24e21776cfc336cd",
+      "immutable_directive_present": false,
+      "legacy_one_year_cache_preserved": true,
+      "original_bytes": 10103,
+      "path": "assets/AccountSecurity-CamCZNvK.js",
+      "sha256": "3fd0f1f775f18cd3de2632db50fa20487f138c4c553075910c7958cca3e692ef"
+    },
+    {
+      "exact_decompressed_content": true,
+      "gzip_bytes": 5232,
+      "gzip_sha256": "736fd69842520079a47a583d254bc6016e0a2368adb80bf7fdd68533e53ce1e1",
+      "immutable_directive_present": false,
+      "legacy_one_year_cache_preserved": true,
+      "original_bytes": 17194,
+      "path": "assets/Administration-gYrI9FWm.js",
+      "sha256": "7747bf3cbe4111f8c416369c6490e0d451e6415e5f6f2b58d653dec1565c3661"
+    },
+    {
+      "exact_decompressed_content": true,
+      "gzip_bytes": 2046,
+      "gzip_sha256": "70e43b0b89633133281e45e8d5165d8255cf12f70d967385ff87a218644c8eca",
+      "immutable_directive_present": false,
+      "legacy_one_year_cache_preserved": true,
+      "original_bytes": 4958,
+      "path": "assets/AgentBudget-B7hmksZy.js",
+      "sha256": "26a8197ed666578697ea3aae747721696dc9dba5d4819c73378e542db55adfb3"
+    }
+  ],
+  "status": {
+    "committed_release_id": "r-bb05ec0a483ec096175bf0ec",
+    "configuration_id": "local-server-181",
+    "maintenance_closed": false,
+    "pending_operation": null,
+    "pointers_match_committed": true
+  },
+  "tls_https_ca_configured": false,
+  "transport": "intranet-http",
+  "verified": true,
+  "web": true,
+  "writes": false
+}
