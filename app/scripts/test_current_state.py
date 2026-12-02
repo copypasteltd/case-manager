@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 174):
+        for bad in (True, 172.0, "172", 175):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -277,6 +277,18 @@ class CurrentStateBoundary(unittest.TestCase):
         self.assertIn("# 173", current.render_markdown(self.state, report))
         # Source support is not target activation or formal acceptance.
         self.assertEqual(self.state["baseline_layers"]["deployed"]["evidence"], "reused")
+        self.state["optimizations"][0]["status"] = "partial"
+        self.state["optimizations"][0]["layers"]["code"] = self.layer("partial", "fresh", [self.ref("freeze", "/code_wave_complete", True)], self.binding)
+        with self.assertRaisesRegex(current.StateError, "Historical evidence"):
+            self.validate()
+
+    def test_navigation_evidence_increment_remains_explicit_and_source_bound(self):
+        self.state["increment"] = 174
+        self.sources[2]["increment"] = 174
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":174,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        report = self.validate()
+        self.assertTrue(report["valid"])
+        self.assertIn("# 174", current.render_markdown(self.state, report))
         self.state["optimizations"][0]["status"] = "partial"
         self.state["optimizations"][0]["layers"]["code"] = self.layer("partial", "fresh", [self.ref("freeze", "/code_wave_complete", True)], self.binding)
         with self.assertRaisesRegex(current.StateError, "Historical evidence"):

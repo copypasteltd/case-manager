@@ -80,7 +80,10 @@ class Wave:
             exact = {RUNNER, "app/package.json", "app/package-lock.json"}
         elif phase == "release":
             prefixes = ("app/deploy/release/", "app/deploy/bootstrap/")
-            exact = {RUNNER, "app/scripts/build_production_release.py", "app/scripts/test_development_wave.py"}
+            exact = {RUNNER, "app/scripts/build_production_release.py", "app/scripts/test_development_wave.py",
+                     "app/scripts/run_optimization_batch.py", "app/scripts/current_state.py", "app/scripts/test_current_state.py",
+                     "app/scripts/future_attempt.py", "app/scripts/test_future_attempt.py",
+                     "app/scripts/evidence_history.py", "app/scripts/test_evidence_history.py"}
         else:
             raise ValueError("Unknown consumer phase")
         return [name for name in names if name.startswith(prefixes) or name in exact]

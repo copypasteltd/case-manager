@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "sources": [
+    {
+      "path": "docs/quality/evidence/batch-round-172/172-final-verification.json",
+      "sha256": "03f6f46dad804fd022f654bdac0a60cafbf2ccb4738793841890ea3c56a02bbf",
+      "facts": [
+        {
+          "kind": "packagingincrement",
+          "label": "172package",
+          "pointer": "/increment",
+          "equals": 172
+        },
+        {
+          "kind": "schema",
+          "label": "current-172-schema",
+          "pointer": "/target_checks/schema",
+          "equals": 137
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-173/173-final-verification.json",
+      "sha256": "0dd09c6886bbe87fa073e9d06912fc0fb3f9ebb4ab8ba01efc0452bfde96ea42",
+      "facts": [
+        {
+          "kind": "packagingincrement",
+          "label": "173package",
+          "pointer": "/increment",
+          "equals": 173
+        },
+        {
+          "kind": "reused",
+          "label": "173-retained-app-execution",
+          "pointer": "/application_execution_reused172/web701_mobile554_new92_home53_initialization14_not_rerun",
+          "equals": true
+        },
+        {
+          "kind": "deferred",
+          "label": "173-not-installed",
+          "pointer": "/deployed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-174/release-initial.json",
+      "sha256": "bf4f4aa4f6b0ad9ffdf8ccfeb32b748ac9008413772fbff79d12f54901e4e760",
+      "facts": [
+        {
+          "kind": "failure",
+          "label": "174-first-tool-batch",
+          "pointer": "/passed",
+          "equals": false
+        }
+      ]
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-174/174-content-CLI-synthetic.json",
+      "sha256": "a86a097cf6ea99b66fc8bd50bae77ec11a4198471fab107e31074d3d380a7046",
+      "facts": [
+        {
+          "kind": "fresh",
+          "label": "174-synthetic-cli-restore",
+          "pointer": "/exact_raw_bytes_restored",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "path": "docs/releases/declared-local-tag-unavailable-example.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "facts": [
+        {
+          "kind": "freeze",
+          "label": "synthetic-missing-local-tag-record-not-remote-absence",
+          "pointer": "/tag"
+        }
+      ]
+    }
+  ]
+}

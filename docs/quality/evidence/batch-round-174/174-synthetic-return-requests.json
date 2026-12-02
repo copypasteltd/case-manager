@@ -1,0 +1,27 @@
+{
+  "increment": 174,
+  "scope": "onlyisolatedsyntheticAPI",
+  "synthetic": true,
+  "requests": [
+    {
+      "path": "/v1/me",
+      "query": ""
+    },
+    {
+      "path": "/v1/projects",
+      "query": "limit=20&state=active&q="
+    },
+    {
+      "path": "/v1/projects/00000000-0000-4000-8000-000000000101",
+      "query": ""
+    },
+    {
+      "path": "/v1/me",
+      "query": ""
+    },
+    {
+      "path": "/v1/projects",
+      "query": "limit=20&state=active&q="
+    }
+  ]
+}

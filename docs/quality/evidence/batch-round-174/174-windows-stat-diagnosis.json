@@ -1,0 +1,25 @@
+{
+  "increment": 174,
+  "kind": "native-synthetic-path-handle-stat-comparison",
+  "passed": true,
+  "raw_bytes_unchanged": true,
+  "common_fields_equal": [
+    "st_dev",
+    "st_ino",
+    "st_size",
+    "st_mtime_ns",
+    "st_birthtime_ns",
+    "st_nlink"
+  ],
+  "different_fields": [
+    "st_ctime_ns"
+  ],
+  "before_path_ctime_ns": "1796197496259104100",
+  "opened_handle_ctime_ns": "1796197496260106600",
+  "after_path_ctime_ns": "1796197496259104100",
+  "after_handle_ctime_ns": "1796197496260106600",
+  "path_birthtime_ns": "1796197496259104100",
+  "handle_birthtime_ns": "1796197496259104100",
+  "source_modified": false,
+  "production_touched": false
+}

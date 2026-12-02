@@ -1,0 +1,36 @@
+{
+  "increment": 174,
+  "passed": true,
+  "scope": "boundedactualsourcecomponentviews-not-fullnavigationacceptance",
+  "kind": "isolated-loopback-synthetic-API",
+  "source_client_attempt": "initial",
+  "client_source_unchanged_in_repair1": true,
+  "observed_checks": [
+    "Actual project list rendered from synthetic fresh /me and list",
+    "State select active to draft changed actual URL to ?state=draft; read-back verified current select",
+    "Guarded DOM footer click invoked once after visible-input API reported no quads; observed actual row count20to40"
+  ],
+  "screenshots": [
+    "synthetic-project-list-active.png",
+    "synthetic-project-list-draft.png",
+    "synthetic-project-list-footer.png"
+  ],
+  "interaction_limits": [
+    "Some bsk DOM click/scroll APIs reported no visible quads despite screenshot visibility",
+    "Untargeted strict keys/wheel refused due changed observation, no uncertain submission replay",
+    "Guarded script scrolled observed footer and clicked synthetic button once",
+    "Detail script awaited requestAnimationFrame and timed out; subsequent snapshot remained list; detail return not claimed verified"
+  ],
+  "not_verified": [
+    "Interactive detail return/scroll restoration",
+    "Mobile platform UI/device/APK",
+    "Production business journeys or acceptance"
+  ],
+  "owned_session": "xpgs",
+  "owned_session_closed": true,
+  "loopback_server_completed": true,
+  "borrowed_user_tabs": false,
+  "production_requests_or_business_data_used": false,
+  "model_calls": false,
+  "formal_acceptance": false
+}

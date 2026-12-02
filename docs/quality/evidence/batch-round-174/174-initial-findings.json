@@ -1,0 +1,37 @@
+{
+  "increment": 174,
+  "phase": "complete-initial-outcomes-collected",
+  "clients_receipt": "clients-initial.json",
+  "clients_passed": true,
+  "tools_receipt": "release-initial.json",
+  "tools_passed": false,
+  "findings": [
+    {
+      "id": "F174-01",
+      "scope": "future_attempt.py/evidence_history.py",
+      "description": "Windows CPython path lstat ctime represents creation while fd fstat ctime represents change; cross-API full-stamp equality refuses unchanged files",
+      "observed_fields": "dev/ino/size/mtime_ns/birthtime_ns/nlink equal, only ctime_ns differs",
+      "repair": "Bind cross-API common stable identity; retain same-API before/after complete stamps including ctime and source byte rechecks",
+      "initial_future_tests": {
+        "discovered": 19,
+        "errors": 13,
+        "failures": 2,
+        "passed": 4
+      },
+      "initial_history_tests": {
+        "discovered": 13,
+        "errors": 3,
+        "failures": 2,
+        "passed": 8
+      },
+      "actual_synthetic_CLI_refused": true
+    }
+  ],
+  "source_review": {
+    "new_confirmed_findings": 0,
+    "not_acceptance": true
+  },
+  "first_failures_retained": true,
+  "production_modified": false,
+  "formal_acceptance": false
+}

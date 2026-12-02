@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.test.json",
+  "compilerOptions": {
+    "rootDir": "..",
+    "outDir": "../.local/mobile-navigation174-tests"
+  },
+  "include": [
+    "src/platform/navigation.test.ts",
+    "src/platform/list-navigation.test.ts",
+    "src/platform/list-return.test.ts",
+    "../packages/contracts/src/list-navigation.ts",
+    "../packages/contracts/test/list-navigation-cases.ts"
+  ],
+  "exclude": []
+}

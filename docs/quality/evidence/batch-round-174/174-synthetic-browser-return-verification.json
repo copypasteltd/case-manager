@@ -1,0 +1,34 @@
+{
+  "increment": 174,
+  "passed": true,
+  "scope": "boundedactualsourcecomponents-noproductionbusinessacceptance",
+  "synthetic_loopback_only": true,
+  "source_client_attempt": "initial",
+  "client_inputs_unchanged_in_repair1": true,
+  "observed_checks": [
+    "Guarded DOM project link clicked once",
+    "Actual source detail error view backlink href=/projects?state=active",
+    "Guarded DOM backlink clicked once",
+    "Actual returned list URL and selected state=active",
+    "API fresh /me/list request ordering preserved in explicit synthetic request log",
+    "Synthetic list denied; actual source renders safe error/retry and zero a.row-link records"
+  ],
+  "evidence": [
+    "synthetic-detail-return-source.png",
+    "synthetic-project-read-denied.png",
+    "174-synthetic-return-requests.json"
+  ],
+  "initial_browser_limitations_retained": "174-synthetic-browser-verification.json",
+  "not_verified": [
+    "Exact scroll pixel restoration in native Android/mini UI",
+    "Production business records and formal approval journeys",
+    "Full four-client platform publication"
+  ],
+  "interaction_type": "guarded observed DOM scripts; real pointer API reported no quads, not concealed",
+  "owned_session": "wqle",
+  "owned_session_closed": true,
+  "loopback_server_stopped": true,
+  "production_or_credentials_used": false,
+  "model_calls": false,
+  "formal_acceptance": false
+}

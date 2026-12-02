@@ -5,6 +5,8 @@ import type * as TaroComponents from '@tarojs/components';
 import tokens from '@copypaste/design/tokens.json';
 import { useAppearance } from './theme';
 import { nativeClassStyle, textStyle } from './native-styles';
+import { NativeScrollContext } from './native-scroll';
+import { boundedScroll } from './list-return';
 
 export const NativeTextContext = createContext<TextStyle>({});
 type NativeProps<P> = P & { cpClass?: string; accessibilityRole?: AccessibilityRole; accessibilityLiveRegion?: 'none' | 'polite' | 'assertive' };
@@ -18,11 +20,23 @@ export function Text({ className, cpClass, style, children, onClick, selectable,
   const value = useStyle(cpClass ?? className, style);
   return <RNText accessibilityLabel={rest.ariaLabel} accessibilityRole={rest.accessibilityRole} accessibilityLiveRegion={rest.accessibilityLiveRegion} selectable={selectable} style={[value.text, value.own]} onPress={onClick ? event => onClick(event as never) : undefined}><NativeTextContext.Provider value={value.text}>{children}</NativeTextContext.Provider></RNText>;
 }
+function NativePageScroll({ children, contentStyle, background }: { children: React.ReactNode; contentStyle: ReturnType<typeof nativeClassStyle>; background: string }) {
+  const source = useContext(NativeScrollContext), latest = useRef(source); latest.current = source;
+  const scrollView = useRef<ScrollView>(null), restored = useRef<number>(), contentHeight = useRef(0), viewportHeight = useRef(0);
+  function restore() {
+    const current = latest.current, request = current?.restore;
+    if (!request || restored.current === request.sequence || !scrollView.current || !contentHeight.current || !viewportHeight.current || !current.canRestore()) return;
+    scrollView.current.scrollTo({ y: boundedScroll(request.top), animated: false });
+    restored.current = request.sequence; current.onRestored(request.sequence);
+  }
+  useEffect(() => { const frame = requestAnimationFrame(restore); return () => cancelAnimationFrame(frame); }, [source?.restore?.sequence]);
+  return <SafeAreaView style={{ flex: 1, backgroundColor: background }} edges={['bottom', 'left', 'right']}><ScrollView ref={scrollView} keyboardShouldPersistTaps='handled' contentContainerStyle={contentStyle} scrollEventThrottle={16} onScroll={event => latest.current?.onScroll(boundedScroll(event.nativeEvent.contentOffset.y))} onLayout={event => { viewportHeight.current = event.nativeEvent.layout.height; restore(); }} onContentSizeChange={(_width, height) => { contentHeight.current = height; restore(); }}>{children}</ScrollView></SafeAreaView>;
+}
 export function View({ className, cpClass, style, children, onClick, ...rest }: NativeProps<ComponentProps<typeof TaroComponents.View>>) {
   className = cpClass ?? className;
   const value = useStyle(className, style);
   const content = <NativeTextContext.Provider value={value.text}>{Children.map(children, child => typeof child === 'string' || typeof child === 'number' ? <Text>{child}</Text> : child)}</NativeTextContext.Provider>;
-  if ((cpClass ?? className)?.split(/\s+/).includes('cp-page')) return <SafeAreaView style={{ flex: 1, backgroundColor: tokens.themes[value.theme]['bg.canvas'] }} edges={['bottom', 'left', 'right']}><ScrollView keyboardShouldPersistTaps='handled' contentContainerStyle={value.own}>{content}</ScrollView></SafeAreaView>;
+  if ((cpClass ?? className)?.split(/\s+/).includes('cp-page')) return <NativePageScroll contentStyle={value.own} background={tokens.themes[value.theme]['bg.canvas']}>{content}</NativePageScroll>;
   if (onClick) return <Pressable testID={rest.id} accessibilityLabel={rest.ariaLabel} accessibilityRole={rest.accessibilityRole} accessibilityLiveRegion={rest.accessibilityLiveRegion} onPress={event => onClick(event as never)} style={value.own}>{content}</Pressable>;
   return <RNView testID={rest.id} accessibilityLabel={rest.ariaLabel} accessibilityRole={rest.accessibilityRole} accessibilityLiveRegion={rest.accessibilityLiveRegion} style={value.own}>{content}</RNView>;
 }

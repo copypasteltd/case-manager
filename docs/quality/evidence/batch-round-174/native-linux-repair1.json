@@ -1,0 +1,62 @@
+{
+  "increment": 174,
+  "passed": true,
+  "archive_sha256": "4a20ec8dbfe67ce37d1752b59301dfd8e7136686d654fa39139595dea70966c1",
+  "output": "/home/carzygod/case-manager-checks/174-repair1",
+  "checks": [
+    {
+      "step": "future",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 20,
+      "skipped": 0,
+      "elapsed_seconds": 2.492,
+      "log_sha256": "46e500fd138d2dadc383f740f05b905d49ea8a59763c6e4d277fadf9e08d0a9b",
+      "log": "/home/carzygod/case-manager-checks/174-repair1/future.log"
+    },
+    {
+      "step": "history",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 17,
+      "skipped": 0,
+      "elapsed_seconds": 0.169,
+      "log_sha256": "a822e9aca6e92c1fd69b0bc36dd4c48046dc41df537640c3b00749400e32c000",
+      "log": "/home/carzygod/case-manager-checks/174-repair1/history.log"
+    },
+    {
+      "step": "runner",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 15,
+      "skipped": 0,
+      "elapsed_seconds": 0.117,
+      "log_sha256": "a001a95d81d7962451dc309162edc8ddf8d9ba42175b56989a9f310bb81cd12d",
+      "log": "/home/carzygod/case-manager-checks/174-repair1/runner.log"
+    },
+    {
+      "step": "state",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 22,
+      "skipped": 0,
+      "elapsed_seconds": 0.371,
+      "log_sha256": "50ea9f36da20c3dc9e7d5b8c633713179ecf876904976852f26170c5e01d276d",
+      "log": "/home/carzygod/case-manager-checks/174-repair1/state.log"
+    },
+    {
+      "step": "wave",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 7,
+      "skipped": 0,
+      "elapsed_seconds": 0.116,
+      "log_sha256": "44f816c965d6ea78038cddb773f54dda811f633136b22e847563f9196a67bb89",
+      "log": "/home/carzygod/case-manager-checks/174-repair1/wave.log"
+    }
+  ],
+  "production_services_or_database_touched": false,
+  "local_virtualization": false,
+  "real_model_or_business_acceptance": false,
+  "uid": 1000
+}

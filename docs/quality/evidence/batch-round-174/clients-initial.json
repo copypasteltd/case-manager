@@ -1,0 +1,109 @@
+{
+  "increment": 174,
+  "phase": "clients",
+  "attempt": "initial",
+  "steps": [
+    {
+      "step": "typecheck",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 152.187,
+      "private_log": "app/.local/batch-round-174/clients-initial/typecheck.log",
+      "log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a"
+    },
+    {
+      "step": "web-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 28.969,
+      "private_log": "app/.local/batch-round-174/clients-initial/web-tests.log",
+      "log_sha256": "92bb50dd8778cdda9f755b6e8bbab2ff9fa1d311ea9d7d7727dd72cc7ebb72b6"
+    },
+    {
+      "step": "mobile-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 11.234,
+      "private_log": "app/.local/batch-round-174/clients-initial/mobile-tests.log",
+      "log_sha256": "76266432e9ba2ca1cc2616cd4966e6badd0f5eded96e58b1eb2858343b956dcd"
+    },
+    {
+      "step": "mobile-optimization-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.39,
+      "private_log": "app/.local/batch-round-174/clients-initial/mobile-optimization-tests.log",
+      "log_sha256": "dd7e7112cae401459cd4727d09740610c204d98950e9dbb0217f48391cc736fe"
+    },
+    {
+      "step": "mobile-navigation-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.75,
+      "private_log": "app/.local/batch-round-174/clients-initial/mobile-navigation-tests.log",
+      "log_sha256": "ccc009a9746a56ab51e7c33abf5bec8f574c1ff9224371a57ab2767f4ef43991"
+    },
+    {
+      "step": "mobile-native-js-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 64.171,
+      "private_log": "app/.local/batch-round-174/clients-initial/mobile-native-js-tests.log",
+      "log_sha256": "3ad96c12c0a8424632b5f76944f0964da41850f94dabbf7b6e17c7dd759b0acd"
+    },
+    {
+      "step": "mobile-home-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.5,
+      "private_log": "app/.local/batch-round-174/clients-initial/mobile-home-tests.log",
+      "log_sha256": "2aba79a1d54a2ec287161be10aa8d55484262b8f1bac6b355b9dcaed1ee40f46"
+    },
+    {
+      "step": "mobile-initialization-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.281,
+      "private_log": "app/.local/batch-round-174/clients-initial/mobile-initialization-tests.log",
+      "log_sha256": "ce7da84f61896b5275284d59a3f90a691a52b389ebf16e82584604ca54e02ca8"
+    },
+    {
+      "step": "web-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 52.656,
+      "private_log": "app/.local/batch-round-174/clients-initial/web-build.log",
+      "log_sha256": "cfc8c8527d898dea27dbe6d164017d61c7a3405cd52fc925f399dbf372341f9d"
+    },
+    {
+      "step": "weapp-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 300.36,
+      "private_log": "app/.local/batch-round-174/clients-initial/weapp-build.log",
+      "log_sha256": "921e1922f20d069462613dc6897dcb9357ff8612f8d58cf8670aea2107d37722"
+    },
+    {
+      "step": "douyin-build",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 111.766,
+      "private_log": "app/.local/batch-round-174/clients-initial/douyin-build.log",
+      "log_sha256": "11cc50ecde732c4bef60c06b6293ad3002fe6230faa4773116f1be568dd5e1ba"
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "485ca92f31621aa6560e0e273a8154123d459a7a89127376a923fb24611cb346",
+  "freeze_record_sha256": "3e179b3f6417935aa9bb840590f90521047a59f2d7e6d9db6c4a750f27948ca1",
+  "runner_sha256": "dbbb20d5aab0224f6b8bfac3e938197d936dde029316aacd46f01fe5f3dd5493",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": true,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

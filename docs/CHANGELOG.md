@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 174 — Finite navigation and future content evidence / 本地验证未部署
+
+- Complete6tasks sealed2981source beforeunifiedchecks; state-onlytwo-listURLs/liveRAMnumericreturn/freshidentityandlist, safePromiseawaremobileactions/nativeScrollViewconsumer, future>=175explicitobjectsandreadonlypinnedhistory. NoAPI/schemachange; current172targetunchanged.
+- ActualWeb724/mobile554+92+30+AST3+home53+init14/runtime77,typesandWeb/miniappbuildspass. ToolWindowsrelease108with4skip/bootstrap55/runner15/PGCI20/state22/static10/components13/wave7; affectedfuture20/history17; Linuxfuture20/history17/runner15/state22/wave7pass0skip.
+- Fresh5componentpackager-b60f2f92b885f09d4d382efd/schema137/887files andnativeindependentinspectionpass. Syntheticbyteexactrestore5files,readonlyhistory5sourcesandboundedactualsourcebrowserviewsseparate; oldbusinessnative164reusednotrerun. Initialstatidentityfailures,CLI/requestrefusals/wrappererror/localinspectiontimeoutpreserved.
+- [当前证据](<quality/evidence/batch-round-174/174-final-verification.json>) · [使用](<operations/12-navigation-evidence174.md>)。29partial5pending/23formalopen/8draft; not174deploymentorfullbusinessacceptance. NoTLS/existingmode/poolPGchanges/AndroidnewJSAPK.
+
 ## 173 — Owned operations / Futureexactstepsandreadonlydiagnose
 
 - Complete5tasks sealed2963source; futureowned6phases/exactmanualsteps, safelegacyrefusal, fixed4DBdependentunits, boundeddiagnose and173state/toolclosure. NoSQL/APIchange, schema137.

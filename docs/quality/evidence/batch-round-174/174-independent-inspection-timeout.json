@@ -1,0 +1,13 @@
+{
+  "increment": 174,
+  "passed": false,
+  "phase": "local-independent-inspection",
+  "job_id": "bash-e3722299aad245ff",
+  "error": "subprocess TimeoutExpired after540seconds; no success inspection receipt",
+  "output": "app/.local/batch-round-174/independent-inspection-repair1-retry",
+  "partial_output_preserved": true,
+  "archive_unchanged": true,
+  "source_unchanged": true,
+  "production_affected": false,
+  "recovery": "Independently inspect same SHA-bound archive in an absent isolated nativeLinux user-owned directory; no installation or service mutation"
+}

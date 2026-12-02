@@ -31,6 +31,7 @@ def commands(phase, plan, env):
             ('typecheck', ['typecheck']), ('web-tests', ['test', '--workspace', '@copypaste/web']),
             ('mobile-tests', ['test', '--workspace', '@copypaste/mobile']),
             *(([('mobile-optimization-tests', ['test:optimization172', '--workspace', '@copypaste/mobile'])]) if plan.get('increment', 171) >= 172 else []),
+            *(([('mobile-navigation-tests', ['test:navigation174', '--workspace', '@copypaste/mobile']), ('mobile-native-js-tests', ['test:native-js', '--workspace', '@copypaste/mobile'])]) if plan.get('increment', 171) >= 174 else []),
             ('mobile-home-tests', ['test:home', '--workspace', '@copypaste/mobile']),
             ('mobile-initialization-tests', ['test:project-initialization', '--workspace', '@copypaste/mobile']),
             ('web-build', ['build:web']), ('weapp-build', ['build:weapp']), ('douyin-build', ['build:tt']))]
@@ -41,6 +42,7 @@ def commands(phase, plan, env):
             ('release-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/deploy/release', '-p', 'test_*.py', '-v'], ROOT),
             ('bootstrap-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/deploy/bootstrap', '-p', 'test_*.py', '-v'], ROOT),
             ('optimization-tool-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_optimization_batch*.py', '-v'], ROOT),
+            *(([('future-attempt-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_future_attempt.py', '-v'], ROOT), ('evidence-history-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_evidence_history.py', '-v'], ROOT)]) if plan.get('increment', 171) >= 174 else []),
             ('pg-ci-contract-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_native_ci_*.py', '-v'], ROOT),
             ('current-state-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_current_state.py', '-v'], ROOT),
             ('static-asset-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_static_assets.py', '-v'], ROOT),

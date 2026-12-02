@@ -1,5 +1,21 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 174有限导航与未来证据已验证／Navigation and future evidence verified (partial, local delivery)
+
+完整六任务source／四端消费者／fixture／tool先封存2981source，再统一检查；保留所有初失败，集中repair1仅改四项工具source／case。项目／申请URL只保存白名单state，搜索及业务资料不持久化；同一活session仅存kind/state/数字depth/scroll，返回fresh/me＋list后才恢复位置。共享移动导航固定失败反馈、pending防重、hide清理；普通加载更多行为不缩小，只有自动返回重读最多5页。
+
+future_attempt显式futureopt-in>=175，完整manifest＋原字节SHA对象、准确verify／checkout外新目录restore，不改169–174原ZIP／旧receipt／九freeze／APK／tag；evidence_history仅显式publicJSON来源SHA＋pointer，冲突并列，缺local记unavailable_local，不推remote不存在、不晋升current-state。
+
+实际Web724／mobile554＋旧六模块92＋navigation30＋nativeadapterAST3＋home53＋initialization14、runtime77；types及Web／微信／抖音build通过。Windowsrelease108含4Linuxskip、bootstrap55、runner15／PGCI20／state22／static10／components13／wave7通过；repair1future20／history17通过。Linux隔离future20／history17／runner15／state22／wave7均通过0skip。Windowspath/handlectime差异初失败保留，修复保留各自完整前后identity及共同字段跨API绑定，不删hash／source二次读取。
+
+新包r-b60f2f92b885f09d4d382efd／schema137／887files，fresh5componentcommands全部通过；同archive原生Linux独立验包通过，本机540秒超时与wrapper错误断言原记录保留。实际合成CLI逐字节还原5文件并拒绝覆盖；只读history5来源验证，合成页面stateURL、20→40分页、详情safe返回与读取失败零旧行均单列记录。真实pointerquads失效后使用guardedDOMscripts，首次rAFtimeout未重放；不是production业务／native平台验收。自有页面及temporaryservers均关闭。
+
+The complete174six-task source/consumer/fixture/tool wave is sealed before unified checks. Fresh Web724, mobile554+92+navigation30+native adapter source-contract3+home53+initialization14, runtime77 and client builds pass. Native Linux20future/17history/15runner/22state/7wave pass; Windows retains four Linux-only release skips. Byte-exact synthetic CLI restoration, pinned read-only history and bounded actual-source browser views are verified separately from real business acceptance. Fresh five-component package passes native independent inspection; initial Windows identity failures, wrapper/request refusals and local inspection timeout remain. **174 is not deployed; current172deployment is unchanged, and173/174futureunit/toolbytes are not installed.**
+
+[最终回执](<docs/quality/evidence/batch-round-174/174-final-verification.json>) · [准确验证与失败](<docs/quality/174-batch-functional-verification.md>) · [使用说明](<docs/operations/12-navigation-evidence174.md>) · [进度台账](<docs/delivery/06-optimization-progress-171.md>)。29partial／5pending，23formalopen／8Skillsdraft，Android新JS／APK、复杂Office／公司规则／model/cloud/TG/platform验收继续开放；noTLS／HTTPS／CA／既有mode变更，pool／PG默认参数不提高。
+
+### 以下173及更早保留当时事实；本地174和当前线上172分开
+
 ## 173 Owned运维源码已验证／Owned operations verified (partial, not installed)
 
 五项完整source／CLI／fixture／tool任务已封存2963source后统一检查。新增futurefreshHTTPowned操作begin-plan／begin-owned／inspect-failure／resume-plan／exact-step-apply：五账号分别checkpoint，固定六阶段，source／native-tool／library／group／parentpins和receipt锚链；未知started副作用拒绝重放，真实169旧receipt不adopt。四普通服务DB依赖只在futurepackage；diagnose有总deadline、selectedmanifest／NeedDaemonReload／DBAPI／前后identity，只读无lock／restart／repair。

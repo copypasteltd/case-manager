@@ -1,0 +1,40 @@
+{
+  "increment": 174,
+  "passed": true,
+  "kind": "actual-futureCLI-synthetic-increment175-not-real175applicationattempt",
+  "source_and_restore_files": 5,
+  "source_sha256": "582a7588a337b571ea76d1fc679cc26570ec79a15028ce2b18c273f25f5c1f4f",
+  "manifest_sha256": "265384df524bfa62cb7684e9e45556d36a23fa7872dd921369f6592f2875b32f",
+  "exact_raw_bytes_restored": true,
+  "verify_full_digest": true,
+  "source_unchanged": true,
+  "checkout_or_historical_evidence_written": false,
+  "temp_source_store_restore_removed_after_check": true,
+  "commands": [
+    {
+      "step": "seal",
+      "exit_code": 0,
+      "stdout": "{\"attempt\": \"synthetic-cli\", \"files\": 5, \"increment\": 175, \"manifest_sha256\": \"265384df524bfa62cb7684e9e45556d36a23fa7872dd921369f6592f2875b32f\", \"source_sha256\": \"582a7588a337b571ea76d1fc679cc26570ec79a15028ce2b18c273f25f5c1f4f\", \"status\": \"sealed\"}\n",
+      "stderr": ""
+    },
+    {
+      "step": "verify",
+      "exit_code": 0,
+      "stdout": "{\"files\": 5, \"manifest_sha256\": \"265384df524bfa62cb7684e9e45556d36a23fa7872dd921369f6592f2875b32f\", \"source_sha256\": \"582a7588a337b571ea76d1fc679cc26570ec79a15028ce2b18c273f25f5c1f4f\", \"status\": \"verified\"}\n",
+      "stderr": ""
+    },
+    {
+      "step": "restore",
+      "exit_code": 0,
+      "stdout": "{\"files\": 5, \"manifest_sha256\": \"265384df524bfa62cb7684e9e45556d36a23fa7872dd921369f6592f2875b32f\", \"source_sha256\": \"582a7588a337b571ea76d1fc679cc26570ec79a15028ce2b18c273f25f5c1f4f\", \"status\": \"restored\"}\n",
+      "stderr": ""
+    },
+    {
+      "step": "restore-existing-target-refused",
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "{\"status\": \"refused\", \"reason\": \"invalid_or_changed_local_input\"}\n"
+    }
+  ],
+  "application_or_production_data_used": false
+}

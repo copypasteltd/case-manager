@@ -3,7 +3,8 @@ import { lazy, Suspense, useEffect, useState, useRef, type KeyboardEvent } from 
 import { NavLink, Route, Routes, Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { LayoutDashboard, FolderKanban, ArrowUpRight, Moon, Sun, LogOut, Menu, X, ArrowRight, ShieldCheck, BookOpen, FolderOpen, MessageSquare, Activity, ShoppingCart, Receipt, Wallet, ChartNoAxesCombined } from 'lucide-react';
-import { api, ApiError, type Me, type Page, type Project, type Schemas } from './api';
+import { api, ApiError, getSessionEpoch, type Me, type Page, type Project, type Schemas } from './api';
+import { bindListNavigationIdentity, clearListNavigation, listNavigationOwner } from './list-navigation';
 import Login from './Login';
 import { NotificationIndicator } from './NotificationIndicator';
 import { BusinessWorkbench } from './BusinessWorkbench';
@@ -96,18 +97,37 @@ function useTheme() {
 }
 export default function App() {
   const cache = useQueryClient(); const navigate = useNavigate(); const [epoch, setEpoch] = useState(0); const { theme, preference, setPreference, toggle } = useTheme();
-  const me = useQuery({ queryKey: ['me', epoch], queryFn: () => api<Me>('/me') });
+  const me = useQuery({ queryKey: ['me', epoch, getSessionEpoch()], queryFn: ({ signal }) => api<Me>('/me', { signal }) });
+  const identity = useRef<string>();
+  const [acceptedOwner, setAcceptedOwner] = useState<string>();
+  const currentOwner = me.data && !me.error ? listNavigationOwner(me.data) : undefined;
+  // Bind before rendering children; the store contains metadata only. A changed
+  // owner cannot read the previous session even during this render.
+  if (currentOwner) bindListNavigationIdentity(me.data!); else clearListNavigation();
   useEffect(() => {
-    if (!me.data) return;
-    const expire = () => { cache.clear(); setEpoch(value => value + 1); };
-    window.addEventListener('cp:session-expired', expire); return () => window.removeEventListener('cp:session-expired', expire);
-  }, [cache, me.data]);
-  const signedIn = () => { cache.clear(); setEpoch(value => value + 1); };
+    if (identity.current && identity.current !== currentOwner) {
+      void cache.cancelQueries({ predicate: query => query.queryKey[0] !== 'me' });
+      cache.removeQueries({ predicate: query => query.queryKey[0] !== 'me' });
+    }
+    identity.current = currentOwner; setAcceptedOwner(currentOwner);
+  }, [cache, currentOwner]);
+  useEffect(() => {
+    const expire = () => {
+      clearListNavigation();
+      // Anonymous /me 401 must not create a cache-clear / requery loop.
+      if (!identity.current) return;
+      identity.current = undefined; cache.clear(); setEpoch(value => value + 1);
+    };
+    window.addEventListener('cp:session-expired', expire);
+    window.addEventListener('cp:session-epoch', expire);
+    return () => { window.removeEventListener('cp:session-expired', expire); window.removeEventListener('cp:session-epoch', expire); clearListNavigation(); };
+  }, [cache]);
+  const signedIn = () => { clearListNavigation(); cache.clear(); setEpoch(value => value + 1); };
   const signedOut = () => { navigate('/', { replace: true }); signedIn(); };
-  if (me.isPending) return <Busy />;
-  if (!me.data && me.error instanceof ApiError && me.error.status === 401) return <Login onSignedIn={signedIn} />;
-  if (!me.data) return <div className="startup-error"><img src={'/brand/logo-' + theme + '.png'} alt="CopyPaste" /><h1>暂时无法载入工作空间</h1><ErrorNotice error={me.error} /><button className="button primary" onClick={() => void me.refetch()}>重新连接</button></div>;
-  return <UploadProvider key={me.data.user.id} me={me.data}><Shell me={me.data} theme={theme} preference={preference} setPreference={setPreference} toggleTheme={toggle} onSignedOut={signedOut} /></UploadProvider>;
+  if (me.isPending || (currentOwner && acceptedOwner !== currentOwner)) return <Busy />;
+  if (me.error instanceof ApiError && me.error.status === 401) return <Login onSignedIn={signedIn} />;
+  if (me.error || !me.data) return <div className="startup-error"><img src={'/brand/logo-' + theme + '.png'} alt="CopyPaste" /><h1>暂时无法载入工作空间</h1><ErrorNotice error={me.error} /><button className="button primary" onClick={() => void me.refetch()}>重新连接</button></div>;
+  return <UploadProvider key={currentOwner} me={me.data}><Shell me={me.data} theme={theme} preference={preference} setPreference={setPreference} toggleTheme={toggle} onSignedOut={signedOut} /></UploadProvider>;
 }
 function Shell({ me, theme, preference, setPreference, toggleTheme, onSignedOut }: { me: Me; theme: string; preference: ThemePreference; setPreference: (value: ThemePreference) => void; toggleTheme: () => void; onSignedOut: () => void }) {
   const [menu, setMenu] = useState(false); const location = useLocation();
