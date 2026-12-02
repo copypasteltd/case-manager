@@ -1,0 +1,335 @@
+{
+  "shadow_readonly_observation": {
+    "path": "docs/quality/evidence/batch-round-173/173-shadow-current172-readonly.json",
+    "sha256": "f386ec34cde0c17f0e918916a9e966f4633acf9d49e4cdadd1d9e7bee46f06fe",
+    "diagnostic_state": "unknown",
+    "database_ready": "ready",
+    "api_ready": "ready",
+    "database_unit_basis": "unknown",
+    "installation_or_service_mutations": false
+  },
+  "increment": 173,
+  "passed": true,
+  "deployed": false,
+  "source_sha256": "7b29509763a30ddd481c3c73968ddddb0f1bc16104cf20f3dd537b4235d302fc",
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-173/freeze-code-repair1.json",
+    "sha256": "553d4c256f4b500ccae353b4e8c9414da54eb49c1dc2349995fb131852649238",
+    "files": 2963
+  },
+  "latest_windows_checks": {
+    "release-tests": {
+      "step": "release-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 93.781,
+      "private_log": "app/.local/batch-round-173/release-repair1/release-tests.log",
+      "log_sha256": "ce97f54245b5becfcfd0b240c1d2341debd34b0ece42baa7f8559619e2ddb1af",
+      "discovered_tests": 108,
+      "skipped_tests": 4,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-repair1.json",
+      "source_sha256": "7b29509763a30ddd481c3c73968ddddb0f1bc16104cf20f3dd537b4235d302fc"
+    },
+    "bootstrap-tests": {
+      "step": "bootstrap-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 38.469,
+      "private_log": "app/.local/batch-round-173/release-repair1/bootstrap-tests.log",
+      "log_sha256": "69798c8b5a962cf47cb499993792572c27195890306a5ae2f886cc3f40e30f06",
+      "discovered_tests": 55,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-repair1.json",
+      "source_sha256": "7b29509763a30ddd481c3c73968ddddb0f1bc16104cf20f3dd537b4235d302fc"
+    },
+    "optimization-tool-tests": {
+      "step": "optimization-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.281,
+      "private_log": "app/.local/batch-round-173/release-initial/optimization-tool-tests.log",
+      "log_sha256": "86a0154365cac554e77cae234c6eff1b0110e44a07f47ef17b06f0d5a193ee5d",
+      "discovered_tests": 12,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "source_sha256": "354ce00a11f01d71ec58dec6e64a49cbcab767cbff73033bdee4898d4864a607"
+    },
+    "pg-ci-contract-tests": {
+      "step": "pg-ci-contract-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.969,
+      "private_log": "app/.local/batch-round-173/release-initial/pg-ci-contract-tests.log",
+      "log_sha256": "8946d57cf9aab24b1ca7d03e1f29aa3c72d6768f007037b415498ec09fd8484a",
+      "discovered_tests": 20,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "source_sha256": "354ce00a11f01d71ec58dec6e64a49cbcab767cbff73033bdee4898d4864a607"
+    },
+    "current-state-tests": {
+      "step": "current-state-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.937,
+      "private_log": "app/.local/batch-round-173/release-initial/current-state-tests.log",
+      "log_sha256": "9492f6ab0093cbf9119da63bd5cbe751adf7622c18c12c930be93f9a15d3a479",
+      "discovered_tests": 21,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "source_sha256": "354ce00a11f01d71ec58dec6e64a49cbcab767cbff73033bdee4898d4864a607"
+    },
+    "static-asset-tests": {
+      "step": "static-asset-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 1.844,
+      "private_log": "app/.local/batch-round-173/release-initial/static-asset-tests.log",
+      "log_sha256": "1f560b5a6f725fa7c648b443b4a1e9bbbf130b81c1258863812b9358c5ece686",
+      "discovered_tests": 10,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "source_sha256": "354ce00a11f01d71ec58dec6e64a49cbcab767cbff73033bdee4898d4864a607"
+    },
+    "component-receipt-tests": {
+      "step": "component-receipt-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 3.844,
+      "private_log": "app/.local/batch-round-173/release-initial/component-receipt-tests.log",
+      "log_sha256": "4e37bff2a884068733ee721d8f2ebb5a3e48acf7405f7d159c2082417d161594",
+      "discovered_tests": 13,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "source_sha256": "354ce00a11f01d71ec58dec6e64a49cbcab767cbff73033bdee4898d4864a607"
+    },
+    "wave-tool-tests": {
+      "step": "wave-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.937,
+      "private_log": "app/.local/batch-round-173/release-initial/wave-tool-tests.log",
+      "log_sha256": "a43ce3c25e8bff1a9c2794de9057020a491b96b630988e5cb388202e989efe64",
+      "discovered_tests": 7,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false,
+      "receipt": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "source_sha256": "354ce00a11f01d71ec58dec6e64a49cbcab767cbff73033bdee4898d4864a607"
+    }
+  },
+  "windows_receipts": [
+    {
+      "path": "docs/quality/evidence/batch-round-173/release-initial.json",
+      "sha256": "dd2e4e6de9eea8e88b3d5d7abb46aad1ab53cad6581dbb914e590b60324eebf4",
+      "passed": false
+    },
+    {
+      "path": "docs/quality/evidence/batch-round-173/release-repair1.json",
+      "sha256": "d31b811ca07418a953da4aae606458632da8c3061fdd89a0fe468444114014d6",
+      "passed": true
+    }
+  ],
+  "latest_native_linux_checks": {
+    "release": {
+      "step": "release",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 108,
+      "skipped": 0,
+      "elapsed_seconds": 7.516,
+      "log_sha256": "d4316d5eeac1db2a4c58669cfc3c392e78f33af848e63e468537b83d376625f0",
+      "log": "/home/carzygod/case-manager-checks/173-repair1/release.log",
+      "receipt": "docs/quality/evidence/batch-round-173/native-linux-repair1.json",
+      "receipt_sha256": "a996a94c997803cb35b02af5211f27435fbc48dabc02bd7e640f8e051e08d089",
+      "archive_sha256": "94835df2c6ccc7fb4d6d434feaf273d9b9d57b182bfbb9ad9f894d59ff983ba3"
+    },
+    "bootstrap": {
+      "step": "bootstrap",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 55,
+      "skipped": 0,
+      "elapsed_seconds": 4.385,
+      "log_sha256": "c9bc5c4e671fe4ba17553b2e6ed840a320048f7d1e5a7e66a26dc9304b37b36c",
+      "log": "/home/carzygod/case-manager-checks/173-repair1/bootstrap.log",
+      "receipt": "docs/quality/evidence/batch-round-173/native-linux-repair1.json",
+      "receipt_sha256": "a996a94c997803cb35b02af5211f27435fbc48dabc02bd7e640f8e051e08d089",
+      "archive_sha256": "94835df2c6ccc7fb4d6d434feaf273d9b9d57b182bfbb9ad9f894d59ff983ba3"
+    },
+    "runner": {
+      "step": "runner",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 12,
+      "skipped": 0,
+      "elapsed_seconds": 0.124,
+      "log_sha256": "f2437a731ead6f028d372fe225075d87bfccda9f6ab1087031fd37c4c2d85e9a",
+      "log": "/home/carzygod/case-manager-checks/173-initial/runner.log",
+      "receipt": "docs/quality/evidence/batch-round-173/native-linux-initial.json",
+      "receipt_sha256": "b8cad337cce8fdae0165bae399bb1327e6dab58bb8f80e13e720f3ae01607588",
+      "archive_sha256": "be928d1857a7bbe897b152f1328741f6a1ec3048ae5dd94ff44f2f6673ce6751"
+    },
+    "state": {
+      "step": "state",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 21,
+      "skipped": 0,
+      "elapsed_seconds": 0.27,
+      "log_sha256": "e0ff072619ae147e2b159168803bef2e00d2f3823f95cae1c9f494eccd0ff6d7",
+      "log": "/home/carzygod/case-manager-checks/173-initial/state.log",
+      "receipt": "docs/quality/evidence/batch-round-173/native-linux-initial.json",
+      "receipt_sha256": "b8cad337cce8fdae0165bae399bb1327e6dab58bb8f80e13e720f3ae01607588",
+      "archive_sha256": "be928d1857a7bbe897b152f1328741f6a1ec3048ae5dd94ff44f2f6673ce6751"
+    },
+    "wave": {
+      "step": "wave",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 7,
+      "skipped": 0,
+      "elapsed_seconds": 0.117,
+      "log_sha256": "2b5457f5566c38b78410b7f2cadd706338191e761f56d784a3d57f09b9cd87d1",
+      "log": "/home/carzygod/case-manager-checks/173-initial/wave.log",
+      "receipt": "docs/quality/evidence/batch-round-173/native-linux-initial.json",
+      "receipt_sha256": "b8cad337cce8fdae0165bae399bb1327e6dab58bb8f80e13e720f3ae01607588",
+      "archive_sha256": "be928d1857a7bbe897b152f1328741f6a1ec3048ae5dd94ff44f2f6673ce6751"
+    }
+  },
+  "application_execution_reused172": {
+    "source_scopes": [
+      "app/backend/",
+      "app/web/",
+      "app/mobile/",
+      "app/packages/",
+      "app/agent-runtime/",
+      "app/skills/",
+      "docs/skills/"
+    ],
+    "files": 1665,
+    "prior_freeze_sha256": "51da79190998eca867982b329cb8e2d1533aa209c5bfcfa0be9cec2019fe77d7",
+    "prior_receipt": "docs/quality/evidence/batch-round-172/172-final-verification.json",
+    "prior_receipt_sha256": "03f6f46dad804fd022f654bdac0a60cafbf2ccb4738793841890ea3c56a02bbf",
+    "web701_mobile554_new92_home53_initialization14_not_rerun": true,
+    "backend_native164_runtime77_not_rerun": true
+  },
+  "artifact": {
+    "release_id": "r-c04af28c665ade8715417b65",
+    "manifest_sha256": "c04af28c665ade8715417b65dace08b9cdd59400762950c30d7fd7e2ef00a8e8",
+    "archive": "app/.local/batch-round-173/server-package-repair1/copypaste-linux-amd64.tar.gz",
+    "archive_sha256": "efe0158e4d2616758c52c49c4f638459060712dd9e88d5ad4e546200077f2900",
+    "files": 887,
+    "migrations": 137,
+    "component_receipt_sha256": "9354a386cf2cd2314f31836b9dc0839e0c2299242a8e1cd4b116457420767224"
+  },
+  "build_receipt": {
+    "path": "docs/quality/evidence/batch-round-173/server-build-repair1.json",
+    "sha256": "57b6aad0ff2ee5bc7addf8bb80f9f5a6d466560dec8267f1c655ebd7f8f6917a",
+    "private_producer_receipt": "app/.local/batch-round-173/server-package-repair1/build.json",
+    "private_producer_sha256": "150c4a7dd0264ee451b219b59b5b341fcea9bff304392ef17abf4bda1efd7ab3"
+  },
+  "real_component_reuse": {
+    "commands": [],
+    "component_builds": [
+      {
+        "compiled_this_attempt": false,
+        "component": "platform",
+        "key": "cp-component-v1-2a8da5f2f34ad9827eeb5e0b935bbd2f5b774ec48a13232da16efdf5802a3500",
+        "status": "reused"
+      },
+      {
+        "compiled_this_attempt": false,
+        "component": "agent-native",
+        "key": "cp-component-v1-a16064ffd0f3757f6ca5be1e331e51eeaa329f180d51a67b5caad4199722efc6",
+        "status": "reused"
+      },
+      {
+        "compiled_this_attempt": false,
+        "component": "status-bridge",
+        "key": "cp-component-v1-c3ff9da10b7241ee698d1f7edc537160c26f8bce067f7017a4c9ba26eac22b6d",
+        "status": "reused"
+      },
+      {
+        "compiled_this_attempt": false,
+        "component": "web",
+        "key": "cp-component-v1-7ed78b2fb05c0cbf88c9b88de3b4732273dc03883ec4b4a21470c20b04977b1d",
+        "status": "reused"
+      },
+      {
+        "compiled_this_attempt": false,
+        "component": "runtime",
+        "key": "cp-component-v1-dd4e5809a9cbcfe12e3f7acc9f273ba3a28bb95985b635d60db0434d21b943dd",
+        "status": "reused"
+      }
+    ],
+    "reuse": {
+      "checksums_verified": true,
+      "package_manifest_sha256": "d941ed5727b0809c57dffe500f1d670efaec13338ce8fa513a13cddf9ed5aa00",
+      "receipt_sha256": "f2640797dd58af51cfe8868552fd8e9eb99e3f8847d54d164fe2af18d56b951d"
+    }
+  },
+  "inspection": {
+    "increment": 173,
+    "passed": true,
+    "release_id": "r-c04af28c665ade8715417b65",
+    "files": 887,
+    "schema_versions": 137,
+    "deployment_executed": false,
+    "manifest_sha256": "c04af28c665ade8715417b65dace08b9cdd59400762950c30d7fd7e2ef00a8e8",
+    "archive_sha256": "efe0158e4d2616758c52c49c4f638459060712dd9e88d5ad4e546200077f2900",
+    "command": "bundle.py inspect",
+    "deployed": false
+  },
+  "artifact_difference": {
+    "path": "docs/quality/evidence/batch-round-173/173-artifact-difference.json",
+    "sha256": "016c84255dcddcd4048ed47baa1e2e4ee6f60ad9ca1077743b35530ebe888752"
+  },
+  "current_deployment": "172r-d941ed5727b0809c57dffe50/configlocal-server172;173futureunits/toolsnotinstalled",
+  "optimization_scopes": {
+    "OPT-26": {
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "scope": "FuturefreshHTTPownedresumewithexactphaseproof; legacy169neveradopted/uncertainmutationsneverreplayed",
+      "formal_complete": false
+    },
+    "OPT-29": {
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "scope": "FuturefourordinaryDBdependenciesandboundedreadonlydiagnose; loadedidentityrequiresNeedDaemonReloadno",
+      "formal_complete": false
+    },
+    "OPT-30": {
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "scope": "Completebootstrap/releaseconsumerclosureandPythononlyoperationscollector",
+      "formal_complete": false
+    },
+    "OPT-31": {
+      "implemented": true,
+      "tested": true,
+      "deployed": false,
+      "scope": "Explicit173plan/source/fresh-receiptbounds; noformalpromotion",
+      "formal_complete": false
+    }
+  },
+  "23_formal_packages_open": true,
+  "eight_skills_draft": true,
+  "schema": 137,
+  "no_tls_https_ca": true,
+  "existing_target_modes_changed": false,
+  "current_target_units_tools_replaced": false,
+  "native_tests_are_isolated_source_fixtures_not_live_service_restarts": true,
+  "android_js_apk_built": false,
+  "real_model_external_business_acceptance": false,
+  "all34_complete": false,
+  "production_ready": false
+}

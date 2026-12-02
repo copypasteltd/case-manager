@@ -1,0 +1,32 @@
+{
+  "increment": 173,
+  "passed": true,
+  "archive_sha256": "94835df2c6ccc7fb4d6d434feaf273d9b9d57b182bfbb9ad9f894d59ff983ba3",
+  "output": "/home/carzygod/case-manager-checks/173-repair1",
+  "checks": [
+    {
+      "step": "release",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 108,
+      "skipped": 0,
+      "elapsed_seconds": 7.516,
+      "log_sha256": "d4316d5eeac1db2a4c58669cfc3c392e78f33af848e63e468537b83d376625f0",
+      "log": "/home/carzygod/case-manager-checks/173-repair1/release.log"
+    },
+    {
+      "step": "bootstrap",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 55,
+      "skipped": 0,
+      "elapsed_seconds": 4.385,
+      "log_sha256": "c9bc5c4e671fe4ba17553b2e6ed840a320048f7d1e5a7e66a26dc9304b37b36c",
+      "log": "/home/carzygod/case-manager-checks/173-repair1/bootstrap.log"
+    }
+  ],
+  "production_services_or_database_touched": false,
+  "local_virtualization": false,
+  "real_model_or_business_acceptance": false,
+  "uid": 1000
+}

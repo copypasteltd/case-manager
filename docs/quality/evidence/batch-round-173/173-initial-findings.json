@@ -1,0 +1,30 @@
+{
+  "increment": 173,
+  "phase": "complete-initial-checks-collected",
+  "initial_sources_sealed": true,
+  "windows_receipt": "release-initial.json",
+  "linux_receipt": "native-linux-initial.json",
+  "findings": [
+    {
+      "id": "F173-01",
+      "kind": "source-error-contract",
+      "description": "Missing completed owned file raises FileNotFoundError rather than fixed BootstrapError; never recreated",
+      "repair": "Translate owned metadata OSError to fixed rejection"
+    },
+    {
+      "id": "F173-02",
+      "kind": "fixture-injection",
+      "description": "initdb fail/crash matching also hits completed dedicated --version probe before mutation starts; correct effect injection boundary",
+      "repair": "Inject only real initdb invocation, preserve unknown started mutation assertion"
+    },
+    {
+      "id": "F173-03",
+      "kind": "P2-source-observation-authority",
+      "description": "Disk fragment manifest identity does not prove manager loaded latest unit when NeedDaemonReload=yes",
+      "repair": "Observe fixed NeedDaemonReload; only no supports selected-manifest loaded identity, otherwise unknown/manual review"
+    }
+  ],
+  "retained_failures": true,
+  "production_affected": false,
+  "formal_acceptance": false
+}

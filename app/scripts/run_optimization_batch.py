@@ -24,7 +24,8 @@ from run_gap_closure_batch import environment, native_go, node_npm, native_clust
 
 
 def commands(phase, plan, env):
-    npm = node_npm(env)
+    if phase in ('clients', 'runtime'):
+        npm = node_npm(env)
     if phase == 'clients':
         return [(n, [*npm, 'run', *args], APP) for n, args in (
             ('typecheck', ['typecheck']), ('web-tests', ['test', '--workspace', '@copypaste/web']),

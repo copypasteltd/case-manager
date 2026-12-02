@@ -1,0 +1,181 @@
+{
+  "increment": 173,
+  "kind": "shadow173source-readonly-current172-observation-not-installation",
+  "passed": true,
+  "diagnosis": {
+    "state": "unknown",
+    "writes": false,
+    "database_ready": "ready",
+    "api_ready": "ready",
+    "database_unit_basis": "unknown",
+    "manual_steps": [
+      "review-db-unit-basis",
+      "review-database-readiness",
+      "review-selected-unit-state",
+      "review-loopback-api-readiness",
+      "rerun-diagnose"
+    ],
+    "expected_current": "r-d941ed5727b0809c57dffe50",
+    "configuration_id": "local-server-172",
+    "before": {
+      "current_sha256": "f22a03ad2db24fefb39ac60ff94405bfd637ed33b2bd2ae86e8b825622594b3c",
+      "pending_sha256": null,
+      "maintenance_closed": false,
+      "maintenance_sha256": null,
+      "pointer_sha256": "16c80f56a014d9965a6d46d156fb36ac5a21ef1e2bbda957583ebb12c10ec08d",
+      "pending_present": false,
+      "configuration_sha256": "71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699",
+      "manifest_sha256": "d941ed5727b0809c57dffe500f1d670efaec13338ce8fa513a13cddf9ed5aa00",
+      "pointers_match_committed": true
+    },
+    "units": {
+      "copypaste-release-api.service": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "Result": "success",
+        "identity": "selected-manifest",
+        "fragment_path": "/etc/systemd/system/copypaste-release-api.service",
+        "fragment_sha256": "f06c2fefb0e9778e7cc8253f1fd70567bf10e028c000f25950923b257bbcb689",
+        "dropins": [],
+        "NeedDaemonReload": "no",
+        "After": [
+          "network-online.target"
+        ],
+        "Requires": [],
+        "properties_sha256": "20f64f983545566474ba19079c264992ac85c5b9fecea0d74cb2bb3ed349f684"
+      },
+      "copypaste-release-notification.service": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "Result": "success",
+        "identity": "selected-manifest",
+        "fragment_path": "/etc/systemd/system/copypaste-release-notification.service",
+        "fragment_sha256": "171acc94239b51b7a9458e415fe7a386fdd119f50285354bd6852ef0ae302a38",
+        "dropins": [],
+        "NeedDaemonReload": "no",
+        "After": [
+          "network-online.target"
+        ],
+        "Requires": [],
+        "properties_sha256": "09b8efd27b126d949126c4d27c0da60c2859e93eb97585177870b076f73fbb29"
+      },
+      "copypaste-release-subscription.service": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "Result": "success",
+        "identity": "selected-manifest",
+        "fragment_path": "/etc/systemd/system/copypaste-release-subscription.service",
+        "fragment_sha256": "d90e7f873a67b71b88811e3eceb6516b2235aecc72d2389f7db33a9b6e69198e",
+        "dropins": [],
+        "NeedDaemonReload": "no",
+        "After": [
+          "network-online.target"
+        ],
+        "Requires": [],
+        "properties_sha256": "334999d5c0b51c41aa5c16636b3fa4fd1faaa6579cbe055fb44c7d32ace2b7ad"
+      },
+      "copypaste-release-report-export.service": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "Result": "success",
+        "identity": "selected-manifest",
+        "fragment_path": "/etc/systemd/system/copypaste-release-report-export.service",
+        "fragment_sha256": "835ae3e2fc2c18efea169184110a8be9454538a6d473ec07ef32271e5e9390fe",
+        "dropins": [],
+        "NeedDaemonReload": "no",
+        "After": [
+          "network-online.target"
+        ],
+        "Requires": [],
+        "properties_sha256": "83dec1a594642b19d3490bb0a5c250099ef7396a5a30b220c47aa107273060a4"
+      },
+      "copypaste-db.service": {
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running",
+        "Result": "success",
+        "identity": "unknown",
+        "fragment_path": "/etc/systemd/system/copypaste-db.service",
+        "fragment_sha256": "adfc19841144deddcebb2c943eace3965bfadc2550f7af8b93ba70d43f3acf46",
+        "dropins": [],
+        "NeedDaemonReload": "no",
+        "After": [],
+        "Requires": [],
+        "properties_sha256": "c81e0f55bef76628c2f7e1c8cfbe33f534a9505833ca74a8adc862fa3c147347"
+      }
+    },
+    "after": {
+      "current_sha256": "f22a03ad2db24fefb39ac60ff94405bfd637ed33b2bd2ae86e8b825622594b3c",
+      "pending_sha256": null,
+      "maintenance_closed": false,
+      "maintenance_sha256": null,
+      "pointer_sha256": "16c80f56a014d9965a6d46d156fb36ac5a21ef1e2bbda957583ebb12c10ec08d",
+      "pending_present": false,
+      "configuration_sha256": "71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699",
+      "manifest_sha256": "d941ed5727b0809c57dffe500f1d670efaec13338ce8fa513a13cddf9ed5aa00",
+      "pointers_match_committed": true
+    }
+  },
+  "current172files_unchanged": true,
+  "selected_file_facts": {
+    "/var/lib/copypaste-release/current.json": {
+      "sha256": "f22a03ad2db24fefb39ac60ff94405bfd637ed33b2bd2ae86e8b825622594b3c",
+      "inode": 7255444,
+      "mode": 384,
+      "mtime_ns": 1796188741592385800
+    },
+    "/var/lib/copypaste-release/pending.json": null,
+    "/var/lib/copypaste-release/operation.lock": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "inode": 7225135,
+      "mode": 384,
+      "mtime_ns": 1796131309494078200
+    },
+    "/var/lib/copypaste-release/maintenance": null,
+    "/etc/nginx/conf.d/copypaste-release.conf": {
+      "sha256": "ecd5aa0c4acabd9d19cfd56df3cb60a6c409c677decdb51c099c7b489a3237eb",
+      "inode": 1572872,
+      "mode": 420,
+      "mtime_ns": 1796157245396717800
+    },
+    "/etc/systemd/system/copypaste-release-api.service": {
+      "sha256": "f06c2fefb0e9778e7cc8253f1fd70567bf10e028c000f25950923b257bbcb689",
+      "inode": 1049012,
+      "mode": 420,
+      "mtime_ns": 1796131376367359200
+    },
+    "/etc/systemd/system/copypaste-release-notification.service": {
+      "sha256": "171acc94239b51b7a9458e415fe7a386fdd119f50285354bd6852ef0ae302a38",
+      "inode": 1049031,
+      "mode": 420,
+      "mtime_ns": 1796131376367359200
+    },
+    "/etc/systemd/system/copypaste-release-subscription.service": {
+      "sha256": "d90e7f873a67b71b88811e3eceb6516b2235aecc72d2389f7db33a9b6e69198e",
+      "inode": 1049074,
+      "mode": 420,
+      "mtime_ns": 1796131376367359200
+    },
+    "/etc/systemd/system/copypaste-release-report-export.service": {
+      "sha256": "835ae3e2fc2c18efea169184110a8be9454538a6d473ec07ef32271e5e9390fe",
+      "inode": 1049214,
+      "mode": 420,
+      "mtime_ns": 1796131376371363800
+    },
+    "/etc/systemd/system/copypaste-db.service": {
+      "sha256": "adfc19841144deddcebb2c943eace3965bfadc2550f7af8b93ba70d43f3acf46",
+      "inode": 1048993,
+      "mode": 420,
+      "mtime_ns": 1796131216577899300
+    }
+  },
+  "173tools_installed": false,
+  "173futureunits_installed": false,
+  "services_restarted": false,
+  "bootstrap_started": false,
+  "formal_acceptance": false
+}

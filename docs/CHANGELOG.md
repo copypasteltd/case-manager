@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 173 — Owned operations / Futureexactstepsandreadonlydiagnose
+
+- Complete5tasks sealed2963source; futureowned6phases/exactmanualsteps, safelegacyrefusal, fixed4DBdependentunits, boundeddiagnose and173state/toolclosure. NoSQL/APIchange, schema137.
+- NativeLinuxrelease108/bootstrap55/runner12/state21/wave7pass,0skip. Windowsrelease108with4Linuxskip/bootstrap55/tool12/PGCI20/state21/static10/components13/wave7pass. Initial3bootstrapfailuresandP2NeedDaemonReloadrepairretained; centralizedrepair1sealedbeforeaffectedrechecks.
+- Packager-c04af28c665ade8715417b65/887files independentlyinspected; pinnedfivecomponents reusedwith0compilercommands. ActualshadowreadonlyDB/APIready,appunitselectedmanifest,noDBunittrustbasis⇒overallunknown; noinstall/restart/adopt. Current172targetunchanged; supplementallegacySSHtimeoutnotpass.
+- [准确结果](<quality/evidence/batch-round-173/173-final-verification.json>) · [使用](<operations/11-owned-operations173.md>)。27partial/7pending,23formalopen,eightdraft; noTLS/existingpermissions/defaultparametersmodified.
+
 ## 172部署续接 / Exact HTTP activation
 
 172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。

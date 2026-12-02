@@ -91,6 +91,15 @@ class CompleteWaveBoundary(unittest.TestCase):
                 self.wave.execute("clients", "initial", "typecheck")
         child.assert_not_called()
 
+    def test_release_consumers_bind_bootstrap_and_installed_release_closure(self):
+        names = ["app/deploy/bootstrap/local_server.py", "app/deploy/bootstrap/test_local_server.py", "app/deploy/release/controller.py", "app/scripts/development_wave.py", "app/mobile/src/page.tsx"]
+        with patch.object(wave.Wave, "sources", return_value=names):
+            consumers = self.wave.consumers("release", "release-tests")
+        self.assertIn("app/deploy/bootstrap/local_server.py", consumers)
+        self.assertIn("app/deploy/bootstrap/test_local_server.py", consumers)
+        self.assertIn("app/deploy/release/controller.py", consumers)
+        self.assertNotIn("app/mobile/src/page.tsx", consumers)
+
     def test_local_batch_cannot_turn_formal_acceptance_into_pass(self):
         self.plan["packages"][0]["acceptance_state"] = "closed"
         self.save_plan()

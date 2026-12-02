@@ -1,0 +1,22 @@
+{
+  "increment": 173,
+  "passed": true,
+  "prior_release": "r-d941ed5727b0809c57dffe50",
+  "new_release": "r-c04af28c665ade8715417b65",
+  "manifest_files": 887,
+  "unchanged_files": 880,
+  "changed_files": [
+    "metadata/release-tools/catalog.py",
+    "metadata/release-tools/controller.py",
+    "metadata/source-inputs.json",
+    "systemd/copypaste-release-api.service",
+    "systemd/copypaste-release-notification.service",
+    "systemd/copypaste-release-report-export.service",
+    "systemd/copypaste-release-subscription.service"
+  ],
+  "removed_files": [],
+  "schema_exact": true,
+  "all_five_component_outputs_identical": true,
+  "bootstrap_is_source_only_not_installed_release_tool": true,
+  "current_target_unit_or_tool_replaced": false
+}

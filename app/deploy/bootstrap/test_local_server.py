@@ -775,5 +775,480 @@ class NativePostgresPrefixTests(unittest.TestCase):
             b.PG = original
 
 
+class OwnedApplyEffects(ApplyEffects):
+    """Portable process double, not evidence of Linux/linker/systemd execution."""
+    def __init__(self):
+        super().__init__()
+        self.created, self.locks = [], 0
+        self.active, self.enabled, self.tool_major = False, False, 18
+        self.fail_account, self.fail_command, self.crash_command, self.fail_role = None, None, None, False
+        self.unknown_groups, self.group_overrides = set(), {}
+
+    def group_exists(self, name):
+        return name in self.accounts or name in self.unknown_groups
+
+    def add_account(self, name):
+        value = super().add_account(name)
+        self.created.append(name)
+        if name == self.fail_account:
+            raise b.BootstrapError('synthetic failure after account creation')
+        return value
+
+    def run(self, args, **kwargs):
+        if self.crash_command and self.crash_command in args and (self.crash_command != str(b.PG / 'bin/initdb') or '--version' not in args):
+            raise KeyboardInterrupt()
+        if self.fail_command and self.fail_command in args and (self.fail_command != str(b.PG / 'bin/initdb') or '--version' not in args):
+            raise b.BootstrapError('synthetic restricted command failure')
+        if self.fail_role and kwargs.get('data') and b'CREATE ROLE ' in kwargs['data']:
+            self.sql.append(kwargs['data'].decode())
+            raise b.BootstrapError('synthetic uncertainty after CREATE ROLE')
+        if args[0] == '/usr/bin/getent':
+            self.calls.append((args, kwargs))
+            account = self.accounts.get(args[2])
+            if account is None:
+                return 2, ''
+            group = self.group_overrides.get(args[2], {'gid': account['gid'], 'members': []})
+            return 0, args[2] + ':x:' + str(group['gid']) + ':' + ','.join(group['members']) + '\n'
+        if args[0] == '/usr/bin/systemctl':
+            if '--property=ActiveState' in args:
+                self.calls.append((args, kwargs))
+                return 0, 'ActiveState=' + ('active' if self.active else 'inactive') + '\nUnitFileState=' + ('enabled' if self.enabled else 'disabled') + '\n'
+            if args[1] in ('start', 'enable'):
+                self.active = self.active or args[1] == 'start'
+                self.enabled = self.enabled or args[1] == 'enable'
+        if args[0] == '/usr/sbin/runuser' and '--version' in args:
+            self.calls.append((args, kwargs))
+            return 0, f'PostgreSQL {self.tool_major}.6\n'
+        result = super().run(args, **kwargs)
+        if str(b.PG / 'bin/initdb') in args and '--version' not in args:
+            data = b.DB / 'data'
+            for name in b.OWNED_CLUSTER_DIRECTORIES:
+                (data / name).mkdir()
+            (data / 'PG_VERSION').write_text('18\n')
+            (data / 'postgresql.auto.conf').write_bytes(b'# synthetic initdb auto settings\n')
+            for path in data.iterdir():
+                path.chmod(0o700 if path.is_dir() else 0o600)
+        return result
+
+
+@contextmanager
+def fake_owned():
+    with fake_apply() as (legacy, _), ExitStack() as stack:
+        effects = OwnedApplyEffects()
+        bootstrap = b.OwnedBootstrap(effects, intranet_http=True)
+        proof = {'postgres_binaries_sha256': {n: 'a'*64 for n in ('postgres', 'initdb', 'psql', 'pg_isready', 'pg_config')},
+                 'systemd_major': 249, 'versions': {n: 'PostgreSQL 18.6' for n in ('postgres', 'initdb', 'psql', 'pg_isready', 'pg_config')},
+                 'control_path': str(b.PG / 'share/extension/pg_trgm.control'), 'control_sha256': 'b'*64,
+                 'launcher_path': str(b.PG / 'bin/psql'), 'launcher_sha256': 'c'*64,
+                 'native_sha256': {'/usr/sbin/runuser': 'd'*64}, 'library_pins': {'libpq.so': {'sha256': 'e'*64}},
+                 'dedicated_probe': 'all-five-tools-exact-root-versions-v1'}
+        stack.enter_context(mock.patch.object(bootstrap, 'toolchain_proof', side_effect=lambda: json.loads(json.dumps(proof))))
+        stack.enter_context(mock.patch.object(bootstrap, 'sync_events'))
+        if os.name == 'nt':
+            # Windows chmod cannot represent POSIX0600; normalize only this syscall double.
+            mode_bits = stat.S_IMODE
+            stack.enter_context(mock.patch.object(b.stat, 'S_IMODE', side_effect=lambda mode: 0o600 if stat.S_ISREG(mode) else mode_bits(mode)))
+        @contextmanager
+        def counted_lock():
+            effects.locks += 1
+            yield
+        bootstrap.locked = counted_lock
+        yield bootstrap, effects, proof
+
+
+def owned_begin(bootstrap):
+    plan = bootstrap.begin_plan()
+    return bootstrap.begin_owned(plan['plan_sha256'], True)['operation_id']
+
+
+def owned_next(bootstrap, operation):
+    plan = bootstrap.resume_plan(operation)
+    return bootstrap.exact_step_apply(operation, plan['step'], plan['plan_sha256'], True)
+
+
+def owned_to(bootstrap, operation, next_step):
+    for _ in range(12):
+        plan = bootstrap.resume_plan(operation)
+        if plan['next_step'] == next_step:
+            return plan
+        owned_next(bootstrap, operation)
+    raise AssertionError('Fixed owned step bound exceeded.')
+
+
+def owned_snapshot():
+    root = b.STATE.parent
+    return {str(p): (p.read_bytes() if p.is_file() else None, stat.S_IMODE(p.stat().st_mode), p.stat().st_ino)
+            for p in root.rglob('*')}
+
+
+class OwnedResumeTests(unittest.TestCase):
+    def test_fresh_inspect_begin_plan_and_resume_are_read_only_and_never_lock(self):
+        with fake_owned() as (bootstrap, effects, _):
+            before = owned_snapshot()
+            with mock.patch.object(b, 'write_new', side_effect=AssertionError('read attempted write')), \
+                    mock.patch.object(b, 'replace_receipt', side_effect=AssertionError('read attempted replace')):
+                plan = bootstrap.begin_plan()
+                self.assertEqual(bootstrap.inspect_failure()['status'], 'fresh')
+                self.assertEqual(bootstrap.resume_plan()['next_step'], 'begin-owned')
+            self.assertEqual(plan['protocol'], b.OWNED_PROTOCOL)
+            self.assertFalse(plan['writes'])
+            self.assertEqual(owned_snapshot(), before)
+            self.assertEqual(effects.locks, 0)
+            self.assertFalse(b.STATE.exists())
+
+    def test_begin_only_creates_anchored_operation_and_each_account_is_its_own_checkpoint(self):
+        with fake_owned() as (bootstrap, effects, _):
+            operation = owned_begin(bootstrap)
+            self.assertEqual(effects.created, [])
+            self.assertFalse(b.DB.exists())
+            self.assertEqual(list((b.STATE / 'events').iterdir()), [])
+            for index, name in enumerate(b.USERS):
+                plan = bootstrap.resume_plan(operation)
+                self.assertEqual((plan['step'], plan['account']), ('serviceaccounts', name))
+                result = owned_next(bootstrap, operation)
+                self.assertEqual(result['applied_account'], name)
+                self.assertEqual(effects.created, list(b.USERS[:index + 1]))
+                self.assertEqual(result['event_count'], (index + 1) * 2)
+            self.assertEqual(result['next_step'], 'dedicated-toolprobe')
+            self.assertFalse(b.DB.exists())
+            self.assertFalse(b.CONFIG.exists())
+            self.assertFalse(b.TLS.exists())
+
+    def test_five_accounts_lib14_probe_failure_has_same_pin_read_only_retry(self):
+        with fake_owned() as (bootstrap, effects, _):
+            operation = owned_begin(bootstrap)
+            owned_to(bootstrap, operation, 'dedicated-toolprobe')
+            effects.tool_major = 14
+            with self.assertRaises(b.BootstrapError):
+                owned_next(bootstrap, operation)
+            failed = bootstrap.inspect_failure()
+            self.assertEqual((failed['status'], failed['next_step']), ('failed-safe', 'dedicated-toolprobe'))
+            before, locks = owned_snapshot(), effects.locks
+            self.assertEqual(bootstrap.resume_plan(operation)['plan_sha256'], failed['plan_sha256'])
+            self.assertEqual(owned_snapshot(), before)
+            self.assertEqual(effects.locks, locks)
+            self.assertFalse(b.DB.exists())
+            effects.tool_major = 18
+            result = owned_next(bootstrap, operation)
+            self.assertEqual(result['next_step'], 'private-layout-secrets')
+            self.assertEqual(effects.created, list(b.USERS))
+            self.assertFalse(b.DB.exists())
+
+    def test_source_policy_prefix_control_launcher_and_library_drift_never_rebind(self):
+        for field in ('control_sha256', 'launcher_sha256', 'library_pins', 'versions'):
+            with self.subTest(field=field), fake_owned() as (bootstrap, effects, proof):
+                operation = owned_begin(bootstrap)
+                proof[field] = {} if isinstance(proof[field], dict) else 'f'*64
+                before = owned_snapshot()
+                with self.assertRaises(b.BootstrapError):
+                    bootstrap.resume_plan(operation)
+                self.assertEqual(owned_snapshot(), before)
+        for field, value in (('PG', Path('/opt/copypaste/tools/pgsql18.6-http2')), ('PUBLIC_IP', '192.0.2.1'),
+                             ('ALLOW_WRITABLE_FILESYSTEM_ROOT', True), ('OWNER', 'different-owner')):
+            with self.subTest(field=field), fake_owned() as (bootstrap, effects, _):
+                operation = owned_begin(bootstrap)
+                with mock.patch.object(b, field, value), self.assertRaises(b.BootstrapError):
+                    bootstrap.resume_plan(operation)
+        with fake_owned() as (bootstrap, _, _):
+            owned_begin(bootstrap)
+            source = bootstrap.source_policy()
+            with mock.patch.object(bootstrap, 'source_policy', return_value={**source, 'source_sha256': 'f'*64}), self.assertRaises(b.BootstrapError):
+                bootstrap.inspect_failure()
+
+    def test_operation_step_hash_confirm_and_locked_recomputation_are_exact(self):
+        with fake_owned() as (bootstrap, effects, _):
+            operation = owned_begin(bootstrap)
+            plan = bootstrap.resume_plan(operation)
+            for op, step, digest, confirm in ((None, plan['step'], plan['plan_sha256'], True),
+                                             ('f'*32, plan['step'], plan['plan_sha256'], True),
+                                             (operation, 'dbprovision', plan['plan_sha256'], True),
+                                             (operation, plan['step'], 'f'*64, True),
+                                             (operation, plan['step'], plan['plan_sha256'], False)):
+                with self.subTest(op=op, step=step, confirm=confirm), self.assertRaises(b.BootstrapError):
+                    bootstrap.exact_step_apply(op, step, digest, confirm)
+            self.assertEqual(effects.created, [])
+            @contextmanager
+            def change_under_lock():
+                (b.UNIT.parent / 'copypaste-release-api.service.d').mkdir()
+                yield
+            bootstrap.locked = change_under_lock
+            with self.assertRaises(b.BootstrapError):
+                bootstrap.exact_step_apply(operation, plan['step'], plan['plan_sha256'], True)
+            self.assertEqual(effects.created, [])
+
+    def test_stale_account_plan_cannot_create_next_account_but_fresh_completed_step_only_verifies(self):
+        with fake_owned() as (bootstrap, effects, _):
+            operation = owned_begin(bootstrap)
+            old = bootstrap.resume_plan(operation)
+            owned_next(bootstrap, operation)
+            with self.assertRaises(b.BootstrapError):
+                bootstrap.exact_step_apply(operation, old['step'], old['plan_sha256'], True)
+            self.assertEqual(effects.created, [b.USERS[0]])
+            owned_to(bootstrap, operation, 'dedicated-toolprobe')
+            plan = bootstrap.resume_plan(operation, 'serviceaccounts')
+            before = owned_snapshot()
+            result = bootstrap.exact_step_apply(operation, plan['step'], plan['plan_sha256'], True)
+            self.assertEqual(result['status'], 'verified-complete')
+            self.assertFalse(result['writes'])
+            self.assertEqual(owned_snapshot(), before)
+            self.assertEqual(effects.created, list(b.USERS))
+
+    def test_all_six_steps_complete_reuse_manifest_sql_and_http_without_tls_or_mode_changes(self):
+        with fake_owned() as (bootstrap, effects, _):
+            existing = b.CONFIG.parent.parent
+            existing.mkdir(mode=0o755)
+            baseline = b.OwnedBootstrap.metadata(existing)
+            operation = owned_begin(bootstrap)
+            for _ in range(10):
+                owned_next(bootstrap, operation)
+            result = bootstrap.resume_plan(operation)
+            self.assertEqual(result['status'], 'complete')
+            self.assertEqual(result['completed_steps'], list(b.OWNED_STEPS))
+            self.assertIsNone(result['next_step'])
+            self.assertEqual(b.OwnedBootstrap.metadata(existing), baseline)
+            self.assertFalse(b.TLS.exists())
+            self.assertTrue(effects.active and effects.enabled)
+            self.assertEqual(sum('CREATE ROLE copypaste_migrator' in s for s in effects.sql), 1)
+            self.assertEqual((b.DB / 'data/postgresql.conf').read_bytes(), b.postgres_config(intranet_http=True))
+            self.assertIn(b'hostnossl', (b.DB / 'data/pg_hba.conf').read_bytes())
+            private = json.loads((b.STATE / 'secrets.json').read_bytes())
+            for name, data in b.configurations(private, intranet_http=True).items():
+                self.assertEqual((b.CONFIG / name).read_bytes(), data)
+            before, calls = owned_snapshot(), len(effects.calls)
+            for step in b.OWNED_STEPS:
+                plan = bootstrap.resume_plan(operation, step)
+                bootstrap.exact_step_apply(operation, step, plan['plan_sha256'], True)
+            self.assertEqual(owned_snapshot(), before)
+            mutating = [a for a, _ in effects.calls[calls:] if len(a) > 1 and a[1] in ('start', 'enable', 'daemon-reload')]
+            self.assertEqual(mutating, [])
+            self.assertFalse(any(a[0] == '/usr/bin/openssl' for a, _ in effects.calls))
+            public = json.dumps(result)
+            for secret in private.values():
+                self.assertNotIn(secret, public)
+
+    def test_mutating_started_without_complete_is_unknown_at_every_phase_and_never_replayed(self):
+        for step in ('serviceaccounts', 'private-layout-secrets', 'initdb-configunit', 'dbprovision', 'configfinalize'):
+            with self.subTest(step=step), fake_owned() as (bootstrap, effects, _):
+                operation = owned_begin(bootstrap)
+                plan = owned_to(bootstrap, operation, step)
+                receipt, _ = bootstrap.read_owned()
+                bootstrap.append_event(receipt, step, plan['account'], 'step_started', {})
+                before, created = owned_snapshot(), list(effects.created)
+                failed = bootstrap.inspect_failure()
+                self.assertEqual(failed['status'], 'unknown')
+                self.assertTrue(failed['manual_steps_required'])
+                self.assertFalse(failed['executable'])
+                self.assertIsNone(failed['next_step'])
+                with self.assertRaises(b.BootstrapError):
+                    bootstrap.exact_step_apply(operation, step, failed['plan_sha256'], True)
+                self.assertEqual(owned_snapshot(), before)
+                self.assertEqual(effects.created, created)
+
+    def test_failed_account_secret_initdb_sql_or_finalize_remains_unknown_with_private_files_intact(self):
+        for step in ('serviceaccounts', 'private-layout-secrets', 'initdb-configunit', 'dbprovision', 'configfinalize'):
+            with self.subTest(step=step), fake_owned() as (bootstrap, effects, _):
+                operation = owned_begin(bootstrap)
+                plan = owned_to(bootstrap, operation, step)
+                if step == 'serviceaccounts':
+                    effects.fail_account = plan['account']
+                elif step == 'private-layout-secrets':
+                    real = b.write_new
+                    def secret_failure(path, *args, **kwargs):
+                        if Path(path).name == 'bootstrap-password':
+                            raise OSError('synthetic secret interruption')
+                        return real(path, *args, **kwargs)
+                    patch = mock.patch.object(b, 'write_new', side_effect=secret_failure)
+                elif step == 'initdb-configunit':
+                    effects.fail_command = str(b.PG / 'bin/initdb')
+                elif step == 'dbprovision':
+                    effects.fail_command = 'start'
+                else:
+                    effects.fail_command = 'enable'
+                with (patch if step == 'private-layout-secrets' else ExitStack()):
+                    with self.assertRaises(b.BootstrapError):
+                        bootstrap.exact_step_apply(operation, step, plan['plan_sha256'], True)
+                result = bootstrap.inspect_failure()
+                self.assertEqual((result['status'], result['failed_step']), ('unknown', step))
+                before = owned_snapshot()
+                with self.assertRaises(b.BootstrapError):
+                    bootstrap.exact_step_apply(operation, step, result['plan_sha256'], True)
+                self.assertEqual(owned_snapshot(), before)
+
+    def test_started_role_creation_failure_is_unknown_and_never_recreates_roles(self):
+        with fake_owned() as (bootstrap, effects, _):
+            operation = owned_begin(bootstrap)
+            plan = owned_to(bootstrap, operation, 'dbprovision')
+            effects.fail_role = True
+            with self.assertRaises(b.BootstrapError):
+                bootstrap.exact_step_apply(operation, 'dbprovision', plan['plan_sha256'], True)
+            result = bootstrap.inspect_failure()
+            self.assertEqual(result['status'], 'unknown')
+            count = sum('CREATE ROLE ' in sql for sql in effects.sql)
+            with self.assertRaises(b.BootstrapError):
+                bootstrap.exact_step_apply(operation, 'dbprovision', result['plan_sha256'], True)
+            self.assertEqual(sum('CREATE ROLE ' in sql for sql in effects.sql), count)
+
+    def test_readonly_probe_started_without_complete_can_retry_but_crashed_initdb_cannot(self):
+        for step in ('dedicated-toolprobe', 'initdb-configunit'):
+            with self.subTest(step=step), fake_owned() as (bootstrap, effects, _):
+                operation = owned_begin(bootstrap)
+                plan = owned_to(bootstrap, operation, step)
+                effects.crash_command = '--version' if step == 'dedicated-toolprobe' else str(b.PG / 'bin/initdb')
+                with self.assertRaises(KeyboardInterrupt):
+                    bootstrap.exact_step_apply(operation, step, plan['plan_sha256'], True)
+                effects.crash_command = None
+                result = bootstrap.inspect_failure()
+                self.assertEqual(result['executable'], step == 'dedicated-toolprobe')
+                if result['executable']:
+                    owned_next(bootstrap, operation)
+                    self.assertEqual(bootstrap.resume_plan(operation)['next_step'], 'private-layout-secrets')
+
+    def test_missing_or_orphan_tampered_event_and_receipt_anchor_are_never_repaired(self):
+        for kind in ('missing', 'orphan', 'tamper', 'anchor', 'orphan-complete', 'dependency', 'omitted-account'):
+            with self.subTest(kind=kind), fake_owned() as (bootstrap, effects, _):
+                operation = owned_begin(bootstrap)
+                owned_next(bootstrap, operation)
+                receipt, events = bootstrap.read_owned()
+                directory = b.STATE / 'events'
+                if kind == 'missing':
+                    (directory / '00000001.json').unlink()
+                elif kind == 'orphan':
+                    (directory / '00000003.json').write_bytes(b'{}\n')
+                elif kind == 'anchor':
+                    receipt['event_head'] = 'f'*64
+                    (b.STATE / 'receipt.json').write_bytes(b.canonical(receipt))
+                else:
+                    if kind == 'tamper':
+                        events[0]['previous'] = 'f'*64
+                    elif kind == 'orphan-complete':
+                        events[0]['event'] = 'step_complete'
+                    elif kind == 'dependency':
+                        events[0]['step'] = 'dbprovision'
+                    else:
+                        events[1]['evidence']['users'] = {}
+                    previous = '0'*64
+                    for n, event in enumerate(events, 1):
+                        if kind != 'tamper':
+                            event['previous'] = previous
+                        data = b.canonical(event)
+                        (directory / f'{n:08d}.json').write_bytes(data)
+                        previous = b.sha(data)
+                    receipt['event_head'] = previous
+                    (b.STATE / 'receipt.json').write_bytes(b.canonical(receipt))
+                before = owned_snapshot()
+                with self.assertRaises(b.BootstrapError):
+                    bootstrap.resume_plan(operation)
+                self.assertEqual(owned_snapshot(), before)
+
+    def test_unknown_existing_targets_accounts_groups_units_dropins_and_release_current_refused(self):
+        for kind in ('directory', 'account', 'group', 'unit', 'dropin', 'release-current', 'active', 'release-state', 'port'):
+            with self.subTest(kind=kind), fake_owned() as (bootstrap, effects, _):
+                if kind == 'account':
+                    effects.accounts[b.USERS[0]] = {'owner': 'unknown'}
+                elif kind == 'group':
+                    effects.unknown_groups.add(b.USERS[0])
+                elif kind == 'port':
+                    effects.listening = 'LISTEN 0 10 127.0.0.1:18432 0.0.0.0:*'
+                    original = effects.run
+                    def listening(args, **kwargs):
+                        return (0, effects.listening) if args[0] == '/usr/bin/ss' else original(args, **kwargs)
+                    effects.run = listening
+                else:
+                    path = {'directory': b.DB, 'unit': b.UNIT, 'dropin': b.UNIT.parent / 'service.d',
+                            'release-current': b.RELEASE_ROOT / 'current', 'active': b.CONFIG.parent.parent / 'active',
+                            'release-state': b.RELEASE_STATE}[kind]
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.mkdir()
+                before = owned_snapshot()
+                with self.assertRaises(b.BootstrapError):
+                    bootstrap.begin_plan()
+                self.assertEqual(owned_snapshot(), before)
+                self.assertEqual(effects.locks, 0)
+
+    def test_completed_secret_missing_account_parent_unit_or_cluster_drift_refused_without_recreate(self):
+        for kind in ('secret-missing', 'secret-tamper', 'account', 'group-gid', 'group-members', 'parent', 'unit', 'dropin', 'cluster', 'config'):
+            with self.subTest(kind=kind), fake_owned() as (bootstrap, effects, _):
+                operation = owned_begin(bootstrap)
+                owned_to(bootstrap, operation, 'dbprovision' if kind != 'config' else 'configfinalize')
+                if kind == 'secret-missing':
+                    (b.STATE / 'secrets.json').unlink()
+                elif kind == 'secret-tamper':
+                    (b.STATE / 'secrets.json').write_bytes(b'{}\n')
+                elif kind == 'account':
+                    effects.accounts[b.USERS[0]]['owner'] = 'unknown'
+                elif kind.startswith('group-'):
+                    effects.group_overrides[b.USERS[0]] = {'gid': effects.accounts[b.USERS[0]]['gid'] + (1 if kind == 'group-gid' else 0),
+                                                          'members': ['unknown'] if kind == 'group-members' else []}
+                elif kind == 'parent':
+                    # Inode substitution is portable even when Windows ignores chmod bits.
+                    original = b.UNIT.parent.with_name('original-units')
+                    b.UNIT.parent.rename(original)
+                    b.UNIT.parent.mkdir()
+                    (original / b.UNIT.name).rename(b.UNIT)
+                elif kind == 'unit':
+                    b.UNIT.write_bytes(b'unknown unit')
+                elif kind == 'dropin':
+                    (b.UNIT.parent / 'copypaste-db.service.d').mkdir()
+                elif kind == 'cluster':
+                    (b.DB / 'data/unknown-directory').mkdir()
+                else:
+                    (b.CONFIG / 'api.env').write_bytes(b'unknown private config')
+                before = owned_snapshot()
+                with self.assertRaises(b.BootstrapError):
+                    bootstrap.resume_plan(operation)
+                self.assertEqual(owned_snapshot(), before)
+
+    def test_legacy_receipt_inspect_never_probes_adopts_resumes_or_writes(self):
+        for phase in ('incomplete', 'complete'):
+            with self.subTest(phase=phase), fake_owned() as (bootstrap, effects, _):
+                b.STATE.mkdir()
+                (b.STATE / 'receipt.json').write_bytes(b.canonical({'format': 1, 'owner': b.OWNER, 'phase': phase}))
+                before = owned_snapshot()
+                with mock.patch.object(bootstrap, 'toolchain_proof', side_effect=AssertionError('legacy tool rebind')):
+                    value = bootstrap.inspect_failure()
+                    self.assertEqual(value['status'], 'legacy-unproven')
+                    self.assertFalse(value['adoption_supported'])
+                    with self.assertRaises(b.BootstrapError):
+                        bootstrap.exact_step_apply('a'*32, 'serviceaccounts', 'a'*64, True)
+                self.assertEqual(owned_snapshot(), before)
+                self.assertEqual(effects.locks, 0)
+
+    def test_nonroot_nonlinux_writes_and_https_owned_protocol_refused(self):
+        with fake_owned() as (bootstrap, effects, _):
+            plan = bootstrap.begin_plan()
+            for platform, uid in (('win32', 0), ('linux', 1000)):
+                with mock.patch.object(b.sys, 'platform', platform), mock.patch.object(b.os, 'geteuid', return_value=uid, create=True):
+                    with self.assertRaises(b.BootstrapError):
+                        bootstrap.begin_owned(plan['plan_sha256'], True)
+                    with self.assertRaises(b.BootstrapError):
+                        bootstrap.exact_step_apply('a'*32, 'serviceaccounts', 'a'*64, True)
+            self.assertEqual(effects.locks, 0)
+            bootstrap.intranet_http = False
+            with self.assertRaises(b.BootstrapError):
+                bootstrap.begin_plan()
+
+    def test_new_cli_actions_consume_exact_operation_step_hash_confirm_and_preserve_legacy_dispatch(self):
+        actions = (('begin-plan', 'begin_plan'), ('begin-owned', 'begin_owned'), ('inspect-failure', 'resume_plan'),
+                   ('resume-plan', 'resume_plan'), ('exact-step-apply', 'exact_step_apply'))
+        original_pg, original_policy = b.PG, b.ALLOW_WRITABLE_FILESYSTEM_ROOT
+        try:
+            for action, method in actions:
+                with self.subTest(action=action), mock.patch.object(b.OwnedBootstrap, method, return_value={'status': 'synthetic'}) as target, \
+                        mock.patch('sys.stdout', io.StringIO()), mock.patch.object(b.Bootstrap, 'apply', side_effect=AssertionError('legacy dispatch')):
+                    args = [action, '--intranet-http', '--operation-id', 'a'*32, '--step', 'dbprovision', '--plan-sha256', 'b'*64, '--confirm']
+                    self.assertEqual(b.main(args), 0)
+                    if action == 'begin-owned':
+                        target.assert_called_once_with('b'*64, True)
+                    elif action == 'exact-step-apply':
+                        target.assert_called_once_with('a'*32, 'dbprovision', 'b'*64, True)
+                    elif action != 'begin-plan':
+                        target.assert_called_once_with('a'*32, 'dbprovision')
+            with mock.patch.object(b.Bootstrap, 'apply', return_value={'status': 'legacy'}) as legacy, mock.patch('sys.stdout', io.StringIO()):
+                self.assertEqual(b.main(['apply', '--plan-sha256', 'c'*64, '--confirm']), 0)
+                legacy.assert_called_once_with('c'*64, True)
+        finally:
+            b.PG, b.ALLOW_WRITABLE_FILESYSTEM_ROOT = original_pg, original_policy
+
+
 if __name__ == '__main__':
     unittest.main()

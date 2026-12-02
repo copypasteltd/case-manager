@@ -159,5 +159,25 @@ class IntranetNginxTests(unittest.TestCase):
         self.assertTrue(catalog.deployment_endpoint(explicit)['is_ipv4'])
 
 
+class OrdinaryDatabaseDependencyTests(unittest.TestCase):
+    def test_only_four_future_units_add_exact_database_after_and_requires(self):
+        from unittest.mock import patch
+        ordinary = {'api', 'notification', 'subscription', 'report-export'}
+        self.assertEqual(catalog.DB_DEPENDENT_SERVICES, frozenset(ordinary))
+        for name in catalog.SERVICES:
+            with self.subTest(name=name):
+                rendered = catalog.render(name)
+                with patch.object(catalog, 'DB_DEPENDENT_SERVICES', frozenset()):
+                    legacy = catalog.render(name)
+                if name in ordinary:
+                    self.assertEqual(rendered, legacy.replace('After=network-online.target\n',
+                                     'After=network-online.target copypaste-db.service\n')
+                                     .replace('RequiresMountsFor=/opt/copypaste /etc/copypaste\n\n',
+                                     'RequiresMountsFor=/opt/copypaste /etc/copypaste\nRequires=copypaste-db.service\n'))
+                else:
+                    self.assertEqual(rendered, legacy)
+                    self.assertNotIn('copypaste-db.service', rendered)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,62 @@
+{
+  "increment": 173,
+  "passed": false,
+  "archive_sha256": "be928d1857a7bbe897b152f1328741f6a1ec3048ae5dd94ff44f2f6673ce6751",
+  "output": "/home/carzygod/case-manager-checks/173-initial",
+  "checks": [
+    {
+      "step": "release",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 106,
+      "skipped": 0,
+      "elapsed_seconds": 6.891,
+      "log_sha256": "f5e77dae63e6e0588123321391a46718f292fe2b2beb1c00db84018778576360",
+      "log": "/home/carzygod/case-manager-checks/173-initial/release.log"
+    },
+    {
+      "step": "bootstrap",
+      "exit_code": 1,
+      "passed": false,
+      "tests": 55,
+      "skipped": 0,
+      "elapsed_seconds": 4.75,
+      "log_sha256": "d66c2793e898f3afc17c6b7027932de27227d6403697bfcc35d29da16453230d",
+      "log": "/home/carzygod/case-manager-checks/173-initial/bootstrap.log"
+    },
+    {
+      "step": "runner",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 12,
+      "skipped": 0,
+      "elapsed_seconds": 0.124,
+      "log_sha256": "f2437a731ead6f028d372fe225075d87bfccda9f6ab1087031fd37c4c2d85e9a",
+      "log": "/home/carzygod/case-manager-checks/173-initial/runner.log"
+    },
+    {
+      "step": "state",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 21,
+      "skipped": 0,
+      "elapsed_seconds": 0.27,
+      "log_sha256": "e0ff072619ae147e2b159168803bef2e00d2f3823f95cae1c9f494eccd0ff6d7",
+      "log": "/home/carzygod/case-manager-checks/173-initial/state.log"
+    },
+    {
+      "step": "wave",
+      "exit_code": 0,
+      "passed": true,
+      "tests": 7,
+      "skipped": 0,
+      "elapsed_seconds": 0.117,
+      "log_sha256": "2b5457f5566c38b78410b7f2cadd706338191e761f56d784a3d57f09b9cd87d1",
+      "log": "/home/carzygod/case-manager-checks/173-initial/wave.log"
+    }
+  ],
+  "production_services_or_database_touched": false,
+  "local_virtualization": false,
+  "real_model_or_business_acceptance": false,
+  "uid": 1000
+}

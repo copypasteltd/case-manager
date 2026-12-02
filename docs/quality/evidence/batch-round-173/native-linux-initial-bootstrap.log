@@ -1,0 +1,101 @@
+test_concurrent_owner_and_changed_inode_or_unsafe_lock_are_refused (test_local_server.BootstrapLockBoundaryTests) ... ok
+test_lock_uses_secure_run_parent_and_writes_only_new_owned_marker (test_local_server.BootstrapLockBoundaryTests) ... ok
+test_only_exact_existing_owned_marker_is_reused_without_truncation (test_local_server.BootstrapLockBoundaryTests) ... ok
+test_writable_symlinked_or_nonroot_ancestors_still_fail_before_lock_open (test_local_server.BootstrapLockBoundaryTests) ... ok
+test_explicit_http_configuration_has_no_tls_and_dedicated_loopback_scram (test_local_server.IntranetBootstrapTests) ... ok
+test_http_apply_and_replay_create_zero_tls_and_do_not_chmod_existing_paths (test_local_server.IntranetBootstrapTests) ... ok
+test_http_plan_ignores_unowned_tls_and_only_inventories_http_port (test_local_server.IntranetBootstrapTests) ... ok
+test_no_tls_database_transport_requires_explicit_flag_and_loopback (test_local_server.IntranetBootstrapTests) ... ok
+test_root777_exception_is_explicit_exact_and_never_applies_to_descendants (test_local_server.IntranetBootstrapTests) ... ok
+test_apply_rechecks_controller_state_after_reviewed_plan (test_local_server.LocalBootstrapTests) ... ok
+test_apply_requires_explicit_plan_and_confirmation_before_effects (test_local_server.LocalBootstrapTests) ... ok
+test_as_user_ca_refusal_prevents_database_initialization_or_start (test_local_server.LocalBootstrapTests) ... ok
+test_certificate_generation_keeps_ca_and_db_keys_separate (test_local_server.LocalBootstrapTests) ... ok
+test_changed_plan_refuses_before_creating_any_target (test_local_server.LocalBootstrapTests) ... ok
+test_cli_unexpected_failure_has_no_traceback_or_secret (test_local_server.LocalBootstrapTests) ... ok
+test_configuration_is_exact_controller_file_set_and_no_broker (test_local_server.LocalBootstrapTests) ... ok
+test_database_verification_refuses_missing_pg_trgm (test_local_server.LocalBootstrapTests) ... ok
+test_effective_unit_fragment_or_dropin_change_is_refused (test_local_server.LocalBootstrapTests) ... ok
+test_existing_account_group_unit_or_port_is_refused (test_local_server.LocalBootstrapTests) ... ok
+test_fixed_database_identity_rejects_sql_and_uri_injection (test_local_server.LocalBootstrapTests) ... ok
+test_fresh_refuses_unit_dropins_even_when_unit_is_not_found (test_local_server.LocalBootstrapTests) ... ok
+test_fresh_rejects_controller_pointers_state_and_other_configuration (test_local_server.LocalBootstrapTests) ... ok
+test_incomplete_receipt_is_preserved_and_not_resumed (test_local_server.LocalBootstrapTests) ... ok
+test_owned_database_service_never_starts_global_postgres (test_local_server.LocalBootstrapTests) ... ok
+test_plan_is_read_only_and_contains_no_secret_material (test_local_server.LocalBootstrapTests) ... ok
+test_private_env_runtime_and_migration_same_db_different_user (test_local_server.LocalBootstrapTests) ... ok
+test_psql_password_stays_in_environment_not_arguments (test_local_server.LocalBootstrapTests) ... ok
+test_public_dependency_mode_refuses_private_ancestor_before_writes (test_local_server.LocalBootstrapTests) ... ok
+test_roles_have_no_admin_privileges_and_plaintext_not_in_sql (test_local_server.LocalBootstrapTests) ... ok
+test_scram_contains_no_plaintext_and_verifies_independently (test_local_server.LocalBootstrapTests) ... ok
+test_sensitive_subprocess_failure_never_echoes_stderr_or_argv (test_local_server.LocalBootstrapTests) ... ok
+test_successful_apply_and_complete_receipt_replay_do_not_restart_or_recreate (test_local_server.LocalBootstrapTests) ... ok
+test_unknown_existing_directory_is_not_adopted (test_local_server.LocalBootstrapTests) ... ok
+test_service_copy_prefix_is_explicit_and_policy_bound (test_local_server.NativePostgresPrefixTests) ... ok
+test_all_six_steps_complete_reuse_manifest_sql_and_http_without_tls_or_mode_changes (test_local_server.OwnedResumeTests) ... ok
+test_begin_only_creates_anchored_operation_and_each_account_is_its_own_checkpoint (test_local_server.OwnedResumeTests) ... ok
+test_completed_secret_missing_account_parent_unit_or_cluster_drift_refused_without_recreate (test_local_server.OwnedResumeTests) ... test_failed_account_secret_initdb_sql_or_finalize_remains_unknown_with_private_files_intact (test_local_server.OwnedResumeTests) ... test_five_accounts_lib14_probe_failure_has_same_pin_read_only_retry (test_local_server.OwnedResumeTests) ... ok
+test_fresh_inspect_begin_plan_and_resume_are_read_only_and_never_lock (test_local_server.OwnedResumeTests) ... ok
+test_legacy_receipt_inspect_never_probes_adopts_resumes_or_writes (test_local_server.OwnedResumeTests) ... ok
+test_missing_or_orphan_tampered_event_and_receipt_anchor_are_never_repaired (test_local_server.OwnedResumeTests) ... ok
+test_mutating_started_without_complete_is_unknown_at_every_phase_and_never_replayed (test_local_server.OwnedResumeTests) ... ok
+test_new_cli_actions_consume_exact_operation_step_hash_confirm_and_preserve_legacy_dispatch (test_local_server.OwnedResumeTests) ... ok
+test_nonroot_nonlinux_writes_and_https_owned_protocol_refused (test_local_server.OwnedResumeTests) ... ok
+test_operation_step_hash_confirm_and_locked_recomputation_are_exact (test_local_server.OwnedResumeTests) ... ok
+test_readonly_probe_started_without_complete_can_retry_but_crashed_initdb_cannot (test_local_server.OwnedResumeTests) ... test_source_policy_prefix_control_launcher_and_library_drift_never_rebind (test_local_server.OwnedResumeTests) ... ok
+test_stale_account_plan_cannot_create_next_account_but_fresh_completed_step_only_verifies (test_local_server.OwnedResumeTests) ... ok
+test_started_role_creation_failure_is_unknown_and_never_recreates_roles (test_local_server.OwnedResumeTests) ... ok
+test_unknown_existing_targets_accounts_groups_units_dropins_and_release_current_refused (test_local_server.OwnedResumeTests) ... ok
+test_native_runtime_process_gets_no_inherited_service_options_loader_or_secret_output (test_local_server.RuntimePsqlBoundaryTests) ... ok
+test_runtime_destination_and_percent_decoded_values_are_explicit_not_conninfo (test_local_server.RuntimePsqlBoundaryTests) ... ok
+test_runtime_parser_rejects_overrides_duplicates_controls_and_ambiguous_destinations_before_effects (test_local_server.RuntimePsqlBoundaryTests) ... ok
+test_runtime_process_and_parse_failures_emit_only_fixed_non_secret_diagnoses (test_local_server.RuntimePsqlBoundaryTests) ... ok
+
+======================================================================
+ERROR: test_completed_secret_missing_account_parent_unit_or_cluster_drift_refused_without_recreate (test_local_server.OwnedResumeTests) (kind='secret-missing')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/test_local_server.py", line 1198, in test_completed_secret_missing_account_parent_unit_or_cluster_drift_refused_without_recreate
+    bootstrap.resume_plan(operation)
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 959, in resume_plan
+    self.verify_owned_inventory(evidence, completed)
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 902, in verify_owned_inventory
+    require(self.metadata(path) == expected, 'Completed owned artifact is missing, changed or replaced; never recreate it.')
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 758, in metadata
+    info = path.lstat()
+  File "/usr/lib/python3.10/pathlib.py", line 1222, in lstat
+    return self.stat(follow_symlinks=False)
+  File "/usr/lib/python3.10/pathlib.py", line 1097, in stat
+    return self._accessor.stat(self, follow_symlinks=follow_symlinks)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpcts16x6b/state/secrets.json'
+
+======================================================================
+ERROR: test_failed_account_secret_initdb_sql_or_finalize_remains_unknown_with_private_files_intact (test_local_server.OwnedResumeTests) (step='initdb-configunit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/test_local_server.py", line 1070, in test_failed_account_secret_initdb_sql_or_finalize_remains_unknown_with_private_files_intact
+    result = bootstrap.inspect_failure()
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 946, in inspect_failure
+    return self.resume_plan()
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 959, in resume_plan
+    self.verify_owned_inventory(evidence, completed)
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 935, in verify_owned_inventory
+    self.dedicated_probe()
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/local_server.py", line 1004, in dedicated_probe
+    _, raw = self.effects.run(['/usr/sbin/runuser', '-u', 'copypaste-db', '--', str(PG / 'bin' / name), '--version'])
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/test_local_server.py", line 801, in run
+    raise b.BootstrapError('synthetic restricted command failure')
+local_bootstrap.BootstrapError: synthetic restricted command failure
+
+======================================================================
+FAIL: test_readonly_probe_started_without_complete_can_retry_but_crashed_initdb_cannot (test_local_server.OwnedResumeTests) (step='initdb-configunit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/carzygod/case-manager-checks/173-initial/app/deploy/bootstrap/test_local_server.py", line 1101, in test_readonly_probe_started_without_complete_can_retry_but_crashed_initdb_cannot
+    self.assertEqual(result['executable'], step == 'dedicated-toolprobe')
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 55 tests in 4.573s
+
+FAILED (failures=1, errors=2)

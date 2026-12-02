@@ -617,6 +617,44 @@ class ConfigurationTests(Fixture):
         self.assertIn('proxy_buffering off', catalog.nginx_site('case.example.invalid'))
 
 
+class SelectedUnitCompatibilityTests(Fixture):
+    def test_legacy_selected_bytes_remain_valid_but_future_package_requires_reviewed_installation(self):
+        from unittest.mock import patch
+        self.package('future-units')
+        config = {'units': ['api', 'notification'], 'hostname': '192.168.196.204',
+                  'transport': 'intranet-http', 'listen_address': '192.168.196.204', 'http_port': 18480, 'api_port': 18440}
+        root = self.base / 'input-future-units'
+        self.paths.nginx.write_text(catalog.nginx_http_site(config))
+        legacy = {}
+        with patch.object(catalog, 'DB_DEPENDENT_SERVICES', frozenset()):
+            for name in config['units']:
+                legacy[name] = catalog.render(name).encode()
+        for name, raw in legacy.items():
+            (self.paths.units / catalog.unit(name)).write_bytes(raw)
+        effects = NativeEffects(intranet_http=True)
+        effects.run = lambda *args, **kwargs: self.fail('preflight must refuse before any native invocation')
+        with patch('controller.secure'):
+            with self.assertRaisesRegex(ReleaseError, 'Installed unit differs'):
+                effects.preflight(root, config, self.paths)
+        for name, raw in legacy.items():
+            self.assertEqual((self.paths.units / catalog.unit(name)).read_bytes(), raw)
+            (root / 'systemd' / catalog.unit(name)).write_bytes(raw)
+        # This older package owns its own immutable inventory; never use today's renderer as its authority.
+        manifest = json.loads((root / 'release.json').read_bytes())
+        manifest['files'] = inventory(root)
+        (root / 'release.json').write_bytes(canonical(manifest))
+        verify_tree(root, digest(canonical(manifest)))
+        recorded = []
+        def run(command, *args, **kwargs):
+            recorded.append(command)
+            return ''
+        effects.run = run
+        with patch('controller.secure'):
+            effects.preflight(root, config, self.paths)
+        self.assertTrue(recorded)
+        self.assertFalse(any(command[0] == '/usr/bin/systemctl' for command in recorded))
+
+
 class NativeCommandBoundaryTests(unittest.TestCase):
     def test_migration_password_is_not_a_process_argument_or_public_error(self):
         effect = NativeEffects()

@@ -688,11 +688,435 @@ class Bootstrap:
                 'next_step': 'Use the release controller for reviewed stage/migrate/activate; initialize the administrator separately through platform bootstrap stdin.'}
 
 
+PRIVATE_SHAPE = {'app': '0'*64, 'migrator': '0'*64, 'cursor': 'x'*64, 'mfa': 'x'*44}
+OWNED_PROTOCOL = 'owned-resume-v1'
+OWNED_CLUSTER_DIRECTORIES = ('base', 'global', 'pg_commit_ts', 'pg_dynshmem', 'pg_logical', 'pg_multixact',
+                             'pg_notify', 'pg_replslot', 'pg_serial', 'pg_snapshots', 'pg_stat', 'pg_stat_tmp',
+                             'pg_subtrans', 'pg_tblspc', 'pg_twophase', 'pg_wal', 'pg_xact')
+OWNED_STEPS = ('serviceaccounts', 'dedicated-toolprobe', 'private-layout-secrets',
+               'initdb-configunit', 'dbprovision', 'configfinalize')
+
+
+class OwnedBootstrap(Bootstrap):
+    """Future fresh HTTP operations only; legacy apply remains a separate protocol.
+
+    One serviceaccounts apply creates one account checkpoint. An interrupted mutation
+    is never inferred complete from its artifacts. There is no adopt/reset API.
+    """
+    def source_policy(self):
+        require(self.intranet_http, 'Owned resume supports explicit intranet HTTP only; other transports require manual steps.')
+        return {**self.policy(), 'protocol': OWNED_PROTOCOL, 'owner': OWNER,
+                'source_sha256': file_sha(__file__),
+                'pg_native_sha256': file_sha(shared_psql_environment.__code__.co_filename),
+                'targets': [str(p) for p in self.owned_targets()], 'users': list(USERS),
+                'ports': [DB_PORT, API_PORT, HTTP_PORT], 'public_ip': PUBLIC_IP,
+                'release_guards': [str(RELEASE_ROOT / 'current'), str(CONFIG.parent.parent / 'active'), str(RELEASE_STATE)]}
+
+    def toolchain_proof(self):
+        proof = self.prerequisites()
+        versions = {}
+        for name in ('postgres', 'initdb', 'psql', 'pg_isready', 'pg_config'):
+            _, raw = self.effects.run([str(PG / 'bin' / name), '--version'])
+            versions[name] = raw.strip()
+        _, shared = self.effects.run([str(PG / 'bin/pg_config'), '--sharedir'])
+        control = Path(shared.strip()) / 'extension/pg_trgm.control'
+        require('..' not in control.parts and control.is_relative_to(PG), 'Unreviewed PostgreSQL control path refused.')
+        public_access_chain(control)
+        native = {}
+        for name in ('/usr/sbin/runuser', '/usr/sbin/useradd', '/usr/bin/systemctl', '/usr/bin/ss', '/usr/bin/getent'):
+            secure_chain(Path(name))
+            native[name] = file_sha(name)
+        return {**proof, 'versions': versions, 'control_path': str(control), 'control_sha256': file_sha(control),
+                'launcher_path': str(PG / 'bin/psql'), 'launcher_sha256': file_sha(PG / 'bin/psql'),
+                'native_sha256': native, 'library_pins': self.library_pins(),
+                'dedicated_probe': 'all-five-tools-exact-root-versions-v1'}
+
+    def library_pins(self):
+        # Loader inputs are pinned too: fixing libpq in-place is not a same-pin retry.
+        pins = {}
+        for directory in (PG / 'lib', PG / 'lib64'):
+            if not directory.exists():
+                continue
+            secure_chain(directory)
+            for path in sorted(directory.rglob('*')):
+                require(len(pins) < 4096, 'PostgreSQL library inventory exceeds the reviewed bound.')
+                if path.is_symlink():
+                    target = path.resolve(strict=True)
+                    require(target.is_relative_to(PG), 'External PostgreSQL library link refused.')
+                    public_access_chain(target)
+                    pins[str(path)] = {'link': os.readlink(path), 'sha256': file_sha(target)}
+                elif path.is_file():
+                    public_access_chain(path)
+                    pins[str(path)] = {'sha256': file_sha(path)}
+                else:
+                    secure_chain(path)
+        return pins
+
+    @staticmethod
+    def metadata(path):
+        path = Path(path)
+        try:
+            info = path.lstat()
+            require(stat.S_ISREG(info.st_mode) or stat.S_ISDIR(info.st_mode), 'Unknown owned path type refused.')
+            require(not stat.S_ISREG(info.st_mode) or info.st_nlink == 1, 'Hard-linked owned file refused.')
+            value = {'uid': info.st_uid, 'gid': info.st_gid, 'mode': stat.S_IMODE(info.st_mode),
+                     'device': info.st_dev, 'inode': info.st_ino}
+            if stat.S_ISREG(info.st_mode):
+                value['sha256'] = file_sha(path)
+            if path == DB / 'data':
+                names = {p.name for p in path.iterdir()} - {'postmaster.pid', 'postmaster.opts'}
+                require(len(names) <= 64, 'Owned cluster root inventory exceeds its reviewed bound.')
+                value['entries'] = {n: OwnedBootstrap.metadata(path / n) for n in sorted(names)}
+            return value
+        except OSError:
+            raise BootstrapError('Owned artifact is missing or unreadable; no recreation or repair is automatic.') from None
+
+    def begin_plan(self):
+        policy = self.source_policy()
+        inventory = self.inventory()
+        require(inventory['status'] == 'fresh', 'Only a fresh absent bootstrap can begin owned resume; no legacy adoption.')
+        proof = self.toolchain_proof()
+        parents = {str(p): self.metadata(p) if p.exists() else None for target in self.owned_targets() for p in target.parents}
+        value = {'protocol': OWNED_PROTOCOL, 'status': 'fresh', 'step': 'begin-owned', 'writes': False,
+                 'source_policy_sha256': sha(canonical(policy)), 'toolchain_proof_sha256': sha(canonical(proof)),
+                 'inventory_sha256': sha(canonical(inventory)), 'parent_identity': parents,
+                 'precondition': 'all-owned-targets-accounts-units-and-selected-ports-absent',
+                 'postcondition': 'private-receipt-and-empty-anchored-journal-only'}
+        return {**value, 'plan_sha256': sha(canonical(value))}
+
+    def begin_owned(self, expected, confirm):
+        require(sys.platform == 'linux' and os.geteuid() == 0, 'Run directly as native Linux root; owned writes are unsupported elsewhere.')
+        require(confirm and re.fullmatch('[0-9a-f]{64}', expected or ''), 'Explicit confirm and exact begin plan hash required.')
+        with self.locked():
+            plan = self.begin_plan()
+            require(plan['plan_sha256'] == expected, 'Fresh begin inventory or pins changed; review a new plan.')
+            policy, proof = self.source_policy(), self.toolchain_proof()
+            require(sha(canonical(policy)) == plan['source_policy_sha256']
+                    and sha(canonical(proof)) == plan['toolchain_proof_sha256'], 'Source/tool pins changed during begin.')
+            STATE.mkdir(mode=0o700)
+            (STATE / 'events').mkdir(mode=0o700)
+            receipt = {'format': 2, 'protocol': OWNED_PROTOCOL, 'owner': OWNER, **self.policy(),
+                       'operation_id': secrets.token_hex(16), 'source_policy': policy, 'toolchain_proof': proof,
+                       'source_policy_sha256': plan['source_policy_sha256'],
+                       'toolchain_proof_sha256': plan['toolchain_proof_sha256'], 'event_count': 0, 'event_head': '0' * 64,
+                       'parent_identity': plan['parent_identity'],
+                       'initial_directories': {str(p): self.metadata(p) for p in (STATE, STATE / 'events')}}
+            write_new(STATE / 'receipt.json', canonical(receipt))
+            return {'protocol': OWNED_PROTOCOL, 'status': 'begun', 'writes': True, 'operation_id': receipt['operation_id'],
+                    'next_plan': self.resume_plan(receipt['operation_id'])}
+
+    def read_owned(self):
+        if not STATE.exists() and not STATE.is_symlink():
+            return None, []
+        secure_chain(STATE, True)
+        path = STATE / 'receipt.json'
+        secure_chain(path, True)
+        require(path.is_file() and path.stat().st_nlink == 1 and path.stat().st_size <= 1 << 20, 'Missing or oversized bootstrap receipt refused.')
+        raw = path.read_bytes()
+        receipt = json.loads(raw)
+        require(isinstance(receipt, dict), 'Invalid bootstrap receipt.')
+        if receipt.get('protocol') != OWNED_PROTOCOL:
+            return {'status': 'legacy-unproven'}, []
+        require(raw == canonical(receipt) and receipt.get('format') == 2 and receipt.get('owner') == OWNER
+                and re.fullmatch('[0-9a-f]{32}', receipt.get('operation_id', '')), 'Unknown owned receipt refused.')
+        policy, proof = self.source_policy(), self.toolchain_proof()
+        require(receipt.get('source_policy') == policy and receipt.get('source_policy_sha256') == sha(canonical(policy)),
+                'Owned source, transport, prefix or target policy changed; no rebinding is supported.')
+        require(receipt.get('toolchain_proof') == proof and receipt.get('toolchain_proof_sha256') == sha(canonical(proof)),
+                'Owned toolchain, control or launcher pins changed; later tools cannot replace the original proof.')
+        parents = receipt.get('parent_identity')
+        require(isinstance(parents, dict) and all(Path(p) in {q for target in self.owned_targets() for q in target.parents}
+                and (expected is None or self.metadata(p) == expected) for p, expected in parents.items()), 'Original owned parent identity/mode changed.')
+        require(receipt.get('initial_directories') == {str(p): self.metadata(p) for p in (STATE, STATE / 'events')},
+                'Owned state/journal directory identity changed.')
+        count = receipt.get('event_count')
+        require(type(count) is int and 0 <= count <= 1024, 'Invalid owned event count.')
+        directory = STATE / 'events'
+        secure_chain(directory, True)
+        require({p.name for p in directory.iterdir()} == {f'{n:08d}.json' for n in range(1, count + 1)},
+                'Missing or orphan owned journal event refused; no anchor repair or adoption.')
+        events, previous = [], '0' * 64
+        for number in range(1, count + 1):
+            event_path = directory / f'{number:08d}.json'
+            secure_chain(event_path, True)
+            info = event_path.lstat()
+            require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= 1 << 20, 'Unsafe owned event refused.')
+            data = event_path.read_bytes()
+            event = json.loads(data)
+            require(isinstance(event, dict), 'Invalid owned journal event.')
+            require(data == canonical(event) and set(event) == {'operation_id', 'sequence', 'previous', 'step', 'account', 'event', 'evidence'}
+                    and event['operation_id'] == receipt['operation_id'] and event['sequence'] == number
+                    and event['previous'] == previous, 'Tampered owned journal chain refused.')
+            events.append(event)
+            previous = sha(data)
+        require(receipt.get('event_head') == previous, 'Owned receipt/journal anchor mismatch.')
+        return receipt, events
+
+    def progress(self, receipt, events):
+        actions = [(OWNED_STEPS[0], name) for name in USERS] + [(step, None) for step in OWNED_STEPS[1:]]
+        cursor, pending, failed = 0, None, None
+        evidence = {'users': {}, 'groups': {}, 'files': {}, 'directories': dict(receipt['initial_directories'])}
+        for event in events:
+            require(cursor < len(actions) and (event['step'], event['account']) == actions[cursor], 'Owned step dependency/order mismatch.')
+            kind, step = event['event'], event['step']
+            require(kind in ('step_started', 'step_complete', 'step_failed') and isinstance(event['evidence'], dict), 'Invalid owned event kind/evidence.')
+            if kind == 'step_started':
+                require(not event['evidence'] and (pending is None or step == 'dedicated-toolprobe'), 'Mutating started step cannot be replayed.')
+                pending, failed = step, None
+            else:
+                require(pending == step, 'Orphan complete/failed event refused.')
+                if kind == 'step_complete':
+                    require(set(event['evidence']) == set(evidence), 'Incomplete step checkpoint evidence.')
+                    expected_users = {event['account']} if step == 'serviceaccounts' else set()
+                    require(set(event['evidence']['users']) == expected_users and set(event['evidence']['groups']) == expected_users, 'Account/group checkpoint is incomplete.')
+                    expected_files = ({str(STATE / 'secrets.json'), str(STATE / 'bootstrap-password')} if step == 'private-layout-secrets'
+                                      else {str(UNIT), *(str(DB / 'data' / n) for n in ('PG_VERSION', 'postgresql.conf', 'pg_hba.conf', 'pg_ident.conf'))}
+                                      if step == 'initdb-configunit' else {str(CONFIG / n) for n in self.generated_configurations(PRIVATE_SHAPE)}
+                                      if step == 'configfinalize' else set())
+                    require(set(event['evidence']['files']) == expected_files, 'File checkpoint is incomplete.')
+                    directories = set(map(Path, event['evidence']['directories']))
+                    expected_dirs = {DB, DB / 'socket', CONFIG} if step == 'private-layout-secrets' else {DB / 'data'} if step == 'initdb-configunit' else set()
+                    require(expected_dirs <= directories <= expected_dirs | ({CONFIG.parent, CONFIG.parent.parent} if step == 'private-layout-secrets' else set()),
+                            'Directory checkpoint is incomplete.')
+                    for key in evidence:
+                        require(isinstance(event['evidence'][key], dict) and not (set(evidence[key]) & set(event['evidence'][key])), 'Duplicate checkpoint ownership refused.')
+                        evidence[key].update(event['evidence'][key])
+                    cursor, pending, failed = cursor + 1, None, None
+                else:
+                    require(event['evidence'] == {'effect_state': 'none' if step == 'dedicated-toolprobe' else 'unknown'}, 'Invalid failure effect boundary.')
+                    failed = step
+                    if step == 'dedicated-toolprobe':
+                        pending = None
+        completed = [step for step in OWNED_STEPS if all(i < cursor for i, action in enumerate(actions) if action[0] == step)]
+        return actions, cursor, pending, failed, evidence, completed
+
+    def verify_owned_inventory(self, evidence, completed):
+        self.require_no_deployment(prepared=True)
+        receipt = json.loads((STATE / 'receipt.json').read_bytes())
+        require(all(expected is not None or not Path(p).exists() or p in evidence['directories']
+                    for p, expected in receipt['parent_identity'].items()), 'An unknown previously absent parent directory appeared.')
+        allowed_files = {STATE / 'secrets.json', STATE / 'bootstrap-password', UNIT, DB / 'data/PG_VERSION',
+                         *(DB / 'data' / n for n in ('postgresql.conf', 'pg_hba.conf', 'pg_ident.conf')),
+                         *(CONFIG / n for n in self.generated_configurations({'app': '0'*64, 'migrator': '0'*64, 'cursor': 'x'*64, 'mfa': 'x'*44}))}
+        allowed_dirs = {STATE, STATE / 'events', DB, DB / 'socket', DB / 'data', CONFIG, CONFIG.parent, CONFIG.parent.parent}
+        for key, allowed in (('files', allowed_files), ('directories', allowed_dirs)):
+            require(set(map(Path, evidence[key])) <= allowed, 'Checkpoint names an unapproved owned path.')
+            for path, expected in evidence[key].items():
+                require(self.metadata(path) == expected, 'Completed owned artifact is missing, changed or replaced; never recreate it.')
+        for name in USERS:
+            observed = self.effects.account(name)
+            require(self.group_identity(name) == evidence['groups'].get(name), 'Dedicated group gid/membership changed.')
+            require(observed == evidence['users'].get(name) and (observed is not None or not self.effects.group_exists(name)),
+                    'Unknown or changed dedicated account/group refused.')
+        for path in (DB, CONFIG, UNIT):
+            require(not path.is_symlink() and (not path.exists() or str(path) in evidence['directories'] or str(path) in evidence['files']),
+                    'Unknown existing owned target refused.')
+            secure_chain(path.parent)
+        for directory, allowed in ((STATE, {'receipt.json', 'events', *(Path(p).name for p in evidence['files'] if Path(p).parent == STATE)}),
+                                   (DB, {Path(p).name for p in evidence['directories'] if Path(p).parent == DB}),
+                                   (CONFIG, {Path(p).name for p in evidence['files'] if Path(p).parent == CONFIG})):
+            if directory.exists():
+                require({p.name for p in directory.iterdir()} == allowed, 'Unknown or missing owned directory entry refused.')
+        if (DB / 'socket').exists():
+            require({p.name for p in (DB / 'socket').iterdir()} <= ({f'.s.PGSQL.{DB_PORT}', f'.s.PGSQL.{DB_PORT}.lock'} if 'dbprovision' in completed else set()),
+                    'Unknown owned socket directory entry refused.')
+        for name in unit_names():
+            for directory in UNIT_DIRECTORIES:
+                for candidate in (name, *dropin_names(name)):
+                    path = directory / candidate
+                    require(path == UNIT and str(UNIT) in evidence['files'] or not path.exists() and not path.is_symlink(), 'Unknown unit/alias/mask/drop-in refused.')
+            if name != 'copypaste-db.service' or str(UNIT) not in evidence['files']:
+                _, loaded = self.effects.run(['/usr/bin/systemctl', 'show', name, '--property=LoadState', '--value'], allowed=(0, 1, 3, 4))
+                require(loaded.strip() == 'not-found', 'An unknown effective unit was found.')
+        if 'initdb-configunit' in completed:
+            self.verify_effective_db_unit()
+            _, raw = self.effects.run(['/usr/bin/systemctl', 'show', 'copypaste-db.service', '--property=ActiveState', '--property=UnitFileState'])
+            require(dict(row.split('=', 1) for row in raw.splitlines() if '=' in row) == {
+                'ActiveState': 'active' if 'dbprovision' in completed else 'inactive',
+                'UnitFileState': 'enabled' if 'configfinalize' in completed else 'disabled'}, 'Owned database service lifecycle changed outside its step.')
+        if 'dedicated-toolprobe' in completed:
+            self.dedicated_probe()
+        if 'dbprovision' in completed:
+            self.verify_database(json.loads((STATE / 'secrets.json').read_bytes()))
+        _, listening = self.effects.run(['/usr/bin/ss', '-H', '-ltn'])
+        for row in listening.splitlines():
+            columns = row.split()
+            match = re.search(r':(\d+)$', columns[3]) if len(columns) >= 4 else None
+            require(match, 'Cannot safely inventory selected port listeners.')
+            require(int(match[1]) not in (API_PORT, HTTP_PORT) and (int(match[1]) != DB_PORT or 'dbprovision' in completed), 'Unexpected selected port is listening.')
+
+    def inspect_failure(self):
+        return self.resume_plan()
+
+    def resume_plan(self, operation=None, step=None):
+        receipt, events = self.read_owned()
+        if receipt is None:
+            return {**self.begin_plan(), 'next_step': 'begin-owned', 'executable': False}
+        if receipt.get('status') == 'legacy-unproven':
+            return {'protocol': 'legacy', 'status': 'legacy-unproven', 'executable': False, 'next_step': None,
+                    'writes': False, 'adoption_supported': False, 'manual_steps_required': True}
+        require(operation is None or operation == receipt['operation_id'], 'Exact owned operation ID required.')
+        actions, cursor, pending, failed, evidence, completed = self.progress(receipt, events)
+        unknown = pending is not None and pending != 'dedicated-toolprobe'
+        if not unknown:
+            self.verify_owned_inventory(evidence, completed)
+        require(step is None or step in OWNED_STEPS, 'Unknown owned step refused.')
+        next_action = actions[cursor] if cursor < len(actions) else (None, None)
+        selected = step or next_action[0]
+        require(step is None or step in completed or step == next_action[0], 'Owned step dependencies are not complete.')
+        value = {'protocol': OWNED_PROTOCOL, 'operation_id': receipt['operation_id'], 'writes': False,
+                 'status': 'unknown' if unknown else 'complete' if cursor == len(actions) else 'failed-safe' if failed else 'ready',
+                 'completed_steps': completed, 'failed_step': failed or pending, 'next_step': None if unknown else next_action[0],
+                 'step': selected, 'account': next_action[1] if selected == next_action[0] else None,
+                 'action': 'manual-steps-required' if unknown else 'verify-complete' if selected in completed else 'apply-one-checkpoint',
+                 'executable': not unknown and selected is not None, 'event_count': receipt['event_count'], 'event_head': receipt['event_head'],
+                 'receipt_sha256': file_sha(STATE / 'receipt.json'), 'source_policy_sha256': receipt['source_policy_sha256'],
+                 'toolchain_proof_sha256': receipt['toolchain_proof_sha256'],
+                 'precondition': 'exact-anchored-completions-and-next-effect-absence', 'postcondition': selected,
+                 'manual_steps_required': unknown, 'secrets_printed': False}
+        return {**value, 'plan_sha256': sha(canonical(value))}
+
+    def append_event(self, receipt, step, account, kind, evidence):
+        number = receipt['event_count'] + 1
+        event = {'operation_id': receipt['operation_id'], 'sequence': number, 'previous': receipt['event_head'],
+                 'step': step, 'account': account, 'event': kind, 'evidence': evidence}
+        data = canonical(event)
+        write_new(STATE / 'events' / f'{number:08d}.json', data)
+        self.sync_events()
+        receipt.update(event_count=number, event_head=sha(data))
+        replace_receipt(STATE / 'receipt.json', receipt)
+
+    def sync_events(self):
+        descriptor = os.open(STATE / 'events', os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
+
+    def group_identity(self, name):
+        code, raw = self.effects.run(['/usr/bin/getent', 'group', name], allowed=(0, 2))
+        if code == 2:
+            return None
+        fields = raw.strip().split(':')
+        require(len(fields) == 4 and fields[0] == name and fields[2].isdigit(), 'Cannot prove dedicated group identity.')
+        return {'gid': int(fields[2]), 'members': sorted(fields[3].split(',')) if fields[3] else []}
+
+    def dedicated_probe(self):
+        proof = self.toolchain_proof()
+        for name, expected in proof['versions'].items():
+            _, raw = self.effects.run(['/usr/sbin/runuser', '-u', 'copypaste-db', '--', str(PG / 'bin' / name), '--version'])
+            require(raw.strip() == expected, 'Dedicated tool probe differs from the pinned root tool versions; only same-pin read-only retry is safe.')
+
+    def perform_step(self, step, account, evidence):
+        checkpoint = {'users': {}, 'groups': {}, 'files': {}, 'directories': {}}
+        def directory(path, mode=0o700, owner=None):
+            path.mkdir(mode=mode)
+            if owner:
+                os.chown(path, owner['uid'], owner['gid'])
+            checkpoint['directories'][str(path)] = self.metadata(path)
+        def record(path):
+            checkpoint['files'][str(path)] = self.metadata(path)
+        if step == 'serviceaccounts':
+            checkpoint['users'][account] = self.effects.add_account(account)
+            group = self.group_identity(account)
+            require(group == {'gid': checkpoint['users'][account]['gid'], 'members': []}, 'New dedicated group identity is unproven.')
+            checkpoint['groups'][account] = group
+        elif step == 'dedicated-toolprobe':
+            self.dedicated_probe()
+        elif step == 'private-layout-secrets':
+            db = evidence['users']['copypaste-db']
+            directory(DB, owner=db)
+            directory(DB / 'socket', owner=db)
+            for parent in (CONFIG.parent.parent, CONFIG.parent):
+                if not parent.exists():
+                    directory(parent, 0o755 if parent == CONFIG.parent.parent else 0o700)
+            directory(CONFIG)
+            private = {'app': secrets.token_hex(32), 'migrator': secrets.token_hex(32), 'cursor': secrets.token_hex(32),
+                       'mfa': base64.b64encode(secrets.token_bytes(32)).decode('ascii')}
+            write_new(STATE / 'secrets.json', canonical(private))
+            write_new(STATE / 'bootstrap-password', (secrets.token_urlsafe(36) + '\n').encode())
+            record(STATE / 'secrets.json')
+            record(STATE / 'bootstrap-password')
+        elif step == 'initdb-configunit':
+            self.effects.run(['/usr/sbin/runuser', '-u', 'copypaste-db', '--', str(PG / 'bin/initdb'),
+                              '-D', str(DB / 'data'), '--username=copypaste_dbadmin', '--auth-local=peer', '--auth-host=reject',
+                              '--encoding=UTF8', '--locale=C.UTF-8', '--no-instructions'], timeout=180)
+            version = DB / 'data/PG_VERSION'
+            major = self.toolchain_proof()['versions']['initdb']
+            require(version.read_text().strip() == re.search(r'PostgreSQL\)? (\d+)', major)[1], 'Fresh initdb version is unproven.')
+            record(version)
+            for name, data in (('postgresql.conf', postgres_config(intranet_http=True)), ('pg_hba.conf', hba(intranet_http=True)),
+                               ('pg_ident.conf', b'copypaste_bootstrap copypaste-db copypaste_dbadmin\n')):
+                path = DB / 'data' / name
+                info = path.lstat()
+                require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == evidence['users']['copypaste-db']['uid']
+                        and stat.S_IMODE(info.st_mode) == 0o600, 'Fresh initdb output identity/mode changed; do not chmod existing paths.')
+                with path.open('wb') as stream:
+                    stream.write(data)
+                    stream.flush()
+                    os.fsync(stream.fileno())
+                record(path)
+            checkpoint['directories'][str(DB / 'data')] = self.metadata(DB / 'data')
+            write_new(UNIT, db_unit(intranet_http=True), 0o644)
+            record(UNIT)
+            self.effects.run(['/usr/bin/systemctl', 'daemon-reload'])
+            self.verify_effective_db_unit()
+        elif step == 'dbprovision':
+            self.effects.run(['/usr/bin/systemctl', 'start', 'copypaste-db.service'])
+            for attempt in range(60):
+                code, _ = self.psql('postgres', 'SELECT 1;', allowed=(0, 2))
+                if code == 0:
+                    break
+                require(attempt < 59, 'Independent PostgreSQL readiness failed; this started mutation must not be replayed.')
+                time.sleep(0.25)
+            private = json.loads((STATE / 'secrets.json').read_bytes())
+            self.psql('postgres', database_sql(private))
+            self.psql('copypaste', grants_sql())
+            self.verify_database(private)
+        elif step == 'configfinalize':
+            private = json.loads((STATE / 'secrets.json').read_bytes())
+            for name, data in self.generated_configurations(private).items():
+                write_new(CONFIG / name, data)
+                record(CONFIG / name)
+            self.effects.run(['/usr/bin/systemctl', 'enable', 'copypaste-db.service'])
+            manifest = {**self.policy(), 'users': evidence['users'], 'files': {**evidence['files'], **checkpoint['files']},
+                        'directories': {p: v for p, v in evidence['directories'].items() if Path(p) in (STATE, DB, DB / 'socket', DB / 'data', CONFIG)}}
+            manifest['files'].pop(str(DB / 'data/PG_VERSION'))
+            self.verify_manifest(manifest)
+        return checkpoint
+
+    def exact_step_apply(self, operation, step, expected, confirm):
+        require(sys.platform == 'linux' and os.geteuid() == 0, 'Run directly as native Linux root; owned writes are unsupported elsewhere.')
+        require(confirm and re.fullmatch('[0-9a-f]{32}', operation or '') and step in OWNED_STEPS
+                and re.fullmatch('[0-9a-f]{64}', expected or ''), 'Explicit operation, step, plan hash and confirm required.')
+        receipt, _ = self.read_owned()
+        require(receipt is not None and receipt.get('operation_id') == operation, 'Only an exact fresh-owned operation may resume; legacy is unproven.')
+        with self.locked():
+            plan = self.resume_plan(operation, step)
+            require(plan['plan_sha256'] == expected and plan['executable'], 'Owned plan changed or has unknown effects; review manual steps, never replay.')
+            if plan['action'] == 'verify-complete':
+                return {**plan, 'status': 'verified-complete', 'writes': False}
+            receipt, events = self.read_owned()
+            _, _, _, _, evidence, _ = self.progress(receipt, events)
+            account = plan['account']
+            self.append_event(receipt, step, account, 'step_started', {})
+            try:
+                checkpoint = self.perform_step(step, account, evidence)
+            except Exception:
+                self.append_event(receipt, step, account, 'step_failed', {'effect_state': 'none' if step == 'dedicated-toolprobe' else 'unknown'})
+                raise BootstrapError('Owned step failed; inspect-failure before manual review. Only the same-pin read-only tool probe may retry.') from None
+            self.append_event(receipt, step, account, 'step_complete', checkpoint)
+            return {**self.resume_plan(operation), 'applied_step': step, 'applied_account': account, 'writes': True}
+
+
 def main(argv=None):
     global ALLOW_WRITABLE_FILESYSTEM_ROOT, PG
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=('plan', 'dry-run', 'apply'))
+    parser.add_argument('action', choices=('plan', 'dry-run', 'apply', 'begin-plan', 'begin-owned',
+                                          'inspect-failure', 'resume-plan', 'exact-step-apply'))
     parser.add_argument('--plan-sha256')
+    parser.add_argument('--operation-id')
+    parser.add_argument('--step', choices=OWNED_STEPS)
     parser.add_argument('--postgres-prefix', choices=('/opt/copypaste/tools/pgsql18.6', '/opt/copypaste/tools/pgsql18.6-http2'), default='/opt/copypaste/tools/pgsql18.6', help='Select a separately installed native toolchain; never modify its existing permissions.')
     parser.add_argument('--confirm', action='store_true')
     parser.add_argument('--intranet-http', action='store_true', help='Explicit private HTTP and loopback-only non-TLS PostgreSQL transport.')
@@ -702,8 +1126,19 @@ def main(argv=None):
     PG = Path(args.postgres_prefix)
     os.umask(0o077)
     try:
-        bootstrap = Bootstrap(intranet_http=args.intranet_http)
-        result = bootstrap.apply(args.plan_sha256, args.confirm) if args.action == 'apply' else bootstrap.plan()
+        if args.action in ('plan', 'dry-run', 'apply'):
+            bootstrap = Bootstrap(intranet_http=args.intranet_http)
+            result = bootstrap.apply(args.plan_sha256, args.confirm) if args.action == 'apply' else bootstrap.plan()
+        else:
+            bootstrap = OwnedBootstrap(intranet_http=args.intranet_http)
+            if args.action == 'begin-plan':
+                result = bootstrap.begin_plan()
+            elif args.action == 'begin-owned':
+                result = bootstrap.begin_owned(args.plan_sha256, args.confirm)
+            elif args.action == 'exact-step-apply':
+                result = bootstrap.exact_step_apply(args.operation_id, args.step, args.plan_sha256, args.confirm)
+            else:
+                result = bootstrap.resume_plan(args.operation_id, args.step)
         print(json.dumps(result, sort_keys=True))
         return 0
     except BootstrapError as error:

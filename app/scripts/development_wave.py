@@ -79,7 +79,7 @@ class Wave:
             prefixes = ("app/agent-runtime/", "app/packages/", "app/skills/", "docs/skills/")
             exact = {RUNNER, "app/package.json", "app/package-lock.json"}
         elif phase == "release":
-            prefixes = ("app/deploy/release/",)
+            prefixes = ("app/deploy/release/", "app/deploy/bootstrap/")
             exact = {RUNNER, "app/scripts/build_production_release.py", "app/scripts/test_development_wave.py"}
         else:
             raise ValueError("Unknown consumer phase")

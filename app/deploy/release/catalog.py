@@ -89,6 +89,8 @@ def deployment_endpoint(value):
             'origin': 'https://' + hostname + (':' + str(https) if https != 443 else ''),
             'api_address': '127.0.0.1:' + str(api), 'api_addr': '127.0.0.1:' + str(api)}
 
+DB_DEPENDENT_SERVICES = frozenset(('api', 'notification', 'subscription', 'report-export'))
+
 SERVICES = {
     'agent-native': ('root', None, None),
     'api': ('copypaste-api', 'api', 'api.env'),
@@ -130,7 +132,8 @@ def unit(name):
 
 def render(name):
     user, command, env_file = SERVICES[name]
-    dependencies = ' copypaste-release-agent-native.service' if name in ('agent', 'agent-reconcile') else ''
+    dependencies = (' copypaste-db.service' if name in DB_DEPENDENT_SERVICES else
+                    ' copypaste-release-agent-native.service' if name in ('agent', 'agent-reconcile') else '')
     start = '/opt/copypaste/current/bin/platform ' + command if command else (
         '/usr/bin/python3 -I -B /usr/local/lib/copypaste-release/broker_service.py serve' if name == 'agent-native'
         else '/opt/copypaste/current/bin/status-bridge --config %d/status-bridge.json')

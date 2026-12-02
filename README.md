@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 173 Owned运维源码已验证／Owned operations verified (partial, not installed)
+
+五项完整source／CLI／fixture／tool任务已封存2963source后统一检查。新增futurefreshHTTPowned操作begin-plan／begin-owned／inspect-failure／resume-plan／exact-step-apply：五账号分别checkpoint，固定六阶段，source／native-tool／library／group／parentpins和receipt锚链；未知started副作用拒绝重放，真实169旧receipt不adopt。四普通服务DB依赖只在futurepackage；diagnose有总deadline、selectedmanifest／NeedDaemonReload／DBAPI／前后identity，只读无lock／restart／repair。
+
+实际nativeLinuxrelease108／bootstrap55通过且0skip，runner12／state21／wave7通过；Windowsrelease108发现4Linuxskip、bootstrap55与tool12／PGCI20／state21／static10／components13／wave7通过。首次Bootstrap3个失败／错误保留：missingmetadata固定拒绝、initdbfixture误打--version探测修正；独立P2补NeedDaemonReload后集中repair1再seal。应用源码无改，Web701／mobile554＋92＋53＋14／runtime77／native164是准确旧输入复用，不冒本批重跑。
+
+新包r-c04af28c665ade8715417b65／schema137／887files已组装并独立验包；精确pin172五component实际commands=[]／compiled=false。它包含未来unit/tool字节，不等于线上已安装。当前HTTP仍172r-d941ed5727b0809c57dffe50／configlocal-server-172。隔离173source实际只读观察DB／APIready、四unitmatch；DBunitbasisunknown故总体unknown，选定目标文件前后不变。补充legacyobserverSSHtimeout保留无结果，未重复Bootstrap动作。
+
+The complete173operations source/CLI/fixture/tool wave is source-sealed before unified checks. Native Linux108release+55bootstrap pass with no skips; Windows keeps four Linux-only skips explicit. Exact172application/runtime evidence is reused, not relabelled fresh. New package uses all five pinned components with zero compiler commands, and passes independent inspection. **173tools and newunits are not installed; current172deployment stays unchanged.** Actual read-only observation keeps unknown DB unit authority explicit; no service restart, legacy adoption, TLS/CA, existing-mode or pool/PG parameter changes.
+
+[当前回执](<docs/quality/evidence/batch-round-173/173-final-verification.json>) · [使用步骤](<docs/operations/11-owned-operations173.md>) · [验证与失败](<docs/quality/173-batch-functional-verification.md>) · [进度台账](<docs/delivery/06-optimization-progress-171.md>)。27partial／7pending、23formalopen／8draft；真实复杂Office／公司规则／model/cloud/TG/platform与Android新JS/APK仍开放。
+
+### 以下172及更早保留原执行时点；当前线上172与本地173软件范围须分开
+
 ## 172部署续接已完成／Exact172deployment verified (partial)
 
 172已在密码库解锁后准确部署：release r-d941ed5727b0809c57dffe50／schema137／887files，configlocal-server-172／sha71a98e7f37056039ae2811794e28ed43c6af61f55d4d04779eb7818d2a950699，operation128ef452b2154df5854608b329e819b4committed，无pending／maintenance。五普通服务active-enabled，75原运行服务保留；137migration摘要及runtime/migrator低权身份、HTTP200/internalready、公有health404、gzip/hash/Vary/cache核验。release-tools/site/units/priorconfig字节未改，新增独立config仅更新release/configlabels；零TLS/HTTPS/CA、零既有权限或poolPG默认变更。

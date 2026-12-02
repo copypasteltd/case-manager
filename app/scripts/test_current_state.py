@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 173):
+        for bad in (True, 172.0, "172", 174):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -267,6 +267,20 @@ class CurrentStateBoundary(unittest.TestCase):
         self.assertIn("&lt;script&gt;", text)
         self.assertIn("local-test", text)
         self.assertIn("not_measured", text)
+
+    def test_owned_operations_increment_keeps_exact_current_plan_and_reused_receipts(self):
+        self.state["increment"] = 173
+        self.sources[2]["increment"] = 173
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":173,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        report = self.validate()
+        self.assertTrue(report["valid"])
+        self.assertIn("# 173", current.render_markdown(self.state, report))
+        # Source support is not target activation or formal acceptance.
+        self.assertEqual(self.state["baseline_layers"]["deployed"]["evidence"], "reused")
+        self.state["optimizations"][0]["status"] = "partial"
+        self.state["optimizations"][0]["layers"]["code"] = self.layer("partial", "fresh", [self.ref("freeze", "/code_wave_complete", True)], self.binding)
+        with self.assertRaisesRegex(current.StateError, "Historical evidence"):
+            self.validate()
 
     def test_cli_render_without_apply_only_plans(self):
         with patch.object(current, "ROOT", self.root), contextlib.redirect_stdout(io.StringIO()) as output:

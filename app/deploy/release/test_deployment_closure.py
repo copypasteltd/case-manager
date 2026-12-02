@@ -34,6 +34,7 @@ class InstalledToolTests(unittest.TestCase):
             self.assertEqual(child.returncode, 0, child.stderr)
             self.assertIn('activate', child.stdout)
             self.assertIn('recover', child.stdout)
+            self.assertIn('diagnose', child.stdout)
             self.assertIn('repair-forward', child.stdout)
             self.assertEqual({path.name for path in tools.iterdir()}, set(catalog.RELEASE_TOOLS))
             self.assertIn('pg_native.py', catalog.RELEASE_TOOLS)
@@ -98,6 +99,87 @@ class InstalledToolTests(unittest.TestCase):
         commands = [entry[1] for entry in catalog.SERVICES.values() if entry[1] and entry[1].startswith('worker-')]
         self.assertEqual(len(commands), len(set(commands)))
         self.assertEqual(set(commands), declared)
+
+
+class InstalledDiagnosisTests(Fixture):
+    def test_isolated_installed_cli_is_readonly_without_linux_or_effect_substitutes(self):
+        from test_operations173 import tree
+        identity, _, configuration = self.installed()
+        for name in ('api', 'notification'):
+            (self.paths.units / catalog.unit(name)).write_bytes(
+                (self.paths.root / 'releases' / identity / 'systemd' / catalog.unit(name)).read_bytes())
+        (self.paths.units / 'copypaste-db.service').write_text('unproven external DB unit')
+        tools = self.base / 'installed-tools'
+        tools.mkdir()
+        for name in catalog.RELEASE_TOOLS:
+            (tools / name).write_bytes((APP / 'deploy/release' / name).read_bytes())
+        program = """
+import json, pathlib, sys
+sys.path.insert(0, sys.argv[1])
+import controller
+base = pathlib.Path(sys.argv[2])
+paths = controller.Paths(*[base / p for p in ('installation','configuration','state','units')], base / 'nginx.conf')
+class ReadPointers:
+    def get(self, pointer):
+        if pointer.is_symlink(): return pointer.resolve(strict=True)
+        return pathlib.Path(json.loads(pointer.read_bytes())['target']) if pointer.exists() else None
+    def replace(self, *args): raise AssertionError('no pointer writes')
+def refuse(*args, **kwargs): raise AssertionError('no mutation or process effects')
+assert controller.UNIT_PROPERTIES == ('LoadState','ActiveState','SubState','Result','FragmentPath','DropInPaths','After','Requires','NeedDaemonReload')
+class SyntheticObservation:
+    def observe_units(self, names, deadline):
+        rows = {}
+        for name in names:
+            path = paths.units / name
+            text = path.read_text()
+            rows[name] = dict(LoadState='loaded', ActiveState='active', SubState='running', Result='success',
+                FragmentPath=str(path), DropInPaths='', NeedDaemonReload=sys.argv[5],
+                **{key: ' '.join(line.split('=',1)[1] for line in text.splitlines() if line.startswith(key+'='))
+                   for key in ('After','Requires')})
+        return rows
+    def database_ready(self, environment, deadline): return True
+    def api_ready(self, configuration, deadline): return True
+coordinator = controller.Coordinator(paths, SyntheticObservation() if len(sys.argv)>5 else object(), strict=False, pointers=ReadPointers())
+coordinator.locked = coordinator.recover = coordinator.execute = refuse
+controller.atomic_json = controller.os.umask = refuse
+controller.Coordinator = lambda **kwargs: coordinator
+controller.main(['diagnose','--expected-current',sys.argv[3],'--configuration',sys.argv[4]])
+"""
+        def invoke(needs_reload=None):
+            command = [sys.executable, '-I', '-B', '-c', program, str(tools), str(self.base), identity, configuration]
+            return subprocess.run([*command, *([needs_reload] if needs_reload is not None else [])],
+                                  cwd=tools, capture_output=True, text=True, timeout=30)
+        before = tree(self.base)
+        child = invoke()
+        self.assertEqual(child.returncode, 0, child.stderr)
+        value = json.loads(child.stdout)
+        self.assertEqual(value['state'], 'unknown')
+        self.assertFalse(value['writes'])
+        self.assertEqual(value['before'], value['after'])
+        self.assertEqual(tree(self.base), before)
+        self.assertEqual({path.name for path in tools.iterdir()}, set(catalog.RELEASE_TOOLS))
+        self.assertNotIn('postgresql://', child.stdout)
+        self.assertNotIn('CP_DATABASE_URL', child.stdout)
+        for needs_reload in ('no', 'yes'):
+            before = tree(self.base)
+            child = invoke(needs_reload)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            value = json.loads(child.stdout)
+            self.assertEqual(value['state'], 'unknown')
+            self.assertEqual(value['units'][catalog.unit('api')]['identity'],
+                             'selected-manifest' if needs_reload == 'no' else 'unknown')
+            self.assertEqual(value['units'][catalog.unit('api')]['NeedDaemonReload'], needs_reload)
+            self.assertEqual(value['database_unit_basis'], 'unknown')
+            if needs_reload == 'yes':
+                self.assertIn('review-manager-unit-load', value['manual_steps'])
+            self.assertEqual(value['before'], value['after'])
+            self.assertEqual(tree(self.base), before)
+        (self.paths.state / 'maintenance').write_text('closed')
+        before = tree(self.base)
+        child = invoke()
+        self.assertEqual(child.returncode, 0, child.stderr)
+        self.assertEqual(json.loads(child.stdout)['state'], 'recover-required')
+        self.assertEqual(tree(self.base), before)
 
 
 class OriginalCleanupReleaseTests(Fixture):
