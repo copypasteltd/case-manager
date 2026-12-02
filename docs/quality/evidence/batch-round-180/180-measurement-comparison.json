@@ -1,0 +1,169 @@
+{
+  "increment": 180,
+  "recorded": true,
+  "baseline": {
+    "path": "docs/quality/evidence/batch-round-179/native-repair2.json",
+    "sha256": "28fc6456782ee67cd79ec470c491615b8afe1b3ef648c7155967ce7e0c2a4239",
+    "execution_increment": 179
+  },
+  "current": {
+    "path": "docs/quality/evidence/batch-round-180/native-initial.json",
+    "sha256": "15a1fce3c5ce100c7f865508038d7489e05e53503e81a2b91896b842431c3220"
+  },
+  "matched_finite_repeats": [
+    {
+      "page_size": 20,
+      "page": "first",
+      "repeat": 1,
+      "rows": 20,
+      "before_client_SQL": 25,
+      "after_client_SQL": 6,
+      "before_wall_ns": 38209100,
+      "after_wall_ns": 17069828,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 20,
+      "page": "next",
+      "repeat": 1,
+      "rows": 20,
+      "before_client_SQL": 25,
+      "after_client_SQL": 6,
+      "before_wall_ns": 28136017,
+      "after_wall_ns": 26213746,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 20,
+      "page": "first",
+      "repeat": 2,
+      "rows": 20,
+      "before_client_SQL": 25,
+      "after_client_SQL": 6,
+      "before_wall_ns": 32342549,
+      "after_wall_ns": 25862221,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 20,
+      "page": "next",
+      "repeat": 2,
+      "rows": 20,
+      "before_client_SQL": 25,
+      "after_client_SQL": 6,
+      "before_wall_ns": 26999193,
+      "after_wall_ns": 25414095,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 20,
+      "page": "first",
+      "repeat": 3,
+      "rows": 20,
+      "before_client_SQL": 25,
+      "after_client_SQL": 6,
+      "before_wall_ns": 32290203,
+      "after_wall_ns": 25487842,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 20,
+      "page": "next",
+      "repeat": 3,
+      "rows": 20,
+      "before_client_SQL": 25,
+      "after_client_SQL": 6,
+      "before_wall_ns": 25982593,
+      "after_wall_ns": 27494484,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 100,
+      "page": "first",
+      "repeat": 1,
+      "rows": 100,
+      "before_client_SQL": 105,
+      "after_client_SQL": 6,
+      "before_wall_ns": 44408657,
+      "after_wall_ns": 35593064,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 100,
+      "page": "next",
+      "repeat": 1,
+      "rows": 1,
+      "before_client_SQL": 6,
+      "after_client_SQL": 6,
+      "before_wall_ns": 1391225,
+      "after_wall_ns": 1549474,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 100,
+      "page": "first",
+      "repeat": 2,
+      "rows": 100,
+      "before_client_SQL": 105,
+      "after_client_SQL": 6,
+      "before_wall_ns": 45151139,
+      "after_wall_ns": 31177745,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 100,
+      "page": "next",
+      "repeat": 2,
+      "rows": 1,
+      "before_client_SQL": 6,
+      "after_client_SQL": 6,
+      "before_wall_ns": 3357032,
+      "after_wall_ns": 1641217,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 100,
+      "page": "first",
+      "repeat": 3,
+      "rows": 100,
+      "before_client_SQL": 105,
+      "after_client_SQL": 6,
+      "before_wall_ns": 49793987,
+      "after_wall_ns": 40289517,
+      "all14metadata_seed_detail_cursor_equal": true
+    },
+    {
+      "page_size": 100,
+      "page": "next",
+      "repeat": 3,
+      "rows": 1,
+      "before_client_SQL": 6,
+      "after_client_SQL": 6,
+      "before_wall_ns": 1336488,
+      "after_wall_ns": 2846343,
+      "all14metadata_seed_detail_cursor_equal": true
+    }
+  ],
+  "full20": {
+    "before_client_SQL": 25,
+    "after_client_SQL": 6,
+    "client_calls_reduced_percent": 76.0
+  },
+  "full100": {
+    "before_client_SQL": 105,
+    "after_client_SQL": 6,
+    "client_calls_reduced_percent": 94.28571428571429
+  },
+  "tail1": {
+    "before_client_SQL": 6,
+    "after_client_SQL": 6
+  },
+  "empty_page_client_SQL_source_expected": 5,
+  "query_counts_include_begin_commit": true,
+  "server_functions_not_extra_client_roundtrips": true,
+  "wall_samples_not_CPU_p95_or_production_latency": true,
+  "clock_semantics_preserved_not_same_concurrent_instant": true,
+  "all14metadata_seed_detail_cursor_equal": true,
+  "list_selection_SQL_byte_exact": true,
+  "no_authorization_cache": true
+}

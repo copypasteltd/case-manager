@@ -145,7 +145,7 @@ def validate_state(state: dict, root: Path = ROOT) -> dict:
     pending. A mutable plan snapshot may drift and produces a warning; facts
     may not cite it. Only an explicit state edit refreshes that as-of snapshot.
     """
-    _require(isinstance(state, dict) and state.get("format") == 1 and type(state.get("increment")) is int and state["increment"] in {171, 172, 173, 174, 175, 176, 177, 178, 179},
+    _require(isinstance(state, dict) and state.get("format") == 1 and type(state.get("increment")) is int and state["increment"] in {171, 172, 173, 174, 175, 176, 177, 178, 179, 180},
              "Unsupported current-state format/increment")
     increment = state["increment"]
     scope_state = state.get("scope", {})

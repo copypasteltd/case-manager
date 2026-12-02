@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 180 — Measured bounded export-page metadata projection
+
+- Complete3-task application/caller/fixture/toolwave sealed3026sourcesbeforeunifiedchecks. ReplaceonlyNmetadataqueriesafterunchangedauthorizedIDpagewithsingleordinalmax100projection; originalreportIdentity/RR/limit/cursor/detail/DBclockexpiry/caps preserved, noauthcache/partialfailurepublish.
+- Native387selectedresults0fail/skip,13metrics,43nativePythoncontracts/18Windowstoolgroupspass(release4Linux-onlyskip). Original179101legalexports/14fieldseed-detail/currentauthorityoracle reexecutedin180:full20/100clientSQL25/105→6,tail1still6. Small3repeatwallnotCPU/p95/productionlatency,individualnext/tailregressionsdisclosed. Legalinsert-timeexpiry/normalworker/sourcewithdrawal/expiredmetadataexceptionpasswithouttriggerdisable.
+- Fivefreshcomponentartifact r-4160aff2d7c48168c64d0cc3/887files/schema137 independentlyinspectedLinux,NOTdeployed;current177/observeroffunchanged. [Final](<quality/evidence/batch-round-180/180-final-verification.json>) · [Comparison](<quality/evidence/batch-round-180/180-measurement-comparison.json>)。32partial2pending/23formalopen/eightdraft,noTLS/existingmode/PGpoolworkerchange,AndroidJSAPK/CFdomain/realacceptanceopen.
+
 ## 179 — Actual notification consumer snapshots and unchanged export-list baseline
 
 - Complete4task source/caller/fixture/toolwave sealed3019initial/3020repair sources before checks. Defaultoffactualnotificationobserver,1attempt/minute/≤1sreader,privacyallowlist/unknown-error/readonlyqueue verified; noheartbeat/provider/deliveryguarantee. Current177observationoff/notinstalled.

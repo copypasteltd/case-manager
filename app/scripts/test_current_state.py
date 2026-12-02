@@ -127,7 +127,7 @@ class CurrentStateBoundary(unittest.TestCase):
         report = self.validate()
         self.assertTrue(report["valid"])
         self.assertIn("# 172", current.render_markdown(self.state, report))
-        for bad in (True, 172.0, "172", 180):
+        for bad in (True, 172.0, "172", 181):
             self.state["increment"] = bad
             with self.assertRaisesRegex(current.StateError, "Unsupported"):
                 self.validate()
@@ -414,6 +414,17 @@ class CurrentStateBoundary(unittest.TestCase):
         self.assertIn("synthetic-current", text)
         self.assertEqual(self.state["current_target"]["evidence"], "reused")
         self.state["current_target"]["evidence"] = "fresh"
+        with self.assertRaises(current.StateError):
+            self.validate()
+
+    def test_projection180_optimization_never_promotes_new_source_to_current_target(self):
+        self.target178_fixture()
+        self.state["increment"] = 180
+        self.sources[2]["increment"] = 180
+        self.sources[2]["sha256"] = self.save(self.sources[2]["path"], {"increment":180,"packages":[{"id":i} for i in current.ACTIVE_IDS],"optimization_dispositions":[{"id":i} for i in current.OPT_IDS]})
+        self.assertTrue(self.validate()["valid"])
+        self.assertIn("# 180", current.render_markdown(self.state, self.validate()))
+        self.state["current_target"]["source"] = "plan"
         with self.assertRaises(current.StateError):
             self.validate()
 

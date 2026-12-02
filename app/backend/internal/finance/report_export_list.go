@@ -61,13 +61,11 @@ func (s *Service) ReportExports(ctx context.Context, a core.Actor, kind, state, 
 	if more {
 		ids = ids[:limit]
 	}
-	for _, id := range ids {
-		item, e := reportExportInTx(ctx, tx, a, id, false)
-		if e != nil {
-			return out, e
-		}
-		out.Items = append(out.Items, item)
+	items, err := projectReportExportPage(ctx, tx, a, ids)
+	if err != nil {
+		return out, err
 	}
+	out.Items = items
 	if more {
 		last := out.Items[len(out.Items)-1]
 		value := s.Pager.Encode(platform.Cursor{ID: last.ID, UpdatedAt: last.CreatedAt, Binding: bound})

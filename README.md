@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 180：导出元数据有界批量读取 / Measured bounded export metadata projection
+
+依据179实测，只把授权ID页后的N次metadata读取改为最多100条一次ordinal投影；原授权筛选／reportIdentity／repeatable-read／cursor不变，不缓存权限。完整20／100条页客户端SQL **25／105→6**（减少76%／约94.3%，含BEGIN／COMMIT）；尾页1条仍6次。原14字段seed/detail、完整101合法导出、当前权限／分页和新增合法expiry例外通过。
+
+整批3026源码封存后验证：原生**387结果通过、0fail/skip，13测量**，原生Python工具43条通过；18组Windows工具通过（release4项Linux-only skip保留）。原179基线fixture在180重执行，日志准确标producer179/execution180。3次wall小样本不能代替CPU/p95或生产延迟，部分next／尾页单次更慢已披露。
+
+五组件fresh构建并独立Linux验包通过：**r-4160aff2d7c48168c64d0cc3／887文件／schema137**，**未部署**。当前[内网HTTP](<http://192.168.196.204:18480>)仍177 r-cd0058a1f2acbd84cfb6e0ca/configlocal-server177，179观测off未启用。新包future unit模板不冒旧177兼容部署清单。
+
+The measured export-list metadata loop is replaced with one bounded ordinal projection after the unchanged authorized-ID page. Full20/100-row pages use6 client SQL calls instead of25/105, with the original14-field independent seed/detail, current-authority and cursor oracles retained. Expiry still uses the database clock per row; batch timing is not promised identical to the old sequence at a concurrent boundary. Fresh artifact inspection is separate from deployment, and no production service or parameter changed.
+
+[180最终回执](<docs/quality/evidence/batch-round-180/180-final-verification.json>) · [精确实测对比](<docs/quality/evidence/batch-round-180/180-measurement-comparison.json>) · [实现范围](<docs/development/180-batch-functional-closure.md>) · [来源与限制](<docs/quality/180-batch-functional-verification.md>)。
+
+32partial／2pending、23formalopen／8draft和CF／PG收益调优／AndroidJSAPK／真实公司云模型TG平台验收保持开放；noTLS／既有权限／PGpoolworker参数变更，无Docker／WSL／VM／emulator。
+
 ## 179：实际consumer观测、导出列表基线与准确构建 / Consumer snapshots and measured list baseline
 
 新增默认关闭的通知consumer观测：仅真实notification descriptor，每分钟最多一次、reader≤1秒、固定聚合字段、unknown/error分开，无SQL／payload／用户组织标识；不把snapshot当heartbeat或送达保证。默认off时0查询／0日志，**当前177未安装或启用179观测**。

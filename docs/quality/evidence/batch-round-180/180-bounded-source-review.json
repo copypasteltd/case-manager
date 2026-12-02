@@ -1,0 +1,21 @@
+{
+  "increment": 180,
+  "reviewer": "review180-projection",
+  "kind": "bounded-read-only-source-review",
+  "findings": [],
+  "coverage": [
+    "AuthorizedIDpath reportIdentity/RR/currentorg-requester/versions/source-readability/filter/cursor preserved; no independent git comparison by child",
+    "Projection max100/ordinal/ID coverage/no partialSQL-scan-jsonfailure/same14fields and caps/clock_timestamp perrow expiry/four expired fields clearing",
+    "Actual state fixture queued/succeeded/cancelled/DBexpiry/sourcewithdrawal/owner/cursor",
+    "Original179producer/current180execution exact file-top-marker-package-schema mapping"
+  ],
+  "tests_or_build_reexecuted": false,
+  "file_writes": false,
+  "network_or_vault_access": false,
+  "limitations": [
+    "Selected named source and test fragments only, not full business/security audit",
+    "Concurrent batch evaluation time is not promised identical to old sequence of statements",
+    "Root independently compares original selection SQL and baseline source bytes"
+  ],
+  "production_acceptance": false
+}
