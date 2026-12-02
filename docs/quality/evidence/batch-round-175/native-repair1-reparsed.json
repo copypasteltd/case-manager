@@ -1,0 +1,2392 @@
+{
+  "attempt": "repair1-reparse-original-initial",
+  "benchmarks": [
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/1MiB/Full",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 10818355.0,
+        "MB/s": 96.93,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 4922290.0,
+        "rendercalls/op": 1.0,
+        "B/op": 4628504.0,
+        "allocs/op": 11569.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/1MiB/Render",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 1827982.0,
+        "MB/s": 573.62,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 1048576.0,
+        "rendercalls/op": 1.0,
+        "B/op": 2655400.0,
+        "allocs/op": 1147.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/1MiB/SnapshotHash",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 2728746.0,
+        "MB/s": 384.27,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 1412569.0,
+        "rendercalls/op": 0.0,
+        "B/op": 128.0,
+        "allocs/op": 2.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/1MiB/SnapshotDecode",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 5207474.0,
+        "MB/s": 201.36,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 1412569.0,
+        "rendercalls/op": 0.0,
+        "B/op": 1979224.0,
+        "allocs/op": 10433.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/1MiB/FullHash",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 2037992.0,
+        "MB/s": 514.51,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 1048576.0,
+        "rendercalls/op": 0.0,
+        "B/op": 128.0,
+        "allocs/op": 2.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/8MiB/Full",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 101615317.0,
+        "MB/s": 82.55,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 39386034.0,
+        "rendercalls/op": 1.0,
+        "B/op": 40868968.0,
+        "allocs/op": 91564.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/8MiB/Render",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 15264175.0,
+        "MB/s": 549.56,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 8388608.0,
+        "rendercalls/op": 1.0,
+        "B/op": 21183848.0,
+        "allocs/op": 8344.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/8MiB/SnapshotHash",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 22555586.0,
+        "MB/s": 371.91,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 11304409.0,
+        "rendercalls/op": 0.0,
+        "B/op": 128.0,
+        "allocs/op": 2.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/8MiB/SnapshotDecode",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 37759922.0,
+        "MB/s": 222.16,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 11304409.0,
+        "rendercalls/op": 0.0,
+        "B/op": 19691256.0,
+        "allocs/op": 83223.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/8MiB/FullHash",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 19794410.0,
+        "MB/s": 423.79,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 8388608.0,
+        "rendercalls/op": 0.0,
+        "B/op": 128.0,
+        "allocs/op": 2.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/16MiB/Full",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 196477796.0,
+        "MB/s": 85.39,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 78773168.0,
+        "rendercalls/op": 1.0,
+        "B/op": 84512984.0,
+        "allocs/op": 182932.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/16MiB/Render",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 30862266.0,
+        "MB/s": 543.62,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 16777216.0,
+        "rendercalls/op": 1.0,
+        "B/op": 42351976.0,
+        "allocs/op": 16537.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/16MiB/SnapshotHash",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 47182179.0,
+        "MB/s": 355.58,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 22609368.0,
+        "rendercalls/op": 0.0,
+        "B/op": 128.0,
+        "allocs/op": 2.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/16MiB/SnapshotDecode",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 93492319.0,
+        "MB/s": 179.45,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 22609368.0,
+        "rendercalls/op": 0.0,
+        "B/op": 42167160.0,
+        "allocs/op": 166399.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVRebuild/16MiB/FullHash",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 36029991.0,
+        "MB/s": 465.65,
+        "chunks/op": 0.0,
+        "fullprocessedbytes/op": 16777216.0,
+        "rendercalls/op": 0.0,
+        "B/op": 128.0,
+        "allocs/op": 2.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/1MiB/Chunk64KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 209620411.0,
+        "MB/s": 5.0,
+        "chunks/op": 16.0,
+        "fullprocessedbytes/op": 79805216.0,
+        "rendercalls/op": 16.0,
+        "B/op": 74094512.0,
+        "allocs/op": 185377.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/1MiB/Chunk128KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 102647524.0,
+        "MB/s": 10.22,
+        "chunks/op": 8.0,
+        "fullprocessedbytes/op": 40426896.0,
+        "rendercalls/op": 8.0,
+        "B/op": 37036392.0,
+        "allocs/op": 92644.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/1MiB/Chunk512KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 26459494.0,
+        "MB/s": 39.63,
+        "chunks/op": 2.0,
+        "fullprocessedbytes/op": 10893156.0,
+        "rendercalls/op": 2.0,
+        "B/op": 9263312.0,
+        "allocs/op": 23173.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/8MiB/Chunk64KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 13720433701.0,
+        "MB/s": 0.61,
+        "chunks/op": 128.0,
+        "fullprocessedbytes/op": 5049800960.0,
+        "rendercalls/op": 128.0,
+        "B/op": 5230878928.0,
+        "allocs/op": 11719452.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/8MiB/Chunk128KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 6953233999.0,
+        "MB/s": 1.21,
+        "chunks/op": 64.0,
+        "fullprocessedbytes/op": 2529094784.0,
+        "rendercalls/op": 64.0,
+        "B/op": 2615390240.0,
+        "allocs/op": 5859615.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/8MiB/Chunk512KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 1679950534.0,
+        "MB/s": 4.99,
+        "chunks/op": 16.0,
+        "fullprocessedbytes/op": 638565152.0,
+        "rendercalls/op": 16.0,
+        "B/op": 653843072.0,
+        "allocs/op": 1464882.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/16MiB/Chunk64KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 56422722221.0,
+        "MB/s": 0.3,
+        "chunks/op": 256.0,
+        "fullprocessedbytes/op": 20182708224.0,
+        "rendercalls/op": 256.0,
+        "B/op": 21634614560.0,
+        "allocs/op": 46829108.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/16MiB/Chunk128KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 28511376628.0,
+        "MB/s": 0.59,
+        "chunks/op": 128.0,
+        "fullprocessedbytes/op": 10099742720.0,
+        "rendercalls/op": 128.0,
+        "B/op": 10817303512.0,
+        "allocs/op": 23414481.0
+      }
+    },
+    {
+      "name": "BenchmarkOptimization175CSVDownload/16MiB/Chunk512KiB",
+      "iterations": 1,
+      "metrics": {
+        "ns/op": 7126331986.0,
+        "MB/s": 2.35,
+        "chunks/op": 32.0,
+        "fullprocessedbytes/op": 2537518592.0,
+        "rendercalls/op": 32.0,
+        "B/op": 2704337768.0,
+        "allocs/op": 5853651.0
+      }
+    }
+  ],
+  "checks": [
+    {
+      "check": "go-version",
+      "exit_code": 0,
+      "private_log_sha256": "5707bf75dd54b4fdd5ac209444d48c9c4179ebf8510f80e2f7293dfbedc1012b",
+      "status": "pass",
+      "wall_seconds": 0.005029
+    },
+    {
+      "check": "postgres-version",
+      "exit_code": 0,
+      "private_log_sha256": "66cbaae4250f039f92200da1428bbd0f3f0850da18716bb1ce501a178c259711",
+      "status": "pass",
+      "wall_seconds": 0.005803
+    },
+    {
+      "check": "initdb",
+      "exit_code": 0,
+      "private_log_sha256": "1a4c29f5171739082e13fe592dbba94a9f09025751e707bca161a1b7f9bd333c",
+      "status": "pass",
+      "wall_seconds": 0.524513
+    },
+    {
+      "check": "pg-start",
+      "exit_code": 0,
+      "private_log_sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+      "status": "pass",
+      "wall_seconds": 0.117606
+    },
+    {
+      "check": "app-role",
+      "exit_code": 0,
+      "private_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "pass",
+      "wall_seconds": 0.036942
+    },
+    {
+      "check": "settings-initial",
+      "exit_code": 0,
+      "private_log_sha256": "25db1663e7320f37e307aa4e29832cb61637e8f0de34d1d66cb73188f94b6242",
+      "status": "pass",
+      "wall_seconds": 0.019305
+    },
+    {
+      "check": "selected-tests",
+      "exit_code": 0,
+      "private_log_sha256": "8970c556857d81d0b30c0837cbb323239d281aec42688f11b6c4f0a4488e993e",
+      "status": "pass",
+      "wall_seconds": 538.205378
+    },
+    {
+      "check": "selected-tests-collection",
+      "failure_class": "measurement_missing",
+      "status": "fail"
+    },
+    {
+      "check": "csv-benchmark",
+      "exit_code": 0,
+      "private_log_sha256": "16660040cf0182a934e7ed10ae9a0595cc0340c9ecc77c9d97660fbcfaeb1a9d",
+      "status": "pass",
+      "wall_seconds": 117.856364
+    },
+    {
+      "check": "sentinel-write",
+      "exit_code": 0,
+      "private_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "pass",
+      "wall_seconds": 0.034771
+    },
+    {
+      "check": "sentinel-before",
+      "exit_code": 0,
+      "private_log_sha256": "f23025b92c95e915b2c3090bfe85b4dfb4eefa42906b326d0de99d2961d51d0b",
+      "status": "pass",
+      "wall_seconds": 0.018614
+    },
+    {
+      "check": "settings-pre-restart",
+      "exit_code": 0,
+      "private_log_sha256": "eb549e8eec5a8ca7a1c9f7e0fdfb51a17937381683d74be4065a0f711cfce5d2",
+      "status": "pass",
+      "wall_seconds": 0.01903
+    },
+    {
+      "check": "pg-restart-stop",
+      "exit_code": 0,
+      "private_log_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+      "status": "pass",
+      "wall_seconds": 0.118567
+    },
+    {
+      "check": "pg-restart-start",
+      "exit_code": 0,
+      "private_log_sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad",
+      "status": "pass",
+      "wall_seconds": 0.11869
+    },
+    {
+      "check": "sentinel-after",
+      "exit_code": 0,
+      "private_log_sha256": "f23025b92c95e915b2c3090bfe85b4dfb4eefa42906b326d0de99d2961d51d0b",
+      "status": "pass",
+      "wall_seconds": 0.035398
+    },
+    {
+      "check": "settings-post-restart",
+      "exit_code": 0,
+      "private_log_sha256": "0e7caf543d2ddcf7bcb1ab7c12dee13a7fde7752d23bd615a9dcf9acce81cff0",
+      "status": "pass",
+      "wall_seconds": 0.018746
+    },
+    {
+      "check": "pg-final-stop",
+      "exit_code": 0,
+      "private_log_sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d",
+      "status": "pass",
+      "wall_seconds": 0.11933
+    }
+  ],
+  "cleanup": {
+    "cluster_preserved": true,
+    "own_process_stopped": true,
+    "pid_absent": true,
+    "status": "pass"
+  },
+  "failures": [],
+  "formal_acceptance": false,
+  "freeze_json_sha256": "8ec178b1f7f4d4a2ac08b2c6d41243f7208dccdd6aed52d7d0b0c52c48f93d52",
+  "increment": 175,
+  "passed": true,
+  "restart": {
+    "reconnect_seconds": 0.102537,
+    "start_seconds": 0.11869,
+    "stop_seconds": 0.268461
+  },
+  "runner_sha256": "2f55f8664288fe180584b7cea425997f939b6545b6ec2c2bd98b34b893f8ecdf",
+  "scope": "synthetic_sentinel_normal_restart_only_not_business_job_persistence_or_crash_disaster_recovery",
+  "sentinel": {
+    "before_after_equal": true,
+    "normal_commit_byte_persistence": true,
+    "payload_bytes": 11,
+    "payload_sha256": "bd647913ea8e23900b65cd276f76e6bc383224ecf6d4784441e0feb3a2178678",
+    "rolled_back_absent": true,
+    "row_count": 1
+  },
+  "settings": {
+    "initial": {
+      "app_restricted": true,
+      "destination_verified": true,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "listen_addresses": "127.0.0.1",
+      "max_connections": 80,
+      "pg_stat_database": {
+        "blks_hit": 78804,
+        "blks_read": 665,
+        "deadlocks": 0,
+        "numbackends": 1,
+        "temp_bytes": 0,
+        "temp_files": 0,
+        "tup_deleted": 29,
+        "tup_fetched": 26729,
+        "tup_inserted": 16388,
+        "tup_returned": 73977,
+        "tup_updated": 621,
+        "xact_commit": 907,
+        "xact_rollback": 0
+      },
+      "server_version_num": 180006,
+      "shared_buffers": "128MB",
+      "ssl": "off",
+      "synchronous_commit": "on"
+    },
+    "post_restart": {
+      "app_restricted": true,
+      "destination_verified": true,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "listen_addresses": "127.0.0.1",
+      "max_connections": 80,
+      "pg_stat_database": {
+        "blks_hit": 121220,
+        "blks_read": 1037,
+        "deadlocks": 0,
+        "numbackends": 1,
+        "temp_bytes": 0,
+        "temp_files": 0,
+        "tup_deleted": 2985,
+        "tup_fetched": 38991,
+        "tup_inserted": 19394,
+        "tup_returned": 120849,
+        "tup_updated": 776,
+        "xact_commit": 1267,
+        "xact_rollback": 1
+      },
+      "server_version_num": 180006,
+      "shared_buffers": "128MB",
+      "ssl": "off",
+      "synchronous_commit": "on"
+    },
+    "pre_restart": {
+      "app_restricted": true,
+      "destination_verified": true,
+      "fsync": "on",
+      "full_page_writes": "on",
+      "listen_addresses": "127.0.0.1",
+      "max_connections": 80,
+      "pg_stat_database": {
+        "blks_hit": 118843,
+        "blks_read": 854,
+        "deadlocks": 0,
+        "numbackends": 1,
+        "temp_bytes": 0,
+        "temp_files": 0,
+        "tup_deleted": 2985,
+        "tup_fetched": 37697,
+        "tup_inserted": 19394,
+        "tup_returned": 119311,
+        "tup_updated": 776,
+        "xact_commit": 1263,
+        "xact_rollback": 1
+      },
+      "server_version_num": 180006,
+      "shared_buffers": "128MB",
+      "ssl": "off",
+      "synchronous_commit": "on"
+    }
+  },
+  "source_file_count": 2987,
+  "source_sha256": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
+  "source_unchanged": true,
+  "tests": {
+    "rows": [
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.06,
+        "subtest_sha256": "d76ecb901b3bf1044851bd61a4826c4661ec9b73a9c5bbc43fb3ae42cae14ee8"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.07,
+        "subtest_sha256": "458c97425edb91c0e77840252f11b027df5af0370a8ec167328888ad0d8d8075"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.07,
+        "subtest_sha256": "f4ca3ff67757be968eb3e6832546bbc9c0b0bc6018ef9241f87841c748d33e51"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.08,
+        "subtest_sha256": "eb56923437d293170484371ba6604c69d22027bcc053a28bc74330ccbf81d4e9"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.02,
+        "subtest_sha256": "0b90f51260ee612b3087263d051631c0c2855afb27fd610977413785734a4f8e"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "dbb53310734bf9a5b915162b10185b6078d3820873ab52338101003a56333556"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "d953eebcdbf7c7b9d781ff6b9717e7c0582d1f24decc743d6c669d90d5c23fde"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.02,
+        "subtest_sha256": "63fb0de3b813d4a937d93e9a4419443e2c2b4b42c8cf43e1db005c9dc4010b09"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.03,
+        "subtest_sha256": "d330e0915595909aff62de28b1b4f2fb70458eecb42443728794a5a8108f9821"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "5551622e5a533f3e94a109dd0168619d4d1cdeae9bb56ee488c933375109d470"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.05,
+        "subtest_sha256": "f0ce766796904d32f107547ba4b249a42a7a642d6b4b23c767282b6cc524ef1e"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "7dd64bd15b1f40db4395fbd3e97b563479cdf5747b6082d9940667d28275366d"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportKindsLifecycleAndAuthority",
+        "action": "pass",
+        "elapsed_seconds": 4.11
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.03,
+        "subtest_sha256": "ab0bd407cf5222dfa470aab15321d4fe212f02090ec4446e9d03b34281f13c5e"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.04,
+        "subtest_sha256": "9aee3cb6c628c7148aff731d77c3ecefa5b97a9e81253caeb9b501f058f1d1df"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "c87b0e97cbfb644a548326ee21cff717510a807b3316b27c3439e9df339a31ed"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.03,
+        "subtest_sha256": "aaecb36946279b465d9230e676a79cbed457cd979dcb804caf9785fa04506b11"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.03,
+        "subtest_sha256": "1b90797e47c678cab8761a3e884b4a4444655fd5bff9d8b5e12979a29b630b3c"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "a06ee579b2bdb61ed47d56a10ea940d2023c0429ce34985d9fe1f336e6a9bfb8"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.04,
+        "subtest_sha256": "54d62624b46004d865c311d1fa8edbb501f150eac7fa4f05936f63678d4da268"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.04,
+        "subtest_sha256": "6554f000aa1aae580f18dd96a7dcc9fe5c37a87d15020ff01b34f533a665e54b"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "11a4c1015552ea5c2b21daf69a66d89f4839473ace7bdb497ad0e3aede027cd8"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.03,
+        "subtest_sha256": "e5e642015903fa74ca03b4fb32d151001e0daed4a4c80e7e5b2b3b92dfbf6513"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.02,
+        "subtest_sha256": "f3db22941bb1338728c87f6bffa63e6ff5f42f2ce1e7f3bc5a58c7cb1b4aff16"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "cd7bab3b18fc3c19055b8c1a143fbcbf2a474de337db56b773a56b6fc46686b5"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "fa6de1689796db87c65570a967710e3ef15f9a73a7eaede9d994cde8ec34edbe"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "f0307b172d0d3dac1706ea231dfef20934823855ea5ebb7bc83d55f3597573d0"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.03,
+        "subtest_sha256": "13262b312d591693176676031a5f69c966b423804dbfbb3d56483d30b2fdf769"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.04,
+        "subtest_sha256": "588ab6488da8fbbc1e3af095c89e8915f9710919abaab5f34d5abd3d3a27b61a"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.05,
+        "subtest_sha256": "cbbb7587519ced29dc87bb99e537dcafc4f28a0a52704cfce1d7f6c94731d025"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "c389dffe674d22a8ba5429a59aff9f5e3f56e32f88321531fa8f4dbe9ace8545"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "d425cfac58fd2aa3d314d6954cc3d4c7753782c72dbca2463129e5d6bde28dbc"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "4cc0ea0ea9a7fbe0f9a98d5e754de08a741ebe9932a5e76257315d6b2bc6125d"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "d7d676d90963ad74d279d56fb40dfdafff8b95f88ee944fa03e989a86d1a0bb6"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.06,
+        "subtest_sha256": "7621b3aa01b6f381133b0c1bfa0a3dbb580b907f9c712701da52e0cfb8ba13c5"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "70609648318f24190ccfee67837b9cd92a3ad11ba35aaecee4d587e9b35dee1b"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "a686c51a759daab48bf81eccdb6d847a3b4dce4700588cb8784cf3f40708a126"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestFinancialReportsAndExports",
+        "action": "pass",
+        "elapsed_seconds": 4.78
+      },
+      {
+        "package": "httpapi",
+        "test": "TestDurableJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "2cadd55050cdd50d1df720bb71e827f1e560b0480057220caf6d0cdb4defc6e7"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestDurableJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "7928f81b353abaf7e34e57be37b695ec2b3be9499222feeb6df51a3fe769c112"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestDurableJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "3a230e1443fa854d312c12dd4f846e6dad112cdc3f0398a8aff4cf2ded44b874"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestDurableJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 2.73
+      },
+      {
+        "package": "httpapi",
+        "test": "TestOptimization175FileProjectionBaseline",
+        "action": "pass",
+        "elapsed_seconds": 9.48
+      },
+      {
+        "package": "httpapi",
+        "test": "TestOptimization175SubscriptionSchedulerBaseline",
+        "action": "pass",
+        "elapsed_seconds": 111.12,
+        "subtest_sha256": "3ded544666f2007f6c7fc16c79a3586350f33acdf6a88554a515a3db880d76c5"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestOptimization175SubscriptionSchedulerBaseline",
+        "action": "pass",
+        "elapsed_seconds": 105.54,
+        "subtest_sha256": "289194993b9bb5f143a4f2bfbc525891a7dc61c42f87ed39ddb475915bf9a519"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestOptimization175SubscriptionSchedulerBaseline",
+        "action": "pass",
+        "elapsed_seconds": 107.13,
+        "subtest_sha256": "8e93797e91515870342ee9f7bcc7fe757024f9dd63f1279045dca29cd7a6c59c"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestOptimization175SubscriptionSchedulerBaseline",
+        "action": "pass",
+        "elapsed_seconds": 164.97,
+        "subtest_sha256": "0a32d3bb1f4bf05ec844784afa4ca87cc80ce74e187298c8e4051c8670500e8c"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestOptimization175SubscriptionSchedulerBaseline",
+        "action": "pass",
+        "elapsed_seconds": 488.77
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "63bb35c36e8215cd5ba3d63349c76b9601e1b33cc248aa20ced85bcd7c873b55"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.67,
+        "subtest_sha256": "3281f646ec453d8cc189009f1dd1b2260b5a4ad2feebc0e53104079e21666123"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.11,
+        "subtest_sha256": "5b519b4fe7f1e045db245db6ef058036748c2a787b62d9ba266401de6dda0c1e"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.06,
+        "subtest_sha256": "0a1d904e2ef70585d7ed9db7e01c81938b5f09cb8b7a0fda2b5a25c085b7d73b"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.1,
+        "subtest_sha256": "a68ed05bc189758c1d80d80330584d5ce69774fdac310461ddd12595ce6adb5a"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.15,
+        "subtest_sha256": "57aaab3be943fe26ebb9126b65801ee4a21d8990ba4e2ed4ed990affc3ab3b47"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 0.09,
+        "subtest_sha256": "669c00c4cf2a19279687bb6bd9f1bb1ba42c2d5dbe02030d619b361bcb98c87d"
+      },
+      {
+        "package": "httpapi",
+        "test": "TestSubscriptionJobLeases",
+        "action": "pass",
+        "elapsed_seconds": 4.42
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "82ea76fa443f5442d2ec699bc85e8f634d45f0c3691e1c1349d7694475ccdf75"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "2e967bfbf51df84bbda957379854dd42578f4280f4a76d820a91b6d58dbc9f4e"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "7d4c06891b629e31883183114fbecdbfdc6b91b4ab0a1cd677de967c6f41ca76"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "87a4b7274efe343566a235a8ecd0242c333233df41265b6b361290aca1b656e4"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "943eee4806dfe50dc1907ec69d91f60aa527533a3f86c317590b498723b1baa9"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "1321e4d535f958a7415f98f29e149bd4e17b2d72df0010b8b4749a976637c2b8"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "0608e42f61c63ee5febbf1e9e20e618572ab30a084dab8f94d6c58b5ea4c25aa"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "6692d886c14f2fd5decd5db94774c9195696d21fa9ccbd816ffb180c0424fd06"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "5e3bfe929951d7051080acf4d1f091246f402f1433af758cc5e450ed2caf4da9"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "551cf41479f0265ae896046133b8f438d20593b55da8b22ec741df654a328819"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "119a4c8349449c66c9319a4f493435c4c7b322017ee71a8d02d10ba41a4cebf7"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0,
+        "subtest_sha256": "81670e2b1b6038aeccef8398ffa7fa7ab8fdd35cbf59c345e9babb771e9fc53e"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "cdd9552d060ba12b22ad37c86e8e553afdb86cc44e2732ff89f0ce57fec489a6"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "6ebb6b2201125c44aeb39174fe0b784eb78c516c7cda4afa4563db0f1b335fc2"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0.01,
+        "subtest_sha256": "3ae76b33e3a9f3ea925b32bfbe56fcd6a482c7dd7802f958b83b9b3b89474fc1"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0.05,
+        "subtest_sha256": "c56c0977a5ab6135c6455f07a52d8125b24d97f2df04ee2fc54bb4cf3711b61c"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVByteOracle",
+        "action": "pass",
+        "elapsed_seconds": 0.05
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVMeasurement",
+        "action": "pass",
+        "elapsed_seconds": 0.07,
+        "subtest_sha256": "19ccca995eb8e72fcfc5cc2a7e24c41a9e9c0f2fbc99d5e4afcebede5b38e370"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVMeasurement",
+        "action": "pass",
+        "elapsed_seconds": 0.46,
+        "subtest_sha256": "40c5d5afcf0af497210538855f31d48e4a895bba0a8635c5c28f082111d6182a"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVMeasurement",
+        "action": "pass",
+        "elapsed_seconds": 0.85,
+        "subtest_sha256": "c84a557a1f2c43b4a6c2bae7dee7dfdf674560a6934ca007a52fd8105b854c2e"
+      },
+      {
+        "package": "finance",
+        "test": "TestOptimization175CSVMeasurement",
+        "action": "pass",
+        "elapsed_seconds": 1.38
+      },
+      {
+        "package": "jobqueue",
+        "test": "TestConsumerLagPostgreSQL",
+        "action": "pass",
+        "elapsed_seconds": 1.14
+      },
+      {
+        "package": "jobqueue",
+        "test": "TestConsumerLagDisabledUnknownAndInputBounds",
+        "action": "pass",
+        "elapsed_seconds": 0
+      },
+      {
+        "package": "jobqueue",
+        "test": "TestConsumerLagUsesConsumerEventRangeAndReadOnlySnapshot",
+        "action": "pass",
+        "elapsed_seconds": 0
+      },
+      {
+        "package": "jobqueue",
+        "test": "TestConsumerLagFailureNoHistoryFutureAndClaimDelay",
+        "action": "pass",
+        "elapsed_seconds": 0
+      }
+    ],
+    "packages": {
+      "httpapi": "pass",
+      "finance": "pass",
+      "jobqueue": "pass"
+    },
+    "counts": {
+      "pass": 81,
+      "fail": 0,
+      "skip": 0
+    },
+    "measurements": [
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 26534234,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 19456492,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 18387949,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 30726421,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 19689952,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 19855408,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 74652615,
+        "sql_client_observed": 561,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 1126954,
+        "sql_client_observed": 7,
+        "rows": 1,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 82300542,
+        "sql_client_observed": 561,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 1219035,
+        "sql_client_observed": 7,
+        "rows": 1,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 78602338,
+        "sql_client_observed": 561,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "company_active",
+        "scope_class": "company",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 1772868,
+        "sql_client_observed": 7,
+        "rows": 1,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 24356538,
+        "sql_client_observed": 133,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 20238638,
+        "sql_client_observed": 133,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 24580003,
+        "sql_client_observed": 133,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 21316317,
+        "sql_client_observed": 133,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 28084802,
+        "sql_client_observed": 133,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 22089798,
+        "sql_client_observed": 133,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 94196361,
+        "sql_client_observed": 661,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 1996367,
+        "sql_client_observed": 8,
+        "rows": 1,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 110047314,
+        "sql_client_observed": 661,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 1222633,
+        "sql_client_observed": 8,
+        "rows": 1,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 84997969,
+        "sql_client_observed": 661,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_active",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 1079933,
+        "sql_client_observed": 8,
+        "rows": 1,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 26217905,
+        "sql_client_observed": 118,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 24318135,
+        "sql_client_observed": 132,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 19667408,
+        "sql_client_observed": 118,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 19660217,
+        "sql_client_observed": 132,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 20886084,
+        "sql_client_observed": 118,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 24009160,
+        "sql_client_observed": 132,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 83736101,
+        "sql_client_observed": 644,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 93110591,
+        "sql_client_observed": 663,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 96878627,
+        "sql_client_observed": 644,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 108955564,
+        "sql_client_observed": 663,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 93190745,
+        "sql_client_observed": 644,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "projects_active",
+        "scope_class": "multi_project",
+        "state": "active",
+        "page_size": 100,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 88057079,
+        "sql_client_observed": 663,
+        "rows": 100,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_trashed",
+        "scope_class": "same_project",
+        "state": "trashed",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 18980436,
+        "sql_client_observed": 101,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_trashed",
+        "scope_class": "same_project",
+        "state": "trashed",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 15953993,
+        "sql_client_observed": 101,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_trashed",
+        "scope_class": "same_project",
+        "state": "trashed",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 16374637,
+        "sql_client_observed": 101,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_trashed",
+        "scope_class": "same_project",
+        "state": "trashed",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 16726618,
+        "sql_client_observed": 101,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_trashed",
+        "scope_class": "same_project",
+        "state": "trashed",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 16980643,
+        "sql_client_observed": 101,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_trashed",
+        "scope_class": "same_project",
+        "state": "trashed",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 14381383,
+        "sql_client_observed": 101,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_viewer",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 21442387,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_viewer",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 1,
+        "wall_ns": 19419840,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_viewer",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 19796021,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_viewer",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 2,
+        "wall_ns": 20265344,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_viewer",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 17945166,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_viewer",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "next",
+        "repeat": 3,
+        "wall_ns": 17870790,
+        "sql_client_observed": 113,
+        "rows": 20,
+        "oracle_equal": true,
+        "has_next": true
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_archived",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 1,
+        "wall_ns": 7331379,
+        "sql_client_observed": 25,
+        "rows": 6,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_archived",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 2,
+        "wall_ns": 6451329,
+        "sql_client_observed": 25,
+        "rows": 6,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "file_projection",
+        "scenario": "project_archived",
+        "scope_class": "same_project",
+        "state": "active",
+        "page_size": 20,
+        "page": "first",
+        "repeat": 3,
+        "wall_ns": 6770680,
+        "sql_client_observed": 25,
+        "rows": 6,
+        "oracle_equal": true,
+        "has_next": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_999",
+        "subscriptions": 999,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 1,
+        "wall_ns": 745681378,
+        "sql_client_observed": 4996,
+        "enqueued": 999,
+        "limit_reached": false,
+        "org_job_counts": [
+          999
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          333,
+          333,
+          333
+        ],
+        "timezone_job_counts": [
+          333,
+          333,
+          333
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_999",
+        "subscriptions": 999,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 2,
+        "wall_ns": 4656114,
+        "sql_client_observed": 1,
+        "enqueued": 0,
+        "limit_reached": false,
+        "org_job_counts": [
+          999
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          333,
+          333,
+          333
+        ],
+        "timezone_job_counts": [
+          333,
+          333,
+          333
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_1000",
+        "subscriptions": 1000,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 1,
+        "wall_ns": 833731882,
+        "sql_client_observed": 5001,
+        "enqueued": 1000,
+        "limit_reached": false,
+        "org_job_counts": [
+          1000
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          334,
+          333,
+          333
+        ],
+        "timezone_job_counts": [
+          334,
+          333,
+          333
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_1000",
+        "subscriptions": 1000,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 2,
+        "wall_ns": 4823002,
+        "sql_client_observed": 1,
+        "enqueued": 0,
+        "limit_reached": false,
+        "org_job_counts": [
+          1000
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          334,
+          333,
+          333
+        ],
+        "timezone_job_counts": [
+          334,
+          333,
+          333
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_1001",
+        "subscriptions": 1001,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 1,
+        "wall_ns": 768062411,
+        "sql_client_observed": 5001,
+        "enqueued": 1000,
+        "limit_reached": true,
+        "org_job_counts": [
+          1000
+        ],
+        "unserved": 1,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          334,
+          334,
+          333
+        ],
+        "timezone_job_counts": [
+          333,
+          334,
+          333
+        ],
+        "timezone_unserved": [
+          1,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_1001",
+        "subscriptions": 1001,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 2,
+        "wall_ns": 5585490,
+        "sql_client_observed": 6,
+        "enqueued": 1,
+        "limit_reached": false,
+        "org_job_counts": [
+          1001
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          334,
+          334,
+          333
+        ],
+        "timezone_job_counts": [
+          334,
+          334,
+          333
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "even_1001",
+        "subscriptions": 1001,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 3,
+        "wall_ns": 4668932,
+        "sql_client_observed": 1,
+        "enqueued": 0,
+        "limit_reached": false,
+        "org_job_counts": [
+          1001
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          334,
+          334,
+          333
+        ],
+        "timezone_job_counts": [
+          334,
+          334,
+          333
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "skew_1500",
+        "subscriptions": 1500,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 1,
+        "wall_ns": 784414629,
+        "sql_client_observed": 5001,
+        "enqueued": 1000,
+        "limit_reached": true,
+        "org_job_counts": [
+          1000
+        ],
+        "unserved": 500,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          1200,
+          150,
+          150
+        ],
+        "timezone_job_counts": [
+          1000,
+          0,
+          0
+        ],
+        "timezone_unserved": [
+          200,
+          150,
+          150
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "skew_1500",
+        "subscriptions": 1500,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 2,
+        "wall_ns": 383221530,
+        "sql_client_observed": 2501,
+        "enqueued": 500,
+        "limit_reached": false,
+        "org_job_counts": [
+          1500
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          1200,
+          150,
+          150
+        ],
+        "timezone_job_counts": [
+          1200,
+          150,
+          150
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "kind": "subscription_scheduler",
+        "scenario": "skew_1500",
+        "subscriptions": 1500,
+        "org_count": 1,
+        "multi_org_supported": false,
+        "multi_org_measurement": "not_applicable_schema_singleton",
+        "call": 3,
+        "wall_ns": 6594270,
+        "sql_client_observed": 1,
+        "enqueued": 0,
+        "limit_reached": false,
+        "org_job_counts": [
+          1500
+        ],
+        "unserved": 0,
+        "timezones": [
+          "Asia/Hong_Kong",
+          "America/Los_Angeles",
+          "Pacific/Kiritimati"
+        ],
+        "timezone_subscriptions": [
+          1200,
+          150,
+          150
+        ],
+        "timezone_job_counts": [
+          1200,
+          150,
+          150
+        ],
+        "timezone_unserved": [
+          0,
+          0,
+          0
+        ],
+        "duplicate_jobs": 0,
+        "local_dates_stable": true,
+        "continuous_new_load": false
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 1048576,
+        "actual_encoded_bytes": 1048576,
+        "snapshot_json_bytes": 1412569,
+        "source_rows": 1024,
+        "snapshot_sha256": "4399804eb3f7d1e34f1fdc8f75815febbc55b48950b9977d53aea3aebc5a3340",
+        "csv_sha256": "31f42b2d5183b314d6f7ed6bb05cfeafe0fe271d2cb86c59535c0c3d2f6770ba",
+        "chunk_bytes": 65536,
+        "chunk_count": 16,
+        "last_chunk_bytes": 65536,
+        "render_calls_per_download": 16,
+        "full_processed_bytes_per_download": 79805216
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 1048576,
+        "actual_encoded_bytes": 1048576,
+        "snapshot_json_bytes": 1412569,
+        "source_rows": 1024,
+        "snapshot_sha256": "4399804eb3f7d1e34f1fdc8f75815febbc55b48950b9977d53aea3aebc5a3340",
+        "csv_sha256": "31f42b2d5183b314d6f7ed6bb05cfeafe0fe271d2cb86c59535c0c3d2f6770ba",
+        "chunk_bytes": 131072,
+        "chunk_count": 8,
+        "last_chunk_bytes": 131072,
+        "render_calls_per_download": 8,
+        "full_processed_bytes_per_download": 40426896
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 1048576,
+        "actual_encoded_bytes": 1048576,
+        "snapshot_json_bytes": 1412569,
+        "source_rows": 1024,
+        "snapshot_sha256": "4399804eb3f7d1e34f1fdc8f75815febbc55b48950b9977d53aea3aebc5a3340",
+        "csv_sha256": "31f42b2d5183b314d6f7ed6bb05cfeafe0fe271d2cb86c59535c0c3d2f6770ba",
+        "chunk_bytes": 524288,
+        "chunk_count": 2,
+        "last_chunk_bytes": 524288,
+        "render_calls_per_download": 2,
+        "full_processed_bytes_per_download": 10893156
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 8388608,
+        "actual_encoded_bytes": 8388608,
+        "snapshot_json_bytes": 11304409,
+        "source_rows": 8192,
+        "snapshot_sha256": "0ddcb772ae0789300adb997cf34b82a8a1ce43b7333abbbcbdc0e6df561b9823",
+        "csv_sha256": "5405f69809c4f7b62ceedb5c6782cf85135c49e3da6f567cc5be170403cc6343",
+        "chunk_bytes": 65536,
+        "chunk_count": 128,
+        "last_chunk_bytes": 65536,
+        "render_calls_per_download": 128,
+        "full_processed_bytes_per_download": 5049800960
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 8388608,
+        "actual_encoded_bytes": 8388608,
+        "snapshot_json_bytes": 11304409,
+        "source_rows": 8192,
+        "snapshot_sha256": "0ddcb772ae0789300adb997cf34b82a8a1ce43b7333abbbcbdc0e6df561b9823",
+        "csv_sha256": "5405f69809c4f7b62ceedb5c6782cf85135c49e3da6f567cc5be170403cc6343",
+        "chunk_bytes": 131072,
+        "chunk_count": 64,
+        "last_chunk_bytes": 131072,
+        "render_calls_per_download": 64,
+        "full_processed_bytes_per_download": 2529094784
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 8388608,
+        "actual_encoded_bytes": 8388608,
+        "snapshot_json_bytes": 11304409,
+        "source_rows": 8192,
+        "snapshot_sha256": "0ddcb772ae0789300adb997cf34b82a8a1ce43b7333abbbcbdc0e6df561b9823",
+        "csv_sha256": "5405f69809c4f7b62ceedb5c6782cf85135c49e3da6f567cc5be170403cc6343",
+        "chunk_bytes": 524288,
+        "chunk_count": 16,
+        "last_chunk_bytes": 524288,
+        "render_calls_per_download": 16,
+        "full_processed_bytes_per_download": 638565152
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 16777216,
+        "actual_encoded_bytes": 16777216,
+        "snapshot_json_bytes": 22609368,
+        "source_rows": 16384,
+        "snapshot_sha256": "8e4a7b25e6854d53324fd14866318e1460f5f3bc5aa0fa58552d970b1d4beb35",
+        "csv_sha256": "964980256d311eacff50157c72d4f048daa0ac8f9237b04ff43798000da0a24b",
+        "chunk_bytes": 65536,
+        "chunk_count": 256,
+        "last_chunk_bytes": 65536,
+        "render_calls_per_download": 256,
+        "full_processed_bytes_per_download": 20182708224
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 16777216,
+        "actual_encoded_bytes": 16777216,
+        "snapshot_json_bytes": 22609368,
+        "source_rows": 16384,
+        "snapshot_sha256": "8e4a7b25e6854d53324fd14866318e1460f5f3bc5aa0fa58552d970b1d4beb35",
+        "csv_sha256": "964980256d311eacff50157c72d4f048daa0ac8f9237b04ff43798000da0a24b",
+        "chunk_bytes": 131072,
+        "chunk_count": 128,
+        "last_chunk_bytes": 131072,
+        "render_calls_per_download": 128,
+        "full_processed_bytes_per_download": 10099742720
+      },
+      {
+        "measurement": "finance_csv",
+        "target_bytes": 16777216,
+        "actual_encoded_bytes": 16777216,
+        "snapshot_json_bytes": 22609368,
+        "source_rows": 16384,
+        "snapshot_sha256": "8e4a7b25e6854d53324fd14866318e1460f5f3bc5aa0fa58552d970b1d4beb35",
+        "csv_sha256": "964980256d311eacff50157c72d4f048daa0ac8f9237b04ff43798000da0a24b",
+        "chunk_bytes": 524288,
+        "chunk_count": 32,
+        "last_chunk_bytes": 524288,
+        "render_calls_per_download": 32,
+        "full_processed_bytes_per_download": 2537518592
+      }
+    ]
+  },
+  "tool_hashes": {
+    "go": "5f5eb6d0b2fb6aa0bb5d5f8c5f1c944e0de955c925f0111af92a9d8f79680b5b",
+    "initdb": "d2eeadf92e14cb6c0dbdb5e49f9fad65621b904925428aa45926b92cf63d6fa5",
+    "pg_ctl": "18e87ae1d2aaf28ad61597b1e7e6e725cd29f3f8b1cdd31aefc98f543af68d8c",
+    "postgres": "4549254671ba01d796c6dc630dadae0776fb51892a7db598cd0dfedcc4eb9e0e",
+    "psql": "08898c3ceea321e6d3511b7077e414dc362a25cd0b54616264af1a9b5bcd6a7e"
+  },
+  "execution_source_sha256": "c330308258dd121b90a10c379ec4c67dd1b05b90e9e1eb58ec38148da8edabec",
+  "collector_source_sha256": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
+  "collector_runner_sha256": "6c731e060a9f91ba97adfbbb5fa0e56b77fa0f1cdd3d13a0c2b3ad7e715eaa8f",
+  "raw_initial_receipt": {
+    "path": "docs/quality/evidence/batch-round-175/native-initial.json",
+    "sha256": "b8a8338ccc7e2838426b4a4c6684bfd76096b00a13771afc3baa98bfe59c194b",
+    "passed": false
+  },
+  "raw_log_hashes": {
+    "selected-tests": "8970c556857d81d0b30c0837cbb323239d281aec42688f11b6c4f0a4488e993e",
+    "csv-benchmark": "16660040cf0182a934e7ed10ae9a0595cc0340c9ecc77c9d97660fbcfaeb1a9d"
+  },
+  "collection_repaired_without_rerunning_native_measurements": true,
+  "measured_go_sources_unchanged": true,
+  "initial_failures_retained": [
+    {
+      "check": "selected-tests-collection",
+      "class": "measurement_missing"
+    }
+  ],
+  "reparse_current_seal": {
+    "path": "docs/quality/evidence/batch-round-175/freeze-code-repair1.json",
+    "sha256": "96a754d4a11b34a1a00b104470a2ebe40a4decea2901c5207d7e4bbdbd764bbc"
+  },
+  "effect_scope": "NoDB/process/serviceeffects; offlineexactoriginaloutputcollectiononly",
+  "checks_original_unmodified": true
+}

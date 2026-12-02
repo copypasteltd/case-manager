@@ -1,0 +1,32 @@
+{
+  "increment": 175,
+  "phase": "release",
+  "attempt": "repair1",
+  "steps": [
+    {
+      "step": "performance-tool-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 2.031,
+      "private_log": "app/.local/batch-round-175/release-repair1/performance-tool-tests.log",
+      "log_sha256": "990b8518f6d64a99ba187d2fad579a1ea27b6e2e0a07c58d52f606b6144ba7d2",
+      "discovered_tests": 13,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
+  "freeze_record_sha256": "96a754d4a11b34a1a00b104470a2ebe40a4decea2901c5207d7e4bbdbd764bbc",
+  "runner_sha256": "1cd9414cf69676fea266c084fac483d80835f76be194956a655f62ff339783cd",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": true,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

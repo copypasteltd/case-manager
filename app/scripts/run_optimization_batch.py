@@ -43,6 +43,7 @@ def commands(phase, plan, env):
             ('bootstrap-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/deploy/bootstrap', '-p', 'test_*.py', '-v'], ROOT),
             ('optimization-tool-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_optimization_batch*.py', '-v'], ROOT),
             *(([('future-attempt-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_future_attempt.py', '-v'], ROOT), ('evidence-history-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_evidence_history.py', '-v'], ROOT)]) if plan.get('increment', 171) >= 174 else []),
+            *(([('performance-tool-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_performance_measurement175.py', '-v'], ROOT)]) if plan.get('increment', 171) >= 175 else []),
             ('pg-ci-contract-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_native_ci_*.py', '-v'], ROOT),
             ('current-state-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_current_state.py', '-v'], ROOT),
             ('static-asset-tests', [sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'app/scripts', '-p', 'test_static_assets.py', '-v'], ROOT),

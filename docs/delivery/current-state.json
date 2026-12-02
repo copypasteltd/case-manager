@@ -1,8 +1,8 @@
 {
   "as_of": {
     "baseline_increment": 169,
-    "basis": "174finite-navigation-and-future-evidence-softwareverified; current172exactdeploymentretained,formal23open",
-    "current_increment": 174,
+    "basis": "175measurementbaselineonlyrecorded; noapplicationperformancechange,newpackageortargetactivation; current172retained,formal23open",
+    "current_increment": 175,
     "plan_snapshot": "Explicit as-of hash; mutable declarations must not become execution evidence"
   },
   "backlog_source": "backlog-170",
@@ -316,7 +316,7 @@
       "docs/quality/evidence/batch-round-169/"
     ]
   },
-  "increment": 174,
+  "increment": 175,
   "optimizations": [
     {
       "company_inputs": [
@@ -1233,10 +1233,19 @@
         }
       },
       "measurement": {
-        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
-        "observations": [],
+        "boundary": "175actualisolatedoriginalapplicationbaseline; notoptimizedgain,p95,continuousfairness,businesspersistenceorproductionacceptance",
+        "observations": [
+          {
+            "note": "company20=113/100=561,project20=133/100=661SQLclientcalls; mixedhold/headmatrixanddetailoracleequal",
+            "ref": {
+              "equals": true,
+              "pointer": "/measurements/OPT-09/recorded",
+              "source": "final-175"
+            }
+          }
+        ],
         "required_check": "减少随页长线性增长的往返；公司/项目/trashed/hold/撤权矩阵结果等价；索引只经EXPLAIN确认后追加。",
-        "status": "not_measured"
+        "status": "recorded"
       },
       "next_work": "测20/100条页的DB往返后，将当前页能力/项目可写/hold状态集合计算；不跨请求缓存授权真值。",
       "owner": "后端＋文件",
@@ -1247,8 +1256,12 @@
       "this_round": {
         "evidence_refs": [],
         "implemented_scope": [],
-        "planned_scope": [],
-        "planned_task_ids": []
+        "planned_scope": [
+          "175baseline measurement only; production optimization remains unimplemented"
+        ],
+        "planned_task_ids": [
+          "C175-01"
+        ]
       },
       "title": "文件页内能力和保留信息集合投影"
     },
@@ -1302,10 +1315,19 @@
         }
       },
       "measurement": {
-        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
-        "observations": [],
+        "boundary": "175actualisolatedoriginalapplicationbaseline; notoptimizedgain,p95,continuousfairness,businesspersistenceorproductionacceptance",
+        "observations": [
+          {
+            "note": "16MiBfull196.478ms/80.598MiBalloc;64KiBchunks256rebuild56.423s/20632.376MiBalloc;512KiB32rebuild7.126s/2579.057MiBalloc;1xwallnotCPUorp95",
+            "ref": {
+              "equals": true,
+              "pointer": "/measurements/OPT-10/recorded",
+              "source": "final-175"
+            }
+          }
+        ],
         "required_check": "1/8/16MiB合成快照不同chunk数CPU/alloc/SQL曲线改善；相同CSVhash、过期/撤权/来源失效中途仍中断。",
-        "status": "not_measured"
+        "status": "recorded"
       },
       "next_work": "分离导出不可变字节与每段当前权限校验；评估导出列表一次projection、避免每段重render/hash完整CSV。",
       "owner": "后端＋财务",
@@ -1316,8 +1338,12 @@
       "this_round": {
         "evidence_refs": [],
         "implemented_scope": [],
-        "planned_scope": [],
-        "planned_task_ids": []
+        "planned_scope": [
+          "175baseline measurement only; production optimization remains unimplemented"
+        ],
+        "planned_task_ids": [
+          "C175-02"
+        ]
       },
       "title": "财务导出与分页的重复重建优化"
     },
@@ -1373,10 +1399,19 @@
         }
       },
       "measurement": {
-        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
-        "observations": [],
+        "boundary": "175actualisolatedoriginalapplicationbaseline; notoptimizedgain,p95,continuousfairness,businesspersistenceorproductionacceptance",
+        "observations": [
+          {
+            "note": "1000enqueue5001SQLclientcalls;1500finiteinitial1000andsecond500tail;noduplicates;notcontinuousarrivals/multiorgfairness",
+            "ref": {
+              "equals": true,
+              "pointer": "/measurements/OPT-11/recorded",
+              "source": "final-175"
+            }
+          }
+        ],
         "required_check": "多组织/时区/1000上下规模不饥饿；重启/锁等待/lease到期旧fence不能提交，不重复账期或副作用。",
-        "status": "not_measured"
+        "status": "recorded"
       },
       "next_work": "先观测scheduler/claim/执行分段时间，必要时一次projection+有界小批；定义deadline/lease/renew/退出与错误分类，保持fence及去重。",
       "owner": "后端＋作业",
@@ -1387,8 +1422,12 @@
       "this_round": {
         "evidence_refs": [],
         "implemented_scope": [],
-        "planned_scope": [],
-        "planned_task_ids": []
+        "planned_scope": [
+          "175baseline measurement only; production optimization remains unimplemented"
+        ],
+        "planned_task_ids": [
+          "C175-03"
+        ]
       },
       "title": "订阅调度公平性与Worker租约契约"
     },
@@ -1545,10 +1584,19 @@
         }
       },
       "measurement": {
-        "boundary": "原170验收/测量契约，不是171已测结果；没有数据不宣称收益。",
-        "observations": [],
+        "boundary": "175actualisolatedoriginalapplicationbaseline; notoptimizedgain,p95,continuousfairness,businesspersistenceorproductionacceptance",
+        "observations": [
+          {
+            "note": "nativePG18.6/80connections/128MB/fsyncon/fullpageon/synccommiton;11bytecommittedprobeunchangedandrolledbackabsent;nosettingschangejustified",
+            "ref": {
+              "equals": true,
+              "pointer": "/measurements/OPT-13/recorded",
+              "source": "final-175"
+            }
+          }
+        ],
         "required_check": "无业务统计时不改128MB/80基线；有收益且资源预算明确才生成配置新版本；正常提交/重启验证不扩成灾备或历史迁移。",
-        "status": "not_measured"
+        "status": "recorded"
       },
       "next_work": "只读确认有效设置、shared cache/I/O/temp/locks；在独立原生PG评估buffer/work_mem/checkpoint等单因子曲线，保留fsync/full_page_writes/synchronous_commit。",
       "owner": "数据库＋运维",
@@ -1559,8 +1607,12 @@
       "this_round": {
         "evidence_refs": [],
         "implemented_scope": [],
-        "planned_scope": [],
-        "planned_task_ids": []
+        "planned_scope": [
+          "175baseline measurement only; production optimization remains unimplemented"
+        ],
+        "planned_task_ids": [
+          "C175-04"
+        ]
       },
       "title": "PG参数与正常持久性的证据化调优"
     },
@@ -1700,8 +1752,8 @@
           "state": "open"
         },
         "code": {
-          "evidence": "fresh",
-          "note": "Finiteproject/requeststate-onlyURLs, safePromiseawaremobilehelpers, numericliveRAMreturnafterfreshidentity/list; ordinarypaginationunchanged; no174installationorservicechanges/realbusinesssignoff",
+          "evidence": "reused",
+          "note": "Finiteproject/requeststate-onlyURLs, safePromiseawaremobilehelpers, numericliveRAMreturnafterfreshidentity/list; ordinarypaginationunchanged; no174installationorservicechanges/realbusinesssignoff; exactprior174factretainednot175execution",
           "refs": [
             {
               "equals": true,
@@ -1729,8 +1781,8 @@
           "state": "pending"
         },
         "local-test": {
-          "evidence": "fresh",
-          "note": "Finiteproject/requeststate-onlyURLs, safePromiseawaremobilehelpers, numericliveRAMreturnafterfreshidentity/list; ordinarypaginationunchanged; no174installationorservicechanges/realbusinesssignoff",
+          "evidence": "reused",
+          "note": "Finiteproject/requeststate-onlyURLs, safePromiseawaremobilehelpers, numericliveRAMreturnafterfreshidentity/list; ordinarypaginationunchanged; no174installationorservicechanges/realbusinesssignoff; exactprior174factretainednot175execution",
           "refs": [
             {
               "equals": true,
@@ -3356,18 +3408,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "Completeclient/shared/nativeadapterandfuturetoolconsumerfixtures; no174installationorservicechanges/realbusinesssignoff",
+          "note": "Exactmeasurementcollector/knownGoproducerprefix/nonempty3packageoutcome/sourcehashcontracts; noapplicationoptimizationor175deployment",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/implemented",
-              "source": "final-174"
+              "source": "final-175"
             }
           ],
           "source_hash_ref": {
-            "equals": "92edd6d157ff12beea759560ffc3892727a996450fdcbb5b84c41691bde36380",
+            "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
             "pointer": "/source_sha256",
-            "source": "freeze-174"
+            "source": "freeze-175"
           },
           "state": "partial"
         },
@@ -3385,18 +3437,18 @@
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "Completeclient/shared/nativeadapterandfuturetoolconsumerfixtures; no174installationorservicechanges/realbusinesssignoff",
+          "note": "Exactmeasurementcollector/knownGoproducerprefix/nonempty3packageoutcome/sourcehashcontracts; noapplicationoptimizationor175deployment",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/tested",
-              "source": "final-174"
+              "source": "final-175"
             }
           ],
           "source_hash_ref": {
-            "equals": "92edd6d157ff12beea759560ffc3892727a996450fdcbb5b84c41691bde36380",
+            "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
             "pointer": "/source_sha256",
-            "source": "freeze-174"
+            "source": "freeze-175"
           },
           "state": "partial"
         }
@@ -3434,19 +3486,25 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-30/implemented",
             "source": "final-174"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-30/implemented",
+            "source": "final-175"
           }
         ],
         "implemented_scope": [
           "Complete native Python test inventory/outcome layers and source-sealed affected batch collector",
           "Complete affected client manifest and transitive receipt-validator dependency contract",
           "Completebootstrap/releaseconsumerclosureandPythononlyoperationscollector",
-          "Completeclient/shared/nativeadapterandfuturetoolconsumerfixtures"
+          "Completeclient/shared/nativeadapterandfuturetoolconsumerfixtures",
+          "Exactmeasurementcollector/knownGoproducerprefix/nonempty3packageoutcome/sourcehashcontracts"
         ],
         "planned_scope": [
-          "Completeclient/shared/nativeadapterandfuturetoolconsumerfixtures"
+          "Exactmeasurementcollector/knownGoproducerprefix/nonempty3packageoutcome/sourcehashcontracts"
         ],
         "planned_task_ids": [
-          "C174-06"
+          "C175-05"
         ],
         "scope_limit": "No actual full CI/systemd broker proof or general affected-graph calibration"
       },
@@ -3495,18 +3553,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "Explicit174plan/source/freshresultbindingwithoutautomaticadoption; no174installationorservicechanges/realbusinesssignoff",
+          "note": "Explicit175measurementreceiptbinding; recordedbaselinenotoptimized/deployed; noapplicationoptimizationor175deployment",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/implemented",
-              "source": "final-174"
+              "source": "final-175"
             }
           ],
           "source_hash_ref": {
-            "equals": "92edd6d157ff12beea759560ffc3892727a996450fdcbb5b84c41691bde36380",
+            "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
             "pointer": "/source_sha256",
-            "source": "freeze-174"
+            "source": "freeze-175"
           },
           "state": "partial"
         },
@@ -3524,18 +3582,18 @@
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "Explicit174plan/source/freshresultbindingwithoutautomaticadoption; no174installationorservicechanges/realbusinesssignoff",
+          "note": "Explicit175measurementreceiptbinding; recordedbaselinenotoptimized/deployed; noapplicationoptimizationor175deployment",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/tested",
-              "source": "final-174"
+              "source": "final-175"
             }
           ],
           "source_hash_ref": {
-            "equals": "92edd6d157ff12beea759560ffc3892727a996450fdcbb5b84c41691bde36380",
+            "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
             "pointer": "/source_sha256",
-            "source": "freeze-174"
+            "source": "freeze-175"
           },
           "state": "partial"
         }
@@ -3573,19 +3631,25 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-31/implemented",
             "source": "final-174"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-31/implemented",
+            "source": "final-175"
           }
         ],
         "implemented_scope": [
           "Evidence-bound current-state source/ref validation and controlled generated progress projection",
           "Explicit171/172 state/plan/fresh-evidence increment binding; no automatic fact promotion",
           "Explicit173plan/source/fresh-receiptbounds; noformalpromotion",
-          "Explicit174plan/source/freshresultbindingwithoutautomaticadoption"
+          "Explicit174plan/source/freshresultbindingwithoutautomaticadoption",
+          "Explicit175measurementreceiptbinding; recordedbaselinenotoptimized/deployed"
         ],
         "planned_scope": [
-          "Explicit174plan/source/freshresultbindingwithoutautomaticadoption"
+          "Explicit175measurementreceiptbinding; recordedbaselinenotoptimized/deployed"
         ],
         "planned_task_ids": [
-          "C174-06"
+          "C175-05"
         ],
         "scope_limit": "Default future outcomes remain pending until explicitly adopted; historical documents are not deleted"
       },
@@ -3616,18 +3680,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "Future>=175explicitcontentobjectseal/verify/restoreandpinnedlocalhistory; oldZIPproducer/receipts/tagsnotrewritten; no174installationorservicechanges/realbusinesssignoff",
+          "note": "Explicitfuture175selected8newsourceobjectverify/restoreonly,fullZIPpreserved; noapplicationoptimizationor175deployment",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-32/implemented",
-              "source": "final-174"
+              "source": "final-175"
             }
           ],
           "source_hash_ref": {
-            "equals": "92edd6d157ff12beea759560ffc3892727a996450fdcbb5b84c41691bde36380",
+            "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
             "pointer": "/source_sha256",
-            "source": "freeze-174"
+            "source": "freeze-175"
           },
           "state": "partial"
         },
@@ -3645,18 +3709,18 @@
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "Future>=175explicitcontentobjectseal/verify/restoreandpinnedlocalhistory; oldZIPproducer/receipts/tagsnotrewritten; no174installationorservicechanges/realbusinesssignoff",
+          "note": "Explicitfuture175selected8newsourceobjectverify/restoreonly,fullZIPpreserved; noapplicationoptimizationor175deployment",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-32/tested",
-              "source": "final-174"
+              "source": "final-175"
             }
           ],
           "source_hash_ref": {
-            "equals": "92edd6d157ff12beea759560ffc3892727a996450fdcbb5b84c41691bde36380",
+            "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
             "pointer": "/source_sha256",
-            "source": "freeze-174"
+            "source": "freeze-175"
           },
           "state": "partial"
         }
@@ -3679,17 +3743,22 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-32/implemented",
             "source": "final-174"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-32/implemented",
+            "source": "final-175"
           }
         ],
         "implemented_scope": [
-          "Future>=175explicitcontentobjectseal/verify/restoreandpinnedlocalhistory; oldZIPproducer/receipts/tagsnotrewritten"
+          "Future>=175explicitcontentobjectseal/verify/restoreandpinnedlocalhistory; oldZIPproducer/receipts/tagsnotrewritten",
+          "Explicitfuture175selected8newsourceobjectverify/restoreonly,fullZIPpreserved"
         ],
         "planned_scope": [
-          "Future>=175explicitcontentobjectseal/verify/restoreandpinnedlocalhistory; oldZIPproducer/receipts/tagsnotrewritten"
+          "Explicitfuture175selected8newsourceobjectverify/restoreonly,fullZIPpreserved"
         ],
         "planned_task_ids": [
-          "C174-04",
-          "C174-05"
+          "C175-05"
         ]
       },
       "title": "未来证据内容寻址与历史可发现性"
@@ -5805,7 +5874,7 @@
       "remaining": "23正式包及适用30AC/72TC继续开放；本机源码/选定通过/HTTP部署均不替代完整真实制度、配置与业务签署。"
     }
   ],
-  "plan_source": "plan-174",
+  "plan_source": "plan-175",
   "projection": {
     "cli": "validate / plan / render; render default is dry plan; explicit apply needs the exact plan SHA-256",
     "future_adoption": "Review actual result schema, pin sha256, configure expected_projections source/pointer/equals, bind source hash to an independently pinned source inventory; edit only affected layer/subscope. Never infer all34 complete from code_wave_complete or a passing aggregate.",
@@ -6319,6 +6388,68 @@
         {
           "pointer": "/source_sha256",
           "source": "freeze-174",
+          "source_pointer": "/source_sha256"
+        }
+      ]
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": 175,
+          "pointer": "/increment"
+        }
+      ],
+      "id": "plan-175",
+      "increment": 175,
+      "path": "docs/development/175-batch-code-plan.json",
+      "retention": "snapshot",
+      "role": "plan",
+      "sha256": "efb6d759b4c5f9b7373f541587257fe66af6b5515a3eba943b011c6ee4de277a"
+    },
+    {
+      "digest_binding": {
+        "algorithm": "path-nul-sha256-nul",
+        "digest_pointer": "/source_sha256",
+        "files_pointer": "/source_file_sha256"
+      },
+      "expected_projections": [
+        {
+          "equals": "8d90827ad6f4c8912a3a0c99c9b3669171708442cb9743945f113f919688dda7",
+          "pointer": "/source_sha256"
+        }
+      ],
+      "id": "freeze-175",
+      "increment": 175,
+      "path": "docs/quality/evidence/batch-round-175/freeze-code-repair1.json",
+      "retention": "immutable",
+      "role": "source-freeze",
+      "sha256": "96a754d4a11b34a1a00b104470a2ebe40a4decea2901c5207d7e4bbdbd764bbc"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/passed"
+        },
+        {
+          "equals": true,
+          "pointer": "/measurement_only"
+        },
+        {
+          "equals": false,
+          "pointer": "/application_optimized"
+        }
+      ],
+      "id": "final-175",
+      "increment": 175,
+      "path": "docs/quality/evidence/batch-round-175/175-final-verification.json",
+      "retention": "immutable",
+      "role": "future-result",
+      "sha256": "45d64330534db2418fefb0127b013fef2adb868cda79865b463493995c2da5db",
+      "source_links": [
+        {
+          "pointer": "/source_sha256",
+          "source": "freeze-175",
           "source_pointer": "/source_sha256"
         }
       ]

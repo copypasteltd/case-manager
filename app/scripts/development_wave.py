@@ -83,7 +83,8 @@ class Wave:
             exact = {RUNNER, "app/scripts/build_production_release.py", "app/scripts/test_development_wave.py",
                      "app/scripts/run_optimization_batch.py", "app/scripts/current_state.py", "app/scripts/test_current_state.py",
                      "app/scripts/future_attempt.py", "app/scripts/test_future_attempt.py",
-                     "app/scripts/evidence_history.py", "app/scripts/test_evidence_history.py"}
+                     "app/scripts/evidence_history.py", "app/scripts/test_evidence_history.py",
+                     "app/scripts/performance_measurement175.py", "app/scripts/test_performance_measurement175.py"}
         else:
             raise ValueError("Unknown consumer phase")
         return [name for name in names if name.startswith(prefixes) or name in exact]

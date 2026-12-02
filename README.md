@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 175原样性能基线已测／Measured baseline only — no production tuning
+
+五任务测量source／fixture／native lifecycle／parser工具先封存2987份源码再统一执行。选定原生测试81条通过、0失败／skip；原始日志70条测量、24组CSV基准，首次collector漏Go文件行号前缀而整体failed记录不改，集中repair1仅修collector＋错误no-PID工具fixture。修后13工具契约通过，对同SHA原始日志离线重解析通过，数据库场景未重跑。
+
+实际文件页（混hold/head）公司20／100条为113／561次sql_client调用，同项目为133／661，原detail六能力与种子oracle一致。CSV16MiB一次full重建约196.48ms／80.60MiB分配；64KiB分块完整下载256次重建约56.42s／20632.38MiB分配，512KiB分块32次重建约7.13s／2579.06MiB分配。均是原样基线、1次benchmark elapsed/allocated totals，不是CPU时间、p95或已实现收益。
+
+订阅1000条首次5001次SQLclient／约0.77–0.83s；1500有限种子首次1000、第二次500，去重正确、尾部完成。但schema singleton只允许1组织，3时区不是3组织，未验证持续新到达公平性。独立PG18.6保持80连接／128MB及fsync、full_page_writes、synchronous_commit均on；11字节已提交探针正常stop/start前后相同、rollback行不存在。stop/start/reconnect约0.268／0.119／0.103s，仅正常探针持久性，不是业务job恢复、断电或灾备。所属PID已停止、原目录保留。
+
+The175wave measures the unchanged application before optimization. Native81 selected outcomes pass with70 original metric records and24CSV benchmarks. Initial collector/fixture failures remain; repair1 changes only collection and its contract, then reprocesses the exact original log bytes without rerunning database measurements. Files show page-length-dependent client SQL calls; chunked CSV rebuilds show repeated full processing. Singleton-org finite timezone progress is not multi-tenant or continuous-load fairness. Durability remains enabled; normal restart proves only an11-byte synthetic committed/rolled-back sentinel. **No production optimization, PG/pool/worker parameter increase, new175server package or target activation is claimed.**
+
+[准确最终回执](<docs/quality/evidence/batch-round-175/175-final-verification.json>) · [实际基线分析](<docs/quality/evidence/batch-round-175/175-measurement-analysis-repair1-reparsed.json>) · [测量合同](<docs/development/175-measurement-contract.md>) · [运行边界](<docs/operations/13-isolated-measurement175.md>) · [验证与初失败](<docs/quality/175-measurement-verification.md>)。29partial／5pending保持，OPT09／10／11／13只记baseline recorded，生产性能仍未优化；23formalopen／8draft。当前线上仍172，173–175未来工具／unit未安装；174独立构建不改名175。noTLS／HTTPS／CA、noexistingmodechange、noDocker/WSL/VM/emulator，Android新JS/APK及真实外部验收分别开放。
+
+### 以下174及更早保留当时执行边界；测量不是优化完成或正式验收
+
 ## 174有限导航与未来证据已验证／Navigation and future evidence verified (partial, local delivery)
 
 完整六任务source／四端消费者／fixture／tool先封存2981source，再统一检查；保留所有初失败，集中repair1仅改四项工具source／case。项目／申请URL只保存白名单state，搜索及业务资料不持久化；同一活session仅存kind/state/数字depth/scroll，返回fresh/me＋list后才恢复位置。共享移动导航固定失败反馈、pending防重、hide清理；普通加载更多行为不缩小，只有自动返回重读最多5页。

@@ -1,0 +1,33 @@
+{
+  "increment": 175,
+  "phase": "whole-initial-results-collected",
+  "initial_windows_receipt": "release-initial.json",
+  "native_receipt": "native-initial.json",
+  "native_source_unchanged": true,
+  "findings": [
+    {
+      "id": "F175-01",
+      "kind": "collector-source",
+      "description": "Actual Go t.Log output prefixes fixed source filename:line before MEASUREMENT175; parser expected marker at start and collected0 although raw log contains70 records",
+      "repair": "Recognize only anchored known175source prefixes; retain strict measurement schema and provenance; reparse exact pinned raw log after repairseal"
+    },
+    {
+      "id": "F175-02",
+      "kind": "tool-fixture",
+      "description": "Cleanup fixture expected error despite exact owner and no postmaster.pid, where absence correctly means no process to signal",
+      "repair": "Test absent-pid no-op separately from unverifiable owner/malformed-pid refusal, preserving identity guards"
+    }
+  ],
+  "initial_native_tests": {
+    "pass": 81,
+    "fail": 0,
+    "skip": 0
+  },
+  "initial_benchmark_rows": 24,
+  "initial_native_overall_passed": false,
+  "normal_restart_sentinel_passed": true,
+  "cleanup_pid_absent": true,
+  "production_touched": false,
+  "application_optimized": false,
+  "first_failures_retained": true
+}

@@ -1,5 +1,12 @@
 # 更新记录 / Changelog
 
+## 175 — Measured original performance baseline / 无生产优化或参数调大
+
+- Complete5taskmeasurement/fixture/lifecycle/parserwave sealed2987sourcebeforeunifiedchecks. Native81pass0fail0skip,70measurementrecords/24benchmarks; originalcollectorfailedandWindowsfixturefailurepreserved,centralrepair1tool13passandSHA-pinnedoriginal-outputreparse,noDBrerun.
+- Actualfilescompany20/100=113/561SQLclient,project133/661withdetailoracleequal. CSV16MiBFull196.48ms/80.60MiBalloc,64KiB256fullrebuild56.42s/20632.38MiBalloc,512KiB32rebuild7.13s/2579.06MiBalloc;1xelapsednotCPUorp95. Scheduler1000/5001SQL;1500finite2callsprogressanddedup,singletonorgnotsustainedfairness.
+- PG18.6durabilityon,80/128MBunchanged,normalrestart11bytecommit+rollbacksentinelonly,ownedPIDstopped. New8selected175sourceobjectexactrestoreoptinretainsfullZIPandalloldproofs. Noapplicationoptimization/new175package/targetactivation/PGpoolworkerchange.
+- [最终回执](<quality/evidence/batch-round-175/175-final-verification.json>) · [基线](<quality/evidence/batch-round-175/175-measurement-analysis-repair1-reparsed.json>)。29partial5pending,4baselineitemsrecordednotoptimized,23formalopen/eightdraft/current172unchanged.
+
 ## 174 — Finite navigation and future content evidence / 本地验证未部署
 
 - Complete6tasks sealed2981source beforeunifiedchecks; state-onlytwo-listURLs/liveRAMnumericreturn/freshidentityandlist, safePromiseawaremobileactions/nativeScrollViewconsumer, future>=175explicitobjectsandreadonlypinnedhistory. NoAPI/schemachange; current172targetunchanged.
