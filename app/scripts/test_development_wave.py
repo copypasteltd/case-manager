@@ -112,6 +112,9 @@ class CompleteWaveBoundary(unittest.TestCase):
         self.assertIn("app/scripts/future_attempt.py", consumers)
         self.assertIn("app/scripts/evidence_history.py", consumers)
         self.assertNotIn("app/mobile/src/page.tsx", consumers)
+        impact_names = ["app/scripts/ci_impact185.py", "app/scripts/test_ci_impact185.py", "app/scripts/test_ci_impact_integration185.py", "app/scripts/test_optimization_batch185.py"]
+        with patch.object(wave.Wave, "sources", return_value=impact_names):
+            self.assertEqual(self.wave.consumers("release"), impact_names)
         extra = ["app/scripts/component_receipts.py", "app/scripts/test_component_plan183.py", "app/scripts/test_component_builder183.py", "app/scripts/component_validation183.py", "app/scripts/test_component_validation183.py", "app/scripts/run_component_experiment183.py", "app/scripts/test_run_component_experiment183.py", "app/scripts/skill_release_packaging_test.py", "app/scripts/test_optimization_batch184.py"]
         with patch.object(wave.Wave, "sources", return_value=extra):
             self.assertEqual(self.wave.consumers("release", "component-plan183-tests"), extra)

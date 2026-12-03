@@ -99,7 +99,9 @@ class Wave:
                      "app/scripts/test_component_plan183.py", "app/scripts/test_component_builder183.py",
                      "app/scripts/component_validation183.py", "app/scripts/test_component_validation183.py",
                      "app/scripts/run_component_experiment183.py", "app/scripts/test_run_component_experiment183.py",
-                     "app/scripts/skill_release_packaging_test.py", "app/scripts/test_optimization_batch184.py"}
+                     "app/scripts/skill_release_packaging_test.py", "app/scripts/test_optimization_batch184.py",
+                     "app/scripts/ci_impact185.py", "app/scripts/test_ci_impact185.py",
+                     "app/scripts/test_ci_impact_integration185.py", "app/scripts/test_optimization_batch185.py"}
         else:
             raise ValueError("Unknown consumer phase")
         return [name for name in names if name.startswith(prefixes) or name in exact]
@@ -133,6 +135,26 @@ class Wave:
             raise ValueError("Source changed while preserving the code wave.")
         write_once(target, {"passed": True, "increment": self.increment, "attempt": attempt, "started_at": datetime.now(timezone.utc).isoformat(), "code_wave_complete": True, "tests_executed": False, "reviewed_package_ids": [row["id"] for row in plan["packages"]], "source_file_sha256": binding, "source_sha256": self.digest(binding), "archive": {"file": archive.relative_to(ROOT).as_posix(), "sha256": sha(archive)}, "runner_sha256": sha(Path(__file__)), "formal_acceptance": False})
         print(json.dumps({"phase": "freeze", "packages": len(plan["packages"]), "source_files": len(binding), "tests_executed": False}))
+
+    def impact(self, before: Path, before_sha256: str, after: Path, after_sha256: str, mode: str = "affected") -> dict:
+        """Read an advisory plan only; never start tests, fixtures or reuse evidence."""
+        previous_bytecode = sys.dont_write_bytecode
+        try:
+            sys.dont_write_bytecode = True
+            from ci_impact185 import ImpactError, read_plan, canonical
+        finally:
+            sys.dont_write_bytecode = previous_bytecode
+        result = read_plan(before, before_sha256, after, after_sha256, mode=mode)
+        self.plan()
+        current = self.binding(self.sources())
+        snapshot = result["input_snapshots"]["after"]
+        if snapshot["increment"] != self.increment or snapshot["source_sha256"] != self.digest(current) or snapshot["file_count"] != len(current):
+            raise ImpactError("The after snapshot must be the complete current sealed wave.")
+        result.pop("plan_sha256")
+        result["current_wave_verified"] = True
+        result["current_wave_increment"] = self.increment
+        result["plan_sha256"] = hashlib.sha256(canonical(result)).hexdigest()
+        return result
 
     def execute(self, phase: str, attempt: str, selected: str) -> int:
         plan = self.plan()
@@ -202,13 +224,30 @@ class Wave:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--increment", required=True, type=int)
-    parser.add_argument("phase", choices=("freeze", "native", "clients", "runtime", "release"))
+    parser.add_argument("phase", choices=("freeze", "native", "clients", "runtime", "release", "impact"))
     parser.add_argument("--attempt", default="initial")
     parser.add_argument("--steps", default="")
+    parser.add_argument("--before", type=Path)
+    parser.add_argument("--before-sha256")
+    parser.add_argument("--after", type=Path)
+    parser.add_argument("--after-sha256")
+    parser.add_argument("--impact-mode", choices=("affected", "full"), default="affected")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", args.attempt):
         raise ValueError("Use a safe immutable attempt name.")
     wave = Wave(args.increment)
+    if args.phase == "impact":
+        if args.steps or not all((args.before, args.before_sha256, args.after, args.after_sha256)):
+            parser.error("Impact planning requires two explicitly pinned snapshots and no execution steps.")
+        try:
+            result = wave.impact(args.before, args.before_sha256, args.after, args.after_sha256, args.impact_mode)
+        except (OSError, ValueError, KeyError, TypeError):
+            print("Impact planning refused; verify complete pinned sources and reviewed wave.", file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+        return 0
+    if any((args.before, args.before_sha256, args.after, args.after_sha256)) or args.impact_mode != "affected":
+        parser.error("Pinned impact inputs apply only to the read-only impact phase.")
     if args.phase == "freeze":
         wave.freeze(args.attempt)
         return 0
@@ -216,4 +255,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     raise SystemExit(main())

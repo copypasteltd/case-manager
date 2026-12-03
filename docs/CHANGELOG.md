@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 185 — Advisory source-pinned CI impact plans
+
+- Complete3task/3060sourcewave: stricttwofreezeJSONrawpins/path-NULdigest/addedmodifieddeletedmapping/19staticcheckobligations;unknown/deletion/manifest/planfull,sharedfourclients/runtime. ExplicitWaveimpactvalidatescompletecurrentafter;oldexecution/defaultstepsunchanged,nofresh/reuse/autopruningfromplans. Linux4+POSIX5mandatoryIDsremainactualexecutorobligations,Android/systemddeferralexplicit.
+- Initial27toolgroups588discovered/impact47with3failandactualCLIexit2retained;WindowscrossAPIctimeidentityfixonlyplanner+cases,commonfields+requiredbirthtime/eachAPIbeforeafterfullchecks. Affected49pass;latest27groups590covered=586pass4Linuxskip(notfullrerun),8actualCLI/noapplication-cachewrite/7plansasnonexecutionoutputs. [Verification](<quality/185-batch-functional-verification.md>) · [Use](<operations/20-readonly-ci-impact185.md>).
+- Exact184application/backend/runtime/clients/schema137and183serverartifact/184Webartifactunchanged,nobuild/deploy/nativeCIproof. Current181obsOFF,184miniapp600stimeout/vaultlockednativeSSHdeferredretained;32partial2pending/23formalopen8draft/noTLS/permissions/PGpoolworker/virtualization.
+
 ## 184 — Current runtime reads and exact original grant intent
 
 - Complete4task/3056sealedsourcewave: sharedvalidatedRuntimeOptions/fixedknownreasonnextsteps; Web/mobileallprofileconsumers+latecallbacks useexactcurrentbasis/epoch/readgeneration, existingfive-layerunknownfactsunchanged. NoMFA/providerinstallationinference, autoenable/profilechoice/POSTreplay. Heldrequestpayload/key/readreconciliationretained.

@@ -1,0 +1,951 @@
+{
+  "archives_verified": false,
+  "automatic_reuse": false,
+  "builds_executed": false,
+  "caller_pin_not_upstream_authentication": true,
+  "catalog": [
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "client-types",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run typecheck",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "web-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/web",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-optimization-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:optimization172 --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-navigation-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:navigation174 --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-native-js-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:native-js --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-home-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:home --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-initialization-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:project-initialization --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "web-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:web",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "weapp-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:weapp",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "douyin-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:tt",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "android_apk_built": false,
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": "deferred-policy",
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "android-js-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "deferred",
+      "selector": "npm run build:rn",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "runtime-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/agent-runtime",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "owned_postgresql": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "backend-full",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "go test ./... -count=1 -json -p=1",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app/backend"
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/ci_impact185.py",
+        "app/scripts/current_state.py",
+        "app/scripts/development_wave.py",
+        "app/scripts/run_optimization_batch.py",
+        "app/scripts/test_ci_impact185.py",
+        "app/scripts/test_ci_impact_integration185.py",
+        "app/scripts/test_current_state.py",
+        "app/scripts/test_development_wave.py",
+        "app/scripts/test_optimization_batch185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "release-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "reviewed-ci-tool-contract",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B -m unittest discover -s app/deploy/release -p test_*.py -v",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/ci_impact185.py",
+        "app/scripts/current_state.py",
+        "app/scripts/development_wave.py",
+        "app/scripts/run_optimization_batch.py",
+        "app/scripts/test_ci_impact185.py",
+        "app/scripts/test_ci_impact_integration185.py",
+        "app/scripts/test_current_state.py",
+        "app/scripts/test_development_wave.py",
+        "app/scripts/test_optimization_batch185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "bootstrap-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "reviewed-ci-tool-contract",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B -m unittest discover -s app/deploy/bootstrap -p test_*.py -v",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/ci_impact185.py",
+        "app/scripts/current_state.py",
+        "app/scripts/development_wave.py",
+        "app/scripts/run_optimization_batch.py",
+        "app/scripts/test_ci_impact185.py",
+        "app/scripts/test_ci_impact_integration185.py",
+        "app/scripts/test_current_state.py",
+        "app/scripts/test_development_wave.py",
+        "app/scripts/test_optimization_batch185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "tool-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "reviewed-ci-tool-contract",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B app/scripts/native_ci_release.py --python-suite scripts",
+      "selector_kind": "command-hint-only",
+      "selector_requirements": [
+        "real executor supplies --python-evidence explicitly",
+        "scripts suite discovers unittest contracts, not scenario CLIs"
+      ],
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/ci_impact185.py",
+        "app/scripts/current_state.py",
+        "app/scripts/development_wave.py",
+        "app/scripts/run_optimization_batch.py",
+        "app/scripts/test_ci_impact185.py",
+        "app/scripts/test_ci_impact_integration185.py",
+        "app/scripts/test_current_state.py",
+        "app/scripts/test_development_wave.py",
+        "app/scripts/test_optimization_batch185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "implicit_windows_skip": false,
+        "native_linux": true,
+        "posix_filesystem": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "linux-release-boundaries",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "proof_requirement": "all five exact IDs must be discovered and pass on native Linux; no skip substitution",
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "reviewed-ci-tool-contract",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "required_test_ids": [
+        "test_deployment_boundary.BrokerReleaseTests.test_preflight_and_live_service_use_the_same_literal_binary_and_configuration",
+        "test_deployment_boundary.BrokerReleaseTests.test_initial_switched_candidate_is_allowed_only_from_the_anchored_pending_record",
+        "test_deployment_boundary.BrokerReleaseTests.test_changed_configuration_or_broker_pin_cannot_be_launched",
+        "test_deployment_boundary.BrokerReleaseTests.test_unrecorded_and_relative_pointer_targets_are_never_resolved",
+        "test_native_release.TransitionTests.test_stage_public_ancestors_remain_traversable_under_private_umask"
+      ],
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B app/scripts/native_ci_release.py --python-suite release",
+      "selector_kind": "command-hint-only",
+      "selector_requirements": [
+        "real executor supplies --python-evidence explicitly",
+        "scripts suite discovers unittest contracts, not scenario CLIs"
+      ],
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "after_source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+      "automatic_reuse": false,
+      "before_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "before_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "changed_inputs": [
+        "app/scripts/test_ci_impact_integration185.py",
+        "docs/development/184-batch-code-plan.json",
+        "docs/development/185-batch-code-plan.json"
+      ],
+      "deferred_reason": "deferred-no-current-declared-runner",
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "native_linux": true,
+        "systemd": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "systemd-live-service",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full",
+        "selector-contract-full",
+        "unknown-path-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "deferred",
+      "selector": null,
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    }
+  ],
+  "catalog_version": 185,
+  "changes": [
+    {
+      "after_sha256": "96761c01e4c6e9ac5696c3873c5cf7dac3ae1d7da91f6ce77f2c040207f4c211",
+      "before_sha256": null,
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "added",
+      "path": "app/scripts/ci_impact185.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "6bcb7fe6fb9e48cba4985e933140841dd2dd754e6af2284b8012594edfd83d63",
+      "before_sha256": "ebe824c3255389aede01559d853141b821776e6570aec34b647c8298897035c5",
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "modified",
+      "path": "app/scripts/current_state.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "e2a43115941d4a98f870db9b17111f8328b47c672de3ff1548b5295fe9a751d5",
+      "before_sha256": "9d11c7310ff55b0abdb299220ab2d44365c202091e7fd296ae87f2ca00e2114c",
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "modified",
+      "path": "app/scripts/development_wave.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "fdac65b3fbfbe5f50df461dd6408d218c9f463d4c1c11a472cf32234aa52d5e9",
+      "before_sha256": "fe4207460b74fd0ccd9eef6ffdef910776fc05739e79ab62245510f5c6b8a6a6",
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "modified",
+      "path": "app/scripts/run_optimization_batch.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "000458e2abcea1500a18c631b933bbc636407091f17f674550ee3d4b5589de45",
+      "before_sha256": null,
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "added",
+      "path": "app/scripts/test_ci_impact185.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "95b5aaf8b05da41d46f60c887987c50e1569f79e2db187c99d6de114e6d5862e",
+      "before_sha256": null,
+      "consumers": [
+        "android-js-build",
+        "backend-full",
+        "bootstrap-contracts",
+        "client-types",
+        "douyin-build",
+        "linux-release-boundaries",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "release-contracts",
+        "runtime-tests",
+        "systemd-live-service",
+        "tool-contracts",
+        "weapp-build",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "added",
+      "path": "app/scripts/test_ci_impact_integration185.py",
+      "reason_code": "unknown-path-conservative-full"
+    },
+    {
+      "after_sha256": "ce24582294c98f8c76fe35e7315d2bf4f0f2baaf135d8f19d4c7969b8e1fe049",
+      "before_sha256": "74b123dd5f19799757e9b45fa1d90716c0918865685812a6ce9d451e0f5d5f4a",
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "modified",
+      "path": "app/scripts/test_current_state.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "6927d2be04ed51dff3269e4f643f08a8544115831be0e6ce04ba9f192645b91e",
+      "before_sha256": "2c06396194543dfa7b503fff9016a2e9d139f4bc477b3c384ec83412bd71cd8d",
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "modified",
+      "path": "app/scripts/test_development_wave.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": "ece3c9dd1243dca4a853483ed8e5411ea6389e663bf37f4e06ed713df94238d0",
+      "before_sha256": null,
+      "consumers": [
+        "bootstrap-contracts",
+        "linux-release-boundaries",
+        "release-contracts",
+        "tool-contracts"
+      ],
+      "kind": "added",
+      "path": "app/scripts/test_optimization_batch185.py",
+      "reason_code": "reviewed-ci-tool-contract"
+    },
+    {
+      "after_sha256": null,
+      "before_sha256": "7c09ee6bc695a0189a272dc8069f86a752102421dd9f0a07a5015bb36159f540",
+      "consumers": [
+        "android-js-build",
+        "backend-full",
+        "bootstrap-contracts",
+        "client-types",
+        "douyin-build",
+        "linux-release-boundaries",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "release-contracts",
+        "runtime-tests",
+        "systemd-live-service",
+        "tool-contracts",
+        "weapp-build",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "deleted",
+      "path": "docs/development/184-batch-code-plan.json",
+      "reason_code": "deleted-input-conservative-full"
+    },
+    {
+      "after_sha256": "84ab2df227d229b64e5532eade7277f4963844589e99fcb740e7708bf89881a0",
+      "before_sha256": null,
+      "consumers": [
+        "android-js-build",
+        "backend-full",
+        "bootstrap-contracts",
+        "client-types",
+        "douyin-build",
+        "linux-release-boundaries",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "release-contracts",
+        "runtime-tests",
+        "systemd-live-service",
+        "tool-contracts",
+        "weapp-build",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "added",
+      "path": "docs/development/185-batch-code-plan.json",
+      "reason_code": "selector-contract-full"
+    }
+  ],
+  "coverage": {
+    "catalog_entries": 19,
+    "changed_paths": 11,
+    "input_scope": "entire-declared-seal; selection only is path-filtered",
+    "required_checks": 19,
+    "source_paths_union": 3061,
+    "unchanged_paths": 3050
+  },
+  "current_wave_increment": 185,
+  "current_wave_verified": true,
+  "dependencies_validated": false,
+  "external_sdk_validated": false,
+  "formal_acceptance": false,
+  "frozen_tests_discovered": false,
+  "input_snapshots": {
+    "after": {
+      "attempt": "repair1",
+      "file_count": 3060,
+      "increment": 185,
+      "record_sha256": "03029012b9ea8c0fbe20b3529c8e7c2a99517695559c92e99f8a136a106776f1",
+      "source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b"
+    },
+    "before": {
+      "attempt": "repair1",
+      "file_count": 3056,
+      "increment": 184,
+      "record_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+      "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392"
+    }
+  },
+  "mode": "affected",
+  "native_proof": false,
+  "production_touched": false,
+  "purpose": "daily-impact",
+  "residual_unknowns": [
+    "unregistered business scenarios",
+    "static catalog, not imported or discovered test IDs",
+    "external SDKs, dependencies and tool versions not validated",
+    "archive contents not read or verified; caller pins are not upstream authentication",
+    "caller-only source metadata is not fresh test proof or prior failure reuse",
+    "entire declared seal hashes are conservative supersets, not fine dependency closures"
+  ],
+  "source_snapshot_only": true,
+  "tests_executed": false,
+  "tool_versions_validated": false,
+  "transitive_graph_complete": false,
+  "plan_sha256": "8682b74837291a8659d7cc1b102b0b67db9a2111a69e1f401fb8e09d944c9220"
+}

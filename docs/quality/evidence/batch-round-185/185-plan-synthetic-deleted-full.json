@@ -1,0 +1,677 @@
+{
+  "archives_verified": false,
+  "automatic_reuse": false,
+  "builds_executed": false,
+  "caller_pin_not_upstream_authentication": true,
+  "catalog": [
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "client-types",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run typecheck",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "web-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/web",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-optimization-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:optimization172 --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-navigation-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:navigation174 --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-native-js-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:native-js --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-home-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:home --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-initialization-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:project-initialization --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "web-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:web",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "weapp-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:weapp",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "douyin-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:tt",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "android_apk_built": false,
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": "deferred-policy",
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "android-js-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "deferred",
+      "selector": "npm run build:rn",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "runtime-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/agent-runtime",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "owned_postgresql": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "backend-full",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "go test ./... -count=1 -json -p=1",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app/backend"
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "release-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B -m unittest discover -s app/deploy/release -p test_*.py -v",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "bootstrap-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B -m unittest discover -s app/deploy/bootstrap -p test_*.py -v",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "tool-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B app/scripts/native_ci_release.py --python-suite scripts",
+      "selector_kind": "command-hint-only",
+      "selector_requirements": [
+        "real executor supplies --python-evidence explicitly",
+        "scripts suite discovers unittest contracts, not scenario CLIs"
+      ],
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "implicit_windows_skip": false,
+        "native_linux": true,
+        "posix_filesystem": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "linux-release-boundaries",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "proof_requirement": "all five exact IDs must be discovered and pass on native Linux; no skip substitution",
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "required_test_ids": [
+        "test_deployment_boundary.BrokerReleaseTests.test_preflight_and_live_service_use_the_same_literal_binary_and_configuration",
+        "test_deployment_boundary.BrokerReleaseTests.test_initial_switched_candidate_is_allowed_only_from_the_anchored_pending_record",
+        "test_deployment_boundary.BrokerReleaseTests.test_changed_configuration_or_broker_pin_cannot_be_launched",
+        "test_deployment_boundary.BrokerReleaseTests.test_unrecorded_and_relative_pointer_targets_are_never_resolved",
+        "test_native_release.TransitionTests.test_stage_public_ancestors_remain_traversable_under_private_umask"
+      ],
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "python -B app/scripts/native_ci_release.py --python-suite release",
+      "selector_kind": "command-hint-only",
+      "selector_requirements": [
+        "real executor supplies --python-evidence explicitly",
+        "scripts suite discovers unittest contracts, not scenario CLIs"
+      ],
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "after_source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f",
+      "automatic_reuse": false,
+      "before_input_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "before_source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d",
+      "changed_inputs": [
+        "app/web/src/sample.ts"
+      ],
+      "deferred_reason": "deferred-no-current-declared-runner",
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "native_linux": true,
+        "systemd": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "systemd-live-service",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "deleted-input-conservative-full"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "deferred",
+      "selector": null,
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    }
+  ],
+  "catalog_version": 185,
+  "changes": [
+    {
+      "after_sha256": null,
+      "before_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "consumers": [
+        "android-js-build",
+        "backend-full",
+        "bootstrap-contracts",
+        "client-types",
+        "douyin-build",
+        "linux-release-boundaries",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "release-contracts",
+        "runtime-tests",
+        "systemd-live-service",
+        "tool-contracts",
+        "weapp-build",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "deleted",
+      "path": "app/web/src/sample.ts",
+      "reason_code": "deleted-input-conservative-full"
+    }
+  ],
+  "coverage": {
+    "catalog_entries": 19,
+    "changed_paths": 1,
+    "input_scope": "entire-declared-seal; selection only is path-filtered",
+    "required_checks": 19,
+    "source_paths_union": 2,
+    "unchanged_paths": 1
+  },
+  "dependencies_validated": false,
+  "external_sdk_validated": false,
+  "formal_acceptance": false,
+  "frozen_tests_discovered": false,
+  "input_snapshots": {
+    "after": {
+      "attempt": "synthetic-deleted",
+      "file_count": 1,
+      "increment": 185,
+      "record_sha256": "5e597c8b8af3aaad36f0d36b38d89d3fcafbdb1ff9f92ef29f0ebfa7cb39be8d",
+      "source_sha256": "bc02c8e1d8b18d5ba6b8f072811b2f0298e005c037ec2d301da3fd15fb6a8e9f"
+    },
+    "before": {
+      "attempt": "synthetic-old",
+      "file_count": 2,
+      "increment": 185,
+      "record_sha256": "25c9131856f48692206d694161650c15748ddf3eb1639eaa2b2a3141eebe4ea7",
+      "source_sha256": "f89ca0239cf84f80635829df9b427fbe473e064399a17941a1f9388056d67e6d"
+    }
+  },
+  "mode": "affected",
+  "native_proof": false,
+  "production_touched": false,
+  "purpose": "daily-impact",
+  "residual_unknowns": [
+    "unregistered business scenarios",
+    "static catalog, not imported or discovered test IDs",
+    "external SDKs, dependencies and tool versions not validated",
+    "archive contents not read or verified; caller pins are not upstream authentication",
+    "caller-only source metadata is not fresh test proof or prior failure reuse",
+    "entire declared seal hashes are conservative supersets, not fine dependency closures"
+  ],
+  "source_snapshot_only": true,
+  "tests_executed": false,
+  "tool_versions_validated": false,
+  "transitive_graph_complete": false,
+  "plan_sha256": "b16820e4c59ddfd2cbb218281269db3443097d3d9c5c33ba3df011537a53d2b4"
+}

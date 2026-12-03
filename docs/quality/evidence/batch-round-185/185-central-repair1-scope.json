@@ -1,0 +1,39 @@
+{
+  "increment": 185,
+  "attempt": "repair1",
+  "all_initial_results_collected": true,
+  "root_cause": "Windows lstat ctime is creation time; fstat ctime is change time; direct cross-API complete identity equality rejected stable files before bytes/pins",
+  "initial_impact_group": {
+    "tests": 47,
+    "fail": 3
+  },
+  "initial_actual_CLI": {
+    "exit_code": 2,
+    "plans_created": 0
+  },
+  "identity_diagnostic": "185-readonly-file-identity-initial-diagnostic.json",
+  "application_change": false,
+  "scope": [
+    "app/scripts/ci_impact185.py",
+    "app/scripts/test_ci_impact185.py"
+  ],
+  "repair": "Cross-API common device/inode/mode/size/mtime/attributes plus required birthtime on Windows only; full opened-handle identity compared to post-read handle; complete path chain remains before/after equal",
+  "kept": [
+    "bounded regular files",
+    "reparse/symlink refusal",
+    "exact raw-byte pins before parse",
+    "full source digest",
+    "readonly no output/cache writes",
+    "all initial source ZIPs/failures",
+    "no automatic reuse or pruning"
+  ],
+  "regressions": [
+    "Windows different cross-API ctime accepted only same common identity/birthtime",
+    "all common field changes and missing birthtime rejected",
+    "POSIX ctime remains exact",
+    "same-handle ctime mutation remains refused"
+  ],
+  "production_touched": false,
+  "native_linux_proof": false,
+  "formal_acceptance": false
+}

@@ -1,0 +1,742 @@
+{
+  "archives_verified": false,
+  "automatic_reuse": false,
+  "builds_executed": false,
+  "caller_pin_not_upstream_authentication": true,
+  "catalog": [
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx",
+        "app/web/src/ConversationMessages.tsx",
+        "app/web/src/TelegramWriteGrant.tsx",
+        "app/web/src/runtime-readiness184.render.test.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "client-types",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client",
+        "web-source"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run typecheck",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/web/src/ConversationMessages.tsx",
+        "app/web/src/TelegramWriteGrant.tsx",
+        "app/web/src/runtime-readiness184.render.test.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "web-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "web-source"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/web",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-optimization-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:optimization172 --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-navigation-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:navigation174 --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-native-js-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:native-js --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-home-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:home --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "mobile-initialization-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run test:project-initialization --workspace @copypaste/mobile",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/web/src/ConversationMessages.tsx",
+        "app/web/src/TelegramWriteGrant.tsx",
+        "app/web/src/runtime-readiness184.render.test.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "web-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "web-source"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:web",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "weapp-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:weapp",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "douyin-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "run_required",
+      "selector": "npm run build:tt",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "android_apk_built": false,
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [
+        "app/mobile/native/runtime-readiness184.test.cjs",
+        "app/mobile/src/pages/secretary/index.tsx",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx"
+      ],
+      "deferred_reason": "deferred-policy",
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "android-js-build",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [
+        "shared-mobile-four-client"
+      ],
+      "required": true,
+      "scope": "entire-declared-seal",
+      "selection_state": "deferred",
+      "selector": "npm run build:rn",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "runtime-tests",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [],
+      "required": false,
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": "npm run test --workspace @copypaste/agent-runtime",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "owned_postgresql": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "backend-full",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [],
+      "required": false,
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": "go test ./... -count=1 -json -p=1",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "app/backend"
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "release-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [],
+      "required": false,
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": "python -B -m unittest discover -s app/deploy/release -p test_*.py -v",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "bootstrap-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [],
+      "required": false,
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": "python -B -m unittest discover -s app/deploy/bootstrap -p test_*.py -v",
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed"
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "tool-contracts",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [],
+      "required": false,
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": "python -B app/scripts/native_ci_release.py --python-suite scripts",
+      "selector_kind": "command-hint-only",
+      "selector_requirements": [
+        "real executor supplies --python-evidence explicitly",
+        "scripts suite discovers unittest contracts, not scenario CLIs"
+      ],
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": null,
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "implicit_windows_skip": false,
+        "native_linux": true,
+        "posix_filesystem": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "linux-release-boundaries",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "proof_requirement": "all five exact IDs must be discovered and pass on native Linux; no skip substitution",
+      "reason_codes": [],
+      "required": false,
+      "required_test_ids": [
+        "test_deployment_boundary.BrokerReleaseTests.test_preflight_and_live_service_use_the_same_literal_binary_and_configuration",
+        "test_deployment_boundary.BrokerReleaseTests.test_initial_switched_candidate_is_allowed_only_from_the_anchored_pending_record",
+        "test_deployment_boundary.BrokerReleaseTests.test_changed_configuration_or_broker_pin_cannot_be_launched",
+        "test_deployment_boundary.BrokerReleaseTests.test_unrecorded_and_relative_pointer_targets_are_never_resolved",
+        "test_native_release.TransitionTests.test_stage_public_ancestors_remain_traversable_under_private_umask"
+      ],
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": "python -B app/scripts/native_ci_release.py --python-suite release",
+      "selector_kind": "command-hint-only",
+      "selector_requirements": [
+        "real executor supplies --python-evidence explicitly",
+        "scripts suite discovers unittest contracts, not scenario CLIs"
+      ],
+      "working_directory_hint": "."
+    },
+    {
+      "after_input_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "after_source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+      "automatic_reuse": false,
+      "before_input_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "before_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+      "changed_inputs": [],
+      "deferred_reason": "deferred-no-current-declared-runner",
+      "environment_requirements": {
+        "execution_environment": "not_assumed",
+        "native_linux": true,
+        "systemd": true
+      },
+      "evidence_state": "not_assessed",
+      "execution_state": "not_run",
+      "frozen_tests_discovered": false,
+      "id": "systemd-live-service",
+      "input_scope": "entire-declared-seal",
+      "label": "check obligation, not a pass",
+      "native_proof": false,
+      "reason_codes": [],
+      "required": false,
+      "scope": "entire-declared-seal",
+      "selection_state": "not_selected",
+      "selector": null,
+      "selector_kind": "command-hint-only",
+      "working_directory_hint": "."
+    }
+  ],
+  "catalog_version": 185,
+  "changes": [
+    {
+      "after_sha256": "5fa98969cc0ea55514d79f56e68b8b4d14489aaa70d948ad529a40d518ea6bfc",
+      "before_sha256": "caf9f6729f4eed1fe188e301a5a8b14bc443baa9888046f235e6d8bfb9a84d9d",
+      "consumers": [
+        "android-js-build",
+        "client-types",
+        "douyin-build",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "weapp-build"
+      ],
+      "kind": "modified",
+      "path": "app/mobile/native/runtime-readiness184.test.cjs",
+      "reason_code": "shared-mobile-four-client"
+    },
+    {
+      "after_sha256": "eafe135628f9d7cabaafba5f41a3e8e021d8d4ee94ee23449eb89614daf563f1",
+      "before_sha256": "0396c510261ed4b81244f8a540d23f9e3be4b90d86c0ec7c38abc2f0b91ea99c",
+      "consumers": [
+        "android-js-build",
+        "client-types",
+        "douyin-build",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "weapp-build"
+      ],
+      "kind": "modified",
+      "path": "app/mobile/src/pages/secretary/index.tsx",
+      "reason_code": "shared-mobile-four-client"
+    },
+    {
+      "after_sha256": "eb7ca257ba9dc3bc05dcbf72fa2201849f3e3655c0df87ee255753901a4a499b",
+      "before_sha256": "3d775fd86247f6431769fd139bca24489b07187895dfead21d6d11ee74d14423",
+      "consumers": [
+        "android-js-build",
+        "client-types",
+        "douyin-build",
+        "mobile-home-tests",
+        "mobile-initialization-tests",
+        "mobile-native-js-tests",
+        "mobile-navigation-tests",
+        "mobile-optimization-tests",
+        "mobile-tests",
+        "weapp-build"
+      ],
+      "kind": "modified",
+      "path": "app/mobile/src/pages/secretary/telegram-write-grant.tsx",
+      "reason_code": "shared-mobile-four-client"
+    },
+    {
+      "after_sha256": "f438bdb03e58971d7243c3c9e18a50ace1503f58e5198acf214c3cddb13030fa",
+      "before_sha256": "042ae8301921255ef6d8337628780bbfdc8fd9c245489548e34e4ced0c4d73d3",
+      "consumers": [
+        "client-types",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "modified",
+      "path": "app/web/src/ConversationMessages.tsx",
+      "reason_code": "web-source"
+    },
+    {
+      "after_sha256": "e187732fdcba4afab8abc38616555d72bb7ee5ec2670f62a6354adeb9f20c421",
+      "before_sha256": "14f652a9358c894ce9a8fb9f5e9b866d7f5e6945556afd76fcfbc6017fd09733",
+      "consumers": [
+        "client-types",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "modified",
+      "path": "app/web/src/TelegramWriteGrant.tsx",
+      "reason_code": "web-source"
+    },
+    {
+      "after_sha256": "2a5f7acb2b472ba4f96405d828ebd09fde4d9c4f2187ce1031ecb383c79e599d",
+      "before_sha256": "74612bb65cc872d23aad3ddf07e6e2f058e70c8e1c3c88cdb86cfa04e83583a0",
+      "consumers": [
+        "client-types",
+        "web-build",
+        "web-tests"
+      ],
+      "kind": "modified",
+      "path": "app/web/src/runtime-readiness184.render.test.tsx",
+      "reason_code": "web-source"
+    }
+  ],
+  "coverage": {
+    "catalog_entries": 19,
+    "changed_paths": 6,
+    "input_scope": "entire-declared-seal; selection only is path-filtered",
+    "required_checks": 12,
+    "source_paths_union": 3056,
+    "unchanged_paths": 3050
+  },
+  "dependencies_validated": false,
+  "external_sdk_validated": false,
+  "formal_acceptance": false,
+  "frozen_tests_discovered": false,
+  "input_snapshots": {
+    "after": {
+      "attempt": "repair1",
+      "file_count": 3056,
+      "increment": 184,
+      "record_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+      "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392"
+    },
+    "before": {
+      "attempt": "initial",
+      "file_count": 3056,
+      "increment": 184,
+      "record_sha256": "96530356db1f626e58f8bf4e478f5c0f6652f50bd9a58ba90800892a9bc769b7",
+      "source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de"
+    }
+  },
+  "mode": "affected",
+  "native_proof": false,
+  "production_touched": false,
+  "purpose": "daily-impact",
+  "residual_unknowns": [
+    "unregistered business scenarios",
+    "static catalog, not imported or discovered test IDs",
+    "external SDKs, dependencies and tool versions not validated",
+    "archive contents not read or verified; caller pins are not upstream authentication",
+    "caller-only source metadata is not fresh test proof or prior failure reuse",
+    "entire declared seal hashes are conservative supersets, not fine dependency closures"
+  ],
+  "source_snapshot_only": true,
+  "tests_executed": false,
+  "tool_versions_validated": false,
+  "transitive_graph_complete": false,
+  "plan_sha256": "7d1fff4d4d6e339fc607bcf637d668187ce9a90bf4e4fb9d6a9b7e2b2d0c3640"
+}

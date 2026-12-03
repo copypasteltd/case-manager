@@ -1,8 +1,10 @@
 # Repository working agreement / 仓库工作约定
 
-- 184runtime/guidance/TGintent3056sealed. LocalWeb799covered(notfullrerun)/adapter17/type/Webbuild/zip82;allfailuresretained. NativeSSH/serverbuildinspectionNOTexecuted(vaultlocked),current181obsOFF/exact183artifactunchanged. NoTLSpermissionsPGpoolworker/virtualization;32partial2pending23open8draft. [184checks](<docs/quality/184-batch-functional-verification.md>).
+- 185readonlyCIimpact3060sealed;19obligationsNOTexecution/reuse.27groups586pass4Linuxskip(notfullrerun),49affected/8actualCLI;Windowsidentityfailurefixed/preserved. App184/target181/artifactsunchanged,nobuild/deploy/virtualization. [185proof](<docs/quality/evidence/batch-round-185/185-final-verification.json>).
 
-- 183matchingtools: native117/latestWindows529pass4skip, actual5/0/1/5samecandidateexactarchive;canonicalr-34016da32f7cb910afa7cac8NOTdeployed/fixtureonlyrestored/legacystrictandkeysunchanged/allfailuresretained. [183proof](<docs/quality/evidence/batch-round-183/183-final-verification.json>).
+- 184runtime/TGintent3056sealed,Web799coverage/adapter17/Webzip82;miniapp600stimeouts/nativeSSHlocked,181/183unchanged. [184checks](<docs/quality/184-batch-functional-verification.md>).
+
+- 183native117/Windows529pass4skip;5/0/1/5matchingexactprobe,canonicalr-34016da32f7cb910afa7cac8NOTdeployed/keysunchanged. [183proof](<docs/quality/evidence/batch-round-183/183-final-verification.json>).
 
 - 182clientfeedback verified; canonicalr-eb69ecaec1d10b951a50dbc0NOTdeployed/allfailuresretained. [182proof](<docs/quality/evidence/batch-round-182/182-final-verification.json>).
 

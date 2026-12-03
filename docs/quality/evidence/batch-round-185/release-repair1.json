@@ -1,0 +1,32 @@
+{
+  "increment": 185,
+  "phase": "release",
+  "attempt": "repair1",
+  "steps": [
+    {
+      "step": "ci-impact185-tests",
+      "exit_code": 0,
+      "passed": true,
+      "elapsed_seconds": 0.937,
+      "private_log": "app/.local/batch-round-185/release-repair1/ci-impact185-tests.log",
+      "log_sha256": "56cb221b52725449d3c9e0e3706cadcd9c458e7209087b066ff8fd8d021cb3aa",
+      "discovered_tests": 49,
+      "skipped_tests": 0,
+      "native_linux_capability_proven": false
+    }
+  ],
+  "source_unchanged": true,
+  "source_sha256": "d631707618e36ac87cc8dcaf1a3113354d59dd810d4586ff21938b80c821d80b",
+  "freeze_record_sha256": "03029012b9ea8c0fbe20b3529c8e7c2a99517695559c92e99f8a136a106776f1",
+  "runner_sha256": "fdac65b3fbfbe5f50df461dd6408d218c9f463d4c1c11a472cf32234aa52d5e9",
+  "native_cleanup": {
+    "started": false,
+    "stopped": true
+  },
+  "passed": true,
+  "tests_executed": true,
+  "virtualization_used": false,
+  "real_external_integrations_executed": false,
+  "formal_acceptance": false,
+  "production_ready": false
+}

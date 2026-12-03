@@ -1,5 +1,15 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 185：只读检查影响计划 / Read-only CI impact planning
+
+新增显式SHA固定的source-freeze比较与19项检查义务目录：added／modified／deleted路径给出准确理由，未知／删除／manifest／整批plan变化保守全选，共享契约覆盖Web／微信／抖音／Android及运行器。affected与full分开；计划均not_run／not_assessed，不自动裁剪既有执行或复用历史失败／skip，不把portable检查冒Linux5必测或systemd现场证明。Wave入口另核对完整当前after源码。
+
+整批3060源码先齐后封存。初始27工具组588发现，新增影响组47用例有3条Windows元数据读取失败，实际CLI首个拒绝2，原记录保留。集中repair1只修路径ctime与句柄ctime跨API语义，保留共同身份＋birthtime和各API完整前后检查；影响组49条通过，最新27组覆盖590＝586pass＋4Linux-onlyskip，**非全590一次新执行**。8项实际普通Python CLI探针通过、应用／缓存无写；7份stdout计划独立重算digest，不代表目录中测试已执行。
+
+The new advisory planner compares two explicitly pinned source seals and explains conservative check obligations. Unknown or deleted inputs select the full catalog; shared contracts retain all four-client obligations. It never runs checks, automatically reuses evidence, or promotes a plan to native proof. The current Wave CLI separately validates the complete after-source. Initial Windows metadata failures are retained, and the repaired reader keeps full same-API identity checks. Tool execution, plan examples, retained application proofs and deferred platform work remain distinct.
+
+[185实现范围](<docs/development/185-batch-functional-closure.md>) · [准确验证](<docs/quality/185-batch-functional-verification.md>) · [使用说明](<docs/operations/20-readonly-ci-impact185.md>) · [实际计划示例（非执行结果）](<docs/quality/evidence/batch-round-185/185-plan-184actual-six-client-files.json>)。应用／schema137与184逐字节相同，无新服务器／四端包或部署；183服务器包／184Web包身份、184小程序限时失败与原生SSH未执行保持，当前181／观测off不变。32partial／2pending OPT13,28／23formalopen／8draft/noTLS／既有权限／PGpoolworker参数不变，禁Docker／WSL／VM／emulator。
+
 ## 184：当前运行配置与准确原请求 / Current runtime reads and original intent
 
 统一能力摘要与实际任务选择／计划引用／发送／TG入口：只使用当前已校验RuntimeOptions，读取中、失权、错误或不完整返回隐藏旧可选项，迟到回调在调用时检查完整公开Me／会话／epoch与读取generation。既有五层说明保留，新增固定安全下一步，不推断MFA、安装成功或Provider健康，不自动启用／代选／重发POST。

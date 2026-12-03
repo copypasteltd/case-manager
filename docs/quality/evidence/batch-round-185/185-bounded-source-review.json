@@ -1,0 +1,30 @@
+{
+  "increment": 185,
+  "scope": "two independent requirement/suite inventory reviews plus one independent readonly identity review",
+  "source_only": true,
+  "initial_reviews": {
+    "files_per_review": 6,
+    "existing_observations": [
+      "Wave consumers are coarse existing-source bindings not changed-path impact selection",
+      "Optimization runner accepts explicit steps;185mustnotautopruneexistingexecution",
+      "NativeCI per-test proof requires exact4Linux+1POSIX IDs and no skip; systemd service execution not proven",
+      "Rootworkspace test doesnotimplicitlyrun everyadditionalmobiletest script"
+    ],
+    "limits": [
+      "No exhaustive import/dependency graph established",
+      "No company/business/platform/nativeCI acceptance executed"
+    ]
+  },
+  "identity_review": {
+    "files": 4,
+    "finding": "F185-01 Windows path-ctime vs handle-ctime direct equality rejects stable metadata",
+    "confirmed_by_actual_diagnostic": "185-readonly-file-identity-initial-diagnostic.json",
+    "repair": "UsecrossAPIcommonfacts+requiredbirthtimeonWindowsonly;fullopenedhandlebeforeafterandpathchainunchanged",
+    "other_certain_findings": []
+  },
+  "reviewers_edited_or_executed_tests": false,
+  "source_edits_exclusively_root_centralrepair_after_allresults_collected": true,
+  "native_proof": false,
+  "production_touched": false,
+  "formal_acceptance": false
+}
