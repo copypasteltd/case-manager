@@ -1,0 +1,37 @@
+{
+  "increment": 184,
+  "attempt": "initial",
+  "synthetic_only": true,
+  "actual_components": [
+    "ConversationMessages",
+    "useCurrentRuntimeOptions",
+    "RuntimeCapabilitySummary"
+  ],
+  "current_production_connected": false,
+  "checks": {
+    "ready_current_valid_options_visible": true,
+    "recheck_old_profiles_hidden": true,
+    "denied_profiles_hidden_and_reason_nextstep_visible": true,
+    "malformed_current_options_hidden": true,
+    "held_intent_retained_and_read_reconciliation_visible": true,
+    "held_resume_disabled_when_runtime_unknown": true
+  },
+  "business_writes": 0,
+  "browser_session_stopped": "peli",
+  "owned_loopback_server_stopped": true,
+  "daemon_start_attempt_refused": "existing daemon already serving; no new daemon started",
+  "existing_daemon_preserved": true,
+  "real_platform_or_screen_reader_acceptance": false,
+  "snapshot_paths": [
+    "browser-initial-ready.json",
+    "browser-initial-recheck-step.json",
+    "browser-initial-denied-step.json",
+    "browser-initial-malformed-step.json",
+    "browser-initial-held-unknown.json"
+  ],
+  "limitations": [
+    "Synthetic GET-only runtime and messages; source-options request intentionally 404",
+    "SSR/hook/source checks and browser snapshots are not company/model/TG/business signoff"
+  ],
+  "formal_acceptance": false
+}

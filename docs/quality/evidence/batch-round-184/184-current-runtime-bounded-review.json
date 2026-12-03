@@ -1,0 +1,29 @@
+{
+  "increment": 184,
+  "review_kind": "boundedread-onlysource",
+  "scope": [
+    "runtime-optionscurrenttokenandbasis",
+    "Web/mobileComposerprofileconsumers",
+    "Telegramgrantcompletionassociation"
+  ],
+  "findings": [
+    {
+      "id": "F184-02",
+      "kind": "client-state-intent-association",
+      "source_attempt": "initial",
+      "sequence": "SubmitTGgrantintentA,editparentbody/mutation/refsBunderunchangedprofile,validAcompletioncouldattachtoB",
+      "server_admission_bypass": false,
+      "path_seams": [
+        "app/web/src/TelegramWriteGrant.tsx:14",
+        "app/web/src/ConversationMessages.tsx:71-74,141",
+        "app/mobile/src/pages/secretary/telegram-write-grant.tsx:12",
+        "app/mobile/src/pages/secretary/index.tsx:188-190,207-208"
+      ],
+      "repair_requirement": "Compareexactcapturedcomposerintentgenerationandretainoldacceptedreceiptmetadataforreadonlyreconciliationwithoutblockingoroverwritingnewinput"
+    }
+  ],
+  "other_certain_findings": [],
+  "reviewer_edits_tests_compile_network_vault": false,
+  "not_security_or_business_certification": true,
+  "current181_touched": false
+}

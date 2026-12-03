@@ -1,0 +1,41 @@
+{
+  "increment": 184,
+  "attempt": "repair1",
+  "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+  "synthetic_only": true,
+  "actual_components": [
+    "ConversationMessages",
+    "useCurrentRuntimeOptions",
+    "RuntimeCapabilitySummary"
+  ],
+  "checks": {
+    "held_original_message_and_identifier_preserved": true,
+    "current_recheck_hides_prior_options_and_disable_resume": true,
+    "read_error_public_fixed_text": true,
+    "malformed_payload_hides_options_and_profiles": true,
+    "read_only_original_result_reconciliation_retained_when_unknown": true
+  },
+  "business_writes": 0,
+  "production_connected": false,
+  "browser_session_stopped": "fusa",
+  "owned_loopback_server_stopped": true,
+  "owned_foreground_daemon_stopped": true,
+  "daemon_recovery": "Managed foreground after auto-start JobObject refusal; no alternate backend",
+  "snapshots": [
+    "browser-repair1-held-ready.json",
+    "browser-repair1-recheck-step.json",
+    "browser-repair1-error-step.json",
+    "browser-repair1-malformed-step.json",
+    "browser-repair1-held-unknown.json"
+  ],
+  "screenshots": [
+    "browser-repair1-held-unknown.png"
+  ],
+  "real_model_TG_platform_screen_reader_acceptance": false,
+  "limits": [
+    "Actual composite with synthetic GET-only runtime and messages",
+    "TG deferred-intent transitions are actual callback/hook fixture evidence, not actual provider transmission",
+    "Not a production or full business acceptance"
+  ],
+  "formal_acceptance": false
+}

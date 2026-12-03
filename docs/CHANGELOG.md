@@ -1,5 +1,11 @@
 # 更新记录 / Changelog
 
+## 184 — Current runtime reads and exact original grant intent
+
+- Complete4task/3056sealedsourcewave: sharedvalidatedRuntimeOptions/fixedknownreasonnextsteps; Web/mobileallprofileconsumers+latecallbacks useexactcurrentbasis/epoch/readgeneration, existingfive-layerunknownfactsunchanged. NoMFA/providerinstallationinference, autoenable/profilechoice/POSTreplay. Heldrequestpayload/key/readreconciliationretained.
+- PreserveinitialWeb793pass1fail and26toolgroups533pass4skip. Centralrepairclosedruntime-errorcopy+exactTGintentgeneration, immutableflightbody/key/originalreceiptID-onlyreadentry; A→B/ABA cannotattachAtoB,serveradmissionunchanged. Repair1types/nativeadapter17/newWebregressions/Webbuildpass;parallelWeb797pass2unchangedAPItimingfail followedbyisolated7APIpass,799coverednotfull799newpass. Syntheticbrowserbusinesswrites0/allownedresourcesclosed.
+- ExactlocalWebzip82filesverified,notserverpackage. WindowsWeChat/Douyinboth600sboundedtimeouts/ownedtreesstopped/noold-distadmission;vaultlockedbeforeSSH/nativechecks/serverbuildinspectionnotexecuted. Current181/obsOFF andexact183serverartifactunchanged;notdeployed. [Implementation](<development/184-batch-functional-closure.md>) · [Verification](<quality/184-batch-functional-verification.md>) · [Use](<operations/19-current-runtime-guidance184.md>)。32partial2pending/23formalopen8draft/noTLS/permissionsPGpoolworker/virtualization;AndroidJSAPK/realexternalcompanyacceptanceopen.
+
 ## 183 — Exact readonly component plans and explicit matching compilation
 
 - Complete4task source/caller/fixture/toolwave sealed3046initial/3047final; independentwholeprioradmission/selfkeys/sourceclosures/tree/output checks beforematchingdecisions; oldstrict5reuseunchanged, COMMON/SCOPES/keyformat/FLAGS/toolruntimefingerprintsnotrelaxed. Newreadonlyplannooutput/copy/clean/compile; matchingrevalidatescurrentfacts/prior before selectedcopy andfresh-onlycommands.

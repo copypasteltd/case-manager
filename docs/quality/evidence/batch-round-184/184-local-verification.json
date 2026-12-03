@@ -1,0 +1,419 @@
+{
+  "increment": 184,
+  "passed": true,
+  "validation_scope": "verified_local_client_coverage_only",
+  "all_declared_native_validation_complete": false,
+  "local_current_runtime_checks_covered": true,
+  "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+  "source_files": 3056,
+  "source_freeze": {
+    "path": "docs/quality/evidence/batch-round-184/freeze-code-repair1.json",
+    "sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5"
+  },
+  "initial_source_freeze": {
+    "path": "docs/quality/evidence/batch-round-184/freeze-code-initial.json",
+    "sha256": "96530356db1f626e58f8bf4e478f5c0f6652f50bd9a58ba90800892a9bc769b7"
+  },
+  "repair_paths": [
+    "app/mobile/native/runtime-readiness184.test.cjs",
+    "app/mobile/src/pages/secretary/index.tsx",
+    "app/mobile/src/pages/secretary/telegram-write-grant.tsx",
+    "app/web/src/ConversationMessages.tsx",
+    "app/web/src/TelegramWriteGrant.tsx",
+    "app/web/src/runtime-readiness184.render.test.tsx"
+  ],
+  "initial_findings": {
+    "path": "docs/quality/evidence/batch-round-184/184-initial-findings.json",
+    "sha256": "4978ba1293a075f664ebeb2622f9fe2539307b7b043a918a3e8c623d0bff383d"
+  },
+  "central_repair": {
+    "path": "docs/quality/evidence/batch-round-184/184-central-repair-scope.json",
+    "sha256": "9f726a2279b56be1b46ac1b83258390922eaaa56703e8f808c8ae1621781ffd6"
+  },
+  "bounded_source_review": {
+    "path": "docs/quality/evidence/batch-round-184/184-current-runtime-bounded-review.json",
+    "sha256": "89538048c2273191cdc3a8c5589c711cb35fd7f3a538278f1bff7bb288748515"
+  },
+  "tools": {
+    "source": {
+      "path": "docs/quality/evidence/batch-round-184/release-initial.json",
+      "sha256": "4065617747c097614d6c99c25a079cb7e4ca06de83098ae76591cf28887cbb3b"
+    },
+    "groups": 26,
+    "discovered": 537,
+    "pass": 533,
+    "skip": 4,
+    "execution_source_attempt": "initial",
+    "tool_inputs_unchanged_by_repair": true
+  },
+  "clients": {
+    "initial": {
+      "path": "docs/quality/evidence/batch-round-184/clients-initial.json",
+      "sha256": "b9e824b8eac1b750f0f9feb717b531453b7affa9db2f15406d42a39e082ba526"
+    },
+    "latest_steps": [
+      {
+        "increment": 184,
+        "attempt": "repair1",
+        "step": "typecheck",
+        "source_attempt": "repair1",
+        "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+        "source_freeze_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+        "source_unchanged": true,
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "timeout_seconds": 600,
+        "elapsed_seconds": 544.796,
+        "private_log": "app/.local/batch-round-184/bounded-repair1-typecheck/output.log",
+        "raw_log_sha256": "5cffb36e4143231d9dbc7f3015b72a04382d48fe9f7a422fb8f921a1291fbe6a",
+        "owned_process_termination": null,
+        "production_touched": false,
+        "virtualization_used": false,
+        "AndroidJS_APK_rebuilt": false,
+        "formal_acceptance": false,
+        "execution_source_attempt": "repair1",
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-typecheck.json",
+          "sha256": "bb43d842f4ecfc193721ab04b5d9b46c93c921e75ad3aadc38a92d701061f4dd"
+        }
+      },
+      {
+        "increment": 184,
+        "attempt": "repair1",
+        "step": "web-tests",
+        "source_attempt": "repair1",
+        "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+        "source_freeze_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+        "source_unchanged": true,
+        "passed": false,
+        "exit_code": 1,
+        "timed_out": false,
+        "timeout_seconds": 420,
+        "elapsed_seconds": 155.25,
+        "private_log": "app/.local/batch-round-184/bounded-repair1-web-tests/output.log",
+        "raw_log_sha256": "9b731412abfc43744e3942ac0c7f57b8fdeb59ec1b2312aa00b73f471f143cd6",
+        "owned_process_termination": null,
+        "production_touched": false,
+        "virtualization_used": false,
+        "AndroidJS_APK_rebuilt": false,
+        "formal_acceptance": false,
+        "execution_source_attempt": "repair1",
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-web-tests.json",
+          "sha256": "6a42e345e329599884913f39f83c5bfb8f26df3c06e61608a3229629cc106904"
+        }
+      },
+      {
+        "step": "mobile-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 32.828,
+        "private_log": "app/.local/batch-round-184/clients-initial/mobile-tests.log",
+        "log_sha256": "03c2b476cb973d05a4f4c6b3f9c233daba2b3cb66fb980d0eb0a7a6f15e4d926",
+        "execution_source_attempt": "initial"
+      },
+      {
+        "step": "mobile-optimization-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 12.86,
+        "private_log": "app/.local/batch-round-184/clients-initial/mobile-optimization-tests.log",
+        "log_sha256": "d0ca18da0b33ec4ad6875fe3f551e25951a9745498cf494491a574ca7d3b422d",
+        "execution_source_attempt": "initial"
+      },
+      {
+        "step": "mobile-navigation-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 6.375,
+        "private_log": "app/.local/batch-round-184/clients-initial/mobile-navigation-tests.log",
+        "log_sha256": "e341db8b4ad9ab5af068046eb96f1f34122cd6a2e8a2d7cff5255f068b9e322a",
+        "execution_source_attempt": "initial"
+      },
+      {
+        "increment": 184,
+        "attempt": "repair1",
+        "step": "mobile-native-js-tests",
+        "source_attempt": "repair1",
+        "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+        "source_freeze_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+        "source_unchanged": true,
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "timeout_seconds": 360,
+        "elapsed_seconds": 544.625,
+        "private_log": "app/.local/batch-round-184/bounded-repair1-mobile-native-js-tests/output.log",
+        "raw_log_sha256": "10b482df4a132c74ffba300ee02828270d1446951bc0ec1f8214b82b2371ef4c",
+        "owned_process_termination": null,
+        "production_touched": false,
+        "virtualization_used": false,
+        "AndroidJS_APK_rebuilt": false,
+        "formal_acceptance": false,
+        "execution_source_attempt": "repair1",
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-mobile-native-js-tests.json",
+          "sha256": "7dfe03cdc27bfb5d1ce037d914e9c4a7614b0a5fb28a49893094ce5a31c177d1"
+        }
+      },
+      {
+        "step": "mobile-home-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 16.719,
+        "private_log": "app/.local/batch-round-184/clients-initial/mobile-home-tests.log",
+        "log_sha256": "52bf3158a6653c441485029784784bb4c401c06d3d290b8b145fc58fb8c791ca",
+        "execution_source_attempt": "initial"
+      },
+      {
+        "step": "mobile-initialization-tests",
+        "exit_code": 0,
+        "passed": true,
+        "elapsed_seconds": 6.89,
+        "private_log": "app/.local/batch-round-184/clients-initial/mobile-initialization-tests.log",
+        "log_sha256": "d50b071b6ed14f8eacf8a5693efcaab0808e020830704bcf41ed13d6aa4f18f7",
+        "execution_source_attempt": "initial"
+      },
+      {
+        "increment": 184,
+        "attempt": "repair1",
+        "step": "web-build",
+        "source_attempt": "repair1",
+        "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+        "source_freeze_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+        "source_unchanged": true,
+        "passed": true,
+        "exit_code": 0,
+        "timed_out": false,
+        "timeout_seconds": 600,
+        "elapsed_seconds": 177.579,
+        "private_log": "app/.local/batch-round-184/bounded-repair1-web-build/output.log",
+        "raw_log_sha256": "e0f015a8745781474004c996a3870c8ccb9f4e129feff5556f366a7814f0c96e",
+        "owned_process_termination": null,
+        "production_touched": false,
+        "virtualization_used": false,
+        "AndroidJS_APK_rebuilt": false,
+        "formal_acceptance": false,
+        "execution_source_attempt": "repair1",
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-web-build.json",
+          "sha256": "b410bbf4ce4c28f1968bebca14bb138f45cf012fad02716d946a15ea00749360"
+        }
+      },
+      {
+        "increment": 184,
+        "attempt": "repair1",
+        "step": "weapp-build",
+        "source_attempt": "repair1",
+        "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+        "source_freeze_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+        "source_unchanged": true,
+        "passed": false,
+        "exit_code": 1,
+        "timed_out": true,
+        "timeout_seconds": 600,
+        "elapsed_seconds": 672.094,
+        "private_log": "app/.local/batch-round-184/bounded-repair1-weapp-build/output.log",
+        "raw_log_sha256": "e1c40632e7048e852b3b8578030044b0d63231c5cc44f81755e68c67c31c9ccb",
+        "owned_process_termination": {
+          "exit_code": 0,
+          "process_tree_requested": true,
+          "output_sha256": "9217eeb8889f8b804579e0915da6e21a9d58bb8931cb79692fb841f5c468ec95"
+        },
+        "production_touched": false,
+        "virtualization_used": false,
+        "AndroidJS_APK_rebuilt": false,
+        "formal_acceptance": false,
+        "execution_source_attempt": "repair1",
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-weapp-build.json",
+          "sha256": "2fe9deb5cc1d0095fe5e57282fb5929b17a288b9a1fa49611a2e46c224b2fd7d"
+        }
+      },
+      {
+        "increment": 184,
+        "attempt": "repair1",
+        "step": "douyin-build",
+        "source_attempt": "repair1",
+        "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+        "source_freeze_sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5",
+        "source_unchanged": true,
+        "passed": false,
+        "exit_code": 1,
+        "timed_out": true,
+        "timeout_seconds": 600,
+        "elapsed_seconds": 672.094,
+        "private_log": "app/.local/batch-round-184/bounded-repair1-douyin-build/output.log",
+        "raw_log_sha256": "a9b0df272f8449bb46be37da27e685cd4c10476012608d7e18720544938d3cf3",
+        "owned_process_termination": {
+          "exit_code": 0,
+          "process_tree_requested": true,
+          "output_sha256": "7187f518acbfda622fc5587cc02e95665a413e9042772ef22eee191c56b6338d"
+        },
+        "production_touched": false,
+        "virtualization_used": false,
+        "AndroidJS_APK_rebuilt": false,
+        "formal_acceptance": false,
+        "execution_source_attempt": "repair1",
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-douyin-build.json",
+          "sha256": "fbb359ad937557e4e7f6dff864a4497c497e49a6a3c5e04a27138a914ef98f5c"
+        }
+      }
+    ],
+    "not_full_rerun": true,
+    "initial_Web": {
+      "pass": 793,
+      "fail": 1
+    },
+    "repair1_parallel_Web": {
+      "pass": 797,
+      "fail": 2,
+      "total": 799,
+      "failed_file": "src/api-deadline.test.ts",
+      "failures_preserved": true
+    },
+    "selected_API_recheck": {
+      "source": {
+        "path": "docs/quality/evidence/batch-round-184/184-selected-repair1-api-deadline.json",
+        "sha256": "795c2f2707ca320d55e03b62924a83ec27ca0f8e43c3b538b99adf30dc7634a1"
+      },
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "assertions_changed": false
+    },
+    "Web_latest_covered": 799,
+    "Web_all799_new_pass_claim": false,
+    "mobile": 558,
+    "optimization_shared_cases": 104,
+    "navigation": 30,
+    "native_adapter": 17,
+    "home": 53,
+    "initialization": 14,
+    "typecheck_passed": true,
+    "Web_build_passed": true
+  },
+  "local_Web_artifact": {
+    "source": {
+      "path": "docs/quality/evidence/batch-round-184/184-Web-artifact-repair1.json",
+      "sha256": "5169b163b494d4e2321761dde71ea1beeb9e633a568bdd8898087fd6e5644421"
+    },
+    "archive": "app/.local/batch-round-184/web-package-repair1/copypaste-web184-repair1.zip",
+    "archive_sha256": "3fcd086f82de01ce4be5662a97bef0f185e27313b8787fd08de13451dd7c334b",
+    "files": 82,
+    "not_server_package": true,
+    "deployed": false
+  },
+  "miniapp_builds": {
+    "weapp-build": {
+      "passed": false,
+      "timed_out": true,
+      "receipt": {
+        "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-weapp-build.json",
+        "sha256": "2fe9deb5cc1d0095fe5e57282fb5929b17a288b9a1fa49611a2e46c224b2fd7d"
+      },
+      "status": "failed_or_incomplete"
+    },
+    "douyin-build": {
+      "passed": false,
+      "timed_out": true,
+      "receipt": {
+        "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-douyin-build.json",
+        "sha256": "fbb359ad937557e4e7f6dff864a4497c497e49a6a3c5e04a27138a914ef98f5c"
+      },
+      "status": "failed_or_incomplete"
+    }
+  },
+  "browser": {
+    "initial": {
+      "path": "docs/quality/evidence/batch-round-184/184-browser-initial-verification.json",
+      "sha256": "f0e24fbd56041bb8abf824dad2b8fcaf1ea96febd885edbc5b9e98dcbb204b2f"
+    },
+    "repair1": {
+      "path": "docs/quality/evidence/batch-round-184/184-browser-repair1-verification.json",
+      "sha256": "50b78be3c4acbadaf73df64b13b8f2c331c36380598e62584dc61fe58545692f"
+    },
+    "synthetic_only": true,
+    "business_writes": 0,
+    "all_owned_resources_closed": true,
+    "real_platform_acceptance": false
+  },
+  "optimization_scopes": {
+    "OPT-14": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Dedicatedcurrentruntimepath/basis/epoch/revisionrequestlifetimes hidebeforeeffect/latecallbackguard/manualGETretry,no globalAPIchangeorPOSTautoretry"
+    },
+    "OPT-16": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Summaryandallprofile-drivenconsumerssharevalidatedcurrentoptions,closedknownreasonnextsteps/fixederrorcopy,existing5layerunknownfactsnotduplicated"
+    },
+    "OPT-18": {
+      "implemented": true,
+      "tested": true,
+      "scope": "CurrentRuntimeOptionsreadeligibility+safehuman-nextstepsnotnewinstallationwizard/noProviderMFAhealthinference;callbackbasisandheldintentreadreconciliation"
+    },
+    "OPT-21": {
+      "implemented": false,
+      "tested": true,
+      "scope": "Existinginstallation/provider/brokerunknownlayersretained;no newexternalaccountinstallationormodelconfigurationclaim"
+    },
+    "OPT-30": {
+      "implemented": true,
+      "tested": true,
+      "scope": "Complete184client/hook/grant/sharedcase/toolconsumers,initial793pass1fail/repair1parallel797pass2timingfail/isolated7pass sourcebound separately;notfull799rerun"
+    },
+    "OPT-31": {
+      "implemented": true,
+      "tested": true,
+      "scope": "ExactlocalWebartifactandcurrent181/deferrednativeaccessseparation;noautomaticdeployment/acceptancepromotion"
+    }
+  },
+  "unchanged_backend_runtime_inputs": {
+    "source": {
+      "path": "docs/quality/evidence/batch-round-183/freeze-code-repair3.json",
+      "sha256": "477946c24dba1f97f90cd9f483c804a663982f46a6cb83ee69112a9a66ff9981"
+    },
+    "count": 1022,
+    "bytes_match": true,
+    "business_tests_reexecuted": false
+  },
+  "native_validation": {
+    "status": "deferred_vault_locked_before_SSH",
+    "source": {
+      "path": "docs/quality/evidence/batch-round-184/184-native-access-deferred.json",
+      "sha256": "edb036d3df7480ab387e50faac37b1c732faeb05b80ef9c5a822f1050db3ad1a"
+    },
+    "credentials_returned": false,
+    "server_connection_attempted": false,
+    "native_server_build_or_inspection_executed": false,
+    "prior183artifact_not_relabelled184": true
+  },
+  "current_target": {
+    "unchanged": true,
+    "release_id": "r-bb05ec0a483ec096175bf0ec",
+    "configuration_id": "local-server-181",
+    "configuration_sha256": "05f385dc23c88fc887f30e99a4286a0774f306ed6d99a3e200892a66cc9a3df1",
+    "observation_enabled": false,
+    "source_receipt": {
+      "path": "docs/quality/evidence/batch-round-181/181-final-verification.json",
+      "sha256": "39ac40890f72ab0d6bf14bc72accd29c993c7e7bad1606900fb78013bb8f0018"
+    }
+  },
+  "deployed_this_increment": false,
+  "API_schema_admission_globalhelper_changes": false,
+  "PG_pool_worker_changes": false,
+  "TLS_HTTPS_CA_existing_permissions_changed": false,
+  "AndroidJS_APK_rebuilt": false,
+  "formal_open": 23,
+  "skills_draft": 8,
+  "partial": 32,
+  "pending": [
+    "OPT-13",
+    "OPT-28"
+  ],
+  "production_ready": false
+}

@@ -1,0 +1,33 @@
+{
+  "activity": [],
+  "baseline_reason": "frame_replaced",
+  "context_id": "cf1aa941-4aff-4c9c-b895-eaf9acae789c",
+  "control_policy": "target",
+  "history_complete": false,
+  "kind": "baseline",
+  "observation": {
+    "observation_id": "0c0adbe0-6603-49f3-adb8-a0b8cc1aeb99",
+    "ref_count": 20,
+    "tab_id": 1304011888,
+    "text": "@vom 1\n@view 1334x749\n@layers 1 focus=L1\nL1 page\n  RootWebArea \"184 合成读状态核验\"\n    main \"184本机合成 / SYNTHETIC ONLY 当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。 合成读取场景： ready 此页不执行真实发送、TG授权或配置变更。 准备给秘书的资料 范围核对 选择当前会话范围内的资料，核对所有成员共同可读、且允许秘书处理的内容。 资料类型 查找资料 仅限合成runtime读取和消息路由 请求编号 synthetic184 共享会话可能显示已发布版本；任何成员无法阅读的资料均不展示\"\n      complementary \"184本机合成 / SYNTHETIC ONLY 当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。 合成读取场景： ready 此页不执行真实发送、TG授权或配置变更。\"\n        strong \"184本机合成 / SYNTHETIC ONLY\"\n        paragraph \"当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。\"\n        @e25 button \"模拟重新核对中\"\n        @e26 button \"返回合成可选配置\"\n        @e27 button \"模拟当前无运行权限\"\n        @e28 button \"模拟读取失败\"\n        @e29 button \"模拟不完整配置\"\n        @e30 button \"模拟无可选配置\"\n        status \"合成读取场景： ready\"\n          StaticText \"合成读取场景：\"\n          StaticText \"ready\"\n        paragraph \"此页不执行真实发送、TG授权或配置变更。\"\n      region \"准备给秘书的资料\"\n        heading \"准备给秘书的资料\"\n        StaticText \"范围核对\"\n        paragraph \"选择当前会话范围内的资料，核对所有成员共同可读、且允许秘书处理的内容。\"\n        form \"资料类型 查找资料\"\n          LabelText \"资料类型\"\n          @e31 combobox \"资料类型\" =\"post\" [options: post=\"知识文档\"* | file=\"固定文件正文\" | service=\"服务状态资料\"]\n          @e32 button \"查找资料\" [ctx: 资料类型 查找资料]\n          @e33 searchbox \"查找资料\" [ctx: 资料类型 查找资料] [empty] placeholder=\"输入资料标题\"\n          @e34 button \"查找\"\n        alert \"仅限合成runtime读取和消息路由 请求编号 synthetic184\"\n          strong \"仅限合成runtime读取和消息路由\"\n          StaticText \"请求编号\"\n          StaticText \"synthetic184\"\n        paragraph \"共享会话可能显示已发布版本；任何成员无法阅读的资料均不展示。后续任务提交时会再次核对权限。\"\n        @e35 button \"核对并预览\" [disabled]\n      heading \"给公司秘书的请求\"\n      heading \"执行能力分层说明\"\n      status \"返回的可选配置信息不完整或不一致，可用性未知。\"\n      DescriptionList \"源码支持 源码包含八类秘书任务的受控入口；源码支持不代表实际安装或正式验收。 候选与完整目录 未知：当前接口未返回候选或完整Skill目录。 安装与发布启用 未知：当前接口不提供完整安装台账或发布启用证明；可选配置不能替代它们。 Provider与broker在线 未知：当前接口未返回Provider或broker健康证据。\"\n        term \"源码支持\"\n        definition \"源码包含八类秘书任务的受控入口；源码支持不代表实际安装或正式验收。\"\n        term \"候选与完整目录\"\n        definition \"未知：当前接口未返回候选或完整Skill目录。\"\n        term \"安装与发布启用\"\n        definition \"未知：当前接口不提供完整安装台账或发布启用证明；可选配置不能替代它们。\"\n        term \"Provider与broker在线\"\n        definition \"未知：当前接口未返回Provider或broker健康证据。\"\n      list \"请重新读取当前会话配置；仍无法确认时请管理员分别核对权限与运行条件。\"\n        listitem \"请重新读取当前会话配置；仍无法确认时请管理员分别核对权限与运行条件。\"\n          ListMarker \"•\"\n      @e36 button \"重新核对当前配置\"\n      paragraph \"输入和本次请求标识仍保留。先读取消息和任务结果；相同请求可明确重试核对，不会自动另建任务。\"\n      @e37 button \"重新读取消息核对结果\"\n      @e38 button \"允许以原请求继续核对\" [disabled]\n      heading \"实际消息记录\"\n      paragraph \"消息只向发送时的明确读者开放，正文和引用继续检查当前资料权限。\"\n      heading \"尚无已保存消息\"\n      paragraph \"只有真正受理的请求才进入消息记录。\"\n    @e39 button\n    @e40 button \"图片翻译\"\n    @e41 button \"语音翻译\"\n    @e42 button \"添加到收藏夹\" [disabled]\n    @e43 button \"快捷设置\" [has-submenu]\n    @e44 button \"关闭(Esc)\"\n    paragraph \"请输入需要翻译的文本。\"",
+    "truncated": false
+  },
+  "observation_id": "add627a9-6ecd-44c4-89a1-d1b2e1774248",
+  "observation_origin": {
+    "capture_context_id": "cf1aa941-4aff-4c9c-b895-eaf9acae789c",
+    "kind": "capture",
+    "payload_sha256": "db641d5b411751a10c78e5e86911c936c5e7d54a1777d5b36aa86a427c5cf527",
+    "session_id": "peli"
+  },
+  "state": {
+    "editing": false,
+    "mode": "ready",
+    "revision": 47,
+    "target": {
+      "expires": 1796252754305,
+      "x": 845,
+      "y": 129.890625
+    }
+  },
+  "tab_id": 1304011888
+}

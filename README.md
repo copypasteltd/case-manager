@@ -1,5 +1,19 @@
 # CopyPaste Case Manager · 企业内部管理平台
 
+## 184：当前运行配置与准确原请求 / Current runtime reads and original intent
+
+统一能力摘要与实际任务选择／计划引用／发送／TG入口：只使用当前已校验RuntimeOptions，读取中、失权、错误或不完整返回隐藏旧可选项，迟到回调在调用时检查完整公开Me／会话／epoch与读取generation。既有五层说明保留，新增固定安全下一步，不推断MFA、安装成功或Provider健康，不自动启用／代选／重发POST。
+
+集中修复TG旧意图关联：提交A后父输入改B或A→B→A，A回执不能锁定或修改B。原body／key不替换，已核验原run／client-message编号只供显式只读核对，不授予当前输入执行权限。原待核对请求payload、消息编号、幂等键和结果查阅入口保留。
+
+3056源码整批封存。首轮Web793pass／1fail、其他客户端与26工具组533pass／4Linux-onlyskip保留；repair1类型、移动实际适配17、新Web回归及Web构建通过。并行Web797pass／2条未改动API计时失败保持，单独API文件7条复验通过，形成799覆盖，**不称全799重新执行通过**。实际本机合成界面0业务写入，自有页面／服务／本次daemon均关闭；不冒真实模型／TG／读屏／平台签署。
+
+准确本机Web构建包82文件已封装校验，**不是新Linux服务器包**。Windows WeChat／Douyin构建均触发600秒限时并停止自有进程树，未完成、不采用旧dist；实际回执保留。凭据库锁定使原生SSH验证在凭据返回前停止、未连接服务器；原生服务器构建／独立验包未执行，183准确包保持原身份，不能重标184。当前[HTTP部署](<http://192.168.196.204:18480>)仍181／local-server-181／观测off。
+
+The summary and every profile-driven consumer now share validated current options and read identity. Fixed next steps describe only the response’s authority; they do not diagnose installation, provider health or MFA. A late grant receipt is fenced to its exact original intent and kept separately for read-only reconciliation, never attached to edited input. Local tests, retained failures and selected rechecks remain distinct; native SSH validation and server-package inspection are deferred because the credential vault is locked. The current181 deployment and prior183 server artifact are unchanged.
+
+[184实现范围](<docs/development/184-batch-functional-closure.md>) · [验证来源](<docs/quality/184-batch-functional-verification.md>) · [使用与交付](<docs/operations/19-current-runtime-guidance184.md>)。32partial／2pending OPT13,28／23formalopen／8draft保持；noTLS／既有权限／PGpoolworker变更，无Docker／WSL／VM／emulator；AndroidJSAPK、真实公司／外部／平台签署继续开放。
+
 ## 183：准确组件计划与按需编译 / Exact matching-component builds
 
 新增只读组件计划和显式matching构建，先完整校验独立pin的旧包／source／ownkey／manifest／输出，再准确复用匹配叶子、编译变化叶子。旧strict五组件全匹配契约不变，COMMON recipe／scope／工具／依赖键不放宽，损坏旧包整体拒绝，不以fresh兜底。183改变构建recipe，实测对182旧包五组件必须全部fresh。

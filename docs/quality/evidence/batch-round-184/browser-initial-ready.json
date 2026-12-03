@@ -1,0 +1,28 @@
+{
+  "activity": [],
+  "baseline_reason": "no_previous_observation",
+  "context_id": "1624052c-3085-4a14-8d81-1d103dd1b6a7",
+  "control_policy": "target",
+  "history_complete": false,
+  "kind": "baseline",
+  "observation": {
+    "observation_id": "b4c0bca2-c53d-4c78-81d4-9647f6037d0d",
+    "ref_count": 24,
+    "tab_id": 1304011888,
+    "text": "@vom 1\n@view 1334x749\n@layers 1 focus=L1\nL1 page\n  RootWebArea \"184 合成读状态核验\"\n    main \"184本机合成 / SYNTHETIC ONLY 当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。 合成读取场景： ready 此页不执行真实发送、TG授权或配置变更。 准备给秘书的资料 范围核对 选择当前会话范围内的资料，核对所有成员共同可读、且允许秘书处理的内容。 资料类型 查找资料 仅限合成runtime读取和消息路由 请求编号 synthetic184 共享会话可能显示已发布版本；任何成员无法阅读的资料均不展示\"\n      complementary \"184本机合成 / SYNTHETIC ONLY 当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。 合成读取场景： ready 此页不执行真实发送、TG授权或配置变更。\"\n        strong \"184本机合成 / SYNTHETIC ONLY\"\n        paragraph \"当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。\"\n        @e1 button \"模拟重新核对中\"\n        @e2 button \"返回合成可选配置\"\n        @e3 button \"模拟当前无运行权限\"\n        @e4 button \"模拟读取失败\"\n        @e5 button \"模拟不完整配置\"\n        @e6 button \"模拟无可选配置\"\n        status \"合成读取场景： ready\"\n          StaticText \"合成读取场景：\"\n          StaticText \"ready\"\n        paragraph \"此页不执行真实发送、TG授权或配置变更。\"\n      region \"准备给秘书的资料\"\n        heading \"准备给秘书的资料\"\n        StaticText \"范围核对\"\n        paragraph \"选择当前会话范围内的资料，核对所有成员共同可读、且允许秘书处理的内容。\"\n        form \"资料类型 查找资料\"\n          LabelText \"资料类型\"\n          @e7 combobox \"资料类型\" =\"post\" [options: post=\"知识文档\"* | file=\"固定文件正文\" | service=\"服务状态资料\"]\n          @e8 button \"查找资料\" [ctx: 资料类型 查找资料]\n          @e9 searchbox \"查找资料\" [ctx: 资料类型 查找资料] [empty] placeholder=\"输入资料标题\"\n          @e10 button \"查找\"\n        alert \"仅限合成runtime读取和消息路由 请求编号 synthetic184\"\n          strong \"仅限合成runtime读取和消息路由\"\n          StaticText \"请求编号\"\n          StaticText \"synthetic184\"\n        paragraph \"共享会话可能显示已发布版本；任何成员无法阅读的资料均不展示。后续任务提交时会再次核对权限。\"\n        @e11 button \"核对并预览\" [disabled]\n      heading \"给公司秘书的请求\"\n      heading \"执行能力分层说明\"\n      status \"当前接口返回 1 项可选配置；实际执行仍须逐次核对权限与运行条件。\"\n      DescriptionList \"源码支持 源码包含八类秘书任务的受控入口；源码支持不代表实际安装或正式验收。 候选与完整目录 未知：当前接口未返回候选或完整Skill目录。 安装与发布启用 未知：当前接口不提供完整安装台账或发布启用证明；可选配置不能替代它们。 Provider与broker在线 未知：当前接口未返回Provider或broker健康证据。\"\n        term \"源码支持\"\n        definition \"源码包含八类秘书任务的受控入口；源码支持不代表实际安装或正式验收。\"\n        term \"候选与完整目录\"\n        definition \"未知：当前接口未返回候选或完整Skill目录。\"\n        term \"安装与发布启用\"\n        definition \"未知：当前接口不提供完整安装台账或发布启用证明；可选配置不能替代它们。\"\n        term \"Provider与broker在线\"\n        definition \"未知：当前接口未返回Provider或broker健康证据。\"\n      paragraph \"接口可选配置编号： 00000000-0000-4000-8000-000000000001 。请在既有选择框明确选择；此摘要不会代选或更改工具范围。\"\n        StaticText \"接口可选配置编号：\"\n        StaticText \"00000000-0000-4000-8000-000000000001\"\n        StaticText \"。请在既有选择框明确选择；此摘要不会代选或更改工具范围。\"\n      list \"请核对当前可选配置与任务范围；选择和发送仍需本人明确操作及逐次权限核对。\"\n        listitem \"请核对当前可选配置与任务范围；选择和发送仍需本人明确操作及逐次权限核对。\"\n          ListMarker \"•\"\n      @e12 button \"重新核对当前配置\"\n      form \"TG请求人工授权（选填） 本人TG请求编号 本次秘书任务 本次消息内容 最多20项明确资料。引用计划只提供准确内容，不代表已批准或允许执行。正式写入、批量计划与业务完成均以服务器核对结果为准。\"\n        heading \"TG请求人工授权（选填）\"\n        @e13 button \"本人TG请求编号\" [ctx: TG请求人工授权（选填） 本人TG请求编号]\n        @e14 textbox \"本人TG请求编号\" [ctx: TG请求人工授权（选填） 本人TG请求编号] [empty]\n        @e15 button \"读取原请求\" [disabled]\n        LabelText \"本次秘书任务\"\n        @e16 combobox \"本次秘书任务\" [options: \"\"=\"请明确选择已配置任务\"* | 00000000-0000-4000-8000-000000000001=\"新建或更新文件 · 1.7.0\"]\n        LabelText \"本次消息内容\"\n        @e17 textbox \"本次消息内容\" [empty]\n        paragraph \"最多20项明确资料。引用计划只提供准确内容，不代表已批准或允许执行。正式写入、批量计划与业务完成均以服务器核对结果为准。\"\n        @e18 button \"确认发送本次请求\" [disabled]\n      heading \"实际消息记录\"\n      paragraph \"消息只向发送时的明确读者开放，正文和引用继续检查当前资料权限。\"\n      heading \"尚无已保存消息\"\n      paragraph \"只有真正受理的请求才进入消息记录。\"\n    @e19 button\n    @e20 button \"图片翻译\"\n    @e21 button \"语音翻译\"\n    @e22 button \"添加到收藏夹\" [disabled]\n    @e23 button \"快捷设置\" [has-submenu]\n    @e24 button \"关闭(Esc)\"\n    paragraph \"请输入需要翻译的文本。\"",
+    "truncated": false
+  },
+  "observation_id": "db2182c4-0a96-45b0-8859-b28fe77076a1",
+  "observation_origin": {
+    "capture_context_id": "1624052c-3085-4a14-8d81-1d103dd1b6a7",
+    "kind": "capture",
+    "payload_sha256": "1b4622288bfe07bc036b8431147f667ad43de64402cbf21bceaf59998c4684b6",
+    "session_id": "peli"
+  },
+  "state": {
+    "editing": false,
+    "mode": "ready",
+    "revision": 7
+  },
+  "tab_id": 1304011888
+}

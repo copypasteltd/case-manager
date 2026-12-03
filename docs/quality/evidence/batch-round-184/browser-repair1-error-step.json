@@ -1,0 +1,60 @@
+{
+  "action": {
+    "result": {
+      "tab_id": 1304011901,
+      "used_ref": "e4",
+      "x": 704,
+      "y": 129.890625
+    }
+  },
+  "action_replayed": false,
+  "ok": true,
+  "phase": "observed",
+  "post": {
+    "activity": [],
+    "baseline_reason": "structure_changed",
+    "context_id": "cbd3e90b-8b3e-47aa-8acf-a0acc4083319",
+    "control_policy": "target",
+    "history_complete": true,
+    "kind": "baseline",
+    "observation": {
+      "observation_id": "5b882769-263c-4271-973f-1bbac3b21093",
+      "ref_count": 20,
+      "tab_id": 1304011901,
+      "text": "@vom 1\n@view 1334x749\n@layers 1 focus=L1\nL1 page\n  RootWebArea \"184 合成读状态核验\"\n    main \"184本机合成 / SYNTHETIC ONLY 当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。 合成读取场景： error 此页不执行真实发送、TG授权或配置变更。 准备给秘书的资料 范围核对 选择当前会话范围内的资料，核对所有成员共同可读、且允许秘书处理的内容。 资料类型 查找资料 仅限合成runtime读取和消息路由 请求编号 synthetic184 共享会话可能显示已发布版本；任何成员无法阅读的资料均不展示\"\n      complementary \"184本机合成 / SYNTHETIC ONLY 当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。 合成读取场景： error 此页不执行真实发送、TG授权或配置变更。\"\n        strong \"184本机合成 / SYNTHETIC ONLY\"\n        paragraph \"当前生产181未改；资料与错误为本机合成，仅核验实际组件的读取反馈，不是公司、模型、TG、读屏或平台验收。\"\n        @e1 button \"模拟重新核对中\"\n        @e2 button \"返回合成可选配置\"\n        @e3 button \"模拟当前无运行权限\"\n        @e4 button \"模拟读取失败\"\n        @e5 button \"模拟不完整配置\"\n        @e6 button \"模拟无可选配置\"\n        status \"合成读取场景： error\"\n          StaticText \"合成读取场景：\"\n          StaticText \"error\"\n        paragraph \"此页不执行真实发送、TG授权或配置变更。\"\n      region \"准备给秘书的资料\"\n        heading \"准备给秘书的资料\"\n        StaticText \"范围核对\"\n        paragraph \"选择当前会话范围内的资料，核对所有成员共同可读、且允许秘书处理的内容。\"\n        form \"资料类型 查找资料\"\n          LabelText \"资料类型\"\n          @e7 combobox \"资料类型\" =\"post\" [options: post=\"知识文档\"* | file=\"固定文件正文\" | service=\"服务状态资料\"]\n          @e8 button \"查找资料\" [ctx: 资料类型 查找资料]\n          @e9 searchbox \"查找资料\" [ctx: 资料类型 查找资料] [empty] placeholder=\"输入资料标题\"\n          @e10 button \"查找\"\n        alert \"仅限合成runtime读取和消息路由 请求编号 synthetic184\"\n          strong \"仅限合成runtime读取和消息路由\"\n          StaticText \"请求编号\"\n          StaticText \"synthetic184\"\n        paragraph \"共享会话可能显示已发布版本；任何成员无法阅读的资料均不展示。后续任务提交时会再次核对权限。\"\n        @e11 button \"核对并预览\" [disabled]\n      heading \"给公司秘书的请求\"\n      alert \"当前配置读取失败，请重新核对当前会话配置；不沿用旧可选项。\"\n        strong \"当前配置读取失败，请重新核对当前会话配置；不沿用旧可选项。\"\n      heading \"执行能力分层说明\"\n      status \"当前配置读取失败，可用性未知；不展示旧的可选配置。\"\n      DescriptionList \"源码支持 源码包含八类秘书任务的受控入口；源码支持不代表实际安装或正式验收。 候选与完整目录 未知：当前接口未返回候选或完整Skill目录。 安装与发布启用 未知：当前接口不提供完整安装台账或发布启用证明；可选配置不能替代它们。 Provider与broker在线 未知：当前接口未返回Provider或broker健康证据。\"\n        term \"源码支持\"\n        definition \"源码包含八类秘书任务的受控入口；源码支持不代表实际安装或正式验收。\"\n        term \"候选与完整目录\"\n        definition \"未知：当前接口未返回候选或完整Skill目录。\"\n        term \"安装与发布启用\"\n        definition \"未知：当前接口不提供完整安装台账或发布启用证明；可选配置不能替代它们。\"\n        term \"Provider与broker在线\"\n        definition \"未知：当前接口未返回Provider或broker健康证据。\"\n      list \"请重新读取当前会话配置；读取失败期间不要沿用先前的可选项。\"\n        listitem \"请重新读取当前会话配置；读取失败期间不要沿用先前的可选项。\"\n          ListMarker \"•\"\n      @e12 button \"重新核对当前配置\"\n      paragraph \"输入和本次请求标识仍保留。先读取消息和任务结果；相同请求可明确重试核对，不会自动另建任务。\"\n      @e13 button \"重新读取消息核对结果\"\n      @e14 button \"允许以原请求继续核对\" [disabled]\n      heading \"实际消息记录\"\n      paragraph \"消息只向发送时的明确读者开放，正文和引用继续检查当前资料权限。\"\n      heading \"尚无已保存消息\"\n      paragraph \"只有真正受理的请求才进入消息记录。\"\n    @e22 button\n    @e23 button \"图片翻译\"\n    @e24 button \"语音翻译\"\n    @e25 button \"添加到收藏夹\" [disabled]\n    @e26 button \"快捷设置\" [has-submenu]\n    @e27 button \"关闭(Esc)\"\n    paragraph \"请输入需要翻译的文本。\"",
+      "truncated": false
+    },
+    "observation_id": "ce677ea1-1a81-44ee-9821-384e65f46709",
+    "observation_origin": {
+      "capture_context_id": "cbd3e90b-8b3e-47aa-8acf-a0acc4083319",
+      "kind": "capture",
+      "payload_sha256": "2b74796260ae256b650c2c4b0fc67fd64551168c6918a22b9def6c2b8005da71",
+      "session_id": "fusa"
+    },
+    "settle": {
+      "outcome": "synchronized",
+      "sync_attempts": 1
+    },
+    "state": {
+      "editing": false,
+      "mode": "ready",
+      "revision": 27,
+      "target": {
+        "expires": 1796254841547,
+        "x": 704,
+        "y": 129.890625
+      }
+    },
+    "tab_id": 1304011901
+  },
+  "readiness": {
+    "requested": false
+  },
+  "rpc_calls": 2,
+  "timing_ms": {
+    "action": 356,
+    "readiness": 0,
+    "sync": 157,
+    "total": 513
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "increment": 184,
+  "attempt": "repair1",
+  "all_initial_results_collected": true,
+  "initial_source_sha256": "d14bfa9f70e05e6c833d28c8fdd9291ad6032e43b95a8e459a26f225b6e038de",
+  "changes": [
+    "Fixed public runtime read-error text in Web and shared mobile callers",
+    "Full composer-generation signature fences retained TG callbacks through same-profile message/mutation/reference/exclusion and A-B-A changes",
+    "Immutable submitted TG input and original body/key validation; later full-input changes cannot manufacture a replacement attempt",
+    "Validated accepted original run/client-message IDs retained separately for explicit read-only reconciliation; not attached to edited current input",
+    "Actual Web controlled-hook and mobile AST deferred-result regressions"
+  ],
+  "files": [
+    "app/web/src/ConversationMessages.tsx",
+    "app/web/src/TelegramWriteGrant.tsx",
+    "app/web/src/runtime-readiness184.render.test.tsx",
+    "app/mobile/src/pages/secretary/index.tsx",
+    "app/mobile/src/pages/secretary/telegram-write-grant.tsx",
+    "app/mobile/native/runtime-readiness184.test.cjs"
+  ],
+  "not_changed": [
+    "backend admission/schema137",
+    "global API/session/collection/useCommand helpers",
+    "RuntimeOptions payload and five-layer projection",
+    "existing original run-create payload/key rules",
+    "MFA/channel/fixed-grant server authority"
+  ],
+  "limits": [
+    "Mobile original child is retained through runtime-unknown while applicable; a genuine full unmount still uses the existing useCommand suppression, with server messages/tasks used for subsequent read-only reconciliation",
+    "Accepted original IDs do not authorize replay or associate with current edited composer",
+    "No provider/configuration/MFA installation facts inferred"
+  ],
+  "native_access_deferred": "vault_locked_before_SSH",
+  "production_touched": false,
+  "formal_acceptance": false
+}

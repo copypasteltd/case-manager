@@ -1,0 +1,13 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import {createRequire} from 'node:module';
+const base='D:/dev/copypaste/内部管理/';
+const root=base+'case-manager';
+const dir=root+'/app/.local/runtime184-preview-repair1';
+await fs.mkdir(dir,{recursive:false});
+const source=await fs.readFile(base+'.ops/preview184_main.txt','utf8');
+await fs.writeFile(dir+'/main.tsx',source,{flag:'wx'});
+const require=createRequire(root+'/app/package.json');const esbuild=require('esbuild');
+await esbuild.build({entryPoints:[dir+'/main.tsx'],bundle:true,platform:'browser',format:'esm',jsx:'automatic',outfile:dir+'/dist/preview.js',loader:{'.css':'css'},define:{'process.env.NODE_ENV':'"production"'},logLevel:'warning'});
+await fs.writeFile(dir+'/dist/index.html','<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>184 合成读状态核验</title><link rel="stylesheet" href="preview.css"></head><body><div id="root"></div><script type="module" src="preview.js"></script></body></html>',{flag:'wx'});
+console.log(JSON.stringify({built:true,synthetic_only:true,production_touched:false,source_sha256:crypto.createHash('sha256').update(source).digest('hex'),output:dir+'/dist'}));

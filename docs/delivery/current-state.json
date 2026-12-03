@@ -1,8 +1,8 @@
 {
   "as_of": {
     "baseline_increment": 169,
-    "basis": "183wholepinnedprioradmission/readonlyplan/optinmatchingcompilerexecutions;COMMONscopeskeyformatunchanged;nativefresh5unchanged0/Webfixture1reuse4vsfresh5identicalartifact/canonicalbaselineNOTfixture;117nativecontracts/latest26groups533outcomes4retainedLinuxskips,notfullrerun/current181unchanged",
-    "current_increment": 183,
+    "basis": "184currentRuntimeOptionssharedvalidatedread/basis-tokenWebmobilecallbacks/fixedknownreasonnextsteps/exactgrantintentgenerationandoriginalreceiptreadreconciliation;initialfailureandrepair1retained;localWeb799coverednotfullrerun/mobileadapter17/Webzip82;vaultlockednativeSSH/serverbuildinspectionnotexecuted/current181andcanonical183serverartifactunchanged",
+    "current_increment": 184,
     "plan_snapshot": "Explicit as-of hash; mutable declarations must not become execution evidence"
   },
   "backlog_source": "backlog-170",
@@ -221,18 +221,18 @@
     },
     "code": {
       "evidence": "fresh",
-      "note": "183buildtoolsreadonlyplan/partialmatching/exactexperiment/evidenceonly;all182businessapplicationinputsunchanged/current181retained",
+      "note": "184clientruntimecurrent-readprojection/gating/exactTGintent/guidanceonly;backend/schema137/globalhelpers/current181unchanged",
       "refs": [
         {
           "equals": true,
-          "pointer": "/tooling_optimized_this_increment",
-          "source": "final-183"
+          "pointer": "/local_current_runtime_checks_covered",
+          "source": "local-184"
         }
       ],
       "source_hash_ref": {
-        "equals": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+        "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
         "pointer": "/source_sha256",
-        "source": "freeze-183"
+        "source": "freeze-184"
       },
       "state": "partial"
     },
@@ -282,23 +282,23 @@
     },
     "local-test": {
       "evidence": "fresh",
-      "note": "117nativePython0skip,latestWindows26groups529pass4skip frominitial+affectedrechecksnotfullrerun;5/0/1/5actualcompilers/exactartifactoracle,notapplicationbusinessrerun",
+      "note": "Initial+affectedrechecks/isolated7APIpass notfull799rerun;localWebartifactonly;26toolgroups537discovered4Linux-onlyskip;nativeSSH/serverbuildinspectionnotexecuted(vaultlocked)",
       "refs": [
         {
-          "equals": 117,
-          "pointer": "/native_contracts/tests",
-          "source": "final-183"
+          "equals": 799,
+          "pointer": "/clients/Web_latest_covered",
+          "source": "local-184"
         },
         {
-          "equals": 1,
-          "pointer": "/experiment/summary/candidate_compiler_commands",
-          "source": "final-183"
+          "equals": 17,
+          "pointer": "/clients/native_adapter",
+          "source": "local-184"
         }
       ],
       "source_hash_ref": {
-        "equals": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+        "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
         "pointer": "/source_sha256",
-        "source": "freeze-183"
+        "source": "freeze-184"
       },
       "state": "partial"
     }
@@ -327,6 +327,33 @@
     "real_platform_acceptance": false,
     "source": "final-182"
   },
+  "client_build_scope_184": {
+    "AndroidJS_APK_rebuilt": false,
+    "all_declared_native_validation_complete": false,
+    "miniapp_builds": {
+      "douyin-build": {
+        "passed": false,
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-douyin-build.json",
+          "sha256": "fbb359ad937557e4e7f6dff864a4497c497e49a6a3c5e04a27138a914ef98f5c"
+        },
+        "status": "failed_or_incomplete",
+        "timed_out": true
+      },
+      "weapp-build": {
+        "passed": false,
+        "receipt": {
+          "path": "docs/quality/evidence/batch-round-184/184-bounded-repair1-weapp-build.json",
+          "sha256": "2fe9deb5cc1d0095fe5e57282fb5929b17a288b9a1fa49611a2e46c224b2fd7d"
+        },
+        "status": "failed_or_incomplete",
+        "timed_out": true
+      }
+    },
+    "native_status": "deferred_vault_locked_before_SSH",
+    "real_platform_acceptance": false,
+    "source": "local-184"
+  },
   "current_artifact": {
     "archive": "app/.local/component-experiment183-repair3/baseline-fresh/copypaste-linux-amd64.tar.gz",
     "archive_sha256": "ff58ed240ac98db791ddcad934e06052a0a7a01d8182f0b05c7b06a7d25cfe88",
@@ -349,6 +376,20 @@
     "source": "final-183",
     "source_sha256": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
     "upstream_base_commit": "f57f0d9f5d089be08c06b770254b63d86ff84002"
+  },
+  "current_client_artifact_184": {
+    "archive": "app/.local/batch-round-184/web-package-repair1/copypaste-web184-repair1.zip",
+    "archive_sha256": "3fcd086f82de01ce4be5662a97bef0f185e27313b8787fd08de13451dd7c334b",
+    "build_receipt": {
+      "path": "docs/quality/evidence/batch-round-184/184-Web-artifact-repair1.json",
+      "sha256": "5169b163b494d4e2321761dde71ea1beeb9e633a568bdd8898087fd6e5644421"
+    },
+    "deployed": false,
+    "files": 82,
+    "native_build_and_inspection_status": "deferred_vault_locked_before_SSH",
+    "not_Linux_server_artifact": true,
+    "not_server_package": true,
+    "source": "local-184"
   },
   "current_target": {
     "artifact_source_sha256": "68d28784ce444424bf643f11da955316860e02c57c2796caabd8878ae88a1b08",
@@ -418,7 +459,7 @@
       "docs/quality/evidence/batch-round-169/"
     ]
   },
-  "increment": 183,
+  "increment": 184,
   "optimizations": [
     {
       "company_inputs": [
@@ -2072,19 +2113,19 @@
           "state": "open"
         },
         "code": {
-          "evidence": "reused",
-          "note": "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification; Large binary transfer lifetime stays separate; exact prior171 evidence, not a fresh172 execution",
+          "evidence": "fresh",
+          "note": "Dedicatedcurrentruntimepath/basis/epoch/revisionrequestlifetimes hidebeforeeffect/latecallbackguard/manualGETretry,no globalAPIchangeorPOSTautoretry; localclientonly/notnewnativepackage/current181unchanged",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-14/implemented",
-              "source": "final-171"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "dc7de2a40cf2e8de3163137716dda7f3b9bde34bc998e7edf3362555ef43ef8b",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-171"
+            "source": "freeze-184"
           },
           "state": "partial"
         },
@@ -2112,19 +2153,19 @@
           "state": "partial"
         },
         "local-test": {
-          "evidence": "reused",
-          "note": "ClientSSR/Web/mobilepure+nativeBabeltransformsandactualhookharness/syntheticbrowser,initialpassesvsrepair1rechecksseparate;notAndroidJSAPK/TalkBackorrealminiapp/wholebusinessacceptance; exact182factretainednot183clientbusinessreexecution",
+          "evidence": "fresh",
+          "note": "Sourceboundinitialfullclientsandaffectedrepair1checks;Web797pass2unchangedAPItimingfail followedby7selectedAPIpass/799coverednotfullnew799pass;nativeadapter17;browserread-onlysynthetic;nativeSSHbuildinspectiondeferredvaultlocked",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-14/tested",
-              "source": "final-182"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-182"
+            "source": "freeze-184"
           },
           "state": "partial"
         }
@@ -2135,7 +2176,7 @@
         "required_check": "永不settle传输替身在讨论时限内结束Busy；写请求原键保留，下载/上传使用独立契约。",
         "status": "not_measured"
       },
-      "next_work": "合并调用方取消与有界deadline；区分取消/读取超时/写结果未知；refresh singleflight超时释放，不对POST自动重试。",
+      "next_work": "184将runtime读依据绑定公开Me/会话/epoch与读取generation，Web/移动全部profile消费者及迟到回调同门控；原pendingpayload/key与只读结果核对保留。后端API/session/helper未改，真实模型/平台与原生构建验包因vault锁定未执行，不从局部覆盖推广全业务完成。",
       "owner": "Web＋共享契约",
       "plan_disposition": "declared_current_wave",
       "plan_reason": "Complete scoped code/consumer/fixtures/tool implementation before unified checks; partial optimizations retain unimplemented subparts explicitly.",
@@ -2147,16 +2188,23 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-14/implemented",
             "source": "final-171"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-14/implemented",
+            "source": "local-184"
           }
         ],
         "implemented_scope": [
-          "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification"
+          "Bounded ordinary JSON/refresh/body lifetime, shared-flight cancellation and unknown-write no-replay classification",
+          "Dedicatedcurrentruntimepath/basis/epoch/revisionrequestlifetimes hidebeforeeffect/latecallbackguard/manualGETretry,no globalAPIchangeorPOSTautoretry"
         ],
         "planned_scope": [
-          "OriginalmobileScope/sessionAPI unchanged,actualreporthooklate-success/validator/error/basis-before-effectgatingverifiedwithoutwrite-retry"
+          "Dedicatedcurrentruntimepath/basis/epoch/revisionrequestlifetimes hidebeforeeffect/latecallbackguard/manualGETretry,no globalAPIchangeorPOSTautoretry"
         ],
         "planned_task_ids": [
-          "C182-03"
+          "C184-02",
+          "C184-03"
         ],
         "scope_limit": "Large binary transfer lifetime stays separate"
       },
@@ -2293,19 +2341,19 @@
           "state": "open"
         },
         "code": {
-          "evidence": "reused",
-          "note": "Closedstate-only7reportexportlabelsdescriptionsandtones/unknownsafeimmutablefallback;Webreadphasefeedback;H5miniRNBusyNoticebridge;currentreadhiding/capabilityseparation; current181notdeployed/newbusinessauthoritynotgranted; exact182factretainednot183clientbusinessreexecution",
+          "evidence": "fresh",
+          "note": "Summaryandallprofile-drivenconsumerssharevalidatedcurrentoptions,closedknownreasonnextsteps/fixederrorcopy,existing5layerunknownfactsnotduplicated; localclientonly/notnewnativepackage/current181unchanged",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-16/implemented",
-              "source": "final-182"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-182"
+            "source": "freeze-184"
           },
           "state": "partial"
         },
@@ -2333,19 +2381,19 @@
           "state": "partial"
         },
         "local-test": {
-          "evidence": "reused",
-          "note": "ClientSSR/Web/mobilepure+nativeBabeltransformsandactualhookharness/syntheticbrowser,initialpassesvsrepair1rechecksseparate;notAndroidJSAPK/TalkBackorrealminiapp/wholebusinessacceptance; exact182factretainednot183clientbusinessreexecution",
+          "evidence": "fresh",
+          "note": "Sourceboundinitialfullclientsandaffectedrepair1checks;Web797pass2unchangedAPItimingfail followedby7selectedAPIpass/799coverednotfullnew799pass;nativeadapter17;browserread-onlysynthetic;nativeSSHbuildinspectiondeferredvaultlocked",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-16/tested",
-              "source": "final-182"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "5f8a9d292524d09f20b16f82d9430b13412f68c459b319ed320944d7286443cb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-182"
+            "source": "freeze-184"
           },
           "state": "partial"
         }
@@ -2356,7 +2404,7 @@
         "required_check": "读屏status/alert可识别；字段错误/到期/无权/未知结果不同；state枚举四端无裸英文，焦点和撤权测试通过。",
         "status": "not_measured"
       },
-      "next_work": "182已补报表导出状态说明/读取阶段反馈及BusyNotice的H5/mini/RN承接，当前读取前effect身份隐藏与late-response用例通过。新包未部署；实际AndroidTalkBack/平台读屏与更广领域status体系需独立样本，不把succeeded等于业务验收。",
+      "next_work": "184补当前配置摘要与真实表单/引用/发送/TG入口一致性、固定读取错误及5knownreason安全下一步；不重复172层摘要、不推断MFA/安装/Provider健康。Web本机799覆盖(非全量重跑)、移动适配17与合成界面通过；实际平台/更广领域status仍独立开放。",
       "owner": "前端＋设计",
       "plan_disposition": "queued_next_complete_wave",
       "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
@@ -2373,19 +2421,25 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-16/implemented",
             "source": "final-182"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-16/implemented",
+            "source": "local-184"
           }
         ],
         "implemented_scope": [
           "Safe runtime/result wording in both clients; not a global navigation/error rewrite",
-          "Closedstate-only7reportexportlabelsdescriptionsandtones/unknownsafeimmutablefallback;Webreadphasefeedback;H5miniRNBusyNoticebridge;currentreadhiding/capabilityseparation"
+          "Closedstate-only7reportexportlabelsdescriptionsandtones/unknownsafeimmutablefallback;Webreadphasefeedback;H5miniRNBusyNoticebridge;currentreadhiding/capabilityseparation",
+          "Summaryandallprofile-drivenconsumerssharevalidatedcurrentoptions,closedknownreasonnextsteps/fixederrorcopy,existing5layerunknownfactsnotduplicated"
         ],
         "planned_scope": [
-          "Closedstate-only7reportexportlabelsdescriptionsandtones/unknownsafeimmutablefallback;Webreadphasefeedback;H5miniRNBusyNoticebridge;currentreadhiding/capabilityseparation"
+          "Summaryandallprofile-drivenconsumerssharevalidatedcurrentoptions,closedknownreasonnextsteps/fixederrorcopy,existing5layerunknownfactsnotduplicated"
         ],
         "planned_task_ids": [
-          "C182-01",
-          "C182-02",
-          "C182-03"
+          "C184-01",
+          "C184-02",
+          "C184-03"
         ],
         "scope_limit": "Existing7Chinesestate labelsretained;newexplanationsonly/frozenunknownsafe/no canfieldsderived;WebspecificreadphaseandH5miniRNstatussemanticsnotrealassistivetechacceptance"
       },
@@ -2542,19 +2596,19 @@
           "state": "open"
         },
         "code": {
-          "evidence": "reused",
-          "note": "Current RuntimeOptions explanation and safe reasons; no installed/provider/broker inference; Current-authority read software subset only; not installation/provider health, business acceptance, inferred deletion or space credit.172target not activated because vault locked; AndroidnewJS/APK/platform publication remain deferred.; exactprior172factretainednot173execution",
+          "evidence": "fresh",
+          "note": "CurrentRuntimeOptionsreadeligibility+safehuman-nextstepsnotnewinstallationwizard/noProviderMFAhealthinference;callbackbasisandheldintentreadreconciliation; localclientonly/notnewnativepackage/current181unchanged",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-18/implemented",
-              "source": "final-172"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-172"
+            "source": "freeze-184"
           },
           "state": "partial"
         },
@@ -2582,19 +2636,19 @@
           "state": "partial"
         },
         "local-test": {
-          "evidence": "reused",
-          "note": "Current RuntimeOptions explanation and safe reasons; no installed/provider/broker inference; Current-authority read software subset only; not installation/provider health, business acceptance, inferred deletion or space credit.172target not activated because vault locked; AndroidnewJS/APK/platform publication remain deferred.; exactprior172factretainednot173execution",
+          "evidence": "fresh",
+          "note": "Sourceboundinitialfullclientsandaffectedrepair1checks;Web797pass2unchangedAPItimingfail followedby7selectedAPIpass/799coverednotfullnew799pass;nativeadapter17;browserread-onlysynthetic;nativeSSHbuildinspectiondeferredvaultlocked",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-18/tested",
-              "source": "final-172"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-172"
+            "source": "freeze-184"
           },
           "state": "partial"
         }
@@ -2605,7 +2659,7 @@
         "required_check": "draft/249/缺provider/无权/未绑定MFA分别准确解释；不显示秘密，不绕过门禁或自动启用。",
         "status": "not_measured"
       },
-      "next_work": "从现有描述器/配置/receipt投影源码支持、发布候选、安装启用、当前会话可用；MFA/角色/禁用原因给下一步，不让用户把配置缺失当代码未实现。",
+      "next_work": "184当前运行配置投影、安全下一步与所有客户端选择/引用/发送一致性已实现并本机验证；原TG意图回执单独只读核对。安装台账/发布/Provider在线保持原unknown边界，不替代实际配置；原生构建验包需vault解锁后准确输入新attempt，当前不宣部署。",
       "owner": "后端＋四端",
       "plan_disposition": "queued_next_complete_wave",
       "plan_reason": "Dependency-ordered follow-up after the declared first complete optimization wave; not marked implemented.",
@@ -2617,17 +2671,26 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-18/implemented",
             "source": "final-172"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-18/implemented",
+            "source": "local-184"
           }
         ],
         "implemented_scope": [
-          "Current RuntimeOptions explanation and safe reasons; no installed/provider/broker inference"
+          "Current RuntimeOptions explanation and safe reasons; no installed/provider/broker inference",
+          "CurrentRuntimeOptionsreadeligibility+safehuman-nextstepsnotnewinstallationwizard/noProviderMFAhealthinference;callbackbasisandheldintentreadreconciliation"
         ],
         "planned_scope": [
-          "Current RuntimeOptions explanation and safe reasons; no installed/provider/broker inference"
+          "CurrentRuntimeOptionsreadeligibility+safehuman-nextstepsnotnewinstallationwizard/noProviderMFAhealthinference;callbackbasisandheldintentreadreconciliation"
         ],
         "planned_task_ids": [
-          "C172-01"
-        ]
+          "C184-01",
+          "C184-02",
+          "C184-03"
+        ],
+        "scope_limit": "CurrentRuntimeOptionsreadeligibilityonly,norealinstallationwizardorMFA/Provider/healthclaims;exactTGclientintentassociationnotserveradmissionchange;localclientcoverage/nativeSSHdeferred/current181unchanged"
       },
       "title": "面向管理员的人用能力与启用向导"
     },
@@ -2932,19 +2995,19 @@
           "state": "pending"
         },
         "local-test": {
-          "evidence": "reused",
-          "note": "Current capability source/observed/unknown layers only; no full connection or installation discovery; Current-authority read software subset only; not installation/provider health, business acceptance, inferred deletion or space credit.172target not activated because vault locked; AndroidnewJS/APK/platform publication remain deferred.; exactprior172factretainednot173execution",
+          "evidence": "fresh",
+          "note": "Sourceboundinitialfullclientsandaffectedrepair1checks;Web797pass2unchangedAPItimingfail followedby7selectedAPIpass/799coverednotfullnew799pass;nativeadapter17;browserread-onlysynthetic;nativeSSHbuildinspectiondeferredvaultlocked",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-21/tested",
-              "source": "final-172"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "a7885d2f144e5d43ec76ed53b58777a62a0d7ae011507438f2252b946fc95d7c",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-172"
+            "source": "freeze-184"
           },
           "state": "partial"
         }
@@ -2973,10 +3036,10 @@
           "Current capability source/observed/unknown layers only; no full connection or installation discovery"
         ],
         "planned_scope": [
-          "Current capability source/observed/unknown layers only; no full connection or installation discovery"
+          "Existinginstallation/provider/brokerunknownlayersretained;no newexternalaccountinstallationormodelconfigurationclaim"
         ],
         "planned_task_ids": [
-          "C172-01"
+          "C184-01"
         ]
       },
       "title": "脱密外部接入与Skill安装一致性清单"
@@ -3583,8 +3646,8 @@
           "state": "open"
         },
         "code": {
-          "evidence": "fresh",
-          "note": "Explicitmatchingcomponentsplan/buildafterwholepinnedpriorselfadmission;legacystrictall5unchanged,COMMON/scopes/keyformattoolpinsnotrelaxed;actualbaseline5/unchanged0/Webfixture1reuse4vsfresh5identicalarchive; componentrecipe183toolsonly,notcurrent181deployment",
+          "evidence": "reused",
+          "note": "Explicitmatchingcomponentsplan/buildafterwholepinnedpriorselfadmission;legacystrictall5unchanged,COMMON/scopes/keyformattoolpinsnotrelaxed;actualbaseline5/unchanged0/Webfixture1reuse4vsfresh5identicalarchive; componentrecipe183toolsonly,notcurrent181deployment; exact183factretainednot184nativebuildreexecution",
           "refs": [
             {
               "equals": true,
@@ -3628,8 +3691,8 @@
           "state": "partial"
         },
         "local-test": {
-          "evidence": "fresh",
-          "note": "Exactsource117nativecontracts;latest26Windowsgroups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepair2/3notfullrerun;actualnative5/0/1/5compileroracleandindependentcanonicalartifactinspection,notbusinessCIproductionclaim",
+          "evidence": "reused",
+          "note": "Exactsource117nativecontracts;latest26Windowsgroups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepair2/3notfullrerun;actualnative5/0/1/5compileroracleandindependentcanonicalartifactinspection,notbusinessCIproductionclaim; exact183factretainednot184nativebuildreexecution",
           "refs": [
             {
               "equals": true,
@@ -3917,18 +3980,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "Explicit26toolgroupsandnewcomponent/caller/experiment/SkillCLIclosure,finiteexhaustive32subsets,exactnative117contracts;initialvsrepair1/2/3source/executionseparate; componentrecipe183toolsonly,notcurrent181deployment",
+          "note": "Complete184client/hook/grant/sharedcase/toolconsumers,initial793pass1fail/repair1parallel797pass2timingfail/isolated7pass sourcebound separately;notfull799rerun; localclientonly/notnewnativepackage/current181unchanged",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/implemented",
-              "source": "final-183"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-183"
+            "source": "freeze-184"
           },
           "state": "partial"
         },
@@ -3962,18 +4025,18 @@
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "Exactsource117nativecontracts;latest26Windowsgroups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepair2/3notfullrerun;actualnative5/0/1/5compileroracleandindependentcanonicalartifactinspection,notbusinessCIproductionclaim",
+          "note": "Sourceboundinitialfullclientsandaffectedrepair1checks;Web797pass2unchangedAPItimingfail followedby7selectedAPIpass/799coverednotfullnew799pass;nativeadapter17;browserread-onlysynthetic;nativeSSHbuildinspectiondeferredvaultlocked",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-30/tested",
-              "source": "final-183"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-183"
+            "source": "freeze-184"
           },
           "state": "partial"
         }
@@ -4056,6 +4119,11 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-30/implemented",
             "source": "final-183"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-30/implemented",
+            "source": "local-184"
           }
         ],
         "implemented_scope": [
@@ -4071,15 +4139,14 @@
           "Exact180two-package/producer179-execution180fixturedistinctionandstrictprojection/stateparser;387selectedresults0skip plus43Pythoncontracts",
           "Exact181assembly/zerowriteplan/singleapply/independentreadonlyverifier/sourceconsumerfixtures;21Windowstoolgroups+80nativePythonpasses",
           "Explicit182source/client/tool/testconsumerclosurewithretainedinitialpassesandfreshaffectedrechecks;noformalpromotion",
-          "Explicit26toolgroupsandnewcomponent/caller/experiment/SkillCLIclosure,finiteexhaustive32subsets,exactnative117contracts;initialvsrepair1/2/3source/executionseparate"
+          "Explicit26toolgroupsandnewcomponent/caller/experiment/SkillCLIclosure,finiteexhaustive32subsets,exactnative117contracts;initialvsrepair1/2/3source/executionseparate",
+          "Complete184client/hook/grant/sharedcase/toolconsumers,initial793pass1fail/repair1parallel797pass2timingfail/isolated7pass sourcebound separately;notfull799rerun"
         ],
         "planned_scope": [
-          "Explicit26toolgroupsandnewcomponent/caller/experiment/SkillCLIclosure,finiteexhaustive32subsets,exactnative117contracts;initialvsrepair1/2/3source/executionseparate"
+          "Complete184client/hook/grant/sharedcase/toolconsumers,initial793pass1fail/repair1parallel797pass2timingfail/isolated7pass sourcebound separately;notfull799rerun"
         ],
         "planned_task_ids": [
-          "C183-02",
-          "C183-03",
-          "C183-04"
+          "C184-04"
         ],
         "scope_limit": "No actual full CI/systemd broker proof or general affected-graph calibration"
       },
@@ -4128,18 +4195,18 @@
         },
         "code": {
           "evidence": "fresh",
-          "note": "183baselineartifactvsfixedWebfixture/current181/reconstructedGit/sourceexecutionlayeredreceipts;noformalpromotion; componentrecipe183toolsonly,notcurrent181deployment",
+          "note": "ExactlocalWebartifactandcurrent181/deferrednativeaccessseparation;noautomaticdeployment/acceptancepromotion; localclientonly/notnewnativepackage/current181unchanged",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/implemented",
-              "source": "final-183"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-183"
+            "source": "freeze-184"
           },
           "state": "partial"
         },
@@ -4173,18 +4240,18 @@
         },
         "local-test": {
           "evidence": "fresh",
-          "note": "Exactsource117nativecontracts;latest26Windowsgroups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepair2/3notfullrerun;actualnative5/0/1/5compileroracleandindependentcanonicalartifactinspection,notbusinessCIproductionclaim",
+          "note": "Sourceboundinitialfullclientsandaffectedrepair1checks;Web797pass2unchangedAPItimingfail followedby7selectedAPIpass/799coverednotfullnew799pass;nativeadapter17;browserread-onlysynthetic;nativeSSHbuildinspectiondeferredvaultlocked",
           "refs": [
             {
               "equals": true,
               "pointer": "/optimization_scopes/OPT-31/tested",
-              "source": "final-183"
+              "source": "local-184"
             }
           ],
           "source_hash_ref": {
-            "equals": "34998a5e7b5b450acde73087f56a6b5fe95c4d018e87668113ae131f5e96e5eb",
+            "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
             "pointer": "/source_sha256",
-            "source": "freeze-183"
+            "source": "freeze-184"
           },
           "state": "partial"
         }
@@ -4267,6 +4334,11 @@
             "equals": true,
             "pointer": "/optimization_scopes/OPT-31/implemented",
             "source": "final-183"
+          },
+          {
+            "equals": true,
+            "pointer": "/optimization_scopes/OPT-31/implemented",
+            "source": "local-184"
           }
         ],
         "implemented_scope": [
@@ -4282,14 +4354,14 @@
           "Explicit180optimization-baseline/artifact/source/resultadoptionseparatefromunchangedcurrent177deploymentandformalacceptance",
           "Receiptboundsingleoperation/deploy/postverify/source/artifact/current181projection;actualdeliverynotformalacceptance",
           "Exactinitialfailure/repair/source/execution/browser/build/current181layeredstatefacts",
-          "183baselineartifactvsfixedWebfixture/current181/reconstructedGit/sourceexecutionlayeredreceipts;noformalpromotion"
+          "183baselineartifactvsfixedWebfixture/current181/reconstructedGit/sourceexecutionlayeredreceipts;noformalpromotion",
+          "ExactlocalWebartifactandcurrent181/deferrednativeaccessseparation;noautomaticdeployment/acceptancepromotion"
         ],
         "planned_scope": [
-          "183baselineartifactvsfixedWebfixture/current181/reconstructedGit/sourceexecutionlayeredreceipts;noformalpromotion"
+          "ExactlocalWebartifactandcurrent181/deferrednativeaccessseparation;noautomaticdeployment/acceptancepromotion"
         ],
         "planned_task_ids": [
-          "C183-03",
-          "C183-04"
+          "C184-04"
         ],
         "scope_limit": "Default future outcomes remain pending until explicitly adopted; historical documents are not deleted"
       },
@@ -4348,8 +4420,8 @@
           "state": "pending"
         },
         "local-test": {
-          "evidence": "fresh",
-          "note": "Exactsource117nativecontracts;latest26Windowsgroups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepair2/3notfullrerun;actualnative5/0/1/5compileroracleandindependentcanonicalartifactinspection,notbusinessCIproductionclaim",
+          "evidence": "reused",
+          "note": "Exactsource117nativecontracts;latest26Windowsgroups533discovered/529pass4Linux-onlyskipfrominitial+affectedrepair2/3notfullrerun;actualnative5/0/1/5compileroracleandindependentcanonicalartifactinspection,notbusinessCIproductionclaim; exact183factretainednot184nativebuildreexecution",
           "refs": [
             {
               "equals": true,
@@ -6520,7 +6592,7 @@
       "remaining": "23正式包及适用30AC/72TC继续开放；本机源码/选定通过/HTTP部署均不替代完整真实制度、配置与业务签署。"
     }
   ],
-  "plan_source": "plan-183",
+  "plan_source": "plan-184",
   "projection": {
     "cli": "validate / plan / render; render default is dry plan; explicit apply needs the exact plan SHA-256",
     "future_adoption": "Review actual result schema, pin sha256, configure expected_projections source/pointer/equals, bind source hash to an independently pinned source inventory; edit only affected layer/subscope. Never infer all34 complete from code_wave_complete or a passing aggregate.",
@@ -7749,6 +7821,76 @@
         {
           "pointer": "/source_sha256",
           "source": "freeze-183",
+          "source_pointer": "/source_sha256"
+        }
+      ]
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": 184,
+          "pointer": "/increment"
+        }
+      ],
+      "id": "plan-184",
+      "increment": 184,
+      "path": "docs/development/184-batch-code-plan.json",
+      "retention": "snapshot",
+      "role": "plan",
+      "sha256": "7c09ee6bc695a0189a272dc8069f86a752102421dd9f0a07a5015bb36159f540"
+    },
+    {
+      "digest_binding": {
+        "algorithm": "path-nul-sha256-nul",
+        "digest_pointer": "/source_sha256",
+        "files_pointer": "/source_file_sha256"
+      },
+      "expected_projections": [
+        {
+          "equals": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+          "pointer": "/source_sha256"
+        }
+      ],
+      "id": "freeze-184",
+      "increment": 184,
+      "path": "docs/quality/evidence/batch-round-184/freeze-code-repair1.json",
+      "retention": "immutable",
+      "role": "source-freeze",
+      "sha256": "3a01a22e8bc848287a65f255b9bfbed49a58508646a0fbc61aeb80340f546fa5"
+    },
+    {
+      "expected_projections": [
+        {
+          "equals": true,
+          "pointer": "/passed"
+        },
+        {
+          "equals": "verified_local_client_coverage_only",
+          "pointer": "/validation_scope"
+        },
+        {
+          "equals": false,
+          "pointer": "/all_declared_native_validation_complete"
+        },
+        {
+          "equals": false,
+          "pointer": "/deployed_this_increment"
+        },
+        {
+          "equals": true,
+          "pointer": "/current_target/unchanged"
+        }
+      ],
+      "id": "local-184",
+      "increment": 184,
+      "path": "docs/quality/evidence/batch-round-184/184-local-verification.json",
+      "retention": "immutable",
+      "role": "future-result",
+      "sha256": "37d798745b57ead473fe5d874cb1188ec9415d6417e18443c1aa4e678adedbca",
+      "source_links": [
+        {
+          "pointer": "/source_sha256",
+          "source": "freeze-184",
           "source_pointer": "/source_sha256"
         }
       ]

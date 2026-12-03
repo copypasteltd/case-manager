@@ -1,0 +1,21 @@
+{
+  "increment": 184,
+  "source_attempt": "repair1",
+  "source_sha256": "8d60486e58defb0df0baf1d8a2b9b6842e8d32bfa6b667589d36967f53659392",
+  "source_unchanged": true,
+  "passed": true,
+  "tests": 45,
+  "failures": 0,
+  "errors": 0,
+  "skip": 0,
+  "modules": [
+    "test_current_state",
+    "test_development_wave",
+    "test_optimization_batch184"
+  ],
+  "private_log": "app/.local/batch-round-184/final-affected-tool-consumers-repair1/output.log",
+  "log_sha256": "d5a7999b60f583bafd05eca2c40ea1a3e4b0ee2134733623fa3bbaf6839aa204",
+  "elapsed_seconds": 2.563,
+  "production_touched": false,
+  "not_native_server_acceptance": true
+}

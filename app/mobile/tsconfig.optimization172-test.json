@@ -6,6 +6,9 @@
   },
   "include": [
     "src/platform/runtime-capabilities.test.ts",
+    "src/platform/runtime-readiness.test.ts",
+    "../packages/contracts/src/runtime-readiness.ts",
+    "../packages/contracts/test/runtime-readiness-cases.ts",
     "src/platform/run-evidence.test.ts",
     "src/platform/file-draft-stage.test.ts",
     "src/platform/file-lifecycle-evidence.test.ts",
