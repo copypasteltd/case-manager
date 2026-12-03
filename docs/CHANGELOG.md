@@ -1,5 +1,9 @@
 # 更新记录 / Changelog
 
+## 186 — Paused planning checkpoint, not an implementation
+
+User-requested pause: save only the186 plan and23 source-review dispositions. All three implementers stopped before any application or test file was written; no186 source seal, tests, build or deployment. Verified source remains185; current deployed target remains181. [Pause and current gaps](<development/186-paused-checkpoint.md>).
+
 ## 185 — Advisory source-pinned CI impact plans
 
 - Complete3task/3060sourcewave: stricttwofreezeJSONrawpins/path-NULdigest/addedmodifieddeletedmapping/19staticcheckobligations;unknown/deletion/manifest/planfull,sharedfourclients/runtime. ExplicitWaveimpactvalidatescompletecurrentafter;oldexecution/defaultstepsunchanged,nofresh/reuse/autopruningfromplans. Linux4+POSIX5mandatoryIDsremainactualexecutorobligations,Android/systemddeferralexplicit.
